@@ -27,3 +27,7 @@
 - [ ] 2026-11-26 [story-2-6-toppen-av-resultat](990-2026-11-26-20-32-00-story-2-6-toppen-av-resultat.md) — Kontroller tallboksene og seksjonsmenyen i mørk visning, og legg tekstparene i `tests/ui/tokens.test.ts`
 - [ ] 2026-11-26 [story-2-6-toppen-av-resultat](990-2026-11-26-20-32-00-story-2-6-toppen-av-resultat.md) — Gruppen bør bekrefte ordlyden i tallboksene og «Slik leser du resultatet» (mine forslag)
 - [ ] 2026-11-26 [story-2-6-toppen-av-resultat](990-2026-11-26-20-32-00-story-2-6-toppen-av-resultat.md) — `bmad-build` starter ikke: konfigurasjonen mangler `communication_language`
+- [ ] 2026-11-26 [story-2-7-resultattabell](989-2026-11-26-21-10-00-story-2-7-resultattabell.md) — PR #39 (Story 2.7) venter på Carmen, og er stablet på PR #38: flett #38 først
+- [ ] 2026-11-26 [story-2-7-resultattabell](989-2026-11-26-21-10-00-story-2-7-resultattabell.md) — Skru på Playwright-testene i `e2e/resultattabell.spec.ts` når Story 2.5 er flettet inn, og godkjenn tabellen mot testeksempel 01
+- [ ] 2026-11-26 [story-2-7-resultattabell](989-2026-11-26-21-10-00-story-2-7-resultattabell.md) — Story 2.9 må avgjøre tastaturstyringen og om `tabindex="0"` på tabellområdet gir to tabulatorstopp
+- [ ] 2026-11-26 [story-2-7-resultattabell](989-2026-11-26-21-10-00-story-2-7-resultattabell.md) — Gruppen bør bekrefte teksten «Antall: 5 per 100-002», bredden på de faste kolonnene og høyden på tabellområdet
