@@ -52,3 +52,7 @@
 - [ ] 2026-11-27 [story-2-3-eksepsjoner-og-kritiske-deler](983-2026-11-27-03-00-00-story-2-3-eksepsjoner-og-kritiske-deler.md) — PR #45 (Story 2.3) venter på Carmen
 - [ ] 2026-11-27 [story-2-3-eksepsjoner-og-kritiske-deler](983-2026-11-27-03-00-00-story-2-3-eksepsjoner-og-kritiske-deler.md) — Carmen bør bekrefte grensesnittet `finnEksepsjoner(deler: DelMedNetting[], horisont)` før Story 2.2 bygges, og de to må slå sammen `tests/hjelpere/fasit-leser.ts`
 - [ ] 2026-11-27 [story-2-3-eksepsjoner-og-kritiske-deler](983-2026-11-27-03-00-00-story-2-3-eksepsjoner-og-kritiske-deler.md) — Kjør mutasjonskontrollen av `eksepsjoner.ts` på nytt etter at testen for «nivå 0 gir leveranse til kunde» ble lagt til
+- [ ] 2026-11-27 [story-2-4-eksepsjonsmeldinger](982-2026-11-27-04-00-00-story-2-4-eksepsjonsmeldinger.md) — PR #46 (Story 2.4) venter på Carmen, og er stablet på #38: flett #38 først
+- [ ] 2026-11-27 [story-2-4-eksepsjonsmeldinger](982-2026-11-27-04-00-00-story-2-4-eksepsjonsmeldinger.md) — Løs flettekonflikter i `nb.ts` mellom #46 (2.4) og #42 (2.10) og #39 (2.7): ta 2.4-versjonen av `eksepsjoner`-blokken og importlinjene
+- [ ] 2026-11-27 [story-2-4-eksepsjonsmeldinger](982-2026-11-27-04-00-00-story-2-4-eksepsjonsmeldinger.md) — La `resultat.tabell.eksepsjonsnavn` (2.7) peke på `eksepsjoner.typenavn` etter fletting
+- [ ] 2026-11-27 [story-2-4-eksepsjonsmeldinger](982-2026-11-27-04-00-00-story-2-4-eksepsjonsmeldinger.md) — Prøv ordlyden i eksepsjonsmeldingene i prøvetesten (forslag bygget på Sebastians tekster)
