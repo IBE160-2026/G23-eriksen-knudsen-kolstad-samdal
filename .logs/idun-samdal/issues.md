@@ -76,3 +76,6 @@
 - [ ] 2026-11-27 [rettelser-story-2-6-etter-gjennomgang](976-2026-11-27-10-00-00-rettelser-story-2-6-etter-gjennomgang.md) — PR #38 (Story 2.6) er klar for godkjenning hos Carmen etter små rettelser. Anbefalt rekkefølge: #45, #38, #48
 - [ ] 2026-11-27 [rettelser-story-2-6-etter-gjennomgang](976-2026-11-27-10-00-00-rettelser-story-2-6-etter-gjennomgang.md) — Fjern `fixme` i `e2e/resultat-toppen.spec.ts` når #48 er flettet
 - [ ] 2026-11-27 [rettelser-story-2-6-etter-gjennomgang](976-2026-11-27-10-00-00-rettelser-story-2-6-etter-gjennomgang.md) — #39–#44: kjør `test:e2e` på hver gren (AD-18), rett `goto('/')` i `fixme`-testene, og rett funnene fra loggen 980
+- [x] 2026-11-27 [rettelser-story-2-3-etter-gjennomgang](978-2026-11-27-08-00-00-rettelser-story-2-3-etter-gjennomgang.md) — PR #45 (Story 2.3) venter på ny gjennomgang av Carmen (løst 2026-11-27: godkjent og flettet, `40b690e`)
+- [ ] 2026-11-27 [fletting-av-story-2-3](975-2026-11-27-11-00-00-fletting-av-story-2-3.md) — #48 (Story 2.5) venter på gjennomgang av Carmen, nå med `main` som base og én diff på 9 filer. Så flettes #38
+- [ ] 2026-11-27 [fletting-av-story-2-3](975-2026-11-27-11-00-00-fletting-av-story-2-3.md) — Rydd bort lokale grener (`story/2.3-…`, `base/2.5-lokal`, `work/2.5-merge`, `tmp/alt`) når 2.5 er flettet
