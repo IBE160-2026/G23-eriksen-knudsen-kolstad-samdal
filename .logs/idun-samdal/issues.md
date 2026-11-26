@@ -43,3 +43,7 @@
 - [ ] 2026-11-27 [story-2-10-kritiske-deler](986-2026-11-27-00-00-00-story-2-10-kritiske-deler.md) — Setningene i vanlig språk står midlertidig i `eksepsjoner.setning` i `nb.ts`; Story 2.4 bygger ut funksjonen og løser flettekonflikten på `export const eksepsjoner = {} as const`
 - [ ] 2026-11-27 [story-2-10-kritiske-deler](986-2026-11-27-00-00-00-story-2-10-kritiske-deler.md) — Skru på Playwright-testene i `e2e/kritiske-deler.spec.ts` når Story 2.5 er flettet inn
 - [ ] 2026-11-27 [story-2-10-kritiske-deler](986-2026-11-27-00-00-00-story-2-10-kritiske-deler.md) — Story 2.11 bruker `hoppTilDel` (ref på `Resultattabell`) for «! 50 forfalt»-knappen og fyller bestillingsforslag-seksjonen i `Resultatside.tsx`
+- [ ] 2026-11-27 [story-2-11-bestillingsforslag](985-2026-11-27-01-00-00-story-2-11-bestillingsforslag.md) — PR #44 (Story 2.11) venter på Carmen, og er stablet på #42, #41, #40, #39 og #38: flett i rekkefølgen #38, #39, #40, #41, #42, #44
+- [ ] 2026-11-27 [story-2-11-bestillingsforslag](985-2026-11-27-01-00-00-story-2-11-bestillingsforslag.md) — Skru på Playwright-testene i `e2e/bestillingsforslag.spec.ts` når Story 2.5 er flettet inn, og kontroller listen mot arket Bestillingsforslag i fasit 01
+- [ ] 2026-11-27 [story-2-11-bestillingsforslag](985-2026-11-27-01-00-00-story-2-11-bestillingsforslag.md) — Avgjør om listen skal beholde fast høyde med en tom boks når en uke ikke har forslag
+- [ ] 2026-11-27 [story-2-11-bestillingsforslag](985-2026-11-27-01-00-00-story-2-11-bestillingsforslag.md) — Piltast mellom ukeknappene i ukefilteret er ikke bygget
