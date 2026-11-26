@@ -47,3 +47,5 @@
 - [ ] 2026-11-27 [story-2-11-bestillingsforslag](985-2026-11-27-01-00-00-story-2-11-bestillingsforslag.md) — Skru på Playwright-testene i `e2e/bestillingsforslag.spec.ts` når Story 2.5 er flettet inn, og kontroller listen mot arket Bestillingsforslag i fasit 01
 - [ ] 2026-11-27 [story-2-11-bestillingsforslag](985-2026-11-27-01-00-00-story-2-11-bestillingsforslag.md) — Avgjør om listen skal beholde fast høyde med en tom boks når en uke ikke har forslag
 - [ ] 2026-11-27 [story-2-11-bestillingsforslag](985-2026-11-27-01-00-00-story-2-11-bestillingsforslag.md) — Piltast mellom ukeknappene i ukefilteret er ikke bygget
+- [ ] 2026-11-27 [kontroll-av-story-2-1-netting](984-2026-11-27-02-00-00-kontroll-av-story-2-1-netting.md) — PR #43 (Story 2.1) er godkjent av meg og venter på at Carmen fletter den
+- [ ] 2026-11-27 [kontroll-av-story-2-1-netting](984-2026-11-27-02-00-00-kontroll-av-story-2-1-netting.md) — Gi `Nettingsvar.planlagteMottak` et eget navn før Story 2.2 bruker feltet (forslag til Carmen i gjennomgangen)
