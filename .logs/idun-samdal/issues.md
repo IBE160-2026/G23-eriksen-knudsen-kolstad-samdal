@@ -31,3 +31,6 @@
 - [ ] 2026-11-26 [story-2-7-resultattabell](989-2026-11-26-21-10-00-story-2-7-resultattabell.md) — Skru på Playwright-testene i `e2e/resultattabell.spec.ts` når Story 2.5 er flettet inn, og godkjenn tabellen mot testeksempel 01
 - [ ] 2026-11-26 [story-2-7-resultattabell](989-2026-11-26-21-10-00-story-2-7-resultattabell.md) — Story 2.9 må avgjøre tastaturstyringen og om `tabindex="0"` på tabellområdet gir to tabulatorstopp
 - [ ] 2026-11-26 [story-2-7-resultattabell](989-2026-11-26-21-10-00-story-2-7-resultattabell.md) — Gruppen bør bekrefte teksten «Antall: 5 per 100-002», bredden på de faste kolonnene og høyden på tabellområdet
+- [ ] 2026-11-26 [story-2-8-ytelse-1000-rader](988-2026-11-26-22-00-00-story-2-8-ytelse-1000-rader.md) — PR #40 (Story 2.8) venter på Carmen, og er stablet på #39 og #38: flett i rekkefølgen #38, #39, #40
+- [ ] 2026-11-26 [story-2-8-ytelse-1000-rader](988-2026-11-26-22-00-00-story-2-8-ytelse-1000-rader.md) — Mål ytelsen på nytt når Story 2.5 er flettet inn (skru på `fixme` i `e2e/ytelse.spec.ts`), på en vanlig bærbar PC, og prøv tiltakene i UX-DR35 hvis totalen nærmer seg 3 s
+- [ ] 2026-11-26 [story-2-8-ytelse-1000-rader](988-2026-11-26-22-00-00-story-2-8-ytelse-1000-rader.md) — Tegnemålingen av tabellen kan ikke gjentas fra repoet; vurder å legge den inn som en fast måling
