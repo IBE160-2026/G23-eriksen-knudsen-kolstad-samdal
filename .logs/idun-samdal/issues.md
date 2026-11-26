@@ -88,3 +88,6 @@
 - [x] 2026-11-27 [tilbakemelding-story-2-6](972-2026-11-27-14-00-00-tilbakemelding-story-2-6.md) — #38 (Story 2.6) er godkjent av Carmen og kan flettes (løst 2026-11-27: flettet, `e40e466`)
 - [ ] 2026-11-27 [fletting-av-story-2-6](971-2026-11-27-15-00-00-fletting-av-story-2-6.md) — #39–#44 er stablet på den gamle 2.6-grenen: bytt base til `main`, merge `main` inn, rett funnene fra loggen 980, og kjør `test:e2e` på hver
 - [ ] 2026-11-27 [fletting-av-story-2-6](971-2026-11-27-15-00-00-fletting-av-story-2-6.md) — Resultat-siden på `main` har tomme seksjoner til #39, #42 og #44 er flettet
+- [ ] 2026-11-27 [rettelser-story-2-7-etter-gjennomgang](970-2026-11-27-16-00-00-rettelser-story-2-7-etter-gjennomgang.md) — PR #39 (Story 2.7) venter på ny gjennomgang av Carmen etter rettelsene (F1, F2, landemerket) og ny base på `main`
+- [ ] 2026-11-27 [rettelser-story-2-7-etter-gjennomgang](970-2026-11-27-16-00-00-rettelser-story-2-7-etter-gjennomgang.md) — Fjern `fixme` i `e2e/resultattabell.spec.ts` når #48 er flettet
+- [ ] 2026-11-27 [rettelser-story-2-7-etter-gjennomgang](970-2026-11-27-16-00-00-rettelser-story-2-7-etter-gjennomgang.md) — #40–#44: gammel 2.6-historikk gir konflikt. Sett treet til `main` pluss hver story alene, slik som for #39, og rett funnene fra loggen 980
