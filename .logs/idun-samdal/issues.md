@@ -83,3 +83,5 @@
 - [ ] 2026-11-27 [fletting-av-story-2-4](974-2026-11-27-12-00-00-fletting-av-story-2-4.md) — Når #38 er flettet: bytt den private `tall` i `nb.ts` (Story 2.4) med `formaterTall`
 - [ ] 2026-11-27 [fletting-av-story-2-4](974-2026-11-27-12-00-00-fletting-av-story-2-4.md) — Sjekk #38 og #39–#44 mot `main` etter at 2.4 er flettet: #42 kolliderer i `eksepsjoner`-blokken i `nb.ts` (ta `main`)
 - [ ] 2026-11-27 [story-2-5-feilpostet-godkjenning](973-2026-11-27-13-00-00-story-2-5-feilpostet-godkjenning.md) — #48 (Story 2.5) venter på en reell gjennomgang av Carmen. Godkjenningen fra 22:36 handler om #45 og ser ut til å være postet på feil PR, så ikke flett på den
+- [x] 2026-11-27 [fletting-av-story-2-4](974-2026-11-27-12-00-00-fletting-av-story-2-4.md) — Når #38 er flettet: bytt den private `tall` i `nb.ts` (Story 2.4) med `formaterTall` (løst 2026-11-27 i #38)
+- [ ] 2026-11-27 [tilbakemelding-story-2-6](972-2026-11-27-14-00-00-tilbakemelding-story-2-6.md) — #38 (Story 2.6) er godkjent av Carmen og kan flettes; så #48
