@@ -82,3 +82,4 @@
 - [x] 2026-11-27 [rettelser-story-2-4-etter-gjennomgang](977-2026-11-27-09-00-00-rettelser-story-2-4-etter-gjennomgang.md) — PR #46 (Story 2.4) venter på ny gjennomgang av Carmen (løst 2026-11-27: godkjent og flettet, `cc83098`)
 - [ ] 2026-11-27 [fletting-av-story-2-4](974-2026-11-27-12-00-00-fletting-av-story-2-4.md) — Når #38 er flettet: bytt den private `tall` i `nb.ts` (Story 2.4) med `formaterTall`
 - [ ] 2026-11-27 [fletting-av-story-2-4](974-2026-11-27-12-00-00-fletting-av-story-2-4.md) — Sjekk #38 og #39–#44 mot `main` etter at 2.4 er flettet: #42 kolliderer i `eksepsjoner`-blokken i `nb.ts` (ta `main`)
+- [ ] 2026-11-27 [story-2-5-feilpostet-godkjenning](973-2026-11-27-13-00-00-story-2-5-feilpostet-godkjenning.md) — #48 (Story 2.5) venter på en reell gjennomgang av Carmen. Godkjenningen fra 22:36 handler om #45 og ser ut til å være postet på feil PR, så ikke flett på den
