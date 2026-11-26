@@ -91,3 +91,5 @@
 - [ ] 2026-11-27 [rettelser-story-2-7-etter-gjennomgang](970-2026-11-27-16-00-00-rettelser-story-2-7-etter-gjennomgang.md) — PR #39 (Story 2.7) venter på ny gjennomgang av Carmen etter rettelsene (F1, F2, landemerket) og ny base på `main`
 - [ ] 2026-11-27 [rettelser-story-2-7-etter-gjennomgang](970-2026-11-27-16-00-00-rettelser-story-2-7-etter-gjennomgang.md) — Fjern `fixme` i `e2e/resultattabell.spec.ts` når #48 er flettet
 - [ ] 2026-11-27 [rettelser-story-2-7-etter-gjennomgang](970-2026-11-27-16-00-00-rettelser-story-2-7-etter-gjennomgang.md) — #40–#44: gammel 2.6-historikk gir konflikt. Sett treet til `main` pluss hver story alene, slik som for #39, og rett funnene fra loggen 980
+- [ ] 2026-11-27 [tilbakemelding-story-2-5](969-2026-11-27-16-30-00-tilbakemelding-story-2-5.md) — PR #48 (Story 2.5) venter på ny gjennomgang av Carmen etter at e2e og anbefalingene er rettet
+- [ ] 2026-11-27 [tilbakemelding-story-2-5](969-2026-11-27-16-30-00-tilbakemelding-story-2-5.md) — Firefox-testen `opplasting.spec.ts:157` ser ustabil ut (tidsavbrudd på fildialogen én gang)
