@@ -49,3 +49,6 @@
 - [ ] 2026-11-27 [story-2-11-bestillingsforslag](985-2026-11-27-01-00-00-story-2-11-bestillingsforslag.md) — Piltast mellom ukeknappene i ukefilteret er ikke bygget
 - [ ] 2026-11-27 [kontroll-av-story-2-1-netting](984-2026-11-27-02-00-00-kontroll-av-story-2-1-netting.md) — PR #43 (Story 2.1) er godkjent av meg og venter på at Carmen fletter den
 - [ ] 2026-11-27 [kontroll-av-story-2-1-netting](984-2026-11-27-02-00-00-kontroll-av-story-2-1-netting.md) — Gi `Nettingsvar.planlagteMottak` et eget navn før Story 2.2 bruker feltet (forslag til Carmen i gjennomgangen)
+- [ ] 2026-11-27 [story-2-3-eksepsjoner-og-kritiske-deler](983-2026-11-27-03-00-00-story-2-3-eksepsjoner-og-kritiske-deler.md) — PR #45 (Story 2.3) venter på Carmen
+- [ ] 2026-11-27 [story-2-3-eksepsjoner-og-kritiske-deler](983-2026-11-27-03-00-00-story-2-3-eksepsjoner-og-kritiske-deler.md) — Carmen bør bekrefte grensesnittet `finnEksepsjoner(deler: DelMedNetting[], horisont)` før Story 2.2 bygges, og de to må slå sammen `tests/hjelpere/fasit-leser.ts`
+- [ ] 2026-11-27 [story-2-3-eksepsjoner-og-kritiske-deler](983-2026-11-27-03-00-00-story-2-3-eksepsjoner-og-kritiske-deler.md) — Kjør mutasjonskontrollen av `eksepsjoner.ts` på nytt etter at testen for «nivå 0 gir leveranse til kunde» ble lagt til
