@@ -85,3 +85,6 @@
 - [ ] 2026-11-27 [story-2-5-feilpostet-godkjenning](973-2026-11-27-13-00-00-story-2-5-feilpostet-godkjenning.md) — #48 (Story 2.5) venter på en reell gjennomgang av Carmen. Godkjenningen fra 22:36 handler om #45 og ser ut til å være postet på feil PR, så ikke flett på den
 - [x] 2026-11-27 [fletting-av-story-2-4](974-2026-11-27-12-00-00-fletting-av-story-2-4.md) — Når #38 er flettet: bytt den private `tall` i `nb.ts` (Story 2.4) med `formaterTall` (løst 2026-11-27 i #38)
 - [ ] 2026-11-27 [tilbakemelding-story-2-6](972-2026-11-27-14-00-00-tilbakemelding-story-2-6.md) — #38 (Story 2.6) er godkjent av Carmen og kan flettes; så #48
+- [x] 2026-11-27 [tilbakemelding-story-2-6](972-2026-11-27-14-00-00-tilbakemelding-story-2-6.md) — #38 (Story 2.6) er godkjent av Carmen og kan flettes (løst 2026-11-27: flettet, `e40e466`)
+- [ ] 2026-11-27 [fletting-av-story-2-6](971-2026-11-27-15-00-00-fletting-av-story-2-6.md) — #39–#44 er stablet på den gamle 2.6-grenen: bytt base til `main`, merge `main` inn, rett funnene fra loggen 980, og kjør `test:e2e` på hver
+- [ ] 2026-11-27 [fletting-av-story-2-6](971-2026-11-27-15-00-00-fletting-av-story-2-6.md) — Resultat-siden på `main` har tomme seksjoner til #39, #42 og #44 er flettet
