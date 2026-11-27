@@ -2,7 +2,7 @@
 title: COSI - MRP PRD
 status: final
 created: 2026-10-19
-updated: 2026-11-22
+updated: 2026-11-23
 ---
 
 # PRD: COSI - MRP
@@ -77,7 +77,7 @@ Ordlisten definerer begrepene. Reglene for dem står i kravene det vises til.
 - **Ferdigprodukt** – Delen på nivå 0, med type Ferdigvare. Ett per fil.
 - **Type** – Ferdigvare, Komponent (Kjøpes inn) eller Komponent (Produseres selv) (FR-3).
 - **Felles del** – En del som står flere steder i stykklisten, for eksempel skruer i både sete og rygg (FR-3, FR-28).
-- **Lavnivåkode** – Det laveste nivået (største nivåtall) en del står på i stykklisten (FR-28).
+- **Lavnivåkode** – Det laveste nivået en del står på i stykklisten: lengste vei ned fra ferdigproduktet gjennom delene den står under (FR-28). I vanlige stykklister er det største nivåtall delen står på.
 - **Prognostiserte behov (MPS)** – Antall ferdigprodukter som trengs per uke. Fylles ut i arket MPS.
 - **Horisont (H)** – Antall uker med prognostiserte behov, fylt ut sammenhengende fra uke 1 (FR-3).
 - **Uke (t)** – Én periode i horisonten, nummerert 1 til H.
@@ -153,9 +153,11 @@ Appen kontrollerer at filen har arkene Stykkliste, MPS og Planlagte mottak, med 
 
 Appen kontrollerer hver verdi etter disse reglene. Gjelder UJ-4.
 
+**Heltall lagret som tekst** (avgjort av gruppen 22.11). Der regelen sier «heltall», godtas et tall som er et heltall, og en tekst som etter trimming bare er et valgfritt minustegn og sifre, for eksempel «7» eller «007». Alt annet gir valideringsfeil, også desimaltall (1,5 eller «30,5»), ord («fem»), tusenskilletegn («1 000»), plusstegn og tekst som «ca. 40». Etter tolkningen gjelder grensene i tabellen som vanlig. Varenummer tolkes aldri som tall (NFR-11).
+
 | Ark | Felt | Regel |
 |---|---|---|
-| Stykkliste | Rader | Fra rad 2 og sammenhengende nedover, inntil 1000 rader. Minst én rad med nivå .1. |
+| Stykkliste | Rader | Fra rad 2 og sammenhengende nedover, inntil 1000 rader. Minst én rad med nivå .1. Stykklisten slutter ved første rad der både Nivå og Varenummer er tomme. Står det noe i malens kolonner under den raden, er det én feil på den tomme raden, og radene under leses ikke (avgjort av gruppen 22.11). |
 | Stykkliste | Nivå | 0, .1 eller ..2. Første rad er 0, og ingen andre rader er 0. Nivå ..2 står rett under .1 eller ..2. |
 | Stykkliste | Varenummer | Fylt ut. En del kan ikke stå under seg selv (samme varenummer som en overordnet del). |
 | Stykkliste | Beskrivelse | Fylt ut. Lik for alle rader med samme varenummer. |
@@ -178,6 +180,9 @@ Appen kontrollerer hver verdi etter disse reglene. Gjelder UJ-4.
 - En del som produseres selv og står to ganger, med de samme underdelene under begge forekomstene, er gyldig, og underdelene får samme bruttobehov som om de bare sto én gang.
 - Den samme delen med underdeler under bare én av forekomstene, den første eller en senere, er gyldig og gir samme resultat.
 - Står det et annet antall eller en annen underdel under andre forekomst, gir det én valideringsfeil som nevner varenummeret og begge radene.
+- `testdata/validering/V-S01.xlsx` (tom rad midt i stykklisten) gir nøyaktig én valideringsfeil, på rad 9.
+- Formlene i hjelpekolonnene og de tomme, formaterte radene i malen ned til rad 1001 regnes ikke som innhold under stykklisten.
+- Antall «7» lagret som tekst gir samme resultat som tallet 7. «fem» (V-S16), «tretti» (V-M04), 1,5 (V-S15) og 30,5 (V-M05) gir fortsatt hver sin valideringsfeil.
 
 #### FR-4: Vis alle valideringsfeil samlet
 
@@ -208,6 +213,7 @@ En del som står flere steder i stykklisten, beregnes én gang, med samlet brutt
 - Skruesett M6 brukt 4 per sete og 2 per rygg får bruttobehov(t) = 4 × frigivelse sete(t) + 2 × frigivelse rygg(t), i én tabell.
 - En del som står både på nivå .1 og ..2, beregnes etter alle delene på nivå .1, med behov fra begge.
 - Lagerbeholdningen til en felles del brukes bare én gang, ikke én gang per forekomst.
+- Står samme del flere ganger rett under samme overordnede del, legges antallene sammen. 200-012 Armlene står to ganger rett under 100-003 i testeksempel 04, så bruttobehovet er 2 × frigivelsene til 100-003. Underdelene regnes derimot én gang: 300-024 Armlenepute har bruttobehov 1 × frigivelsene til 200-012, ikke 2 ×.
 
 #### FR-6: Beregn disponibel beholdning og nettobehov
 

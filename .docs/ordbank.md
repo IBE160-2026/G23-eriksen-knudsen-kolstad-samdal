@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-11-22
+updated: 2026-11-26
 ---
 
 # Ordbank: COSI - MRP
@@ -18,9 +18,12 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | BMAD | – | Metoden og verktøysettet vi planlegger med: product brief → PRD → arkitektur → epics og stories. |
 | BOM | Bill of Materials | Stykkliste. Se *Stykkliste*. |
 | COSI - MRP | – | Navnet på verktøyet vi lager. |
+| CSP | Content Security Policy | Sikkerhetshode som sier hvor siden kan hente skript, stiler og filer fra og sende data til. Nettleseren stopper alt annet. Står i `vercel.json` (arkitektur AD-17). Lagt inn 23.11. |
+| E2e | End-to-end | Test som kjører hele appen i en ekte nettleser (Playwright), fra opplasting til resultat. Kommandoen er `npm run test:e2e`. Lagt inn 23.11. |
 | ERP | Enterprise Resource Planning | Stort, integrert forretningssystem som dekker blant annet økonomi, lager, innkjøp og produksjon. MRP er bare én del av et ERP-system. |
 | FR | Funksjonelt krav (*functional requirement*) | Krav i PRD-en til hva verktøyet skal gjøre. Har fast ID, f.eks. FR-1, så det kan spores til stories og kode. |
 | H | Horisont | Se *Horisont*. |
+| HSTS | HTTP Strict Transport Security | Sikkerhetshode som sier at nettleseren bare skal bruke HTTPS mot appen. Vercel sender det selv (arkitektur AD-17). Lagt inn 23.11. |
 | IBE160 | – | Emnet ved Høgskolen i Molde som prosjektet er en del av. |
 | L | Ledetid | Se *Ledetid*. |
 | L4L | Lot-for-lot | Se *Lot-for-lot*. |
@@ -38,6 +41,7 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Begrep | Definisjon | Ikke bruk |
 |---|---|---|
 | Excel-mal | Den faste filen `COSI-MRP-mal.xlsx` som brukeren fyller ut og laster opp. Arkene som leses inn, er Stykkliste, MPS og Planlagte mottak. | fil, regneark (om malen) |
+| Gammel mal | Den forrige Excel-malen, med arkene Produkt og Komponenter i stedet for Stykkliste. Appen kjenner den igjen og gir feilen «Arket Stykkliste mangler» med beskjed om å laste ned den nye malen (PRD FR-2, valideringskoden `GAMMEL_MAL`, Story 1.6). Lagt inn 24.11. | gammelt format, utdatert mal |
 | Stykkliste (BOM, *multi-level BOM*) | Ferdigproduktet og alle delene det består av, én rad per del, ovenfra og ned. Flernivå (deler kan selv bestå av andre deler), med nivå 0, .1 og ..2 i v1. | – |
 | Del | Én rad i stykklisten, uansett nivå og type. Samlebegrepet i dokumenter, kode og app (besluttet 2026-11-05, se merknad 1). | komponent (som samlebegrep), vare |
 | Ferdigprodukt (*end item*) | Delen på nivå 0, med type Ferdigvare. Ett per fil. | produkt, Produkt A |
@@ -46,6 +50,8 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Nivå | Hvor i stykklisten delen står: 0 = ferdigproduktet, .1 = hovedkomponent, ..2 = del under en hovedkomponent. | – |
 | Delen over (overordnet del) | Nærmeste del på nivået over. En del på ..2 tilhører nærmeste .1 over seg. | forelder, parent |
 | Underdel | En del som står rett under en annen del i stykklisten. | underkomponent, barn, child |
+| Forekomst | Én rad for en del i stykklisten. En felles del har én forekomst for hvert sted den står. Underdelene under hver forekomst må være like, eller stå under bare én forekomst (FR-3). Lagt inn 26.11 (Story 1.8). | duplikat, kopi av delen |
+| Sløyfe | At en del står under seg selv gjennom andre deler, for eksempel A under B og B under A. Beregningen går ovenfra og ned og har da ingen rekkefølge å regne i, så filen avvises (kode VARENUMMER_UNDER_SEG_SELV, samme som for en del rett under seg selv). Lagt inn 26.11 (Story 1.8). | syklus, løkke, sirkelreferanse |
 | Felles del | En del som står flere steder i stykklisten, f.eks. skruer i både sete og rygg. Samme varenummer, beskrivelse og type hver gang. Lager, sikkerhetslager og ledetid står bare første gang, og delen beregnes én gang (PRD FR-28). | – |
 | Antall (*quantity per*) | Hvor mange av delen som trengs per enhet av delen over. Heltall ≥ 1. Fylles ikke ut for nivå 0. | antall per ferdigprodukt, antall per A, antall per produkt |
 | Type | Ferdigvare, Komponent (Kjøpes inn) eller Komponent (Produseres selv). Ferdigvare brukes bare på nivå 0. En del som kjøpes inn, kan ikke ha underkomponenter. «Komponent» brukes bare om typen (besluttet 2026-11-05, se merknad 1 og 5). | Delmontering, Råvare (som typer) |
@@ -63,6 +69,7 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Uke (t) | Én periode, nummerert 1 til H. | periode |
 | Uke 1 | Første uke i horisonten. | planstart |
 | Horisont (H, *planning horizon*) | Antall sammenhengende utfylte uker i Prognostiserte behov fra uke 1. 8–12. | planhorisont, planleggingshorisont |
+| Hull | En uke som er tom i Prognostiserte behov, med en utfylt uke etter seg. Horisonten slutter før hullet, og hver utfylt uke etter det gir en valideringsfeil (PRD FR-3, koden `MPS_UKE_ETTER_HULL`, Story 1.9). Lagt inn 24.11. | tom uke (om feilen), mellomrom, gap |
 
 ## Beregning (per del og uke)
 
@@ -72,13 +79,16 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Bruttobehov (*gross requirements*) | Nivå 0: prognostiserte behov(t). Andre nivåer: summen av planlagt ordrefrigivelse(t) × antall for alle stedene delen står i stykklisten. | behov (alene) |
 | Disponibel beholdning | Beholdning(t−1) + planlagte mottak(t) − bruttobehov(t), der beholdningen er forventet lagerbeholdning(t−1) pluss fremskyndede mottak som ennå ikke er kommet (PRD FR-6). | tilgjengelig, disponibel (alene) |
 | Nettobehov (*net requirements*) | maks(0, SS − disponibel beholdning). | – |
+| Netting (*netting*) | Beregningen for én del uke for uke: disponibel beholdning, fremskynding av planlagte mottak, nettobehov, planlagt ordremottak, forventet lagerbeholdning og planlagt ordrefrigivelse (PRD FR-6–FR-8). Finnes bare i `domene/netting.ts` (arkitektur AD-7). Lagt inn 26.11. | MRP-beregning (om én del), nettoberegning |
+| Nettinginnstillinger | Innstillingene nettingen regner med. Standardinnstillingene gir bestillingsplanen. I v1 bare om planlagte mottak kan fremskyndes, som slås av når «Kanseller mottak» kontrolleres (PRD FR-29). Produksjonskapasitet og fast partistørrelse blir nye innstillinger (arkitektur AD-7). Lagt inn 26.11. | innstillinger (alene), parametere |
+| Beregningsrekkefølge | Rekkefølgen delene beregnes i: stigende lavnivåkode, og ved likhet stykklisterekkefølge. En del beregnes alltid etter alle delene den står under (arkitektur AD-6). Resultattabellen viser likevel delene i stykklisterekkefølge (PRD FR-16). Lagt inn 26.11 (Story 2.2). | beregningsordre |
 | Planlagt ordremottak (*planned order receipt*) | Mengden en foreslått ordre skal levere i uke t. Beregnet, ikke bestilt. | planlagt mottak (om beregnet mengde) |
 | Planlagt ordrefrigivelse (*planned order release*) | Mengden som må bestilles eller settes i produksjon i uke t − L. | planlagt frigivelse, planlagt bestilling |
 | Frigi | Å sende en ordre: bestille fra leverandør eller starte produksjon internt. | – |
 | Offset | Tidsforskyvning bakover med ledetiden: en ordre som må være mottatt i uke 6 med ledetid 2, må frigis i uke 4. | – |
 | Ledetid fra ferdigproduktet | For en del: den største summen av L langs en sti i stykklisten fra ferdigproduktet ned til og med delen. Brukes i «Ledetid overskrider horisont» (PRD FR-9). Ikke det samme som kumulativ ledetid, som regnes nedover fra delen. | ledetid fra toppen |
 | Kumulativ ledetid (*cumulative lead time*) | Den lengste summen av ledetider langs en sti fra delen ned gjennom stykklisten: delens egen L pluss den største kumulative ledetiden blant underkomponentene. For en del uten underkomponenter er den lik L. Kilde: ASCM Dictionary, 18. utg., s. 47. | samlet ledetid, stablet ledetid, kritisk sti |
-| Lavnivåkode (*low-level code*) | Det laveste nivået en del står på i stykklisten. Nettobehovet for delen beregnes først når alle bruttobehov ned til dette nivået er beregnet, så en felles del beregnes én gang. Kilde: ASCM Dictionary, 18. utg., s. 109. | laveste nivå (alene) |
+| Lavnivåkode (*low-level code*) | Det laveste nivået en del står på i stykklisten, regnet som lengste vei ned fra ferdigproduktet (i vanlige stykklister det største nivåtallet). Nettobehovet for delen beregnes først når alle bruttobehov ned til dette nivået er beregnet, så en felles del beregnes én gang. Kilde: ASCM Dictionary, 18. utg., s. 109. | laveste nivå (alene) |
 | Omplanleggingsantakelse (*rescheduling assumption*) | MRP antar at et planlagt mottak kan fremskyndes lettere enn en ny ordre kan frigis og mottas. Planlagt ordremottak lages derfor først når alle planlagte mottak er brukt. Kilde: ASCM Dictionary, 18. utg., s. 164. Se research om MRP-regler (2026-11-02). | – |
 | Omplanleggingshorisont (*rescheduling horizon*) | Grense for hvor langt fram i horisonten et planlagt mottak kan fremskyndes fra. Ikke med i v1, der et mottak kan fremskyndes fra hvilken som helst senere uke (PRD FR-6, §7.2). | – |
 | Frysing (*time fence*) | En periode nærmest i tid der planen ikke endres automatisk. Ikke med i v1, fordi appen gjør én kjøring om gangen (PRD addendum). | – |
@@ -126,15 +136,26 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Parse | Å lese og tolke en fil (her Excel-malen) så appen kan bruke dataene. | – |
 | Validering | Kontrollen av at Excel-malen har riktig struktur, ingen tomme påkrevde celler og riktige datatyper før beregningen starter. Feil gir valideringsfeil. | – |
 | Kontroll | Kolonnen i Stykkliste som viser hva som mangler eller ikke stemmer i hver rad, før opplasting. | – |
+| Hjelpekolonne | En skjult kolonne til høyre i et ark i Excel-malen, med lister og formler som nedtrekkslistene og Kontroll bruker (kolonnene Z–AD i Stykkliste). Appen leser dem ikke (PRD FR-2, arkitektur AD-15). Lagt inn 24.11. | skjult kolonne, listekolonne |
 | Kjøring | Én beregning fra én opplastet Excel-mal. | beregning (om hele kjøringen) |
+| Worker | Den delen av appen (en Web Worker) som leser og kontrollerer Excel-filen, og senere beregner, i en egen tråd, så siden ikke fryser (arkitektur AD-12). Har ingen tilstand mellom kjøringer og ingen tilgang til DOM-en. Koden står i `src/worker/`. Lagt inn 25.11. | bakgrunnstråd |
+| Kjøringsstyring | Den delen av appen (`app/kjoring.ts`) som starter worker-en, venter på svaret og gjør det om til en kjøring eller en feil. Én kjøring om gangen (AD-12). Kalles «styringen» i arkitekturen. Lagt inn 25.11. | – |
+| Tidsgrense | Tiden worker-en har på seg til å svare: 30 sekunder. Utløper den, stopper styringen worker-en og gir uventet feil (AD-5). Lagt inn 25.11. | timeout |
+| Uventet feil | En feil appen ikke har egen melding for, for eksempel at worker-en krasjer eller ikke svarer innen tidsgrensen (kode `UVENTET_FEIL`). Kari får en norsk melding uten tekniske detaljer, og ingenting lagres (AD-5, NFR-9). Ikke det samme som en filfeil eller en valideringsfeil, som skyldes filen. Lagt inn 25.11. | systemfeil, intern feil |
 | Bestillingsplan | Valget under «Hva vil du beregne?» som gir MRP-beregningen: bestillingsforslag, kritiske deler, resultattabell og før/etter-sammenligning (PRD §4.2–4.6, FR-30). Det andre valget er produksjonskapasitet, og brukeren kan velge begge. Lagt inn 22.11. | MRP-plan, innkjøpsplan |
 | Resultat | Siden som viser én kjøring: tallboksene, kritiske deler, bestillingsforslag, endringer, resultattabellen og produksjonskapasiteten når den er valgt. Menyvalget heter «Resultat». Godkjent av gruppen 22.11. | resultatside, oversikt, dashbord |
 | Lagret kjøring | Den siste vellykkede kjøringen for et ferdigprodukt, som appen husker i nettleseren og sammenligner neste kjøring med (PRD FR-19–FR-21). Kjøringene står på siden «Lagrede kjøringer», der de kan slettes. Godkjent av gruppen 22.11. | historikk, arkiv, tidligere resultater |
 | Valideringsfeil | En feil i filen som appen finner, og som stopper beregningen. Oppgir ark, rad og årsak. | feilmelding |
+| Strukturfeil | En valideringsfeil i malens struktur: et ark som mangler, en kolonneoverskrift som mangler eller er feilstavet, eller en fil etter den gamle malen (PRD FR-2, kodene `ARK_MANGLER`, `OVERSKRIFT_MANGLER` og `GAMMEL_MAL`, Story 1.6). Vises først i feiloppsummeringen, under «Filen følger ikke malen», sammen med kontrollene som er hoppet over. Lagt inn 24.11. | malfeil, formatfeil |
+| Verdifeil | En valideringsfeil i en verdi i et av arkene, for eksempel et antall som ikke er et heltall eller en uke utenfor horisonten (PRD FR-3). Vises i feiloppsummeringen etter strukturfeilene, gruppert per ark i malens rekkefølge, med Excel-raden eller uken. Lagt inn 26.11 (Story 1.12). | innholdsfeil, datafeil |
+| Sammenslått feillinje | Én linje i feiloppsummeringen for like verdifeil (samme ark, kolonne og regel) på rader eller uker som følger rett etter hverandre, med intervall og antall: «Planlagte mottak, rad 4–53, Uke: må være et heltall (50 rader).» Feil som nevner varenummer eller andre rader, slås ikke sammen (UX-DR11). Lagt inn 26.11 (Story 1.12). | gruppert feil, samlefeil |
+| Følgefeil | En valideringsfeil som bare kommer av en annen feil, for eksempel at ukene i Planlagte mottak er utenfor en horisont som selv er ugyldig. Appen gir ikke følgefeil: kontroller som avhenger av noe som mangler eller er ugyldig, hoppes over (PRD FR-2, Story 1.6 og 1.9). Lagt inn 24.11. | etterfølgende feil, avledet feil, konsekvensfeil |
+| Filfeil | En feil i hele filen, så appen ikke kan lese den: ikke .xlsx, tom fil, skadet fil, ikke en Excel-fil eller passordbeskyttet (PRD FR-1, NFR-9, arkitektur AD-5). Gir én melding i opplastingssonen, ikke en liste over valideringsfeil. Koden står i `Filfeil` i `src/domene/typer.ts`. Lagt inn 24.11. | lesefeil, filvalideringsfeil |
 | Resultattabell | MRP-tabellen per del og uke, med eksepsjonene markert. | MRP-tabell, resultatside, oversikt |
 | Før/etter-sammenligning | Forskjellen i bestillingsforslag og eksepsjoner mellom forrige og ny kjøring for samme ferdigprodukt. Appen husker siste kjøring per ferdigprodukt (PRD FR-19, besluttet 2026-11-05). | – |
 | Testeksempel | Et utfylt datasett med fasit, i `testdata/` (01–05). | øvingseksempel (slettet, se merknad 4) |
 | Fasit | Manuelt kontrollert forventet resultattabell og eksepsjonsliste for et testeksempel. | – |
+| Fasittest | Automatisk test som kjører et testeksempel samme vei som appen (lesing, validering og beregning) og sammenligner tallene og bestillingsforslagene med fasiten, og fra Story 2.3 også eksepsjonene. Ordlyden sammenlignes ikke (arkitektur AD-16, PRD SM-1). Lagt inn 26.11 (Story 2.2). | fasitsjekk, regresjonstest (alene) |
 | Valideringstilfelle | En fil i `testdata/validering/` med nøyaktig én kjent valideringsfeil, eller ingen feil for gyldige grenseverdier. | feilfil |
 | Dekningstabell | Tabellen i `testdata/README.md` som viser hvilket testeksempel eller valideringstilfelle hvert krav testes i. | dekningsoversikt, testmatrise |
 | Vercel | Tjenesten appen publiseres på, med en lenke som kan åpnes uten installasjon. Vercel leverer bare appens kode. Innlesing, validering, beregning og lagring av kjøringer skjer i brukerens nettleser (besluttet 2026-11-05). Står i PRD-addendumet, ikke i kravene: NFR-3 og NFR-4 beskriver atferden (endret 2026-11-13). | – |
@@ -142,20 +163,27 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Startside | Siden der brukeren laster ned malen og testeksempel 01, leser den korte veiledningen, velger hva som skal beregnes, og laster opp filen (PRD FR-27). Menyvalget heter «Ny kjøring». Åpnes direkte etter første besøk. Godkjent av gruppen 22.11. | hjemmeside, forside, opplastingsside |
 | Tallboks | En av boksene øverst i resultatet med et stort tall, en tittel og en kort forklaring. Det er fire: kritiske deler, bestillingsforslag i uke 1, bestillingsforslag i alt og forslag med forfalt mengde, pluss en for Endringer når den vises. Et klikk går til seksjonen. Godkjent av gruppen 22.11. | sammendrag (er sammendraget av kritiske deler, FR-16), kort, dashbord |
 | Seksjonsmeny | Raden med runde knapper i den faste linjen øverst i resultatet, én per seksjon. Et klikk går til seksjonen. Godkjent av gruppen 22.11. | faner, seksjonslenker |
-| Appmeny | Menyen til venstre med Introduksjon, Ny kjøring, Resultat, Lagrede kjøringer og Veiledning, og knappen for lys og mørk visning. Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | sidemeny, navigasjonsrad |
-| Kjøringslinje | Den faste linjen øverst i resultatet med ferdigprodukt, horisont, fil, tidspunkt, lagringsstatus og knappene «Last opp ny fil» og «Eksporter til Excel». Seksjonsmenyen står nederst i den. Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | toppfelt, statuslinje |
-| Opplastingssone | Feltet på startsiden der brukeren drar inn Excel-filen eller trykker «Velg fil». Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | slippsone, dropzone |
-| Feiloppsummering | Boksen øverst på startsiden som viser alle valideringsfeilene samlet, med ark, rad eller uke, felt og årsak (PRD FR-4). Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | valideringsoppsummering, feilliste |
-| Delens felt | Feltet til venstre i resultattabellen som spenner over de seks radene for en del, med nivå, varenummer, beskrivelse og type, og merket «Kritisk del». Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | rygg, delens hode |
-| Eksepsjonsmerke | Symbolet i eksepsjonsfargen med typenavnet og uken ved siden av, for eksempel «Bestilling forsinket · uke 1». Brukes i kritiske deler, endringslisten og forklaringspanelet. I tabellen står bare symbolet (eksepsjonsmarkøren). Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | – |
-| Forklaringspanel | Panelet ved siden av resultattabellen som forklarer hvordan et tall er regnet ut, og hvorfor en eksepsjon slo til (PRD FR-18). Åpnes ved klikk eller Enter og står til brukeren lukker det. Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | popup, verktøytips, sidepanel |
-| Ukefilter | Knappene over bestillingsforslagene der brukeren velger «Alle uker» eller én uke (PRD FR-17). Starter på «Alle uker». Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | ukevelger, ukeplan |
-| Statusmelding | En melding i kjøringslinjen som blir stående, for eksempel at kjøringen ikke er lagret (PRD NFR-10). Forslag fra de sammenslåtte UX-dokumentene 22.11, ikke godkjent av gruppen. | toast, varsel |
+| Appmeny | Menyen til venstre med Introduksjon, Ny kjøring, Resultat, Lagrede kjøringer og Veiledning, og knappen for lys og mørk visning. Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | sidemeny, navigasjonsrad |
+| Kjøringslinje | Den faste linjen øverst i resultatet med ferdigprodukt, horisont, fil, tidspunkt, lagringsstatus og knappene «Last opp ny fil» og «Eksporter til Excel». Seksjonsmenyen står nederst i den. Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | toppfelt, statuslinje |
+| Opplastingssone | Feltet på startsiden der brukeren drar inn Excel-filen eller trykker «Velg fil». Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | slippsone, dropzone |
+| Valgt-tone | Utseendet opplastingssonen får når en fil dras over den: svak petrolbakgrunn (`accent-soft`) og hel ramme i `accent` i stedet for stiplet (UX-DR8, DESIGN.md). Lagt inn 25.11 (Story 1.11). | hover-farge, aktiv sone |
+| Filvalg | Filen som er valgt i opplastingssonen og vises med navnet. Nullstilles etter feil i hele filen, uventet feil og valideringsfeil, så samme fil kan velges på nytt (NFR-9). Lagt inn 25.11 (Story 1.11). | opplastet fil (før Beregn) |
+| Sonemelding | Den ene meldingen i opplastingssonen: feil i hele filen, uventet feil, «Velg en fil først.» eller «Slipp bare én fil …». Står i sonen, ikke i en popup, og kunngjøres i statusregionen (UX-DR8, UX-DR12). Lagt inn 25.11 (Story 1.11). | toast, varsel, feilpopup |
+| Feiloppsummering | Boksen øverst på startsiden som viser alle valideringsfeilene samlet, med ark, rad eller uke, felt og årsak (PRD FR-4). Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | valideringsoppsummering, feilliste |
+| Delens felt | Feltet til venstre i resultattabellen som spenner over de seks radene for en del, med nivå, varenummer, beskrivelse og type, og merket «Kritisk del». Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | rygg, delens hode |
+| Eksepsjonsmerke | Symbolet i eksepsjonsfargen med typenavnet og uken ved siden av, for eksempel «Bestilling forsinket · uke 1». Brukes i kritiske deler, endringslisten og forklaringspanelet. I tabellen står bare symbolet (eksepsjonsmarkøren). Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | – |
+| Forklaringspanel | Panelet ved siden av resultattabellen som forklarer hvordan et tall er regnet ut, og hvorfor en eksepsjon slo til (PRD FR-18). Åpnes ved klikk eller Enter og står til brukeren lukker det. Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | popup, verktøytips, sidepanel |
+| Ukefilter | Knappene over bestillingsforslagene der brukeren velger «Alle uker» eller én uke (PRD FR-17). Starter på «Alle uker». Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | ukevelger, ukeplan |
+| Statusmelding | En melding i kjøringslinjen som blir stående, for eksempel at kjøringen ikke er lagret (PRD NFR-10). Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | toast, varsel |
+| Statusregion | Det ene stedet på siden (`role="status"`) der skjermleseren får lest opp lasting, at kjøringen er ferdig, og statusmeldinger. Det finnes fra siden lastes og byttes aldri ut (arkitektur AD-13, UX-DR4). Lagt inn 24.11 (Story 1.3). | live-region, varslingsområde |
+| Feilgrense | Den delen av appen som fanger en uventet feil mens en side tegnes, og viser en norsk melding med lenke til Ny kjøring i stedet for en tom side. Appmenyen står, og brukeren kan fortsette uten å laste siden på nytt (arkitektur AD-5). Lagt inn 24.11 (Story 1.3). | error boundary, krasjside |
 | Lokal lagring | Nettleserens lagring på brukerens maskin, der appen husker siste kjøring per ferdigprodukt. Den opplastede Excel-filen lagres ikke (PRD FR-19, NFR-10). Hvilken lagring i nettleseren som brukes, velges i arkitekturen. | – |
 | Brukertest | Test der testpersoner løser de samme tre oppgavene i appen etter en kort introduksjon, hver for seg og uten veiledning. En oppgave er løst ved riktig svar innen 3 minutter. Holdes 2.–7. desember 2026 (PRD SM-3, §8.1). | brukstest, brukstesting, brukertesting |
 | Prøvetest | En prøve av brukertesten med et gruppemedlem, for å se at introduksjonen og oppgavene fungerer. Teller ikke med i resultatet (PRD §8.1). | pilottest |
 | Testperson | En person som deltar i brukertesten. Trenger ikke ha brukt appen før. 4–8 i alt, 1–2 per gruppemedlem (PRD §8.1). | testbruker |
 | Testleder | Gruppemedlemmet som gjennomfører brukertesten med en testperson. Kan hjelpe med tekniske problemer, men ikke med oppgavene (PRD §8.1). | – |
+| Sikkerhetshode | Et HTTP-hode som ber nettleseren beskytte siden, for eksempel CSP, `X-Content-Type-Options` og `Referrer-Policy` i `vercel.json` (arkitektur AD-17). Lagt inn 23.11. | sikkerhetsheader |
+| CSP-vakt | Den felles kontrollen i `e2e/csp-vakt.ts` som får hver e2e-test til å feile ved brudd på CSP-en, konsollfeil og unntak (arkitektur AD-17). Lagt inn 23.11. | – |
 | Grensetilfelle (*edge case*) | Testtilfelle i ytterkanten av det normale, f.eks. behov i uke 1, eller ledetid lik eller lengre enn horisonten. | – |
 | Tomtilstand (*empty state*) | Det appen viser før det finnes data å vise, altså før første opplasting av Excel-malen. Forteller brukeren hva som skal gjøres. | – |
 

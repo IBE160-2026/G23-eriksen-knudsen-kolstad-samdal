@@ -1,0 +1,132 @@
+/*
+ * Tokenene fra DESIGN.md som CSS-variabler (AD-1, UX-DR1). Lys visning er standard.
+ * Komponentene bruker bare disse variablene for farger, skrift, avstander og hjørner.
+ * Mørk visning settes med `data-visning="mork"` på <html> (Story 1.13) og overstyrer fargene lenger ned,
+ * med de samme variabelnavnene og verdiene fra `-dark`-fargene i DESIGN.md. Skrift, avstander og hjørner er like.
+ * tests/ui/tokens.test.ts sjekker at begge visningene har de samme fargene og stemmer med DESIGN.md.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Farger */
+  --surface-base: #f4f6f7;
+  --surface-raised: #ffffff;
+  --surface-sunken: #edf0f2;
+  --ink-primary: #14202b;
+  --ink-secondary: #596775;
+  --line: #d9dfe4;
+  --line-faint: #9aa6b1;
+  --accent: #0d5c6e;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1eef1;
+  --accent-hover: #0a4b5a;
+  --exc-critical: #b3261e;
+  --exc-critical-soft: #fcebea;
+  --exc-warning: #8f5a00;
+  --exc-warning-soft: #fff3d9;
+  --exc-info: #1e5aa8;
+  --exc-info-soft: #e7effa;
+  --exc-horizon: #5a48a6;
+  --exc-horizon-soft: #eeebfa;
+  --change-new: #2c6e3f;
+  --change-new-soft: #e5f2e8;
+
+  /* Tallboksene */
+  --summary-bg: #0d5c6e;
+  --summary-hover: #0a4b5a;
+  --summary-ink: #ffffff;
+  --summary-ink2: #cfe6ec;
+  --summary-num-critical: #ffc2bb;
+  --summary-num-overdue: #ff8cc6;
+
+  /* Skrift */
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-condensed: 'IBM Plex Sans Condensed', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+
+  --typography-display-size: 26px;
+  --typography-display-weight: 700;
+  --typography-display-line-height: 1.15;
+  --typography-section-size: 19px;
+  --typography-section-weight: 700;
+  --typography-section-line-height: 1.2;
+  --typography-product-size: 22px;
+  --typography-product-weight: 700;
+  --typography-product-line-height: 1.2;
+  --typography-body-size: 15px;
+  --typography-body-weight: 400;
+  --typography-body-line-height: 1.55;
+  --typography-table-size: 13.5px;
+  --typography-table-weight: 400;
+  --typography-table-strong-weight: 700;
+  --typography-table-line-height: 1.3;
+  --typography-label-size: 12px;
+  --typography-label-weight: 600;
+  --typography-label-line-height: 1.3;
+  --typography-label-letter-spacing: 0.04em;
+  --typography-code-size: 13px;
+  --typography-code-weight: 400;
+  --typography-code-line-height: 1.3;
+
+  /* Hjørner */
+  --rounded-sm: 3px;
+  --rounded-md: 5px;
+  --rounded-lg: 6px;
+  --rounded-xl: 10px;
+  --rounded-full: 9999px;
+
+  /* Avstander */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-row-height: 32px;
+  --spacing-panel-width: 340px;
+  --spacing-gutter: 18px;
+
+  /* Fokusring */
+  --focus-ring-color: var(--accent);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --focus-ring-on-summary: var(--summary-ink);
+}
+
+/*
+ * Mørk visning (Story 1.13, DESIGN.md › Colors). Settes med `data-visning="mork"` på <html>, som står
+ * på samme element som :root, så `--focus-ring-color` og `--focus-ring-on-summary` følger med.
+ */
+:root[data-visning='mork'] {
+  color-scheme: dark;
+
+  --surface-base: #0e1317;
+  --surface-raised: #151c22;
+  --surface-sunken: #1b242b;
+  --ink-primary: #e4e9ed;
+  --ink-secondary: #98a6b2;
+  --line: #29343d;
+  --line-faint: #5f6c78;
+  --accent: #62b6c8;
+  --accent-ink: #0b1a1f;
+  --accent-soft: #16313a;
+  --accent-hover: #7bc4d4;
+  --exc-critical: #ff8c82;
+  --exc-critical-soft: #3a1a18;
+  --exc-warning: #f0b74e;
+  --exc-warning-soft: #36290f;
+  --exc-info: #8eb8f0;
+  --exc-info-soft: #15253a;
+  --exc-horizon: #b9aef2;
+  --exc-horizon-soft: #241f40;
+  --change-new: #86cfa0;
+  --change-new-soft: #14301f;
+
+  --summary-bg: #0c2a2e;
+  --summary-hover: #11383d;
+  --summary-ink: #e8f6f5;
+  --summary-ink2: #a9c9c8;
+  --summary-num-critical: #ff8c82;
+  --summary-num-overdue: #ff7ab8;
+}

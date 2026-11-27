@@ -1,0 +1,600 @@
+/*
+ * Introduksjon, Ny kjøring og Veiledning (Story 1.4, DESIGN.md › Components og Layout & Spacing).
+ * Farger, skrift, avstander og hjørner kommer fra variablene i tokens.css. Mål uten token i
+ * DESIGN.md (40 px-overskriften og 12 px-hjørnene på introflaten) står som tall. CSS står bare i filer (CSP, AD-17).
+ */
+
+/* --- Knapper (components.button-primary og button-secondary) ----------------- */
+
+.knapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px var(--spacing-3);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-md);
+  background: var(--surface-raised);
+  color: var(--ink-primary);
+  font-size: var(--typography-body-size);
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.knapp:hover {
+  border-color: var(--accent);
+}
+
+.knapp-primaer {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.knapp-primaer:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.knapp-rad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+/* --- Felles for sidene ------------------------------------------------------- */
+
+.ingress {
+  max-width: 72ch;
+  color: var(--ink-secondary);
+}
+
+/* Nummerert liste uten tallene fra nettleseren: tallet står i en petrolfirkant foran overskriften. */
+.steg-rad,
+.startkort {
+  display: grid;
+  gap: var(--spacing-gutter);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: steg;
+}
+
+.steg-boks,
+.kort {
+  counter-increment: steg;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-lg);
+  padding: var(--spacing-5);
+}
+
+.steg-boks h2,
+.kort h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: var(--spacing-2);
+}
+
+.steg-boks h2::before,
+.kort h2::before {
+  content: counter(steg);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--rounded-md);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-sans);
+  font-size: var(--typography-label-size);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* --- Introduksjon (UX-DR6) ---------------------------------------------------- */
+
+.intro-flate {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-4);
+  padding: 40px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+
+/* DESIGN.md › Components › Introduksjonsside: lys accent-soft, mørk summary-bg-dark (summary-bg i mørk visning). */
+:root[data-visning='mork'] .intro-flate {
+  background: var(--summary-bg);
+}
+
+.intro-overskrift {
+  font-size: 40px;
+  line-height: 1.08;
+}
+
+.intro-overskrift-linje2 {
+  display: block;
+  color: var(--accent);
+}
+
+.intro-avsnitt {
+  max-width: 52ch;
+  color: var(--ink-secondary);
+}
+
+.steg-rad {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.steg-boks p {
+  color: var(--ink-secondary);
+}
+
+/* --- Ny kjøring (UX-DR7) -------------------------------------------------------- */
+
+.startkort {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.kort-bred {
+  grid-column: 1 / -1;
+}
+
+.kort-tekst {
+  margin-bottom: var(--spacing-3);
+  color: var(--ink-secondary);
+}
+
+/* --- Opplastingssonen (Story 1.11, UX-DR8, DESIGN.md › Components › Opplastingssone) ---------
+ * Mål fra prototypen v3 (.drop): 2 px stiplet ramme, 8 px hjørner, 22 px innvendig avstand og 8 px mellomrom.
+ * Når en fil dras over: accent-soft og hel ramme i accent (valgt-tone). */
+
+.opplastingssone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+  padding: 22px;
+  border: 2px dashed var(--line);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.opplastingssone-over {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.opplastingssone-valg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.opplastingssone-eller,
+.opplastingssone-hjelp {
+  color: var(--ink-secondary);
+}
+
+.opplastingssone-hjelp {
+  font-size: 13px;
+}
+
+.opplastingssone-fil {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Meldingsboks i sonen: feil i hele filen, uventet feil, «Velg en fil først.» og «Slipp bare én fil …». */
+.sonemelding {
+  padding: var(--spacing-2) var(--spacing-3);
+  border-left: 4px solid var(--exc-critical);
+  border-radius: var(--rounded-md);
+  background: var(--exc-critical-soft);
+  color: var(--ink-primary);
+  text-align: left;
+}
+
+.sonemelding {
+  align-self: stretch;
+}
+
+/* --- Feiloppsummering (Story 1.12, UX-DR11, DESIGN.md › components.validation-summary) ---------------------
+ * Rød boks (exc-critical-soft) med «✕» og overskriften (sidens h1) i exc-critical. Brødteksten er ink-primary,
+ * og tabellene står på surface-raised, så lang tekst er lett å lese. Kontrasten er testet i begge visningene
+ * (tests/ui/tokens.test.ts). Høyden er ikke begrenset: med feil gjelder ikke kravet om 1366 × 630 uten rulling
+ * (vedtatt av gruppen 26.11, DESIGN.md › Layout & Spacing). */
+.feiloppsummering {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+  padding: var(--spacing-4) var(--spacing-5);
+  border: 1px solid var(--exc-critical);
+  border-left-width: 4px;
+  border-radius: var(--rounded-md);
+  background: var(--exc-critical-soft);
+  color: var(--ink-primary);
+}
+
+/* Brettet får fokus med tabindex="-1" og er ikke et mål for tastaturet. Ringen viser likevel hvor fokus står
+ * når Kari bruker tastaturet (:focus-visible), som WCAG 2.4.7 krever. */
+.feiloppsummering:focus {
+  outline: none;
+}
+
+.feiloppsummering:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.feiloppsummering-topp {
+  display: flex;
+  gap: var(--spacing-3);
+  align-items: flex-start;
+}
+
+.feiloppsummering-ikon {
+  flex: none;
+  color: var(--exc-critical);
+  font-size: var(--typography-display-size);
+  font-weight: 700;
+  line-height: var(--typography-display-line-height);
+}
+
+.feiloppsummering h1,
+.feiloppsummering h2 {
+  color: var(--exc-critical);
+}
+
+.feiloppsummering h1 {
+  max-width: 60ch;
+}
+
+.feiloppsummering-urort {
+  margin-top: var(--spacing-1);
+}
+
+.feiloppsummering-gruppe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.feiloppsummering-hoppet-over ul {
+  margin: var(--spacing-1) 0 0;
+  padding-left: var(--spacing-5);
+}
+
+.feiltabell {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface-raised);
+  font-size: var(--typography-table-size);
+  line-height: var(--typography-table-line-height);
+}
+
+.feiltabell th,
+.feiltabell td {
+  padding: var(--spacing-2) var(--spacing-3);
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.feiltabell th {
+  background: var(--surface-sunken);
+  font-weight: var(--typography-table-strong-weight);
+}
+
+/* Like kolonnebredder i alle gruppene, så tabellene står rett under hverandre. Feil får resten. */
+.feiltabell {
+  table-layout: fixed;
+}
+
+.feiltabell th:nth-child(1) {
+  width: 22%;
+}
+
+.feiltabell th:nth-child(2) {
+  width: 11%;
+}
+
+.feiltabell th:nth-child(3) {
+  width: 17%;
+}
+
+.feiltabell td {
+  overflow-wrap: anywhere;
+}
+
+/* «Ny kjøring» når feiloppsummeringen er sidens h1. */
+.visningstittel {
+  margin-top: var(--spacing-2);
+}
+
+/* --- Beregn (Story 1.11, UX-DR10). Prototypen v3: valget til venstre, Beregn og statusen til høyre. --- */
+
+.beregn-rad {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--spacing-gutter);
+  align-items: end;
+}
+
+.beregn-rad .kort-tekst {
+  margin-bottom: 0;
+}
+
+.beregn-handling {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacing-2);
+}
+
+/* Prototypen: 10 px 22 px på Beregn. */
+.knapp-beregn {
+  padding: 10px 22px;
+}
+
+/* Synlig status ved Beregn. Fast høyde, så kortet ikke hopper når teksten kommer og går. */
+.beregn-status {
+  min-height: 22px;
+  color: var(--ink-secondary);
+  font-size: 14px;
+}
+
+/* --- Resultat: kjøringslinjen (Story 1.11, UX-DR13, DESIGN.md › Components › Kjøringslinje) --- */
+
+.kjoringslinje {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-4);
+  padding: 10px var(--spacing-5);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-lg);
+}
+
+.kjoringslinje-innhold {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kjoringslinje-produkt {
+  font-family: var(--font-condensed);
+  font-size: var(--typography-product-size);
+  font-weight: var(--typography-product-weight);
+  line-height: var(--typography-product-line-height);
+}
+
+.kjoringslinje-varenummer {
+  font-family: var(--font-mono);
+  font-size: var(--typography-code-size);
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+.kjoringslinje-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-3);
+  font-size: var(--typography-label-size);
+  color: var(--ink-secondary);
+}
+
+.kjoringslinje > .knapp {
+  margin-left: auto;
+}
+
+/* --- Resultat: seksjonsmeny, tallbokser og «Slik leser du» (Story 2.6, UX-DR14–UX-DR16) --- */
+
+.resultatside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+/* Seksjonsmenyen står nederst i kjøringslinjen, over hele bredden. */
+.seksjonsmeny {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.seksjonsknapp {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 14px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-faint);
+  border-radius: var(--rounded-full);
+  cursor: pointer;
+}
+
+.seksjonsknapp:hover {
+  background: var(--surface-sunken);
+}
+
+.seksjonsknapp[aria-current='location'] {
+  font-weight: 700;
+  color: var(--surface-base);
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+.seksjonsknapp-antall {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Antallet kritiske deler står i exc-critical og fet skrift. På den mørke aktive knappen er exc-critical for mørk,
+   så antallet arver knappens lyse tekstfarge der (fortsatt fet). */
+.seksjonsknapp-kritisk {
+  font-weight: 700;
+  color: var(--exc-critical);
+}
+
+.seksjonsknapp[aria-current='location'] .seksjonsknapp-kritisk {
+  color: inherit;
+}
+
+/* Tallboksene: én rad på summary-bg med tynne lyse skillelinjer og 16 px hjørner rundt hele raden. */
+.tallbokser {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  background: var(--summary-ink2);
+  border-radius: 16px;
+}
+
+.tallboks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacing-4) var(--spacing-5);
+  color: var(--summary-ink);
+  text-decoration: none;
+  background: var(--summary-bg);
+}
+
+.tallboks:hover {
+  background: var(--summary-hover);
+}
+
+/* Fokusringen ligger inne i boksen, ellers klippes den av raden (overflow: hidden). */
+.tallboks:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-on-summary);
+  outline-offset: -4px;
+}
+
+.tallboks-tall {
+  font-family: var(--font-condensed);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.tallboks-kritisk {
+  color: var(--summary-num-critical);
+}
+
+.tallboks-forfalt {
+  color: var(--summary-num-overdue);
+}
+
+.tallboks-symbol {
+  margin-right: 8px;
+  font-size: 0.6em;
+  vertical-align: 0.15em;
+}
+
+.tallboks-tittel {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tallboks-forklaring {
+  font-size: 12.5px;
+  color: var(--summary-ink2);
+}
+
+.slik-leser-du {
+  max-width: 80ch;
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-xl);
+}
+
+.slik-leser-du summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slik-leser-du ol {
+  margin: var(--spacing-2) 0 0;
+  padding-left: var(--spacing-5);
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+/* Overskriften skal stå rett under kjøringslinjen når Kari hopper hit (høyden settes i Resultatside.tsx). */
+.resultat-seksjon h2 {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-size: var(--typography-section-size);
+  font-weight: var(--typography-section-weight);
+  line-height: var(--typography-section-line-height);
+  scroll-margin-top: calc(var(--kjoringslinje-hoyde, 0px) + 12px);
+}
+
+h2[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* --- Veiledning (UX-DR31) -------------------------------------------------------- */
+
+.tekstside {
+  max-width: 80ch;
+}
+
+.tekstdel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin-top: var(--spacing-2);
+}
+
+.tekstdel ul {
+  margin: 0;
+  padding-left: var(--spacing-5);
+}
+
+/* --- Smal skjerm (under 900 px): én kolonne ------------------------------------- */
+
+@media (max-width: 899.98px) {
+  .steg-rad,
+  .startkort,
+  .beregn-rad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .beregn-handling {
+    align-items: flex-start;
+  }
+
+  /* Tallboksene legger seg under hverandre, og seksjonsmenyen bryter over flere linjer (UX-DR14, UX-DR15). */
+  .tallbokser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro-flate {
+    padding: var(--spacing-6);
+  }
+
+  /* 40 px gir ordet «produksjonsplanen.» mer enn 240 px ved 320 px bredde, og siden ville rullet sideveis. */
+  .intro-overskrift {
+    font-size: clamp(26px, 9vw, 40px);
+    overflow-wrap: anywhere;
+  }
+}
