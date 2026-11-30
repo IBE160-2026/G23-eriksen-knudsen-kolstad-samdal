@@ -127,3 +127,4 @@
 - [ ] 2026-11-30 [spec-story-3-1-andre-runde-sebastian](949-2026-11-30-23-59-00-spec-story-3-1-andre-runde-sebastian.md) — PR #53: Sebastian må se på siste runde (tallavhengig ordlyd for fremskyndet mottak)
 - [ ] 2026-11-30 [review-av-pr-54](948-2026-11-30-23-59-30-review-av-pr-54.md) — PR #54 løser NFR-5 (Chromium 0,6–0,7 s, Firefox 0,9–1,2 s). Venter på svar om `epic-2-context.md`. Etter fletting: lukk Firefox-punktene i 959 og 955
 - [ ] 2026-11-30 [review-av-pr-54](948-2026-11-30-23-59-30-review-av-pr-54.md) — 3.2: henvisninger i forklaringspanelet må gå gjennom `hoppTilDel`/`aktiv` (virtualisert tabell). 3.4: kolonnebredder ved rulling
+- [ ] 2026-11-30 [bygging-av-story-3-1](947-2026-11-30-23-59-45-bygging-av-story-3-1.md) — PR #53 (Story 3.1, koden) venter på gjennomgang. Carmen må vite at `forklarCelle` har en fjerde parameter og at funksjonene importeres fra `tekster/forklaring.ts`
