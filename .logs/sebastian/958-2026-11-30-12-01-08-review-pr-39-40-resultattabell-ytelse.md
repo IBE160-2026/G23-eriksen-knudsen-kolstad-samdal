@@ -145,6 +145,6 @@ Sebastian ba først (`bmad-help`) om en anbefaling for hva han kan gjøre nå fo
 - Godkjenn #41 når Firefox-tabulatorstoppet, rullefeltet i `rull.ts`, `goto('/')` og ny base på #39 er rettet.
 - Godkjenn #42 når ny base med tekstene fra 2.4, nøklene i `KritiskeDeler.tsx` og `goto('/')` er rettet.
 - Godkjenn #44 når statusregionen, fokuset etter «Vis alle uker», nøklene, testen for en tom uke og `goto('/')` er rettet.
-- Carmen gjennomgår #48 og #48 (Carmen) innen 1.12. #41–#44 må få ny base på `main` etter hvert som rekka flettes.
+- Carmen gjennomgår #48 innen 1.12. #40–#44 må få ny base på `main` etter hvert som rekka flettes.
 - Firefox-testen `opplasting.spec.ts:158` feiler av og til med #48 (filvalg går ut på tid). Ta det opp i gjennomgangen av #48.
 - Anbefalt fra `bmad-help`: start Story 3.1 (eller 4.2) fra `main`. Lag brukertestpakken i `.docs/brukertest/`, og avtal tider med 4–8 testpersoner til 7.–10.12 nå.
