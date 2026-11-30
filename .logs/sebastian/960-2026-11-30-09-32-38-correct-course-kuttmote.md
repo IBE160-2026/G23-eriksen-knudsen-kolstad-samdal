@@ -32,7 +32,7 @@ Sebastian kjørte `bmad-help` for å se hvor prosjektet står, og startet så `b
   5. `epics.md`: datoene, og Epic 5 og 6 ikke startet i v1
   6. EXPERIENCE.md: datoene og fristene for spørsmål 1 og 2
 - Ordbanken: Kuttmøte, Reserverekkefølge og Sprint change proposal, med `updated` 2026-11-30.
-- Commit `7fe4c28` på `Sebastian/Branch` (forslaget og ordbanken).
+- Commit `7fe4c28` på `Sebastian/Branch` (forslaget og ordbanken). Pushet til `origin/Sebastian/Branch` sammen med loggcommiten (`84bf2e4`).
 - Punktene om introduksjonen og prøvetesten rundt 27.11 i `issues.md` har fått de nye fristene som merknad, men er fortsatt åpne.
 
 ### Åpne punkter
