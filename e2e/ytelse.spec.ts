@@ -58,7 +58,7 @@ async function tidIWorker(page: Page, adresse: string, bytes: number[]): Promise
   )
 }
 
-test('ytelse-1000.xlsx er gyldig og leses og valideres i worker-en på under 3 sekunder, tre ganger', async ({ page }, testInfo) => {
+test('ytelse-1000.xlsx er gyldig og leses, valideres og beregnes i worker-en på under 3 sekunder, tre ganger', async ({ page }, testInfo) => {
   await page.goto('/')
   const adresse = await workerAdresse(page)
   const bytes = Array.from(readFileSync(YTELSESFIL))
@@ -68,7 +68,7 @@ test('ytelse-1000.xlsx er gyldig og leses og valideres i worker-en på under 3 s
     expect(svar.type, 'ytelsesfilen skal valideres uten feil').toBe('GYLDIG')
     tider.push(svar.ms)
   }
-  testInfo.annotations.push({ type: 'lesing og validering (ms)', description: tider.join(', ') })
+  testInfo.annotations.push({ type: 'lesing, validering og beregning (ms)', description: tider.join(', ') })
   for (const ms of tider) expect(ms).toBeLessThan(BUDSJETT_MS)
 })
 
@@ -78,7 +78,7 @@ test.describe('Fra Beregn til synlig resultattabell', () => {
   test('tre målinger av ytelse-1000.xlsx er under 3 sekunder (NFR-5)', async ({ page }, testInfo) => {
     const tider: number[] = []
     for (let i = 0; i < 3; i++) {
-      await page.goto('/')
+      await page.goto('/#/ny-kjoring')
       const dialog = page.waitForEvent('filechooser')
       await page.getByRole('button', { name: 'Velg fil' }).click()
       await (await dialog).setFiles(YTELSESFIL)

@@ -8,7 +8,6 @@ import type { Kjoring, Resultat } from '../../domene/typer.ts'
 import { resultat as tekster } from '../../tekster/nb.ts'
 import { DelTbody } from './DelTbody.tsx'
 import { EKSEPSJONSVISNING, KODER } from './eksepsjonsvisning.ts'
-import { overskriftId } from './seksjoner.ts'
 import { rullInnIBildet } from './rull.ts'
 import {
   erLik,
@@ -24,6 +23,9 @@ import {
   type Rutenettplass,
   type ValgtCelle,
 } from './tabell-modell.ts'
+
+/** `id` på bildeteksten, som gir tabellområdet navn. */
+const BILDETEKST_ID = 'resultattabell-bildetekst'
 
 function Tegnforklaring() {
   const t = tekster.tabell
@@ -61,6 +63,7 @@ export function Resultattabell({ kjoring, resultat }: { kjoring: Kjoring; result
 
   const velg = useCallback((celle: ValgtCelle) => setValgt(celle), [])
 
+  const filterboks = useRef<HTMLInputElement>(null)
   // Tastaturstyringen (Story 2.9): én tabulatorstopp for hele tabellen (roving tabindex), og fokus flyttes med piltaster.
   const [aktiv, setAktiv] = useState<Rutenettplass | null>(null)
   const omraade = useRef<HTMLDivElement>(null)
@@ -134,7 +137,7 @@ export function Resultattabell({ kjoring, resultat }: { kjoring: Kjoring; result
         <Tegnforklaring />
         {harKritiske && (
           <label className="tabellfilter">
-            <input type="checkbox" checked={bareKritiske} onChange={(hendelse) => byttFilter(hendelse.target.checked)} />{' '}
+            <input ref={filterboks} type="checkbox" checked={bareKritiske} onChange={(hendelse) => byttFilter(hendelse.target.checked)} />{' '}
             {t.filter.bareKritiske}
           </label>
         )}
@@ -142,15 +145,20 @@ export function Resultattabell({ kjoring, resultat }: { kjoring: Kjoring; result
       {bareKritiske && (
         <p className="filterstatus">
           {t.filter.viser(synlige.length, resultat.deler.length)} ·{' '}
-          <button type="button" className="lenkeknapp" onClick={() => byttFilter(false)}>
+          <button type="button" className="lenkeknapp" onClick={() => {
+              byttFilter(false)
+              // Knappen fjernes sammen med linjen, så fokus flyttes til avkrysningsboksen og tastaturbrukeren beholder plassen sin.
+              filterboks.current?.focus()
+            }}>
             {t.filter.visAlle}
           </button>
         </p>
       )}
-      {/* Egen rulling i begge retninger. Tabulatorstoppet står i tabellen (rutenettet), ikke på området. */}
-      <div className="tabellomrade" role="region" aria-labelledby={overskriftId('resultattabell')} ref={omraade}>
+      {/* Egen rulling i begge retninger. Tabulatorstoppet står i tabellen (rutenettet). tabIndex -1 hindrer at Firefox, som gjør rullbare områder fokuserbare, får et eget stopp foran cellen. */}
+      {/* Regionen har navn etter bildeteksten og ikke etter overskriften, så skjermleseren ikke finner to landemerker som heter «Resultattabell». */}
+      <div className="tabellomrade" role="region" aria-labelledby={BILDETEKST_ID} tabIndex={-1} ref={omraade}>
         <table className="resultattabell-tabell" role="grid" onKeyDown={tast} onClick={klikk}>
-          <caption>{t.bildetekst(beskrivelse, varenummer, kjoring.horisont)}</caption>
+          <caption id={BILDETEKST_ID}>{t.bildetekst(beskrivelse, varenummer, kjoring.horisont)}</caption>
           <thead>
             <tr>
               <td className="tabellhjorne" colSpan={2} />

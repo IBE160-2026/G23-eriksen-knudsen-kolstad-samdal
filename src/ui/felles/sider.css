@@ -829,9 +829,13 @@ h2[tabindex='-1']:focus {
   box-shadow: inset 0 0 0 1px var(--line-faint);
 }
 
-.celle-valgt,
-.celle-valgt:hover {
+.celle-valgt {
   background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+/* Rammen må stå her også, ellers vinner .celle:hover og rammen blir tynnere. Bakgrunnen røres ikke, så eksepsjonens farge består. */
+.celle-valgt:hover {
   box-shadow: inset 0 0 0 2px var(--accent);
 }
 
@@ -860,7 +864,7 @@ h2[tabindex='-1']:focus {
   outline-offset: -2px;
 }
 
-.celle-valgt:focus-visible {
+.resultattabell-tabell .celle-valgt:focus-visible {
   outline-offset: -4px;
 }
 
