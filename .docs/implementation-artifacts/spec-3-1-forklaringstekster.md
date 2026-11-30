@@ -26,10 +26,29 @@ Disse er forslag fra meg. Ordlyden i eksemplene under er hentet fra EXPERIENCE.m
 |---|---|---|
 | V1 | Hvor ligger funksjonen? AK-et sier `tekster/nb.ts`, men filen er alt over 1000 linjer. | Ny fil `src/tekster/forklaring.ts` som er eneste sted med forklaringstekster, og som `nb.ts` re-eksporterer som `forklaringer` (slik `nb.ts` har en tom `forklaringer` i dag). AD-9 holdes: all norsk tekst under `tekster/`. |
 | V2 | Hvor bor typene `Forklaring` og `Henvisning`? `typer.ts` eies av koordinator (AD-3). | I `tekster/forklaring.ts`, siden de er et uttrykk for tekst og ikke kjerne. Ingen endring i `typer.ts`. |
-| V3 | Hva er «henvisning»? | `{ varenummer, rad, uke }` til en celle i tabellen, eller `null` når tallet ikke kommer fra en celle (for eksempel lagerbeholdning fra malen). 3.2 gjør den om til en lenke som flytter valgt celle. |
-| V4 | Hvilke radtyper og celler får tekst for fremskyndet mottak (ukene t til u − 1 og mottaksuka u)? | Alle seks radene, i de ukene det gjelder, se matrisen. Ordlyden i den ligger i spec-en som forslag. |
+| V3 | Hva er «henvisning»? | `{ varenummer, rad, uke }` til en celle i tabellen, eller `null` når tallet ikke kommer fra en celle (for eksempel lagerbeholdning fra malen). 3.2 gjør den om til en lenke som flytter valgt celle, og **må vise tallet som ren tekst, uten lenke, når henvisningen er `null`** (Carmen, 30.11). |
+| V4 | Hvilke radtyper og celler får tekst for fremskyndet mottak (ukene t til u − 1 og mottaksuka u)? | Alle seks radene, i de ukene det gjelder. **Ordlyden er rettet 30.11 etter Carmens kommentar:** forklaringen skal aldri gi inntrykk av at en planlagt levering kommer i tide. Den sier at mottaket er *regnet med* fra uke t, og at det etter planen kommer først i uke u, se «Spesielle tilfeller». |
 | V5 | Brukes bestillingsregelen (fast partistørrelse, FR-26)? | Nei. Epic 6 er kuttet i v1, så lag 2 for planlagte ordremottak viser bare lot-for-lot. |
 | V6 | Hvem godkjenner ordlyden? | Gruppen (Sebastian foreslo ordlyden i 2.3/2.4), og prøvetesten 5.12 kan endre den. |
+
+## Eksporten som 3.2 bruker (avtalt med Carmen, som bygger 3.2)
+
+Fra `src/tekster/forklaring.ts`, og re-eksportert fra `src/tekster/nb.ts` med samme navn:
+
+```ts
+export type Forklaringsrad = 'bruttobehov' | 'planlagteMottak' | 'forventetLagerbeholdning' | 'nettobehov' | 'planlagteOrdremottak' | 'planlagteOrdrefrigivelser'
+export type Henvisning = { varenummer: string; rad: Forklaringsrad; uke: number }
+export type Forklaring = {
+  svar: string
+  steg: string[]
+  tall: { tekst: string; henvisning: Henvisning | null }[]
+  regel: string
+}
+export function forklarCelle(del: DelResultat, rad: Forklaringsrad, uke: number): Forklaring
+export function forklarRad(rad: Forklaringsrad): { svar: string; regel: string }
+```
+
+`Forklaringsrad` har de samme seks verdiene som `RadId` i `ui/resultat/tabell-modell.ts`, så en `RadId` kan sendes rett inn. `tekster/` importerer ikke fra `ui/`. Er en `henvisning` `null`, vises tallet som ren tekst uten lenke.
 
 ## Boundaries & Constraints
 
@@ -55,7 +74,8 @@ Disse er forslag fra meg. Ordlyden i eksemplene under er hentet fra EXPERIENCE.m
 **Spesielle tilfeller** (EXPERIENCE.md › Forklaringspanel):
 - Planlagt ordremottak med forfalt frigivelse: «De 50 er regnet med i uke 1, men kommer tidligst i uke 2. Se eksepsjonen.»
 - Forventet lagerbeholdning i samme uke som en forfalt frigivelse: «Tabellen viser 30 fordi den regner med at de 50 som skulle vært bestilt før uke 1, kommer i tide. Uten dem blir lageret −20 i uke 1. Se eksepsjonen.»
-- Fremskyndet mottak (ukene t til u − 1 og mottaksuka u): forslag til ordlyd, «Mottaket på 100 fra uke 4 er regnet med allerede fra uke 3, fordi behovet kommer før.» i ukene t til u − 1, og «Mottaket i uke 4 er allerede regnet med i uke 3, så det telles ikke på nytt.» i mottaksuka u.
+- Fremskyndet mottak (ukene t til u − 1 og mottaksuka u). Ordlyden sier aldri at mottaket *kommer* i uke t, bare at det er *regnet med* fra uke t, og at det etter planen kommer i uke u. I ukene t til u − 1: «Mottaket på 100 er regnet med fra uke 3, men kommer etter planen først i uke 4. Det forutsetter at leverandøren kan levere tidligere. Se eksepsjonen.» I mottaksuka u: «Mottaket på 100 er alt regnet med fra uke 3 og telles ikke på nytt her. Det kommer etter planen i uke 4.»
+- Forfalt frigivelse: ordlyden sier «kommer tidligst i uke 2» og «forutsetter at de 50 kommer i tide», aldri at de kommer. Sjekkes mot Hjul uke 1 i testeksempel 01 (50 forfalt, ledetid 1).
 
 **Never:**
 - Ingen UI, panel, lenker eller fokus (3.2, 3.3).
@@ -69,6 +89,7 @@ Disse er forslag fra meg. Ordlyden i eksemplene under er hentet fra EXPERIENCE.m
 - **Alle seks radtyper** har både `forklarRad` og `forklarCelle` for alle ukene i testeksempel 01–05, uten unntak og uten tomme lag. Hver `henvisning` peker på en celle som finnes.
 - **Alle fem eksepsjonstyper** har «Hvorfor:» (fra 2.4), og en test sjekker det mot eksepsjonene i testeksempel 01–05.
 - **Felles del:** forklaringen av bruttobehovet for skruesett M6 i testeksempel 02 viser bidraget fra både sete og rygg, én linje per overordnet del.
+- **Ordlyden mot beregningsdataene:** for hvert fremskyndet mottak og hver forfalt frigivelse i testeksempel 01–05 står mottaksuka, uka det er regnet med fra, mengden og «tidligst» i teksten, og teksten sier aldri at leveringen skjer i uke t. Testen leser tallene fra `Utregning` og eksepsjonene, ikke fra tekstene.
 - **De spesielle tilfellene:** forfalt frigivelse (Hjul uke 1 i 01), fremskyndet mottak (Gassfjær i 01, 200-002 i 03 og 300-028 i 04), og et fremskyndet mottak over flere uker.
 - **Entall og tusenskille:** «1 hjul» og «1 200», og ekte minus.
 - **Stabil:** samme inndata gir samme tekst (FR-8). En test sjekker at ingen tekst inneholder `undefined`, `NaN` eller `null`.
@@ -78,5 +99,6 @@ Disse er forslag fra meg. Ordlyden i eksemplene under er hentet fra EXPERIENCE.m
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-11-30 | Utkast. Åpne valg V1–V6 venter på gruppen. | Claude (for Idun) |
+| 2026-11-30 | Carmens kommentar: eksporten (`forklarCelle`, `forklarRad`, `Forklaring`, `Henvisning`) er festet i en egen seksjon, `null` i henvisning er presisert for 3.2, og ordlyden for fremskyndet mottak og forfalt frigivelse er rettet slik at den aldri sier at en levering kommer i tide. | Claude (for Idun) |
 
 </frozen-after-approval>
