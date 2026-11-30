@@ -110,3 +110,5 @@
 - [ ] 2026-11-30 [fletting-av-story-2-7](962-2026-11-30-18-00-00-fletting-av-story-2-7.md) — #41, #42 og #44 må få `main` som base og `merge -s ours` når forgjengeren er flettet
 - [ ] 2026-11-30 [fletting-av-story-2-7](962-2026-11-30-18-00-00-fletting-av-story-2-7.md) — `refleksjonsrapport.docx` kom ved en feil inn i historikken til story-grenene 2.8–2.11 (fjernet i egen commit, aldri i `main`). Bestem om filen skal committes
 - [ ] 2026-11-30 [fletting-av-story-2-7](962-2026-11-30-18-00-00-fletting-av-story-2-7.md) — #48 må fjerne `fixme` i `resultattabell.spec.ts` siden #39 er flettet
+- [ ] 2026-11-30 [fletting-av-story-2-8](961-2026-11-30-18-30-00-fletting-av-story-2-8.md) — #41 har fått `main` som base og venter på gjennomgang. #42 og #44 må få `main` som base når forgjengeren er flettet
+- [ ] 2026-11-30 [fletting-av-story-2-8](961-2026-11-30-18-30-00-fletting-av-story-2-8.md) — Ytelsestesten må kjøres alene når `fixme` fjernes etter #48
