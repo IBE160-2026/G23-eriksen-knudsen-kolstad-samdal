@@ -93,5 +93,5 @@
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — NVDA-test av feiloppsummeringen (Story 1.12) før levering, som gruppen har bestemt
 - [x] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — skriv om notisen «Utkast. Appen er ikke laget ennå» øverst i README (løst 2026-11-30: statusnotis, 74b201f)
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — oppdater statusnotisen øverst i README når Epic 2 er flettet, og ved levering 15.12
-- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — bekreft i Vercel (Settings → General → Vercel Toolbar) at toolbaren er av på forhåndsvisningene (Story 1.3)
+- [x] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — bekreft i Vercel (Settings → General → Vercel Toolbar) at toolbaren er av på forhåndsvisningene (Story 1.3) (løst 2026-11-30: Pre-Production og Production Deployments står på Off, gjelder nye bygg)
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — gruppen godkjenner «Node 24 eller 26 LTS» (arkitektur kap. 5 og kap. 12, epics.md og Story 1.3, de18a79), og endringen flettes til main med PR
