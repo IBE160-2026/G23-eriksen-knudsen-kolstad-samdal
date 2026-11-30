@@ -112,3 +112,4 @@
 - [ ] 2026-11-30 [fletting-av-story-2-7](962-2026-11-30-18-00-00-fletting-av-story-2-7.md) — #48 må fjerne `fixme` i `resultattabell.spec.ts` siden #39 er flettet
 - [ ] 2026-11-30 [fletting-av-story-2-8](961-2026-11-30-18-30-00-fletting-av-story-2-8.md) — #41 har fått `main` som base og venter på gjennomgang. #42 og #44 må få `main` som base når forgjengeren er flettet
 - [ ] 2026-11-30 [fletting-av-story-2-8](961-2026-11-30-18-30-00-fletting-av-story-2-8.md) — Ytelsestesten må kjøres alene når `fixme` fjernes etter #48
+- [ ] 2026-11-30 [ustabil-test-velg-fil-tastatur](960-2026-11-30-19-00-00-ustabil-test-velg-fil-tastatur.md) — `opplasting.spec.ts:359` «Velg fil kan brukes med tastaturet» er ustabil (ca. 6 %, tidsavbrudd på `filechooser`), også på `main`. Undersøk senere, sammen med linje 157/158
