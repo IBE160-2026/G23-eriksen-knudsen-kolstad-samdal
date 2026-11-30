@@ -2,7 +2,7 @@
 title: 'COSI - MRP: epics og stories'
 status: ferdig
 created: '2026-11-23'
-updated: '2026-11-23'
+updated: '2026-11-30'
 language: nb
 stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories', 'step-04-final-validation']
 inputDocuments:
@@ -140,7 +140,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 - **Excel for Windows og Mac** (AD-16, kap. 7): testeksempel 01 og 02 åpnes og lagres i Excel for Mac (Carmen og Idun) og Windows (Sebastian og Oda), legges inn som testfiler og skal gi samme resultat. Eksportfilen åpnes i begge.
 - **Ytelsesfil** (AD-14, addendum): `testdata/ytelse-1000.xlsx` lages med `lag_testdata.py` (finnes ikke ennå), og ytelsen måles tidlig, før tabellstrukturen låses.
 - **Statisk publisering** (AD-17): `npm run build` gir statiske filer på Vercel. Ingen serverfunksjoner, ingen Analytics eller Speed Insights, ingen tredjeparts skript eller skrifter. `vercel.json` setter CSP-en, `X-Content-Type-Options: nosniff` og `Referrer-Policy: no-referrer` fra AD-17, og `vite preview` bruker de samme (test sjekker at de er like). HSTS sender Vercel selv. `npm run dev` har ingen CSP. Miljøer: lokalt, forhåndsvisning per branch, produksjon fra `main`. Vercel-oppsett: Node 24, toolbar av på forhåndsvisninger (issues 2026-11-20).
-- **Byggflagg og brukertest** (AD-17): `VITE_KAPASITET` skjuler produksjonskapasiteten hvis trinn 4 kuttes og i brukertestbygget. Brukertesten 2.–7.12 bruker branchen `brukertest`, frosset den uka, med fast alias.
+- **Byggflagg og brukertest** (AD-17): `VITE_KAPASITET` skjuler produksjonskapasiteten hvis trinn 4 kuttes og i brukertestbygget. Brukertesten 7.–10.12 (flyttet fra 2.–7.12 på kuttmøtet 30.11) bruker branchen `brukertest`, frosset den uka, med fast alias.
 - **Arbeidsflyt** (AD-18): én branch per story og PR inn i `main`, minst én annen i gruppen ser over. `npm test`, `npm run lint` og `npm run build` grønne før fletting, og `npm run test:e2e` når storyen endrer `ui/`, `worker/` eller `excel/`. CI er utsatt.
 - **Skrifter** (AD-1): IBM Plex Sans, Sans Condensed og Mono via `@fontsource`, aldri fra Google Fonts.
 - **Navn i koden** (kap. 4): norske fagord fra ordbanken i ASCII (æ, ø, å → ae, o, a). `kebab-case.ts`, `PascalCase.tsx`. Nye fagord legges først inn i ordbanken.
@@ -148,9 +148,9 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 
 **Datoer som styrer rekkefølgen** (PRD §7.1, §8.1)
 
-- Skjermene for trinn 1–2 (resultattabell, eksepsjoner, bestillingsforslag, forklaringspanel) klare før prøvetesten rundt 27.11.
-- Trinn 1–3 testet innen kuttmøtet 30.11. Gruppen avgjør da om trinn 4 og 5 startes.
-- Brukertest 2.–7.12 med trinn 1–2. Rettelser etter brukertesten går foran trinn 4.
+- Kuttmøtet 30.11: trinn 1–3 var ikke testet, så trinn 4 og 5 startes ikke (PRD §7.1). Ny plan: «Ny plan etter kuttmøtet 30.11» under.
+- Skjermene for trinn 1–2 (resultattabell, eksepsjoner, bestillingsforslag, forklaringspanel) klare før prøvetesten 5.12.
+- Brukertest 7.–10.12 med trinn 1–2. Rettelser etter brukertesten går foran alt annet.
 - Innlevering 15.12.2026 kl. 15:00.
 
 ### UX-designkrav
@@ -210,7 +210,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 
 **Brukertest**
 
-- **UX-DR36 Brukertestbygg og forberedelser:** fast adresse (`brukertest`-branch med alias) for 2.–7.12, radiogruppen skjult, SM-1 og SM-2 bekreftet for testeksempel 01 på den adressen før første test. Prototype av forklaringspanelet med tallene fra testeksempel 01 for de fire kritiske delene, prøvd på 1–2 personer, med akseptsjekken for 1366 × 768. Prøvetest rundt 27.11 og rapport i `.docs/brukertest/brukertest-resultat.md`.
+- **UX-DR36 Brukertestbygg og forberedelser:** fast adresse (`brukertest`-branch med alias) for 7.–10.12, radiogruppen skjult, SM-1 og SM-2 bekreftet for testeksempel 01 på den adressen før første test. Prototype av forklaringspanelet med tallene fra testeksempel 01 for de fire kritiske delene, prøvd på 1–2 personer, med akseptsjekken for 1366 × 768. Prøvetest lørdag 5.12 og rapport i `.docs/brukertest/brukertest-resultat.md`.
 
 ### Dekningskart for FR
 
@@ -255,13 +255,13 @@ Alle 34 FR-ene er dekket, hver i nøyaktig ett epic. NFR-ene og UX-DR-ene fordel
 
 ## Epic-liste
 
-Epicene følger trinnene i PRD §7.1, så hvert epic slutter ved en milepæl: prøvetesten rundt 27.11 (Epic 1–3), kuttmøtet 30.11 (Epic 4) og brukertesten 2.–7.12. Ingen epic trenger et senere epic for å virke.
+Epicene følger trinnene i PRD §7.1, så hvert epic slutter ved en milepæl: prøvetesten 5.12 (Epic 1–3), sjekkpunktet 9.12 (Epic 4) og brukertesten 7.–10.12. Datoene ble flyttet på kuttmøtet 30.11. Ingen epic trenger et senere epic for å virke.
 
 ```text
-Epic 1 → Epic 2 → Epic 3   (trinn 1–2, før prøvetesten rundt 27.11)
-            ├──→ Epic 4    (trinn 3, testet innen 30.11)
-            ├──→ Epic 5    (trinn 4, bruker struktur og netting fra Epic 2)
-            └──→ Epic 6    (trinn 5, bruker nettingen. FR-26 berører også Epic 3 og 4)
+Epic 1 → Epic 2 → Epic 3   (trinn 1–2, før prøvetesten 5.12)
+            ├──→ Epic 4    (trinn 3, samtidig med Epic 3, sjekkpunkt 9.12)
+            ├──→ Epic 5    (trinn 4, bruker struktur og netting fra Epic 2, ikke startet i v1)
+            └──→ Epic 6    (trinn 5, bruker nettingen. FR-26 berører også Epic 3 og 4, ikke startet i v1)
 ```
 
 Når Story 1.2 (delte typer) er flettet inn, kan lesing og validering i Epic 1 og beregningskjernen i Epic 2 bygges samtidig (arkitektur kap. 8).
@@ -296,17 +296,17 @@ Lagring av siste kjøring per ferdigprodukt, før/etter-sammenligning (Endringer
 
 ### Epic 5: Kari svarer på hasteforespørsler med produksjonskapasitet
 
-Valg av beregning på startsiden, produksjonskapasitet fra lager og med planlagte mottak, begrensende deler med årsak og kapasitetspanelet, med fasittest mot testeksempel 05. Innfører byggflagget `VITE_KAPASITET`. Trinn 4, kuttes først.
+Valg av beregning på startsiden, produksjonskapasitet fra lager og med planlagte mottak, begrensende deler med årsak og kapasitetspanelet, med fasittest mot testeksempel 05. Innfører byggflagget `VITE_KAPASITET`. Trinn 4, kuttes først. **Ikke startet i v1** (kuttmøtet 30.11, PRD §7.1).
 
 **FR-er:** FR-30, FR-31, FR-32, FR-33, FR-34
 
 ### Epic 6: Kari planlegger med fast partistørrelse
 
-Valgfri kolonne «Partistørrelse», avrunding til hele partier, og bestillingsregelen i tabellen, forklaringen og eksporten, med et nytt testeksempel og fasit. Eget, senere epic, slik faglærer anbefalte (PRD §4.7). Trinn 5, kuttes først.
+Valgfri kolonne «Partistørrelse», avrunding til hele partier, og bestillingsregelen i tabellen, forklaringen og eksporten, med et nytt testeksempel og fasit. Eget, senere epic, slik faglærer anbefalte (PRD §4.7). Trinn 5, kuttes først. **Ikke startet i v1** (kuttmøtet 30.11, PRD §7.1).
 
 **FR-er:** FR-24, FR-25, FR-26
 
-### Rekkefølge mot prøvetesten
+### Rekkefølge mot prøvetesten (opprinnelig plan 23.11, erstattet 30.11)
 
 Laget med pre-mortem, subtraksjon og reverse engineering 23.11. Story-numrene viser rekkefølgen innen et epic. Tabellen viser hva som må være ferdig når.
 
@@ -339,8 +339,30 @@ Laget med pre-mortem, subtraksjon og reverse engineering 23.11. Story-numrene vi
 
 **Til gruppen (ikke avgjort her):**
 
-- EXPERIENCE.md sier at tastatur- og NVDA-testen (3.4) skal gjøres før prøvetesten. Med planen over kommer den etter prøvetesten, men før brukertesten 2.12. Tastaturstyringen (2.9) er bygd før prøvetesten. Gruppen godkjenner dette, eller 3.4 flyttes tilbake før prøvetesten.
-- Planen har 25 stories før 27.11 og 9 stories, med hele Epic 4, fra 28. til 30.11. Gruppen vurderer om datoene for prøvetesten og kuttmøtet holder.
+- EXPERIENCE.md sier at tastatur- og NVDA-testen (3.4) skal gjøres før prøvetesten. Med planen over kommer den etter prøvetesten, men før brukertesten 2.12. Tastaturstyringen (2.9) er bygd før prøvetesten. Gruppen godkjenner dette, eller 3.4 flyttes tilbake før prøvetesten. (Avgjort 30.11: se under.)
+- Planen har 25 stories før 27.11 og 9 stories, med hele Epic 4, fra 28. til 30.11. Gruppen vurderer om datoene for prøvetesten og kuttmøtet holder. (Avgjort 30.11: se under.)
+
+### Ny plan etter kuttmøtet 30.11
+
+Trinn 1–3 var ikke testet 30.11: 2.5 og 2.7–2.11 lå til ny gjennomgang, og Epic 3 og 4 var ikke startet. Trinn 4 og 5 startes ikke (PRD §7.1). Epic 3 og Epic 4 bygges samtidig, fordi brukertesten bare trenger trinn 1–2 (PRD §8.1). Grunnlag: `sprint-change-proposal-2026-11-30.md`.
+
+| Når | Hva |
+|---|---|
+| Ti 1.12 | 2.5 og 2.7–2.11 flettet til `main` |
+| 2.–4.12 | Epic 3: 3.1 → 3.2 → 3.3 |
+| 1.–8.12 | Epic 4, samtidig: 4.1 og 4.2 → 4.3 og 4.4 → 4.5 |
+| Fr 4.12 | 3.4 tastatur- og NVDA-test. Introduksjonen til brukertesten godkjent (PRD §9 nr. 4) |
+| Lø 5.12 | 3.5: brukertestbygget og prøvetesten |
+| 7.–10.12 | Brukertest, med `brukertest`-branchen frosset |
+| On 9.12 | Sjekkpunkt for Epic 4 (se reserverekkefølge) |
+| 11.–14.12 | Rettelser etter brukertesten, `brukertest-resultat.md` og rapport |
+| Ti 15.12 | Innlevering kl. 15:00 |
+
+**Gjennomgang (AD-18):** En PR som har ventet mer enn ett døgn på ny gjennomgang etter at forfatteren har svart, kan gjennomgås og godkjennes av hvem som helst andre i gruppen. Den første gjennomgåeren får beskjed.
+
+**Reserverekkefølge for Epic 4:** Målet er fortsatt hele minstekravet (FR-1–FR-23). Ligger Epic 4 etter på sjekkpunktet 9.12, bygges det i denne rekkefølgen, og det som kommer sist, kuttes først: 4.1 Husk siste kjøring → 4.5 Eksport (FR-22, arket Sammenligning bare hvis 4.2 er ferdig) → 4.2 Sammenligning i kjernen → 4.3 Endringer på Resultat → 4.4 Lagrede kjøringer. Et kutt i Epic 4 bryter minstekravet. Det avgjøres av gruppen og står i rapporten.
+
+**3.4 før prøvetesten:** Tastatur- og NVDA-testen gjøres før prøvetesten, slik EXPERIENCE.md sier.
 
 ## Epic 1: Kari kan sjekke Excel-filen sin i appen
 
@@ -1220,7 +1242,7 @@ slik at jeg vet hva jeg må bestille eller sette i produksjon denne uka.
 
 ## Epic 3: Kari forstår hvert tall og hver eksepsjon
 
-Kari klikker på et tall eller en eksepsjon og leser i forklaringspanelet hvordan tallet er regnet ut, og hvorfor eksepsjonen slo til, med tastatur, mus eller berøring. Epicet slutter med tastatur- og skjermlesertesten, brukertestbygget og prøvetesten rundt 27.11. Trinn 2.
+Kari klikker på et tall eller en eksepsjon og leser i forklaringspanelet hvordan tallet er regnet ut, og hvorfor eksepsjonen slo til, med tastatur, mus eller berøring. Epicet slutter med tastatur- og skjermlesertesten, brukertestbygget og prøvetesten 5.12. Trinn 2.
 
 ### Story 3.1: Forklaringstekster
 
@@ -1366,7 +1388,7 @@ slik at alle testpersonene tester det samme, og testen måler appen og ikke opps
 
 **Gitt** branchen `brukertest`
 **Når** den lages fra `main`
-**Så** har den en fast adresse på Vercel som ikke endres 2.–7.12, og branchen fryses den uka (AD-17, UX-DR36)
+**Så** har den en fast adresse på Vercel som ikke endres 7.–10.12, og branchen fryses den uka (AD-17, UX-DR36)
 **Og** bygget viser bare bestillingsplanen (PRD §8.1: trinn 1–2), og er produksjonskapasiteten flettet inn, er den skjult med `VITE_KAPASITET`
 **Og** SM-1 og SM-2 for testeksempel 01 er bekreftet på akkurat den adressen før første test, og testeksempelet appen deler ut, er samme fil som på testmaskinen
 
@@ -1375,7 +1397,7 @@ slik at alle testpersonene tester det samme, og testen måler appen og ikke opps
 **Så** er akseptsjekken for 1366 × 768 gjort, og funnene er rettet eller ført inn i `issues.md` før prøvetesten
 
 **Gitt** gruppen har godkjent introduksjonen, oppgavelappene, fasitrubrikken og hvem som gjør prøvetesten (PRD §9 nr. 4, EXPERIENCE.md › Åpne designbeslutninger 1 og 2)
-**Når** prøvetesten gjøres rundt 27.11 med full prosedyre og tidtaking fra EXPERIENCE.md › Brukertest
+**Når** prøvetesten gjøres lørdag 5.12 med full prosedyre og tidtaking fra EXPERIENCE.md › Brukertest
 **Så** er `.docs/brukertest/brukertest-resultat.md` opprettet med introduksjonen, oppgavene, rubrikken og prøvetesten, som ikke teller med i resultatet (PRD §8.1)
 **Og** endringer i tekst eller layout som prøvetesten viser, er rettet eller ført inn i `issues.md` før testuka
 **Og** PRD §9 nr. 4 er lukket, og §8.1 er rettet hvis gruppen valgte en person utenfor gruppen
@@ -1562,6 +1584,8 @@ slik at jeg kan ta vare på planen, dele den og bruke den uten appen.
 
 ## Epic 5: Kari svarer på hasteforespørsler med produksjonskapasitet
 
+**Status 30.11:** Ikke startet i v1. Kuttmøtet fant at trinn 1–3 ikke var testet (PRD §7.1). Storyene står som grunnlag for en senere versjon.
+
 Kari velger produksjonskapasitet, alene eller sammen med bestillingsplanen, og ser hvor mange hele ferdigprodukter lageret og de planlagte mottakene rekker til uke for uke, og hvilken del som begrenser. Trinn 4, kuttes først. Startes bare hvis gruppen bestemmer det på kuttmøtet 30.11, og rettelser etter brukertesten går foran (PRD §7.1).
 
 **Forutsetning:** gruppen har kontrollert fasit 05 for hånd før fasittestene i 5.1 og 5.2 regnes som godkjent.
@@ -1705,6 +1729,8 @@ slik at jeg kan lese av svaret til kunden og se grunnlaget.
 **Så** viser «Fra lager» 30 i uke 5, «Med planlagte mottak» 30 i uke 5 og 35 fra uke 7, og 300-033 Ryggplate med Lager i uke 5 (UJ-5)
 
 ## Epic 6: Kari planlegger med fast partistørrelse
+
+**Status 30.11:** Ikke startet i v1. Kuttmøtet fant at trinn 1–3 ikke var testet (PRD §7.1). Storyene står som grunnlag for en senere versjon.
 
 Kari kan oppgi en fast partistørrelse per del i malen. Appen runder planlagte ordremottak opp til hele partier, og viser bestillingsregelen i tabellen, forklaringen og eksporten. Eget, senere epic, slik faglærer anbefalte (PRD §4.7). Trinn 5, kuttes først. Startes først når SM-1 og SM-2 er nådd (SM-C1), og bare hvis gruppen bestemmer det 30.11.
 

@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Ordbank: COSI - MRP
@@ -174,7 +174,7 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Statusregion | Det ene stedet på siden (`role="status"`) der skjermleseren får lest opp lasting, at kjøringen er ferdig, og statusmeldinger. Det finnes fra siden lastes og byttes aldri ut (arkitektur AD-13, UX-DR4). Lagt inn 24.11 (Story 1.3). | live-region, varslingsområde |
 | Feilgrense | Den delen av appen som fanger en uventet feil mens en side tegnes, og viser en norsk melding med lenke til Ny kjøring i stedet for en tom side. Appmenyen står, og brukeren kan fortsette uten å laste siden på nytt (arkitektur AD-5). Lagt inn 24.11 (Story 1.3). | error boundary, krasjside |
 | Lokal lagring | Nettleserens lagring på brukerens maskin, der appen husker siste kjøring per ferdigprodukt. Den opplastede Excel-filen lagres ikke (PRD FR-19, NFR-10). Hvilken lagring i nettleseren som brukes, velges i arkitekturen. | – |
-| Brukertest | Test der testpersoner løser de samme tre oppgavene i appen etter en kort introduksjon, hver for seg og uten veiledning. En oppgave er løst ved riktig svar innen 3 minutter. Holdes 2.–7. desember 2026 (PRD SM-3, §8.1). | brukstest, brukstesting, brukertesting |
+| Brukertest | Test der testpersoner løser de samme tre oppgavene i appen etter en kort introduksjon, hver for seg og uten veiledning. En oppgave er løst ved riktig svar innen 3 minutter. Holdes 7.–10. desember 2026 (PRD SM-3, §8.1). | brukstest, brukstesting, brukertesting |
 | Prøvetest | En prøve av brukertesten med et gruppemedlem, for å se at introduksjonen og oppgavene fungerer. Teller ikke med i resultatet (PRD §8.1). | pilottest |
 | Testperson | En person som deltar i brukertesten. Trenger ikke ha brukt appen før. 4–8 i alt, 1–2 per gruppemedlem (PRD §8.1). | testbruker |
 | Testleder | Gruppemedlemmet som gjennomfører brukertesten med en testperson. Kan hjelpe med tekniske problemer, men ikke med oppgavene (PRD §8.1). | – |
@@ -191,6 +191,9 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Personavhengighet | At viktig kunnskap eller arbeid bare finnes hos én person, så bedriften blir sårbar når personen er borte. Problemet verktøyet skal løse. | – |
 | Minstekrav for innlevering | Det som skal være ferdig og bestå SM-1, SM-2 og SM-4 ved innlevering: trinn 1–3 i PRD §7.1 (besluttet 2026-11-13). | MVP-grense, minstegrense |
 | Kuttes først | Merking av funksjoner som kuttes først hvis tiden ikke strekker til: trinn 4 (produksjonskapasitet) og trinn 5 (fast partistørrelse) i PRD §7.1. Gruppen avgjør kuttet 30. november 2026. | – |
+| Kuttmøte | Gruppemøtet 30. november 2026 der gruppen avgjør om trinn 4 og 5 i PRD §7.1 startes. Er trinn 1–3 ikke testet, startes de ikke (PRD §7.1). Lagt inn 30.11. | kuttbeslutningsmøte |
+| Reserverekkefølge | Rekkefølgen Epic 4 bygges i hvis det ligger etter på sjekkpunktet 9.12. Det som kommer sist, kuttes først, og et kutt bryter minstekravet for innlevering (`epics.md` › Ny plan etter kuttmøtet 30.11). Lagt inn 30.11. | nødplan, fallback |
+| Sprint change proposal | BMAD-dokumentet som beskriver en vesentlig endring i planen, konsekvensene for PRD, epics, arkitektur og UX, og forslag til endringer med før og etter (`bmad-correct-course`). Engelsk navn, som de andre BMAD-dokumentene. Lagt inn 30.11. | endringsforslag (om hele dokumentet) |
 | Videreutvikling | Funksjonalitet som bevisst ikke er med i v1, men som verktøyet er designet for å kunne få senere. | – |
 | Hva-om-scenario (*what-if*) | Alternativ versjon av planen der en forutsetning endres for å se konsekvensene. Sammenligning av flere scenarier side om side er videreutvikling. | – |
 
