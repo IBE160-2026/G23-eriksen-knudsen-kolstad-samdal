@@ -556,7 +556,7 @@ function ordFor(delstype: Delstype) {
  * Er tallet fra tabellen kjent (`tabellverdi`, forventet lagerbeholdning i uken), sier forklaringen om det er høyere eller
  * lavere og hvorfor, og R er disponibel + forfalt − tabellverdi. Ellers sier den bare at tallet kan avvike.
  */
-function tabellforklaring(uke: number, disponibel: number, forfalt: number, tabellverdi: number | undefined): string {
+export function tabellforklaring(uke: number, disponibel: number, forfalt: number, tabellverdi: number | undefined): string {
   if (tabellverdi === undefined) {
     return (
       `Tabellen viser forventet lagerbeholdning i uke ${uke}. Den regner med at de ${tall(forfalt)} kommer i tide, og trekker fra ` +
@@ -691,9 +691,6 @@ export const eksepsjoner = {
   /** Bare setningen i vanlig språk, til listen over kritiske deler (Story 2.10). */
   setning: (e: Eksepsjon): string => lagMelding(e, undefined).setning,
 } as const
-
-// --- Forklaringer ---------------------------------------------------------
-export const forklaringer = {} as const
 
 // --- Resultat -------------------------------------------------------------
 export const resultat = {
