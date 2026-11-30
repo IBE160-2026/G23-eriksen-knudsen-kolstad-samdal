@@ -1,0 +1,64 @@
+# Review av PR #39 (Story 2.7) og PR #40 (Story 2.8)
+
+## 2026-11-30 kl. 12:01 — Sebastian
+
+### Oppgave
+Sebastian ba først (`bmad-help`) om en anbefaling for hva han kan gjøre nå for å nå de nye fristene, ut fra at gruppen godkjenner sprint change proposal 2026-11-30. Deretter ba han om at jeg startet gjennomgangen av Iduns PR #39 (Story 2.7 Resultattabell) og gikk videre til #40 (Story 2.8 Ytelse med 1000 rader). Gjennomgangen tas etter ettdøgnsregelen (forslag 4), og Sebastian har gitt Carmen beskjed.
+
+### Plan
+- Anbefalingen i prioritert rekkefølge:
+  1. Gjennomgang av Epic 2-PR-ene (#39–#44 for Sebastian, #48 for Carmen).
+  2. Forslag 1–6 på egen branch som PR-utkast (frist 1.12).
+  3. Start Story 3.1 (eller 4.2) fra `main` nå, siden begge bare trenger det som alt er flettet.
+  4. Brukertestpakken og rekruttering av testpersoner til 7.–10.12 nå.
+  5. Valgfritt: `communication_language` i `_bmad/config.toml` og `bmad-sprint-planning`.
+- #39: `bmad-review` med tre lenser parallelt (adversarial, edge-case, verifikasjonshull) på diffen mot `main` e40e466. #39 ble flettet med #48 i et midlertidig worktree. Funnene ble kontrollert med en midlertidig Playwright-probe.
+- #40: kontrollert direkte, uten subagenter (4 filer, 146 linjer). #39 + #48 + e7ce688 i et midlertidig worktree, og Beregn-til-tabell målt.
+- Lint og Firefox ble kjørt i Docker (`mcr.microsoft.com/playwright:v1.65.1-noble`) på grunn av Smart App Control.
+
+### Resultat
+**PR #39 (1a49e0b), lagt inn som review-kommentar (COMMENTED) 30.11 kl. 11:56:**
+- Kontroller med #48: alt grønt.
+  - #39 fletter rent med #48.
+  - `vitest` 1313/1313, `tsc -b`, bygg og lint er grønne.
+  - Med `fixme` fjernet består alle seks testene i `resultattabell.spec.ts` mot testeksempel 01, i Chromium og Firefox.
+  - Felles del 300-022 i testeksempel 04 vises med to overordnede deler.
+  - De faste kolonnene holder 260 og 190 px.
+- Bekreftet i nettleseren, og må rettes før godkjenning (finnes også i #44):
+  - Peking på en valgt celle med eksepsjon gir `accent-soft` i stedet for eksepsjonens bakgrunn (`sider.css:832`, spesifisitet).
+  - Fokus havner på `BODY` etter «Vis alle deler» (`Resultattabell.tsx:73`).
+- Avtale foreslått: den av #39 og #48 som flettes sist, fjerner `fixme` i `resultattabell.spec.ts`.
+- Valgfritt:
+  - Tallbokstesten `toContainText('4')` er svak.
+  - Nøkkeltesten når ikke `Delfelt`.
+  - De syntetiske eksempeldataene avviker fra testeksempel 01.
+  - «Viser 4 av 9 deler» kunngjøres ikke for skjermleser.
+- Forkastet etter kontroll:
+  - Uenighet mellom `kritisk` og `kritiskeDeler` kan ikke skje (`eksepsjoner.ts:59–73`).
+  - Filteret og valgt celle henger ikke igjen fra forrige kjøring, fordi siden lages på nytt.
+  - Overlapp mellom de faste kolonnene ble motbevist av målingen.
+  - Tilstand og tabulatorstopp hører til 2.9–2.11.
+- En Firefox-test i `opplasting.spec.ts:158` feiler av og til (filvalg går ut på tid). Den feiler også med #48 alene (2 av 20) og aldri på `main` (0 av 50). Den hører altså til #48.
+
+**PR #40 (e7ce688), lagt inn som review-kommentar (COMMENTED) 30.11 kl. 12:01:**
+- `tsc -b` og lint er grønne. Worker-testen består i Chromium og Firefox.
+- `--ytelse` gir samme innhold på alle arkene. Bytene skiller seg bare på grunn av openpyxl-versjonen.
+- Første måling av hele veien med #48:
+  - Beregn til synlig tabell: 2 068–2 726 ms, seks målinger i headless Chromium på Sebastians PC.
+  - Worker-en (lesing, validering og beregning): 167–247 ms.
+  - `content-visibility: auto` per `<tbody>` sparte lite (1 938–2 256 ms). Tiden går til å lage 46 872 celler, så det er virtualisering som hjelper.
+- Må rettes: testen som er satt på vent, starter på `/` og finner ikke «Velg fil» (samme sak som Carmens F1). Med `/#/ny-kjoring` består den.
+- Bør gjøres:
+  - Måling i vanlig Chrome på den tregeste bærbare PC-en etter at #48 er flettet.
+  - Ny base på `main` etter #39. Branchen står på den gamle 2.7 (ed822d7).
+- Midlertidige worktrees og prober er slettet. Ingen kodeendringer i repoet.
+
+### Åpne punkter
+- Godkjenn #39 når Idun har rettet hover-bakgrunnen og fokuset etter «Vis alle deler».
+- Godkjenn #40 når `goto('/')` er rettet til `/#/ny-kjoring` i `ytelse.spec.ts`.
+- Etter at #48 er flettet:
+  - Fjern `fixme` i `resultattabell.spec.ts` og `ytelse.spec.ts`, og senere i `resultattabell-tastatur`, `kritiske-deler` og `bestillingsforslag`.
+  - Mål Beregn til tabell tre ganger i vanlig Chrome på den tregeste bærbare PC-en. Margin mot 3 s er ned mot 10 % på Sebastians PC.
+- Gjennomgang av #41, #42 og #44 (Sebastian) og #48 (Carmen) innen 1.12. #41–#44 må få ny base på `main` etter hvert som rekka flettes.
+- Firefox-testen `opplasting.spec.ts:158` feiler av og til med #48 (filvalg går ut på tid). Ta det opp i gjennomgangen av #48.
+- Anbefalt fra `bmad-help`: start Story 3.1 (eller 4.2) fra `main`. Lag brukertestpakken i `.docs/brukertest/`, og avtal tider med 4–8 testpersoner til 7.–10.12 nå.
