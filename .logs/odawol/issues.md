@@ -62,3 +62,7 @@
 - [ ] 2026-11-22 [ux-sammenslaing](984-2026-11-22-21-33-08-ux-sammenslaing.md) — **FRIST 27.11:** gruppen må avgjøre spørsmål 1 (introduksjonen til brukertesten, PRD §9 nr. 4) og 2 (gruppemedlem eller person utenfor gruppen i prøvetesten) nederst i EXPERIENCE.md
 - [x] 2026-11-22 [ux-sammenslaing](984-2026-11-22-21-33-08-ux-sammenslaing.md) — de ni nye UI-ordene finnes i ordbanken bare på `Oda/Branch`, men EXPERIENCE.md og DESIGN.md på `main` bruker dem. De bør føres til `main` (CLAUDE.md) (løst 2026-11-22: lagt på main i PR #18)
 - [ ] 2026-11-30 [se-resultattabellen-pr-39](982-2026-11-30-12-37-42-se-resultattabellen-pr-39.md) — gjennomgå PR #39 (Story 2.7). Sjekk blant annet om den blå bakgrunnen på uke 1 står i DESIGN.md
+- [ ] 2026-11-30 [verifisering-pr-39-42](981-2026-11-30-18-41-40-verifisering-pr-39-42.md) — kjør retrospektiv for Epic 2 (`bmad-retrospective`) når #44 (Story 2.11) er flettet
+- [ ] 2026-11-30 [verifisering-pr-39-42](981-2026-11-30-18-41-40-verifisering-pr-39-42.md) — gruppen må avgjøre punkt 6 i Sebastians gjennomgang av #42: hopp til delens felt når delen også har Ledetid overskrider horisont (f.eks. 300-022 i testeksempel 04)
+- [ ] 2026-11-30 [verifisering-pr-39-42](981-2026-11-30-18-41-40-verifisering-pr-39-42.md) — appen mangler favicon, så e2e-testene feiler på 404 i vanlig (ikke-headless) Chrome
+- [ ] 2026-11-30 [verifisering-pr-39-42](981-2026-11-30-18-41-40-verifisering-pr-39-42.md) — #48 ble flettet mens den sto med «Changes requested». Sjekk at de etterspurte endringene er gjort
