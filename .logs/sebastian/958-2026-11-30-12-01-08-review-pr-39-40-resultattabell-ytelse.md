@@ -1,4 +1,4 @@
-# Review av PR #39 (Story 2.7) og PR #40 (Story 2.8)
+# Review av PR #39 (Story 2.7), #40 (Story 2.8) og #41 (Story 2.9)
 
 ## 2026-11-30 kl. 12:01 — Sebastian
 
@@ -53,12 +53,35 @@ Sebastian ba først (`bmad-help`) om en anbefaling for hva han kan gjøre nå fo
   - Ny base på `main` etter #39. Branchen står på den gamle 2.7 (ed822d7).
 - Midlertidige worktrees og prober er slettet. Ingen kodeendringer i repoet.
 
+**PR #41 (f440d20, Story 2.9 Tastatur), lagt inn som review-kommentar (COMMENTED) 30.11 kl. 12:12:**
+- Fremgangsmåte:
+  - Tre linser parallelt, som for #39.
+  - Worktree med #39 + #48 + 2.8 + 2.9.
+  - Cherry-pick ga konflikt i `Resultattabell.tsx` mot rettelsene i #39. Den ble løst lokalt: `BILDETEKST_ID` er beholdt, `overskriftId` fjernet, og `aktivR`/`aktivK` lagt til i `tegnDelSomTre`.
+- Kontroller:
+  - `vitest` 1335/1335, `tsc -b` og lint er grønne.
+  - Med `fixme` fjernet og startadressen rettet består alle 11 e2e for tabellen og tastaturet i Chromium.
+  - Beregn til tabell er uendret, 2,0–2,3 s.
+  - Med 1000 rader tar pil ned 40–120 ms og Ctrl+End 220 ms.
+- Bekreftet og må rettes:
+  - Firefox gjør `.tabellomrade` til et eget tabulatorstopp, så fem tastaturtester feiler der. `tabIndex={-1}` på området ble prøvd: 24 av 24 består i Chromium og Firefox (Docker).
+  - I vanlig Chrome på Windows har rulleområdet rullefelt på 15 og 14 px. I 1000 × 630 er cellen 11–12 px skjult ved End og Ctrl+End, fordi `rull.ts` bruker `getBoundingClientRect` i stedet for `clientWidth`/`clientHeight`.
+  - `goto('/')` i `resultattabell-tastatur.spec.ts:16`.
+  - Ny base på #39 uten å miste landemerkerettelsen.
+- Bør rettes: fokusringen på en valgt celle får `outline-offset` −2px og ikke −4px (spesifisitet), og dekker rammen for valgt celle.
+- Valgfritt:
+  - Ctrl+Home går til første uke og ikke til delens felt. Valget bør skrives ned.
+  - `aria-selected` og `aria-readonly`, og om NVDA leser to ganger. Begge kan tas i 3.4.
+  - «Kritisk del» er hardkodet i `feltNavn`.
+- Forkastet: mellomrom på radnavn rullet ikke siden i proben, og `data-r`/`data-k` endret ikke ytelsen.
+
 ### Åpne punkter
 - Godkjenn #39 når Idun har rettet hover-bakgrunnen og fokuset etter «Vis alle deler».
 - Godkjenn #40 når `goto('/')` er rettet til `/#/ny-kjoring` i `ytelse.spec.ts`.
 - Etter at #48 er flettet:
   - Fjern `fixme` i `resultattabell.spec.ts` og `ytelse.spec.ts`, og senere i `resultattabell-tastatur`, `kritiske-deler` og `bestillingsforslag`.
   - Mål Beregn til tabell tre ganger i vanlig Chrome på den tregeste bærbare PC-en. Margin mot 3 s er ned mot 10 % på Sebastians PC.
-- Gjennomgang av #41, #42 og #44 (Sebastian) og #48 (Carmen) innen 1.12. #41–#44 må få ny base på `main` etter hvert som rekka flettes.
+- Godkjenn #41 når Firefox-tabulatorstoppet, rullefeltet i `rull.ts`, `goto('/')` og ny base på #39 er rettet.
+- Gjennomgang av #42 og #44 (Sebastian) og #48 (Carmen) innen 1.12. #41–#44 må få ny base på `main` etter hvert som rekka flettes.
 - Firefox-testen `opplasting.spec.ts:158` feiler av og til med #48 (filvalg går ut på tid). Ta det opp i gjennomgangen av #48.
 - Anbefalt fra `bmad-help`: start Story 3.1 (eller 4.2) fra `main`. Lag brukertestpakken i `.docs/brukertest/`, og avtal tider med 4–8 testpersoner til 7.–10.12 nå.
