@@ -93,3 +93,6 @@
 - [ ] 2026-11-27 [rettelser-story-2-7-etter-gjennomgang](970-2026-11-27-16-00-00-rettelser-story-2-7-etter-gjennomgang.md) — #40–#44: gammel 2.6-historikk gir konflikt. Sett treet til `main` pluss hver story alene, slik som for #39, og rett funnene fra loggen 980
 - [ ] 2026-11-27 [tilbakemelding-story-2-5](969-2026-11-27-16-30-00-tilbakemelding-story-2-5.md) — PR #48 (Story 2.5) venter på ny gjennomgang av Carmen etter at e2e og anbefalingene er rettet
 - [ ] 2026-11-27 [tilbakemelding-story-2-5](969-2026-11-27-16-30-00-tilbakemelding-story-2-5.md) — Firefox-testen `opplasting.spec.ts:157` ser ustabil ut (tidsavbrudd på fildialogen én gang)
+- [ ] 2026-11-30 [tilbakemelding-story-2-7](968-2026-11-30-12-00-00-tilbakemelding-story-2-7.md) — PR #39 venter på ny gjennomgang av SebbaMR etter rettelsene (peking på valgt celle, fokus etter Vis alle deler)
+- [ ] 2026-11-30 [tilbakemelding-story-2-7](968-2026-11-30-12-00-00-tilbakemelding-story-2-7.md) — Samme `.celle-valgt:hover`-feil finnes i #44 (Story 2.11)
+- [ ] 2026-11-30 [tilbakemelding-story-2-7](968-2026-11-30-12-00-00-tilbakemelding-story-2-7.md) — Den av #39 og #48 som flettes sist, fjerner `fixme` i `resultattabell.spec.ts`
