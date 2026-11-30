@@ -16,3 +16,8 @@ Sjekke #48 (Story 2.5) på nytt etter Carmens gjennomgang kl. 16:50, føre inn y
 ### Åpne punkter
 - NFR-5 i Firefox: tegningen av tabellen (46 872 celler) må gjøres lettere. Se UX-DR35 (virtualisering av forslagslisten og tabellen per del, færre noder per celle). `content-visibility` hjalp ikke (målt av SebbaMR i Chromium).
 - Ytelsestesten har fortsatt `fixme`. Når den fjernes, må den kjøres alene og ha egen grense for Firefox, eller tiltakene må gjøre at begge nettlesere er under 3 s.
+
+### Fletting
+- #48 er squash-flettet i `main` kl. 17:18. GitHub viste fortsatt «Endringer ønsket» fra Carmens forrige gjennomgang (hennes siste var en kommentar og ikke en godkjenning), men flettingen gikk gjennom.
+- Før flettingen er `main` merget inn i grenen, og `fixme` er fjernet i `e2e/resultattabell.spec.ts` (Story 2.7), slik avtalen i #39 sa for den som flettes sist. Kommentaren i toppen av filen er oppdatert. `tsc`, lint og de 14 e2e-testene i filen er grønne i Chromium og Firefox. Ingen ny gjennomgang av denne siste endringen.
+- Etter flettingen har `main` beregningen. `fixme` står igjen i e2e for #41 (`resultattabell-tastatur`), #42 (`kritiske-deler`, `resultat-toppen` er allerede slått på av #48) og #44 (`bestillingsforslag`), og i `ytelse.spec.ts`. De må fjernes i hver PR, og `goto('/')` må ha vært rettet (er gjort).
