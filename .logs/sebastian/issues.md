@@ -88,3 +88,6 @@
 - [ ] 2026-11-30 [correct-course-kuttmote](960-2026-11-30-09-32-38-correct-course-kuttmote.md) — få 2.5 og 2.7–2.11 (#39–#44, #48) gjennomgått og flettet innen 1.12. Etter ett døgn kan en annen enn Carmen ta gjennomgangen
 - [ ] 2026-11-30 [correct-course-kuttmote](960-2026-11-30-09-32-38-correct-course-kuttmote.md) — valgfritt: kjør `bmad-sprint-planning` for å lage `sprint-status.yaml` når endringene er ført inn
 - [ ] 2026-11-30 [correct-course-kuttmote](960-2026-11-30-09-32-38-correct-course-kuttmote.md) — holder ikke Epic 3 til 4.12, flyttes prøvetesten til 6.12, ikke brukertesten
+- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — lint og Firefox-e2e kan ikke kjøres direkte på denne PC-en (Smart App Control blokkerer oxlint og Playwrights Firefox). Kjør dem i Docker, eller la en annen i gruppen kjøre dem før fletting
+- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — noen med tilgang til Vercel bekrefter Node 24 i byggeloggen og at toolbaren er av på forhåndsvisningene (Story 1.3)
+- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — NVDA-test av feiloppsummeringen (Story 1.12) før levering, som gruppen har bestemt
