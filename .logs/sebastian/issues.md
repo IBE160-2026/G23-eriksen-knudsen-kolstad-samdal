@@ -53,7 +53,7 @@
 - [x] 2026-11-09 [gruppemote-beslutninger-prd](986-2026-11-09-08-37-42-gruppemote-beslutninger-prd.md) — lag referanseberegning for produksjonskapasiteten i `lag_testdata.py` og et testeksempel med fasit kontrollert for hånd (PRD SM-7, FR-31–FR-33) (løst 2026-11-09: kapasitet() og testeksempel 05, 66e34e5; håndkontroll av gruppa videreført)
 - [x] 2026-11-09 [gruppemote-beslutninger-prd](986-2026-11-09-08-37-42-gruppemote-beslutninger-prd.md) — vurder å ta produksjonskapasiteten inn i en brukerreise (UJ-2) i UX-steget (løst 2026-11-13: egen UJ-5)
 - [ ] 2026-11-09 [testeksempel-05-kapasitet](985-2026-11-09-09-02-18-testeksempel-05-kapasitet.md) — gruppa kontrollerer fasit 05 for hånd (MRP-tabellene, eksepsjonen for 300-033 og arket Kapasitet)
-- [ ] 2026-11-09 [rydding-og-readme](982-2026-11-09-09-48-14-rydding-og-readme.md) — fyll ut «Kom i gang» i README (forutsetninger, installasjon, kjøring, Vercel-lenke, testkommando) og mappene for koden når appen og arkitekturen finnes
+- [x] 2026-11-09 [rydding-og-readme](982-2026-11-09-09-48-14-rydding-og-readme.md) — fyll ut «Kom i gang» i README (forutsetninger, installasjon, kjøring, Vercel-lenke, testkommando) og mappene for koden når appen og arkitekturen finnes (løst 2026-11-30: «Kom i gang», mappene og Vercel-lenken står i README, fdb578f)
 - [x] 2026-11-09 [rydding-og-readme](982-2026-11-09-09-48-14-rydding-og-readme.md) — lag PR til `main` med README-utkastet og flyttingen av avstemmingsrapportene (løst 2026-11-09: PR #8 merget, 009974a)
 - [ ] 2026-11-09 [slette-grener-for-levering](981-2026-11-09-09-55-06-slette-grener-for-levering.md) — slett grenene `Oda/ordbank` og `Carmen/product-brief-forbedringer` (på `origin` og lokalt) før oppgaven leveres
 - [ ] 2026-11-09 [impeccable-skill](980-2026-11-09-10-22-27-impeccable-skill.md) — sjekke at Impeccable henter binæren selv på en maskin uten `scripts/bin/`, for eksempel en Mac i gruppen
@@ -91,3 +91,4 @@
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — lint og Firefox-e2e kan ikke kjøres direkte på denne PC-en (Smart App Control blokkerer oxlint og Playwrights Firefox). Kjør dem i Docker, eller la en annen i gruppen kjøre dem før fletting
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — noen med tilgang til Vercel bekrefter Node 24 i byggeloggen og at toolbaren er av på forhåndsvisningene (Story 1.3)
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — NVDA-test av feiloppsummeringen (Story 1.12) før levering, som gruppen har bestemt
+- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — skriv om notisen «Utkast. Appen er ikke laget ennå» øverst i README
