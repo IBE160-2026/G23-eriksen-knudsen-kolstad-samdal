@@ -119,3 +119,4 @@
 - [ ] 2026-11-30 [fletting-av-story-2-10](957-2026-11-30-20-30-00-fletting-av-story-2-10.md) — #44 er klar mot `main` (9 filer) og venter på gjennomgang. Husk å aldri bruke `git add -A .docs`: `.docs/refleksjon/` er ikke sporet
 - [ ] 2026-11-30 [virtualisert-liste-story-2-11](956-2026-11-30-21-30-00-virtualisert-liste-story-2-11.md) — #44 venter på ny gjennomgang etter virtualiseringen av listen. Firefox er fortsatt over 3 s (6271, 3207, 3058 ms): tabellen (46 872 celler) må gjøres lettere
 - [x] 2026-11-30 [fletting-av-story-2-11](955-2026-11-30-22-00-00-fletting-av-story-2-11.md) — Epic 2 (2.1–2.11) er i `main`. Gjenstår: K2, NFR-5 i Firefox og manuell test i Chrome/NVDA
+- [ ] 2026-11-30 [henting-av-main-og-ordbank](954-2026-11-30-22-30-00-henting-av-main-og-ordbank.md) — «Forfalt mengde» i ordbanken: `main` har min definisjon fra #44, `Idun/Branch` har den eldste. Må samsvare via en PR
