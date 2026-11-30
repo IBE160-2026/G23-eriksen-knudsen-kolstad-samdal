@@ -104,3 +104,6 @@
 - [ ] 2026-11-30 [tilbakemelding-story-2-9](966-2026-11-30-14-00-00-tilbakemelding-story-2-9.md) — Til 3.4: `aria-selected`/`aria-readonly`, NVDA-lesing og «Kritisk del» hardkodet i `feltNavn`
 - [ ] 2026-11-30 [tilbakemelding-story-2-10](965-2026-11-30-15-00-00-tilbakemelding-story-2-10.md) — PR #42 venter på ny gjennomgang av SebbaMR
 - [ ] 2026-11-30 [tilbakemelding-story-2-10](965-2026-11-30-15-00-00-tilbakemelding-story-2-10.md) — K2: lande på første eksepsjon med en celle (og dens farge) når delen også har Ledetid overskrider horisont? Gruppen avgjør, berører 3.3
+- [ ] 2026-11-30 [tilbakemelding-story-2-11](964-2026-11-30-16-00-00-tilbakemelding-story-2-11.md) — PR #44 venter på ny gjennomgang av SebbaMR og Oda
+- [ ] 2026-11-30 [tilbakemelding-story-2-11](964-2026-11-30-16-00-00-tilbakemelding-story-2-11.md) — K2 gjelder også «! N forfalt»: skal hoppet lande på eksepsjonen med det forfalte (`hoppTilDel` med eksepsjonskode)?
+- [ ] 2026-11-30 [tilbakemelding-story-2-11](964-2026-11-30-16-00-00-tilbakemelding-story-2-11.md) — Når #48 er flettet: fjern `fixme` i alle spec-ene til #39–#44
