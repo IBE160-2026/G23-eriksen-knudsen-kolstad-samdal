@@ -3,7 +3,7 @@
 // valgt celle og filteret «Vis bare kritiske deler». Tastaturstyringen (Story 2.9) og forklaringen av en celle
 // (Epic 3) kommer senere: peking gjør ingenting annet enn en liten endring i ramme eller bakgrunn (FR-18).
 
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 import type { Kjoring, Resultat } from '../../domene/typer.ts'
 import { resultat as tekster } from '../../tekster/nb.ts'
 import { DelTbody } from './DelTbody.tsx'
@@ -49,6 +49,8 @@ export function Resultattabell({ kjoring, resultat }: { kjoring: Kjoring; result
 
   const velg = useCallback((celle: ValgtCelle) => setValgt(celle), [])
 
+  const filterboks = useRef<HTMLInputElement>(null)
+
   function byttFilter(pa: boolean) {
     setBareKritiske(pa)
     // Valgt celle i en del som skjules, nullstilles (UX-DR24).
@@ -62,7 +64,7 @@ export function Resultattabell({ kjoring, resultat }: { kjoring: Kjoring; result
         <Tegnforklaring />
         {harKritiske && (
           <label className="tabellfilter">
-            <input type="checkbox" checked={bareKritiske} onChange={(hendelse) => byttFilter(hendelse.target.checked)} />{' '}
+            <input ref={filterboks} type="checkbox" checked={bareKritiske} onChange={(hendelse) => byttFilter(hendelse.target.checked)} />{' '}
             {t.filter.bareKritiske}
           </label>
         )}
@@ -70,7 +72,11 @@ export function Resultattabell({ kjoring, resultat }: { kjoring: Kjoring; result
       {bareKritiske && (
         <p className="filterstatus">
           {t.filter.viser(synlige.length, resultat.deler.length)} ·{' '}
-          <button type="button" className="lenkeknapp" onClick={() => byttFilter(false)}>
+          <button type="button" className="lenkeknapp" onClick={() => {
+              byttFilter(false)
+              // Knappen fjernes sammen med linjen, så fokus flyttes til avkrysningsboksen og tastaturbrukeren beholder plassen sin.
+              filterboks.current?.focus()
+            }}>
             {t.filter.visAlle}
           </button>
         </p>

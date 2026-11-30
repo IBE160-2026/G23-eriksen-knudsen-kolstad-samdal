@@ -81,8 +81,19 @@ test.describe('Resultattabellen med testeksempel 01', () => {
 
     await page.getByRole('button', { name: 'Vis alle deler' }).click()
     await expect(filter).not.toBeChecked()
+    // Knappen fjernes sammen med linjen. Fokus står da på avkrysningsboksen og ikke på <body>.
+    await expect(filter).toBeFocused()
     await expect(page.locator('tbody.del')).toHaveCount(9)
     await expect(page.locator('.celle-valgt')).toHaveCount(0)
+  })
+
+  test('peking på en valgt celle med eksepsjon beholder eksepsjonens bakgrunn', async ({ page }) => {
+    await beregnTesteksempel01(page)
+    const valgt = celle(page, '300-003', 'nettobehov', 1)
+    await valgt.click()
+    const forPeking = await valgt.evaluate((e) => getComputedStyle(e).backgroundColor)
+    await valgt.hover()
+    await expect(valgt).toHaveCSS('background-color', forPeking)
   })
 
   test('ukeoverskriften og venstrekolonnene står fast og er ugjennomsiktige ved rulling i området', async ({ page }) => {
