@@ -11,33 +11,50 @@ import type { Page } from '@playwright/test'
 import { expect, test } from './csp-vakt.ts'
 
 const TESTEKSEMPEL_01 = join(import.meta.dirname, '..', 'testdata', 'testeksempel-01.xlsx')
+const TESTEKSEMPEL_05 = join(import.meta.dirname, '..', 'testdata', 'testeksempel-05.xlsx')
 
-async function beregnTesteksempel01(page: Page) {
-  await page.goto('/')
+async function beregn(page: Page, fil: string) {
+  await page.goto('/#/ny-kjoring')
   const dialog = page.waitForEvent('filechooser')
   await page.getByRole('button', { name: 'Velg fil' }).click()
-  await (await dialog).setFiles(TESTEKSEMPEL_01)
+  await (await dialog).setFiles(fil)
   await page.getByRole('button', { name: 'Beregn' }).click()
   await expect(page).toHaveURL(/#\/resultat$/)
 }
 
+const beregnTesteksempel01 = (page: Page) => beregn(page, TESTEKSEMPEL_01)
+
 const rader = (page: Page) => page.locator('.forslagtabell tbody tr')
 
 test.describe('Bestillingsforslag med testeksempel 01', () => {
-  test.fixme(true, 'Venter på Story 2.5: kjoring.resultat er null til beregningen er koblet til kjøringen.')
 
   test.use({ viewport: { width: 1366, height: 768 } })
 
   test('listen har én linje per planlagt ordrefrigivelse over 0, og forslagene for delene på nivå .1 er innkjøp', async ({ page }) => {
     await beregnTesteksempel01(page)
-    // Antallet skal være lik antall frigivelser over 0 i arket Bestillingsforslag i fasit 01.
-    const antall = await rader(page).count()
-    await expect(page.locator('.tallboks', { hasText: 'Bestillingsforslag i alt' })).toContainText(String(antall))
+    // Fasit 01, arket Bestillingsforslag, har 59 frigivelser over 0. Tallet er skrevet inn her, ikke hentet fra appen.
+    await expect(rader(page)).toHaveCount(59)
+    await expect(page.locator('.tallboks', { hasText: 'Bestillingsforslag i alt' })).toContainText('59')
+    let delerMedForslag = 0
     const nivaa1 = ['300-001', '300-002', '300-003', '300-004', '300-005', '300-006', '300-007', '300-008']
     for (const varenummer of nivaa1) {
       const forslag = rader(page).filter({ has: page.locator('.forslag-varenummer', { hasText: varenummer }) })
+      if ((await forslag.count()) > 0) delerMedForslag++
       for (const rad of await forslag.all()) await expect(rad.locator('.art-merke')).toHaveText('Innkjøp')
     }
+    // Løkken skal ha prøvd noe: flere av delene på nivå .1 har forslag (300-006 har ingen).
+    expect(delerMedForslag).toBeGreaterThanOrEqual(4)
+  })
+
+  test('listen er sortert på frigivelsesuke, og innen en uke følger delene stykklisten', async ({ page }) => {
+    await beregnTesteksempel01(page)
+    const stykkliste = await page.locator('tbody.del').evaluateAll((deler) => deler.map((d) => (d as HTMLElement).dataset.del))
+    const linjer = await rader(page).evaluateAll((trs) =>
+      trs.map((tr) => [Number(tr.children[0]!.textContent), tr.children[1]!.textContent ?? ''] as const),
+    )
+    expect(linjer).toHaveLength(59)
+    const nokkel = ([uke, varenummer]: readonly [number, string]) => uke * 1000 + stykkliste.indexOf(varenummer)
+    for (let i = 1; i < linjer.length; i++) expect(nokkel(linjer[i]!)).toBeGreaterThanOrEqual(nokkel(linjer[i - 1]!))
   })
 
   test('det første forslaget for 300-002 Rygg er 25 i frigivelsesuke 2 (brukertestens oppgave 3)', async ({ page }) => {
@@ -57,21 +74,32 @@ test.describe('Bestillingsforslag med testeksempel 01', () => {
     await expect(hjul.locator('.forslag-mengde')).toHaveText('175')
     await expect(hjul.getByRole('button', { name: '50 forfalt: se eksepsjonen for 300-003 Hjul' })).toBeVisible()
     await expect(page.locator('.filterstatus')).toContainText('Viser')
+    // Én statusregion på appnivå (Accessibility Floor), ikke en til i listen.
+    await expect(page.getByRole('status')).toHaveCount(1)
+    await expect(page.getByRole('status')).toHaveText('Uke 1: viser 5 av 59 forslag')
     await page.getByRole('button', { name: 'Vis alle uker' }).click()
+    // Knappen fjernes sammen med linjen. Fokus står da på «Alle uker» og ikke på <body>.
+    await expect(page.getByRole('button', { name: /^Alle uker/ })).toBeFocused()
+    await expect(page.getByRole('status')).toHaveText('Alle uker: viser alle 59 forslag')
     await expect(rader(page)).toHaveCount(alle)
     // Filteret endrer ikke tallboksene.
     await expect(page.locator('.tallboks', { hasText: 'Bestillingsforslag i alt' })).toContainText(String(alle))
   })
 
-  test('en uke uten forslag viser meldingen og «Vis alle uker»', async ({ page }) => {
-    await beregnTesteksempel01(page)
+  test('en uke uten forslag viser meldingen og «Vis alle uker», og listen har samme høyde etterpå', async ({ page }) => {
+    // Testeksempel 05 har 8 uker og ingen forslag i uke 8.
+    await beregn(page, TESTEKSEMPEL_05)
+    const hoyde = async () => (await page.locator('.forslagomrade').boundingBox())!.height
+    const forst = await hoyde()
     const tom = page.getByRole('button', { name: /^Uke \d+, 0 forslag$/ }).first()
     const navn = (await tom.getAttribute('aria-label'))!
     const uke = /Uke (\d+)/.exec(navn)![1]
     await tom.click()
     await expect(page.locator('.filterstatus')).toContainText(`Ingen bestillingsforslag skal frigis i uke ${uke}.`)
+    await expect(page.getByRole('status')).toHaveText(`Uke ${uke}: ingen bestillingsforslag`)
     await page.getByRole('button', { name: 'Vis alle uker' }).click()
     await expect(rader(page).first()).toBeVisible()
+    expect(await hoyde()).toBe(forst)
   })
 
   test('«! 50 forfalt» ruller tabellen til delen og flytter fokus til cellen med eksepsjonen, og et klikk andre steder på raden gjør ingenting', async ({ page }) => {

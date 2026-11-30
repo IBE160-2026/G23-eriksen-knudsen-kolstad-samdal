@@ -8,6 +8,9 @@ const LUFT = 4
 
 export function rullInnIBildet(celle: HTMLElement, omraade: HTMLElement): void {
   const ramme = omraade.getBoundingClientRect()
+  // Rullefeltene (15 px og 14 px i Chrome på Windows) ligger inni rammen og må ikke regnes med: høyre- og nederkanten er der innholdet synes.
+  const hoyre = ramme.left + omraade.clientLeft + omraade.clientWidth
+  const bunn = ramme.top + omraade.clientTop + omraade.clientHeight
 
   // Inne i området: under ukeoverskriften, og for ukecellene til høyre for de faste venstrekolonnene.
   // Radnavnet og delens felt er selv faste til venstre, så de rulles bare loddrett.
@@ -18,11 +21,11 @@ export function rullInnIBildet(celle: HTMLElement, omraade: HTMLElement): void {
   const celleRamme = celle.getBoundingClientRect()
   const toppKant = ramme.top + oppe + LUFT
   if (celleRamme.top < toppKant) omraade.scrollTop -= toppKant - celleRamme.top
-  else if (celleRamme.bottom > ramme.bottom - LUFT) omraade.scrollTop += celleRamme.bottom - (ramme.bottom - LUFT)
+  else if (celleRamme.bottom > bunn - LUFT) omraade.scrollTop += celleRamme.bottom - (bunn - LUFT)
   if (venstre > 0) {
     const venstreKant = ramme.left + venstre + LUFT
     if (celleRamme.left < venstreKant) omraade.scrollLeft -= venstreKant - celleRamme.left
-    else if (celleRamme.right > ramme.right - LUFT) omraade.scrollLeft += celleRamme.right - (ramme.right - LUFT)
+    else if (celleRamme.right > hoyre - LUFT) omraade.scrollLeft += celleRamme.right - (hoyre - LUFT)
   }
 
   // På siden: under kjøringslinjen, som står fast øverst, og over nederkanten av vinduet.

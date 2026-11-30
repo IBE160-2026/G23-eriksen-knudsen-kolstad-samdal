@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest'
 import type { Kjorer } from '../../src/app/kjoring.ts'
 import { startTilstand, Tilstandskontekst } from '../../src/app/tilstand-handlinger.ts'
 import type { Bestillingsforslag as Forslag, Kjoring, Resultat as ResultatData } from '../../src/domene/typer.ts'
+import { resultat as tekster } from '../../src/tekster/nb.ts'
 import { Resultat } from '../../src/ui/resultat/Resultat.tsx'
 import { antallPerUke, filtrerUke } from '../../src/ui/resultat/forslag-modell.ts'
 import { KJORING_TABELL, RESULTAT_TABELL } from './resultattabell-eksempel.ts'
@@ -174,6 +175,18 @@ describe('Bestillingsforslag: ukefilteret (UX-DR19)', () => {
   it('uten valgt uke står ingen linje om hvor mange som vises', () => {
     expect(del).not.toContain('Viser ')
     expect(del).not.toContain('Vis alle uker')
+  })
+
+  it('har ingen egen statusregion: ukebyttet kunngjøres i appens ene region (Accessibility Floor)', () => {
+    expect(del).not.toContain('role="status"')
+  })
+
+  it('kunngjøringen har uken først, så to uker med like mange forslag ikke gir samme tekst', () => {
+    const k = tekster.bestillingsforslag.kunngjoring
+    expect(k(3, 6, 59)).toBe('Uke 3: viser 6 av 59 forslag')
+    expect(k(4, 6, 59)).toBe('Uke 4: viser 6 av 59 forslag')
+    expect(k(8, 0, 59)).toBe('Uke 8: ingen bestillingsforslag')
+    expect(k(null, 59, 59)).toBe('Alle uker: viser alle 59 forslag')
   })
 
   it('antallene viser totalen og følger frigivelsesukene', () => {

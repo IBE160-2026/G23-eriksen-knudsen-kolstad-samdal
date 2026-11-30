@@ -6,6 +6,7 @@
 
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Eksepsjon, Kjoring, Resultat } from '../../domene/typer.ts'
+import { useTilstand } from '../../app/tilstand-handlinger.ts'
 import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
 import { antallPerUke, filtrerUke } from './forslag-modell.ts'
 import { Markor } from './Markor.tsx'
@@ -24,7 +25,9 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
   const t = tekster.bestillingsforslag
   const forslag = resultat.bestillingsforslag
   const [valgtUke, setValgtUke] = useState<number | null>(null)
-  const omraade = useRef<HTMLDivElement>(null)
+  const rot = useRef<HTMLDivElement>(null)
+  const alleUkerKnapp = useRef<HTMLButtonElement>(null)
+  const { send } = useTilstand()
 
   const perUke = useMemo(() => antallPerUke(forslag, kjoring.horisont), [forslag, kjoring.horisont])
   const synlige = useMemo(() => filtrerUke(forslag, valgtUke), [forslag, valgtUke])
@@ -36,8 +39,9 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
   }, [resultat.eksepsjoner])
 
   // Høyden er fast og regnes ut av alle forslagene, ikke de som vises, så siden ikke hopper når Kari bytter uke.
+  // Variabelen står på roten, som ikke fjernes når en uke uten forslag er valgt. Området under arver den.
   useLayoutEffect(() => {
-    omraade.current?.style.setProperty('--antall-rader', String(Math.min(forslag.length, MAKS_SYNLIGE_RADER)))
+    rot.current?.style.setProperty('--antall-rader', String(Math.min(forslag.length, MAKS_SYNLIGE_RADER)))
   }, [forslag.length])
 
   if (forslag.length === 0) {
@@ -48,9 +52,16 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
     )
   }
 
+  /** Bytter uke og kunngjør det i appens statusregion, så skjermleseren hører det også når to uker har like mange forslag. */
+  function velgUke(uke: number | null) {
+    setValgtUke(uke)
+    const antall = uke === null ? forslag.length : (perUke[uke - 1] ?? 0)
+    send({ type: 'VIS_STATUSMELDING', melding: t.kunngjoring(uke, antall, forslag.length) })
+  }
+
   const uker = Array.from({ length: kjoring.horisont }, (_, i) => i + 1)
   return (
-    <div className="bestillingsforslag">
+    <div className="bestillingsforslag" ref={rot}>
       <p className="forslag-hjelp">{t.hjelp}</p>
 
       <div className="ukefilter" role="group" aria-label={t.filterNavn}>
@@ -59,7 +70,8 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
           className="ukechip"
           aria-pressed={valgtUke === null}
           aria-label={t.ukeknapp(t.alleUker, forslag.length)}
-          onClick={() => setValgtUke(null)}
+          ref={alleUkerKnapp}
+          onClick={() => velgUke(null)}
         >
           {t.alleUker} <span className="ukechip-antall">{formaterTall(forslag.length)}</span>
         </button>
@@ -70,7 +82,7 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
             className="ukechip"
             aria-pressed={valgtUke === uke}
             aria-label={t.ukeknapp(t.uke(uke), perUke[uke - 1] ?? 0)}
-            onClick={() => setValgtUke(uke)}
+            onClick={() => velgUke(uke)}
           >
             {t.uke(uke)} <span className="ukechip-antall">{formaterTall(perUke[uke - 1] ?? 0)}</span>
           </button>
@@ -78,11 +90,19 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
       </div>
 
       {/* Plassen er reservert hele tiden, så innholdet under ikke flytter seg når linjen kommer og går. */}
-      <p className="filterstatus filterstatus-plass" role="status">
+      <p className="filterstatus filterstatus-plass">
         {valgtUke !== null && (
           <>
             {synlige.length === 0 ? t.ingenIUke(valgtUke) : t.viser(synlige.length, forslag.length)} ·{' '}
-            <button type="button" className="lenkeknapp" onClick={() => setValgtUke(null)}>
+            <button
+              type="button"
+              className="lenkeknapp"
+              onClick={() => {
+                velgUke(null)
+                // Knappen fjernes sammen med linjen, så fokus flyttes til «Alle uker» og tastaturbrukeren beholder plassen sin.
+                alleUkerKnapp.current?.focus()
+              }}
+            >
               {t.visAlleUker}
             </button>
           </>
@@ -91,7 +111,7 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
 
       {synlige.length > 0 && (
         // Egen rulling. Området er et tabulatorstopp, så tastaturet kan rulle det også når ingen rad har en knapp.
-        <div className="forslagomrade" role="region" aria-label={t.listeNavn} tabIndex={0} ref={omraade}>
+        <div className="forslagomrade" role="region" aria-label={t.listeNavn} tabIndex={0}>
           <table className="forslagtabell">
             <thead>
               <tr>
@@ -113,7 +133,7 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
                   <td>
                     <span className="forslag-beskrivelse">
                       {f.beskrivelse}
-                      {eksepsjonerPerDel.get(f.varenummer)?.map((e) => <Markor key={`${e.kode}-${e.uke}`} eksepsjon={e} />)}
+                      {eksepsjonerPerDel.get(f.varenummer)?.map((e, i) => <Markor key={`${e.kode}-${i}`} eksepsjon={e} />)}
                     </span>
                   </td>
                   <td className="forslag-tall forslag-mengde">{formaterTall(f.mengde)}</td>

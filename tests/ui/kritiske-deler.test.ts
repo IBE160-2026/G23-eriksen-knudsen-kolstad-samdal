@@ -2,13 +2,14 @@
 // og HTML-en med eksempeldata fra testeksempel 01. Hoppet, fokus og rulling testes i nettleseren
 // (e2e/kritiske-deler.spec.ts, venter på Story 2.5).
 
-import { createElement } from 'react'
+import { createElement, isValidElement, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import type { Kjorer } from '../../src/app/kjoring.ts'
 import { startTilstand, Tilstandskontekst } from '../../src/app/tilstand-handlinger.ts'
 import type { Bestillingsforslag, Eksepsjon, Kjoring, Resultat as ResultatData } from '../../src/domene/typer.ts'
 import { eksepsjoner as eksTekster } from '../../src/tekster/nb.ts'
+import { Linje } from '../../src/ui/resultat/KritiskeDeler.tsx'
 import { Resultat } from '../../src/ui/resultat/Resultat.tsx'
 import { hoppPlass } from '../../src/ui/resultat/tabell-modell.ts'
 import { EKSEPSJONER_01, KANSELLER_MOTTAK_02 } from '../domene/typer-eksempler.ts'
@@ -137,7 +138,8 @@ describe('Kritiske deler: linjene (FR-16, UX-DR17)', () => {
   it('uten forfalt mengde står ikke «forfalt», og en del uten forslag sier det', () => {
     const t = tekst(del)
     expect(t).toContain('Første bestillingsforslag: 60 i uke 1, 10 forfalt · 1 forslag i alt') // 300-004 Armlene
-    expect(tekst(linjer[2] ?? '')).toContain('Ingen bestillingsforslag') // 300-005 Gassfjær
+    // Eksempeldataene har bare de første forslagene, så tallene her er ikke fasitens. Fasitens tekster står i e2e-testen.
+    expect(tekst(linjer[3] ?? '')).toContain('Ingen bestillingsforslag') // 300-006 Stolfot
     const utenForfalt = tegn({ ...RESULTAT_TABELL, bestillingsforslag: [forslag('300-004', 2, 60)] })
     expect(tekst(seksjon(utenForfalt))).toContain('Første bestillingsforslag: 60 i uke 2 · 1 forslag i alt')
   })
@@ -191,5 +193,31 @@ describe('Kritiske deler uten kritiske deler (FR-16)', () => {
 
   it('filteret i tabellen er skjult', () => {
     expect(html).not.toContain('Vis bare kritiske deler')
+  })
+})
+
+describe('Linje: unike React-nøkler (som Story 2.7)', () => {
+  /** Nøklene til eksepsjonsspennene. React advarer om like nøkler først ved DOM-oppdatering, så testen går gjennom elementtreet. */
+  function nokler(node: unknown, funnet: string[] = []): string[] {
+    if (Array.isArray(node)) node.forEach((n) => nokler(n, funnet))
+    else if (isValidElement(node)) {
+      const element = node as ReactElement<{ children?: unknown; className?: string }>
+      if (element.props.className === 'kritisk-eksepsjon' && element.key !== null) funnet.push(String(element.key))
+      nokler(element.props.children, funnet)
+    }
+    return funnet
+  }
+
+  it('to Mottak forsinket i samme uke (300-028 i testeksempel 04) får hver sin nøkkel', () => {
+    const base = EKSEPSJONER_01[1] as Eksepsjon
+    const to: Eksepsjon[] = [
+      { ...base, kode: 'MOTTAK_FORSINKET', uke: 2, mottaksuke: 3 } as Eksepsjon,
+      { ...base, kode: 'MOTTAK_FORSINKET', uke: 2, mottaksuke: 5 } as Eksepsjon,
+    ]
+    const del = RESULTAT_TABELL.deler[0]!
+    const tre = Linje({ del, eksepsjoner: to, resultat: RESULTAT_TABELL, onHopp: () => {} })
+    const liste = nokler(tre)
+    expect(liste).toHaveLength(2)
+    expect(new Set(liste).size).toBe(2)
   })
 })

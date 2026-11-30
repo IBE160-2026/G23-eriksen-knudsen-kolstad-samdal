@@ -13,7 +13,7 @@ import { expect, test } from './csp-vakt.ts'
 const TESTEKSEMPEL_01 = join(import.meta.dirname, '..', 'testdata', 'testeksempel-01.xlsx')
 
 async function beregnTesteksempel01(page: Page) {
-  await page.goto('/')
+  await page.goto('/#/ny-kjoring')
   const dialog = page.waitForEvent('filechooser')
   await page.getByRole('button', { name: 'Velg fil' }).click()
   await (await dialog).setFiles(TESTEKSEMPEL_01)
@@ -40,14 +40,19 @@ async function erIkkeSkjult(page: Page) {
     const celle = document.activeElement?.closest<HTMLElement>('[data-k]')
     if (!celle) return ['ingen celle har fokus']
     const r = celle.getBoundingClientRect()
-    const omraade = document.querySelector('.tabellomrade')!.getBoundingClientRect()
+    const omraadeElement = document.querySelector<HTMLElement>('.tabellomrade')!
+    const omraade = omraadeElement.getBoundingClientRect()
+    // Rullefeltene ligger inni rammen. Det som synes, ender ved klientkanten (vanlig Chrome på Windows har rullefelt, headless har ikke).
+    const synligHoyre = omraade.left + omraadeElement.clientLeft + omraadeElement.clientWidth
+    const synligBunn = omraade.top + omraadeElement.clientTop + omraadeElement.clientHeight
     const hode = document.querySelector('.tabellomrade thead')!.getBoundingClientRect()
     const linje = document.querySelector('.kjoringslinje')!.getBoundingClientRect()
     const hjorne = document.querySelector('.tabellhjorne')!.getBoundingClientRect()
     const problemer: string[] = []
     if (r.top < hode.bottom - 0.5) problemer.push('bak ukeoverskriften')
     if (r.top < linje.bottom - 0.5) problemer.push('bak kjøringslinjen')
-    if (r.bottom > window.innerHeight + 0.5 || r.bottom > omraade.bottom + 0.5) problemer.push('under det som vises')
+    if (r.bottom > window.innerHeight + 0.5 || r.bottom > synligBunn + 0.5) problemer.push('under det som vises')
+    if (Number(celle.dataset.k) >= 2 && r.right > synligHoyre + 0.5) problemer.push('bak det loddrette rullefeltet')
     if (Number(celle.dataset.k) >= 2 && r.left < hjorne.right - 0.5) problemer.push('bak venstrekolonnene')
     const midt = document.elementFromPoint(r.left + Math.min(r.width / 2, 20), r.top + r.height / 2)
     if (midt?.closest('[data-k]') !== celle) problemer.push('dekket av et annet element')
