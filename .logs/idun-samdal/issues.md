@@ -96,3 +96,6 @@
 - [ ] 2026-11-30 [tilbakemelding-story-2-7](968-2026-11-30-12-00-00-tilbakemelding-story-2-7.md) — PR #39 venter på ny gjennomgang av SebbaMR etter rettelsene (peking på valgt celle, fokus etter Vis alle deler)
 - [ ] 2026-11-30 [tilbakemelding-story-2-7](968-2026-11-30-12-00-00-tilbakemelding-story-2-7.md) — Samme `.celle-valgt:hover`-feil finnes i #44 (Story 2.11)
 - [ ] 2026-11-30 [tilbakemelding-story-2-7](968-2026-11-30-12-00-00-tilbakemelding-story-2-7.md) — Den av #39 og #48 som flettes sist, fjerner `fixme` i `resultattabell.spec.ts`
+- [ ] 2026-11-30 [tilbakemelding-story-2-8](967-2026-11-30-13-00-00-tilbakemelding-story-2-8.md) — PR #40 venter på ny gjennomgang av SebbaMR
+- [ ] 2026-11-30 [tilbakemelding-story-2-8](967-2026-11-30-13-00-00-tilbakemelding-story-2-8.md) — Ytelsestesten Beregn til synlig tabell er følsom for last (3300 ms i hele suiten, 1,6–1,9 s alene). Kjør den alene når `fixme` fjernes
+- [ ] 2026-11-30 [tilbakemelding-story-2-8](967-2026-11-30-13-00-00-tilbakemelding-story-2-8.md) — NFR-5 må måles tre ganger i Chrome på den tregeste bærbare PC-en i gruppen
