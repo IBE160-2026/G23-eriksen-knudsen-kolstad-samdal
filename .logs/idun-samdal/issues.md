@@ -99,3 +99,6 @@
 - [ ] 2026-11-30 [tilbakemelding-story-2-8](967-2026-11-30-13-00-00-tilbakemelding-story-2-8.md) — PR #40 venter på ny gjennomgang av SebbaMR
 - [ ] 2026-11-30 [tilbakemelding-story-2-8](967-2026-11-30-13-00-00-tilbakemelding-story-2-8.md) — Ytelsestesten Beregn til synlig tabell er følsom for last (3300 ms i hele suiten, 1,6–1,9 s alene). Kjør den alene når `fixme` fjernes
 - [ ] 2026-11-30 [tilbakemelding-story-2-8](967-2026-11-30-13-00-00-tilbakemelding-story-2-8.md) — NFR-5 må måles tre ganger i Chrome på den tregeste bærbare PC-en i gruppen
+- [ ] 2026-11-30 [tilbakemelding-story-2-9](966-2026-11-30-14-00-00-tilbakemelding-story-2-9.md) — PR #41 venter på ny gjennomgang av SebbaMR
+- [ ] 2026-11-30 [tilbakemelding-story-2-9](966-2026-11-30-14-00-00-tilbakemelding-story-2-9.md) — Rullefeltrettelsen i `rull.ts` må prøves i vanlig Chrome på Windows (headless har ingen rullefelt)
+- [ ] 2026-11-30 [tilbakemelding-story-2-9](966-2026-11-30-14-00-00-tilbakemelding-story-2-9.md) — Til 3.4: `aria-selected`/`aria-readonly`, NVDA-lesing og «Kritisk del» hardkodet i `feltNavn`
