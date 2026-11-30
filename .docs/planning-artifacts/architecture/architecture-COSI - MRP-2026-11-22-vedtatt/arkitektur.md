@@ -320,7 +320,7 @@ De viktigste typene:
   - `npm run dev` har ingen CSP, fordi utviklingsserveren trenger inline-skript og -stiler. Alle e2e-testene bruker vakten i `e2e/csp-vakt.ts`, som feiler testen ved brudd på CSP-en, konsollfeil og unntak som ikke fanges.
   - Miljøer: lokalt (`npm run dev`), forhåndsvisning på Vercel per branch, og produksjon fra `main`.
   - Ett byggflagg, `VITE_KAPASITET`, skjuler produksjonskapasiteten hvis trinn 4 kuttes, og i bygget til brukertesten.
-  - Brukertesten 2.–7. desember bruker en egen branch `brukertest`, som fryses den uka.
+  - Brukertesten 7.–10. desember bruker en egen branch `brukertest`, som fryses den uka.
 
 ### AD-18: Arbeidsflyt og kvalitet
 
@@ -462,4 +462,5 @@ Alle ble oppdatert 22.11, etter gruppens ja.
 | 23.11.2026 | Lavnivåkoden i `Struktur` er lengste vei fra ferdigproduktet, ikke største nivåtall delen står på. Det gir samme svar i alle testeksemplene, men sørger for at en del alltid beregnes etter delene den står under, også når en del står på ..2 et sted og på .1 med underdeler et annet (FR-28). PRD FR-28 og ordlisten er oppdatert, og FR-28 har fått en testbar konsekvens om del som står flere ganger under samme overordnede del (Story 1.7, godkjent av gruppen). | AD-6 |
 | 24.11.2026 | Hvor stykklisten slutter (Story 1.5): Excel-delen leser til siste rad med innhold, ikke bare til og med rad 1001, og radene over den tomme raden leses uten grense. Ellers kan ikke V-S03 (1001 rader, feil på rad 1002) testes. Svarer på åpent spørsmål 1 i spesifikasjonen for Story 1.8 (alternativ A). | AD-15 |
 | 24.11.2026 | `public/visning.js` leser `cosi-mrp:visning` før første tegning og er unntaket fra at bare `lagring/` bruker `localStorage`. Primærknappen har fått egen hover-farge, `accent-hover`, i DESIGN.md og `tokens.css`, fordi `summary-hover` ga 1,4:1 i mørk visning. Kontrasten er regnet ut for alle tekstpar i begge visningene (Story 1.13). Unntaket og tokenet er godkjent av Idun (koordinator) 24.11.2026, og gjennomgått av Carmen i PR #32. | AD-1, AD-10 |
-| 30.11.2026 | Node 24 eller 26 LTS, ikke bare 24. Vercel-prosjektet står på Node 26.x, og alle testene og bygget er grønne på Node 26.7.0 (kontrollen av Epic 1, 30.11). `engines` er uendret. Venter på gruppens godkjenning. | Kapittel 5 |
+| 30.11.2026 | Brukertesten er flyttet fra 2.–7. til 7.–10. desember etter kuttmøtet 30.11 (PRD §7.1, §8.1, `sprint-change-proposal-2026-11-30.md`). Bare datoen er endret. | AD-17 |
+| 30.11.2026 | Node 24 eller 26 LTS, ikke bare 24. Vercel-prosjektet står på Node 26.x, og alle testene og bygget er grønne på Node 26.7.0 (kontrollen av Epic 1, 30.11). `engines` er uendret. Godkjent av gruppen i Teams 30.11.2026. | Kapittel 5 |
