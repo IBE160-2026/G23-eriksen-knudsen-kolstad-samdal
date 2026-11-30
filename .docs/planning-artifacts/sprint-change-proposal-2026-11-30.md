@@ -1,6 +1,6 @@
 ---
 title: 'COSI - MRP: sprint change proposal etter kuttmøtet'
-status: godkjent av Sebastian 30.11, venter på gruppen (kuttmøtet 30.11)
+status: godkjent av gruppen på kuttmøtet 30.11
 created: '2026-11-30'
 updated: '2026-11-30'
 language: nb
@@ -9,7 +9,7 @@ author: Sebastian (med bmad-correct-course)
 
 # Sprint change proposal 2026-11-30
 
-Forslaget er laget til kuttmøtet 30.11 (PRD §7.1). Det blir en beslutning først når gruppen har godkjent det på møtet. Endringsforslagene i del 4 er godkjent av Sebastian ett for ett, og hele forslaget 30.11. Endringene i PRD, `epics.md` og EXPERIENCE.md føres inn etter at gruppen har godkjent det.
+Forslaget er laget til kuttmøtet 30.11 (PRD §7.1). Det blir en beslutning først når gruppen har godkjent det på møtet. Endringsforslagene i del 4 er godkjent av Sebastian ett for ett, og hele forslaget 30.11. **Gruppen godkjente forslaget på kuttmøtet 30.11.** Endringene er ført inn i PRD, `epics.md` og EXPERIENCE.md i samme PR som dette dokumentet.
 
 ## 1. Hva som har skjedd
 
