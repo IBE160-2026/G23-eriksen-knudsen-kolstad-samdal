@@ -181,6 +181,22 @@ describe('Testeksempel 04: uker der nettobehovet er over 0 eller sikkerhetslager
   })
 })
 
+describe('Del som produseres selv: ordene følger delstypen (EXPERIENCE.md › Voice and Tone)', () => {
+  it('200-002 i testeksempel 02 uke 3: «produksjonsordre» og «produksjonen kan være ferdig tidligere», ikke leverandør', () => {
+    const f = forklar('02', '200-002', 'forventetLagerbeholdning', 3)
+    expect(f.svar).toContain('men det trengs ingen ny produksjonsordre.')
+    expect(f.svar).toContain('Det forutsetter at produksjonen kan være ferdig tidligere.')
+    expect(f.svar).not.toContain('leverandør')
+  })
+
+  it('en ferdigvare med forfalt frigivelse: «Start produksjonen av …» og «ferdige tidligst i uke»', () => {
+    const f = forklar('02', '100-001', 'planlagteOrdrefrigivelser', 1)
+    expect(f.svar).toContain('Start produksjonen av')
+    expect(f.svar).toContain('er ferdige tidligst i uke')
+    expect(f.svar).not.toContain('Bestill')
+  })
+})
+
 describe('Felles del og ferdigprodukt', () => {
   it('skruesett M6 i testeksempel 02: bruttobehovet viser bidraget fra både sete og rygg, én linje per overordnet del', () => {
     const d = RESULTAT['02'].deler.find((x) => x.del.beskrivelse.includes('Skruesett') && x.del.overordnede.length >= 2)
@@ -311,7 +327,11 @@ describe.each(EKSEMPLER)('testeksempel %s: alle celler', (nr) => {
             const f = forklarCelle(d, rad, uke, resultat.deler)
             const sted = `${d.del.varenummer} ${rad} uke ${uke}`
             expect(f.svar, sted).toContain(`Mottaket på ${t(m.antall)} står i uke ${m.mottaksuke}, men er regnet med fra uke ${uke}.`)
-            expect(f.svar, sted).toContain('Det forutsetter at leverandøren kan levere tidligere.')
+            expect(f.svar, sted).toMatch(
+              d.del.type === 'KJOPES_INN'
+                ? /Det forutsetter at leverandøren kan levere tidligere./
+                : /Det forutsetter at produksjonen kan være ferdig tidligere./,
+            )
             expect(f.svar, sted).not.toMatch(new RegExp(`kommer (i|før) uke ${uke}\\b`))
             // Siste ledd følger nettobehovet i uka.
             if (u.nettobehov === 0) expect(f.svar, sted).toContain('ingen ny')
@@ -323,7 +343,7 @@ describe.each(EKSEMPLER)('testeksempel %s: alle celler', (nr) => {
         }
         if (u.forfaltMengde > 0) {
           const f = forklarCelle(d, 'planlagteOrdremottak', uke, resultat.deler)
-          expect(f.svar).toContain(`kommer tidligst i uke ${1 + d.del.ledetid}`)
+          expect(f.svar).toContain(`${d.del.type === 'KJOPES_INN' ? 'kommer' : 'er ferdige'} tidligst i uke ${1 + d.del.ledetid}`)
           expect(f.svar).toContain('Se eksepsjonen.')
           expect(f.svar).not.toMatch(/kommer i tide/)
         }

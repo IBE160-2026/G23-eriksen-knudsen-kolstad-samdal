@@ -66,7 +66,8 @@ function fremskyndetTekst(del: DelResultat, mottak: readonly Fremskyndet[], uke:
     under === null
       ? `Derfor er forventet lagerbeholdning ${tall(lager)} i uke ${uke}, og ${siste}.`
       : `Derfor er forventet lagerbeholdning ${tall(lager)} i uke ${uke}, ${under}, ${u.nettobehov === 0 ? 'men' : 'og'} ${siste}.`
-  return `${slikt.join(' ')} ${derfor} Det forutsetter at leverandøren kan levere tidligere.`
+  const forutsetning = produseres ? 'at produksjonen kan være ferdig tidligere' : 'at leverandøren kan levere tidligere'
+  return `${slikt.join(' ')} ${derfor} Det forutsetter ${forutsetning}.`
 }
 
 /** Mottak som er regnet med fra en tidligere uke enn mottaksuka, gruppert på uken de er regnet med fra. */
@@ -279,9 +280,12 @@ function nettobehov(k: Kontekst): Forklaring {
 function planlagteOrdremottak(k: Kontekst): Forklaring {
   const { del, u, t, navn } = k
   const antall = del.planlagteOrdremottak[t - 1] ?? 0
-  let svar = antall === 0 ? `Det trengs ingen ordremottak av ${navn} i uke ${t}.` : `I uke ${t} må ${tall(antall)} ${navn} komme.`
+  let svar =
+    antall === 0
+      ? `Det trengs ingen ordremottak av ${navn} i uke ${t}.`
+      : `I uke ${t} må ${tall(antall)} ${navn} ${k.produseres ? 'være ferdige' : 'komme'}.`
   if (u.forfaltMengde > 0) {
-    svar = `${svar} De ${tall(u.forfaltMengde)} er regnet med i uke ${t}, men kommer tidligst i uke ${1 + k.ledetid}. Se eksepsjonen.`
+    svar = `${svar} De ${tall(u.forfaltMengde)} er regnet med i uke ${t}, men ${k.produseres ? 'er ferdige' : 'kommer'} tidligst i uke ${1 + k.ledetid}. Se eksepsjonen.`
   }
   return {
     svar,
