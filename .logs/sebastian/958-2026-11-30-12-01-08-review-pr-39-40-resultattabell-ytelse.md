@@ -1,4 +1,4 @@
-# Review av PR #39 (Story 2.7), #40 (Story 2.8) og #41 (Story 2.9)
+# Review av PR #39 (Story 2.7), #40 (Story 2.8), #41 (Story 2.9) og #42 (Story 2.10)
 
 ## 2026-11-30 kl. 12:01 — Sebastian
 
@@ -75,6 +75,35 @@ Sebastian ba først (`bmad-help`) om en anbefaling for hva han kan gjøre nå fo
   - «Kritisk del» er hardkodet i `feltNavn`.
 - Forkastet: mellomrom på radnavn rullet ikke siden i proben, og `data-r`/`data-k` endret ikke ytelsen.
 
+**PR #42 (d26a724, Story 2.10 Kritiske deler), lagt inn som review-kommentar (COMMENTED) 30.11 kl. 12:20:**
+- Fremgangsmåte:
+  - Tre linser parallelt.
+  - Worktree med #39 + #48 + 2.8 + 2.9 + 2.10.
+  - Konflikt i `nb.ts`: 2.10 har sin egen `eksepsjoner.setning`, mens 2.4 på `main` allerede har `setning`, `melding().merke` og `typenavn`. Det er beholdt fra 2.4.
+  - Konflikt i importene i `Resultattabell.tsx`. `tegnDelSomTre` trengte `markert: false`.
+- Kontroller:
+  - `vitest` 1356/1356, `tsc -b` og lint er grønne.
+  - Med `fixme` fjernet og startadressen rettet består 20/20 e2e for Resultat i Chromium. Testene for kritiske deler og toppen av Resultat består også i Firefox (9/9).
+- Probe med testeksempel 01, 02, 04 og 05:
+  - Alle hopp lander riktig og er synlige.
+  - `prefers-reduced-motion` gir `animation: none`.
+  - Tekstene stemmer med fasit 01.
+- Bekreftet og må rettes:
+  - Ny base med tekstene fra 2.4.
+  - Like React-nøkler `kode-uke` for 300-028 i testeksempel 04 (to «Mottak forsinket · uke 2»).
+  - `goto('/')` i `kritiske-deler.spec.ts:16`.
+- Bør rettes:
+  - Nytt hopp til samme del innen 1,6 s starter ikke markeringen på nytt (bekreftet med probe).
+  - Testdataene for «Første bestillingsforslag» avviker fra fasit 01. Appen viser riktig.
+- Til avklaring: «tidligste eksepsjon» når delen også har Ledetid overskrider horisont. 300-022 i 04 og 300-005 i 02 hopper til delens felt og får lilla kant, ikke kant etter eksepsjonen med celle.
+- Valgfritt:
+  - Overskriften og tegnforklaringen havner over kjøringslinjen etter hoppet.
+  - `fokusring` følger ikke ekte fokus.
+  - `skalRulleTilDel` nullstilles ikke når effekten returnerer tidlig.
+  - `aria-describedby` på linjen.
+  - Varigheten (1600 ms og 1.6s) står to steder.
+  - Seksjonene skrives for hånd, mens menyen bruker `SEKSJONER`.
+
 ### Åpne punkter
 - Godkjenn #39 når Idun har rettet hover-bakgrunnen og fokuset etter «Vis alle deler».
 - Godkjenn #40 når `goto('/')` er rettet til `/#/ny-kjoring` i `ytelse.spec.ts`.
@@ -82,6 +111,7 @@ Sebastian ba først (`bmad-help`) om en anbefaling for hva han kan gjøre nå fo
   - Fjern `fixme` i `resultattabell.spec.ts` og `ytelse.spec.ts`, og senere i `resultattabell-tastatur`, `kritiske-deler` og `bestillingsforslag`.
   - Mål Beregn til tabell tre ganger i vanlig Chrome på den tregeste bærbare PC-en. Margin mot 3 s er ned mot 10 % på Sebastians PC.
 - Godkjenn #41 når Firefox-tabulatorstoppet, rullefeltet i `rull.ts`, `goto('/')` og ny base på #39 er rettet.
-- Gjennomgang av #42 og #44 (Sebastian) og #48 (Carmen) innen 1.12. #41–#44 må få ny base på `main` etter hvert som rekka flettes.
+- Godkjenn #42 når ny base med tekstene fra 2.4, nøklene i `KritiskeDeler.tsx` og `goto('/')` er rettet.
+- Gjennomgang av #44 (Sebastian) og #48 (Carmen) innen 1.12. #41–#44 må få ny base på `main` etter hvert som rekka flettes.
 - Firefox-testen `opplasting.spec.ts:158` feiler av og til med #48 (filvalg går ut på tid). Ta det opp i gjennomgangen av #48.
 - Anbefalt fra `bmad-help`: start Story 3.1 (eller 4.2) fra `main`. Lag brukertestpakken i `.docs/brukertest/`, og avtal tider med 4–8 testpersoner til 7.–10.12 nå.
