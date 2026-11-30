@@ -148,3 +148,46 @@ Sebastian ba først (`bmad-help`) om en anbefaling for hva han kan gjøre nå fo
 - Carmen gjennomgår #48 innen 1.12. #40–#44 må få ny base på `main` etter hvert som rekka flettes.
 - Firefox-testen `opplasting.spec.ts:158` feiler av og til med #48 (filvalg går ut på tid). Ta det opp i gjennomgangen av #48.
 - Anbefalt fra `bmad-help`: start Story 3.1 (eller 4.2) fra `main`. Lag brukertestpakken i `.docs/brukertest/`, og avtal tider med 4–8 testpersoner til 7.–10.12 nå.
+
+## 2026-11-30 kl. 18:02 — Sebastian
+
+### Oppgave
+Sebastian ba om en gjennomgang av #44 (Story 2.11 Bestillingsforslag). Dette var andre runde. Idun hadde rettet punkt 1–7 fra første runde (e6cddce), fjernet `refleksjonsrapport.docx` (a499563) og bedt om ny gjennomgang.
+
+### Plan
+- Lest Iduns svar og diffen mot basen `story/2.10-kritiske-deler` (2e9af45). Kontrollert uten subagenter.
+- Laget et worktree med a499563 + #48 (f73064b), med `fixme` fjernet i alle e2e-filene. Lint og Firefox kjørte i Docker (`mcr.microsoft.com/playwright:v1.65.1-noble`).
+- Målt Beregn til tabell for #42 + #48 og #44 + #48 i hvert sitt worktree, to runder, `--workers=1`. En probe telte rader og markører.
+- Kjørt PR-en alene, uten #48, for å se om testene feiler.
+
+### Resultat
+**PR #44 (a499563), lagt inn som review-kommentar (COMMENTED) 30.11 kl. 18:02** ([lenke](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/44#pullrequestreview-6116707792)):
+- Kontroller med #48:
+  - `vitest` 1379/1379, `tsc -b`, bygg og lint er grønne.
+  - E2e i Chromium: 112 av 113 består. Bare ytelsestesten feiler.
+  - Firefox: 111/111, uten ytelsestesten.
+- Punkt 1–7 er bekreftet rettet:
+  - Én statusregion som kunngjør «Uke 1: viser 5 av 59 forslag».
+  - Fokus går til «Alle uker» etter «Vis alle uker».
+  - Markørene har nøkkelen `kode-indeks`.
+  - Testen for en tom uke bruker testeksempel 05.
+  - `--antall-rader` står på roten.
+  - E2e sjekker `toHaveCount(59)` og rekkefølgen.
+  - Ordbanken har de to nye begrepene.
+- `refleksjonsrapport.docx` finnes ikke på `main`. Den ble lagt til og fjernet inne i rekka.
+- Må rettes:
+  1. `test.fixme` ble fjernet fra `e2e/bestillingsforslag.spec.ts` i e6cddce. Uten #48 feiler alle 6 testene (bekreftet). E2e blir rødt på `main` hvis #44 flettes før #48.
+  2. NFR-5:
+     - Beregn til synlig tabell er 2 207–3 028 ms med #42 + #48, men 2 745–3 424 ms med #44 + #48.
+     - Med `ytelse-1000.xlsx` tegner listen 5406 forslag og 7088 markører på én gang, altså 56 670 av 224 293 elementer på siden.
+     - Foreslått løsning: tegn bare synlige rader (fast radhøyde). Ellers må gruppen skrive ned avviket.
+- Valgfritt:
+  - Vis bare markørene for radens uke.
+  - Tøm statusregionen før meldingen, som `kunngjor` i `NyKjoring.tsx` gjør.
+  - Testen med 05 står i `describe` for 01.
+  - Grenen har ikke 2e9af45 fra 2.10.
+- Punkt 8 («! N forfalt» og tidligste eksepsjon) venter på gruppen.
+- De midlertidige worktreene er slettet. Ingen kodeendringer i repoet.
+
+### Åpne punkter
+- Godkjenn #44 når `test.fixme` er satt tilbake og listen er virtualisert, eller når gruppen har skrevet ned avviket mot NFR-5.
