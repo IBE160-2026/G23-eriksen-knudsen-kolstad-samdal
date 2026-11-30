@@ -1,9 +1,7 @@
 // Kritiske deler gjennom hele appen (Story 2.10, FR-16, UX-DR17).
 //
-// Som de andre skjermtestene trenger disse en kjøring med beregnet bestillingsplan, og den kommer først med Story 2.5.
-// Til da er `kjoring.resultat` null i den ekte appen, så testene er merket `fixme`. Når Story 2.5 er flettet inn:
-// fjern `fixme`. Den samme oppførselen er prøvd i Chromium mot en syntetisk Resultat (1366 × 768 og 1366 × 630),
-// men ikke gjennom den ekte appen. Hvilken celle et hopp lander i, og linjene i HTML, er dekket av
+// Testene kjører gjennom hele appen med testeksempel 01 (beregnet i worker-en, Story 2.5). Oppførselen er også prøvd
+// i Chromium mot en syntetisk Resultat (1366 × 768 og 1366 × 630). Hvilken celle et hopp lander i, og linjene i HTML, er dekket av
 // tests/ui/kritiske-deler.test.ts.
 
 import { join } from 'node:path'
@@ -35,8 +33,6 @@ const fokus = (page: Page) =>
   })
 
 test.describe('Kritiske deler med testeksempel 01', () => {
-  test.fixme(true, 'Venter på Story 2.5: kjoring.resultat er null til beregningen er koblet til kjøringen.')
-
   test.use({ viewport: { width: 1366, height: 768 } })
 
   test('300-003, 300-004, 300-005 og 300-006 står i denne rekkefølgen, før bestillingsforslagene', async ({ page }) => {
