@@ -1,9 +1,7 @@
 // Bestillingsforslag gjennom hele appen (Story 2.11, FR-17, UX-DR18, UX-DR19).
 //
-// Som de andre skjermtestene trenger disse en kjøring med beregnet bestillingsplan, og den kommer først med Story 2.5.
-// Til da er `kjoring.resultat` null i den ekte appen, så testene er merket `fixme`. Når Story 2.5 er flettet inn:
-// fjern `fixme`, og kontroller at listen er lik arket Bestillingsforslag i fasit 01. Den samme oppførselen er prøvd
-// i Chromium mot en syntetisk Resultat (5 og 40 forslag), men ikke gjennom den ekte appen. Modellen og HTML-en er dekket av
+// Testene kjører gjennom hele appen med testeksempel 01 (beregnet i worker-en, Story 2.5) og sjekker listen mot fasit 01.
+// Den samme oppførselen er også prøvd i Chromium mot en syntetisk Resultat (5 og 40 forslag). Modellen og HTML-en er dekket av
 // tests/ui/bestillingsforslag.test.ts.
 
 import { join } from 'node:path'

@@ -1,9 +1,7 @@
 // Tastaturstyringen i resultattabellen gjennom hele appen (Story 2.9, UX-DR22, WCAG 2.4.11).
 //
-// Som de andre skjermtestene trenger disse en kjøring med beregnet bestillingsplan, og den kommer først med Story 2.5.
-// Til da er `kjoring.resultat` null i den ekte appen, så testene er merket `fixme`. Når Story 2.5 er flettet inn:
-// fjern `fixme`. Den samme oppførselen er prøvd i Chromium mot en syntetisk Resultat (9 og 651 deler, 1366 × 768,
-// 1366 × 630 og 1000 × 630), men ikke gjennom den ekte appen. Modellen (hvor fokus går) er dekket av
+// Testene kjører gjennom hele appen med testeksempel 01 (beregnet i worker-en, Story 2.5). Oppførselen er også prøvd
+// i Chromium mot en syntetisk Resultat (9 og 651 deler, 1366 × 768, 1366 × 630 og 1000 × 630). Modellen (hvor fokus går) er dekket av
 // tests/ui/resultattabell-tastatur.test.ts. Skjermleseren (NVDA) er ikke prøvd.
 
 import { join } from 'node:path'
@@ -62,8 +60,6 @@ async function erIkkeSkjult(page: Page) {
 }
 
 test.describe('Tastatur i resultattabellen med testeksempel 01', () => {
-  test.fixme(true, 'Venter på Story 2.5: kjoring.resultat er null til beregningen er koblet til kjøringen.')
-
   test.use({ viewport: { width: 1366, height: 768 } })
 
   test('hele tabellen har én tabulatorstopp, på første uke i første rad', async ({ page }) => {
