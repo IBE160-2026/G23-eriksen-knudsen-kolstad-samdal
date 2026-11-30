@@ -1,4 +1,4 @@
-# Review av PR #39 (Story 2.7), #40 (Story 2.8), #41 (Story 2.9) og #42 (Story 2.10)
+# Review av PR #39–#44 (Story 2.7–2.11)
 
 ## 2026-11-30 kl. 12:01 — Sebastian
 
@@ -104,6 +104,38 @@ Sebastian ba først (`bmad-help`) om en anbefaling for hva han kan gjøre nå fo
   - Varigheten (1600 ms og 1.6s) står to steder.
   - Seksjonene skrives for hånd, mens menyen bruker `SEKSJONER`.
 
+**PR #44 (53e8945, Story 2.11 Bestillingsforslag), lagt inn som review-kommentar (COMMENTED) 30.11 kl. 12:30:**
+- Fremgangsmåte:
+  - Tre linser parallelt.
+  - Worktree med hele rekka: #39 + #48 + 2.8–2.11. 2.11 legges oppå uten konflikt.
+  - (#43 er Carmens Story 2.1, flettet 26.11, og hører ikke til rekka.)
+- Kontroller:
+  - `vitest` 1376/1376, `tsc -b` og lint er grønne.
+  - E2e i Chromium med `fixme` fjernet og `goto` rettet: 105 av 109 består. Firefox: 9 av 10 for bestillingsforslag og kritiske deler.
+- Probe med 01:
+  - 59 rader.
+  - Første Rygg er 25 i uke 2.
+  - Ukeantall 5, 6, 6, 6, 8, 8, 8, 7, 4 og 1.
+  - «! 50 forfalt» har riktig navn og hopper til 300-003 r3 k2.
+- Bekreftet og må rettes:
+  - En andre `role="status"` (`.filterstatus`) bryter regelen om én statusregion i EXPERIENCE.md og to e2e fra #48 (`beregning.spec.ts:58`, `opplasting.spec.ts:89`).
+  - Fokus havner på `BODY` etter «Vis alle uker».
+  - Like nøkler `kode-uke` for 300-028 i 04.
+  - Testen for en tom uke kan ikke bestå med 01, der alle ukene 1–10 har forslag. Testeksempel 05 har en tom uke 8.
+  - `goto('/')`.
+- Bør rettes:
+  - E2e sammenligner antallet med tallboksen, ikke med fasitens 59, og rekkefølgen sjekkes ikke.
+  - `--antall-rader` går tapt etter en tom uke.
+- Til avklaring: «! 80 forfalt» for 300-022 i 04 hopper til Ledetid (delens felt) og ikke til Bestilling forsinket. Det henger sammen med spørsmålet om «tidligste eksepsjon».
+- Valgfritt:
+  - Markører fra andre uker på hver rad.
+  - `aria-pressed` mot `radiogroup`.
+  - `scrollTop` nullstilles ikke ved ukebytte.
+  - `indeks` i radnøkkelen.
+  - Dupliserte tekster.
+  - «Innkjøp» og «Produksjonsordre» mangler i ordbanken.
+- Siste setning i kommentaren ble rettet etterpå via API, så den ikke påstår mer enn det som er kjørt.
+
 ### Åpne punkter
 - Godkjenn #39 når Idun har rettet hover-bakgrunnen og fokuset etter «Vis alle deler».
 - Godkjenn #40 når `goto('/')` er rettet til `/#/ny-kjoring` i `ytelse.spec.ts`.
@@ -112,6 +144,7 @@ Sebastian ba først (`bmad-help`) om en anbefaling for hva han kan gjøre nå fo
   - Mål Beregn til tabell tre ganger i vanlig Chrome på den tregeste bærbare PC-en. Margin mot 3 s er ned mot 10 % på Sebastians PC.
 - Godkjenn #41 når Firefox-tabulatorstoppet, rullefeltet i `rull.ts`, `goto('/')` og ny base på #39 er rettet.
 - Godkjenn #42 når ny base med tekstene fra 2.4, nøklene i `KritiskeDeler.tsx` og `goto('/')` er rettet.
-- Gjennomgang av #44 (Sebastian) og #48 (Carmen) innen 1.12. #41–#44 må få ny base på `main` etter hvert som rekka flettes.
+- Godkjenn #44 når statusregionen, fokuset etter «Vis alle uker», nøklene, testen for en tom uke og `goto('/')` er rettet.
+- Carmen gjennomgår #48 og #48 (Carmen) innen 1.12. #41–#44 må få ny base på `main` etter hvert som rekka flettes.
 - Firefox-testen `opplasting.spec.ts:158` feiler av og til med #48 (filvalg går ut på tid). Ta det opp i gjennomgangen av #48.
 - Anbefalt fra `bmad-help`: start Story 3.1 (eller 4.2) fra `main`. Lag brukertestpakken i `.docs/brukertest/`, og avtal tider med 4–8 testpersoner til 7.–10.12 nå.
