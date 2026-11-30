@@ -4,7 +4,7 @@ type: architecture
 status: vedtatt
 approved: 'Vedtatt av gruppen G23 2026-11-22'
 created: '2026-11-22'
-updated: '2026-11-22'
+updated: '2026-11-30'
 binds: [FR-1–FR-34, NFR-1–NFR-11]
 sources:
   - '.docs/planning-artifacts/prds/prd-COSI - MRP-2026-10-19/prd.md (final, oppdatert 22.11)'
@@ -350,7 +350,7 @@ Versjonene er sjekket 22.11.2026 og låses eksakt i `package.json`.
 
 | Navn | Versjon |
 |---|---|
-| Node.js | 24 LTS: versjonen vi bygger og tester på, og den Vercel bruker. `engines` er `^22.12.0 \|\| ^24.0.0 \|\| ^26.0.0`, fordi Vitest ikke støtter 23 og 25 |
+| Node.js | 24 eller 26 LTS. Begge brukes til å bygge og teste, og Vercel bruker 26. `engines` er `^22.12.0 \|\| ^24.0.0 \|\| ^26.0.0`, fordi Vitest ikke støtter 23 og 25 |
 | TypeScript | 7.0.2 |
 | Vite | 8.3.8 |
 | React og react-dom | 19.3.1 |
@@ -462,3 +462,4 @@ Alle ble oppdatert 22.11, etter gruppens ja.
 | 23.11.2026 | Lavnivåkoden i `Struktur` er lengste vei fra ferdigproduktet, ikke største nivåtall delen står på. Det gir samme svar i alle testeksemplene, men sørger for at en del alltid beregnes etter delene den står under, også når en del står på ..2 et sted og på .1 med underdeler et annet (FR-28). PRD FR-28 og ordlisten er oppdatert, og FR-28 har fått en testbar konsekvens om del som står flere ganger under samme overordnede del (Story 1.7, godkjent av gruppen). | AD-6 |
 | 24.11.2026 | Hvor stykklisten slutter (Story 1.5): Excel-delen leser til siste rad med innhold, ikke bare til og med rad 1001, og radene over den tomme raden leses uten grense. Ellers kan ikke V-S03 (1001 rader, feil på rad 1002) testes. Svarer på åpent spørsmål 1 i spesifikasjonen for Story 1.8 (alternativ A). | AD-15 |
 | 24.11.2026 | `public/visning.js` leser `cosi-mrp:visning` før første tegning og er unntaket fra at bare `lagring/` bruker `localStorage`. Primærknappen har fått egen hover-farge, `accent-hover`, i DESIGN.md og `tokens.css`, fordi `summary-hover` ga 1,4:1 i mørk visning. Kontrasten er regnet ut for alle tekstpar i begge visningene (Story 1.13). Unntaket og tokenet er godkjent av Idun (koordinator) 24.11.2026, og gjennomgått av Carmen i PR #32. | AD-1, AD-10 |
+| 30.11.2026 | Node 24 eller 26 LTS, ikke bare 24. Vercel-prosjektet står på Node 26.x, og alle testene og bygget er grønne på Node 26.7.0 (kontrollen av Epic 1, 30.11). `engines` er uendret. Venter på gruppens godkjenning. | Kapittel 5 |
