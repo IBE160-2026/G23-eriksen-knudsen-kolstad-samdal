@@ -1,6 +1,6 @@
 # Spec for Story 3.1 etter Odas kommentar (PR #53)
 
-## 2026-12-01 kl. 00:30 — Idun-Samdal
+## 2026-11-30 kl. 23:30 — Idun-Samdal
 
 ### Oppgave
 Se på Odas kommentar på utkast-PR #53 (spec for Story 3.1) og rette spec-en.
@@ -14,7 +14,7 @@ Se på Odas kommentar på utkast-PR #53 (spec for Story 3.1) og rette spec-en.
   5. Signaturen bruker `Forklaringsrad` begge steder.
 - Linjetallet i V1 er rettet: `nb.ts` er 888 linjer, ikke over 1000 (min feil).
 - Oda skrev at `epics.md` ikke kaller det «Epic 6». Det gjør den (`## Epic 6: Kari planlegger med fast partistørrelse`, linje 1731 på `main`), så navnet er beholdt, og det er sagt i svaret.
-- Endringene står i «Spec Change Log» (2026-12-01). Svar lagt på PR-en.
+- Endringene står i «Spec Change Log» (2026-11-30). Svar lagt på PR-en.
 
 ### Åpne punkter
 - Carmen og Oda har nå godkjent spec-en. SebbaMR står som reviewer uten svar. Koden bygges først når han har sett på den (eller gruppen sier at det ikke trengs).

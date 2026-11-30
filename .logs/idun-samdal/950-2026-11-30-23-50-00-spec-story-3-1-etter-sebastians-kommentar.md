@@ -1,6 +1,6 @@
 # Spec for Story 3.1 etter Sebastians kommentar (PR #53)
 
-## 2026-12-01 kl. 01:30 — Idun-Samdal
+## 2026-11-30 kl. 23:50 — Idun-Samdal
 
 ### Oppgave
 Se på SebbaMRs gjennomgang av spec-en for Story 3.1 (utkast-PR #53) og rette den.

@@ -1,6 +1,6 @@
 # Tilbakemelding på spec for Story 3.1 (PR #53)
 
-## 2026-12-01 kl. 00:00 — Idun-Samdal
+## 2026-11-30 kl. 23:10 — Idun-Samdal
 
 ### Oppgave
 Se på Carmens kommentarer på utkast-PR #53 (spec for Story 3.1, forklaringstekster) og rette spec-en.
