@@ -350,7 +350,7 @@ Versjonene er sjekket 22.11.2026 og låses eksakt i `package.json`.
 
 | Navn | Versjon |
 |---|---|
-| Node.js | 24 LTS: versjonen vi bygger og tester på, og den Vercel bruker. `engines` er `^22.12.0 \|\| ^24.0.0 \|\| ^26.0.0`, fordi Vitest ikke støtter 23 og 25 |
+| Node.js | 24 eller 26 LTS. Begge brukes til å bygge og teste, og Vercel bruker 26. `engines` er `^22.12.0 \|\| ^24.0.0 \|\| ^26.0.0`, fordi Vitest ikke støtter 23 og 25 |
 | TypeScript | 7.0.2 |
 | Vite | 8.3.8 |
 | React og react-dom | 19.3.1 |
@@ -463,3 +463,4 @@ Alle ble oppdatert 22.11, etter gruppens ja.
 | 24.11.2026 | Hvor stykklisten slutter (Story 1.5): Excel-delen leser til siste rad med innhold, ikke bare til og med rad 1001, og radene over den tomme raden leses uten grense. Ellers kan ikke V-S03 (1001 rader, feil på rad 1002) testes. Svarer på åpent spørsmål 1 i spesifikasjonen for Story 1.8 (alternativ A). | AD-15 |
 | 24.11.2026 | `public/visning.js` leser `cosi-mrp:visning` før første tegning og er unntaket fra at bare `lagring/` bruker `localStorage`. Primærknappen har fått egen hover-farge, `accent-hover`, i DESIGN.md og `tokens.css`, fordi `summary-hover` ga 1,4:1 i mørk visning. Kontrasten er regnet ut for alle tekstpar i begge visningene (Story 1.13). Unntaket og tokenet er godkjent av Idun (koordinator) 24.11.2026, og gjennomgått av Carmen i PR #32. | AD-1, AD-10 |
 | 30.11.2026 | Brukertesten er flyttet fra 2.–7. til 7.–10. desember etter kuttmøtet 30.11 (PRD §7.1, §8.1, `sprint-change-proposal-2026-11-30.md`). Bare datoen er endret. | AD-17 |
+| 30.11.2026 | Node 24 eller 26 LTS, ikke bare 24. Vercel-prosjektet står på Node 26.x, og alle testene og bygget er grønne på Node 26.7.0 (kontrollen av Epic 1, 30.11). `engines` er uendret. Godkjent av gruppen i Teams 30.11.2026. | Kapittel 5 |
