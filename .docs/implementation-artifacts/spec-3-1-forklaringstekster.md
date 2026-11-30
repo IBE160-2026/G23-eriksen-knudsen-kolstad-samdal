@@ -33,7 +33,7 @@ Disse er forslag fra meg. Ordlyden i eksemplene under er hentet fra EXPERIENCE.m
 
 ## Eksporten som 3.2 bruker (avtalt med Carmen, som bygger 3.2)
 
-Fra `src/tekster/forklaring.ts`, og re-eksportert fra `src/tekster/nb.ts` med samme navn:
+Fra `src/tekster/forklaring.ts`. **Importer direkte derfra:** `nb.ts` re-eksporterer ikke funksjonene, siden `forklaring.ts` selv importerer `formaterTall` og `tabellforklaring` fra `nb.ts`, og en re-eksport ville gitt en importsyklus (endret ved byggingen, se endringsloggen).
 
 ```ts
 export type Forklaringsrad = 'bruttobehov' | 'planlagteMottak' | 'forventetLagerbeholdning' | 'nettobehov' | 'planlagteOrdremottak' | 'planlagteOrdrefrigivelser'
@@ -44,7 +44,7 @@ export type Forklaring = {
   tall: { tekst: string; henvisning: Henvisning | null }[]
   regel: string
 }
-export function forklarCelle(del: DelResultat, rad: Forklaringsrad, uke: number): Forklaring
+export function forklarCelle(del: DelResultat, rad: Forklaringsrad, uke: number, deler?: readonly DelResultat[]): Forklaring
 export function forklarRad(rad: Forklaringsrad): { svar: string; regel: string }
 ```
 
@@ -112,3 +112,4 @@ export function forklarRad(rad: Forklaringsrad): { svar: string; regel: string }
 | 2026-11-30 | Odas kommentar: «rad X» bare for fremskyndede mottak, `Utregning` leses for alle uker, signaturen bruker `Forklaringsrad` begge steder, og linjetallet i V1 er 888. «Epic 6» står i `epics.md` (linje 1731) og beholdes. To av Odas rettelser er erstattet av Sebastians (se under): `henvisning: null` for disponibel beholdning og leddet «fremskyndede mottak som ikke er kommet». | Claude (for Idun) |
 | 2026-11-30 | Sebastians kommentar. (1) Forventet lagerbeholdning bruker cellenes egne tall (forrige uke + mottak − bruttobehov + ordremottak), siden «disponibel beholdning» ga feil tall i uka et mottak fremskyndes til, og «Never» tillater det. (2) Tall i nettobehov som avviker fra cellene, deles opp, og steget i uka mottaket fremskyndes til skrives ut. (3) EXPERIENCE-teksten for fremskyndet mottak beholdes (med «Det forutsetter at leverandøren kan levere tidligere»), og avviket fra det forrige utkastet er markert. (4) Beskrivelsen bøyes ikke. (5) Testeksempel 04: 300-028 uke 2 og 300-026 uke 1 er tatt med, og forfalt-teksten gjenbruker `tabellforklaring`. (6) Ferdigproduktet bruker «Prognostiserte behov (arket MPS) er N i uke t». (7) Forfalt frigivelse viser hvor de andre 125 kommer fra, og den forfalte mengden lenker til ordremottaket i uka den gjelder. Småting: endringsloggen står utenfor den frosne blokken, og testen av «Hvorfor:» er fjernet (testes i 2.4). | Claude (for Idun) |
 | 2026-11-30 | Sebastians andre kommentar. (1) Siste ledd i teksten for fremskyndet mottak avhenger av nettobehovet i uka («ingen ny bestilling» eller «en bestilling på N»), og «under 0» når SS er 0. Tre uker i testeksempel 04 er tatt med i testen. (2) Steget for nettobehov i mottaksuka deles opp. (3) Testen leter etter «står i uke» og «regnet med fra». (4) `tabellforklaring` brukes for alle tre tilfellene med forfalt, med «Se eksepsjonen.» etter. (5) Datoene i loggen er rettet til 30.11. | Claude (for Idun) |
+| 2026-11-30 | Bygget. To avvik fra den avtalte eksporten, begge til Carmen: (1) `forklarCelle` har en fjerde, valgfri parameter `deler` (alle delene i `Resultat`), som bare brukes til å skrive beskrivelsen av de overordnede delene i bruttobehovet («Kontorstol Basic: 20 × 5 = 100»). Uten den står varenummeret. (2) Funksjonene importeres fra `tekster/forklaring.ts`, og `nb.ts` re-eksporterer ikke (importsyklus). `tabellforklaring` er eksportert fra `nb.ts`. Sebastians valgfrie forslag er tatt inn: «under 0» når lageret er negativt, ellers «under sikkerhetslageret på SS», og uke i «Derfor er forventet lagerbeholdning X i uke w» er uka cellen gjelder (for planlagte mottak i mottaksuka: uka mottaket er regnet med fra). Testen for entall (`1 uke`) er ikke skrevet, siden teksten ikke bøyer noen ord. | Claude (for Idun) |
