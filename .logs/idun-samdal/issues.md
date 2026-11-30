@@ -107,3 +107,6 @@
 - [ ] 2026-11-30 [tilbakemelding-story-2-11](964-2026-11-30-16-00-00-tilbakemelding-story-2-11.md) — PR #44 venter på ny gjennomgang av SebbaMR og Oda
 - [ ] 2026-11-30 [tilbakemelding-story-2-11](964-2026-11-30-16-00-00-tilbakemelding-story-2-11.md) — K2 gjelder også «! N forfalt»: skal hoppet lande på eksepsjonen med det forfalte (`hoppTilDel` med eksepsjonskode)?
 - [ ] 2026-11-30 [tilbakemelding-story-2-11](964-2026-11-30-16-00-00-tilbakemelding-story-2-11.md) — Når #48 er flettet: fjern `fixme` i alle spec-ene til #39–#44
+- [ ] 2026-11-30 [fletting-av-story-2-7](962-2026-11-30-18-00-00-fletting-av-story-2-7.md) — #41, #42 og #44 må få `main` som base og `merge -s ours` når forgjengeren er flettet
+- [ ] 2026-11-30 [fletting-av-story-2-7](962-2026-11-30-18-00-00-fletting-av-story-2-7.md) — `refleksjonsrapport.docx` kom ved en feil inn i historikken til story-grenene 2.8–2.11 (fjernet i egen commit, aldri i `main`). Bestem om filen skal committes
+- [ ] 2026-11-30 [fletting-av-story-2-7](962-2026-11-30-18-00-00-fletting-av-story-2-7.md) — #48 må fjerne `fixme` i `resultattabell.spec.ts` siden #39 er flettet
