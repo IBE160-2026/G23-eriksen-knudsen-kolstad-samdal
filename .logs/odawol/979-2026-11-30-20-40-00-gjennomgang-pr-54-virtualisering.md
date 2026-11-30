@@ -12,7 +12,7 @@ Oda ville se på Sebastians PR #54. Den gjør tabellen virtualisert slik at NFR-
 
 ### Resultat
 - vitest 1398/1398, lint uten feil, bygget grønt, e2e 232/232 i Chromium og Firefox. Ytelsestestene og den nye testen av den virtualiserte tabellen består.
-- Gjennomgangen fant ingen feil i koden. Merknader som ikke er lagt inn på PR-en:
+- Gjennomgangen fant ingen feil i koden. Merknadene er lagt inn som kommentar fra Odas konto: https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/54#issuecomment-7289902194 (godkjent når punkt 1–2 er avklart). Merknader:
   1. `epic-2-context.md` er nesten skrevet om. Det står ikke i PR-beskrivelsen, hører ikke til #51 og tar bort enkelte detaljer.
   2. Den nye linjen i endringsloggen til den vedtatte arkitekturen (kap. 12) sier ikke hvem som har godkjent den.
   3. Over 100 deler finner Ctrl+F, utskrift og lesemodus bare delene som er tegnet. Gruppen må godta dette.
@@ -22,4 +22,4 @@ Oda ville se på Sebastians PR #54. Den gjør tabellen virtualisert slik at NFR-
 
 ### Åpne punkter
 - Kontrolltest av Epic 2 når #54 (GitHub #51) er flettet.
-- Ta merknad 1–2 om #54 opp med Sebastian hvis de ikke er rettet før fletting.
+- Sjekk at Sebastian har avklart merknad 1–2 på #54, og godkjenn deretter formelt.
