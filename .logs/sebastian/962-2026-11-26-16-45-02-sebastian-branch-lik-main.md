@@ -31,7 +31,7 @@ Hente siste versjon fra GitHub og flette `main` inn i `Sebastian/Branch`, så gr
 - `git pull`: `Sebastian/Branch` var allerede lik sin remote. Fetchen hentet ny `main` (`e40e466`) og nye story-grener (1.12, 2.1–2.11).
 - `Sebastian/Branch` var 14 commits bak og 7 foran `main`. De 7 var loggcommits fra reviewen av PR #33.
 - Nytt på `main`: PR #33 og #36 (Story 1.8 med småtingene fra godkjenningen), Story 1.11 (#35), 1.12 (#37), 2.1 (#43), 2.2 (#47), 2.3 (#45), 2.4 (#46) og 2.6 (#38).
-- `git merge origin/main` gikk uten konflikter (merge-commit `ecc237d`, 58 filer, +8739/−140). Ikke pushet.
+- `git merge origin/main` gikk uten konflikter (merge-commit `ecc237d`, 58 filer, +8739/−140). Pushet til `origin/Sebastian/Branch` sammen med loggcommiten (`3de02df..c49666b`).
 - Lukket i `issues.md`: Story 1.8 er nå flettet før 1.11 (PR #33), og PR #25 ble flettet tidligere (24.11).
 
 ### Åpne punkter
