@@ -91,6 +91,7 @@ test.describe('Resultattabellen med testeksempel 01', () => {
     await beregnTesteksempel01(page)
     const valgt = celle(page, '300-003', 'nettobehov', 1)
     await valgt.click()
+    await page.mouse.move(0, 0)
     const forPeking = await valgt.evaluate((e) => getComputedStyle(e).backgroundColor)
     await valgt.hover()
     await expect(valgt).toHaveCSS('background-color', forPeking)
