@@ -69,4 +69,4 @@
 - [ ] 2026-11-30 [gjennomgang-pr-53-spec-3-1](980-2026-11-30-20-09-47-gjennomgang-pr-53-spec-3-1.md) — sjekk at Idun har rettet de fem punktene i spec-en for 3.1 (PR #53), og godkjenn deretter formelt
 - [ ] 2026-11-30 [gjennomgang-pr-54-virtualisering](979-2026-11-30-20-40-00-gjennomgang-pr-54-virtualisering.md) — kontrolltest av Epic 2 når #54 (GitHub #51) er flettet
 - [x] 2026-11-30 [gjennomgang-pr-54-virtualisering](979-2026-11-30-20-40-00-gjennomgang-pr-54-virtualisering.md) — ta opp med Sebastian at `epic-2-context.md` er skrevet om i #54, og at den nye linjen i arkitekturens endringslogg mangler godkjenning (løst 2026-11-30: lagt inn som kommentar på #54)
-- [ ] 2026-11-30 [gjennomgang-pr-54-virtualisering](979-2026-11-30-20-40-00-gjennomgang-pr-54-virtualisering.md) — sjekk at Sebastian har avklart punkt 1–2 i kommentaren på #54, og godkjenn deretter formelt
+- [ ] 2026-11-30 [gjennomgang-pr-54-virtualisering](979-2026-11-30-20-40-00-gjennomgang-pr-54-virtualisering.md) — sjekk at Sebastian har forklart eller skilt ut omskrivingen av `epic-2-context.md` på #54 (punkt 2 og ulempen er godkjent 30.11), og godkjenn deretter formelt
