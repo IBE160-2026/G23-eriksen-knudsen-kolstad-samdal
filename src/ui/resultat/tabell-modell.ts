@@ -192,3 +192,104 @@ export function hoppPlass(eksepsjoner: readonly Eksepsjon[], varenummer: string)
     ? { varenummer, r: 0, k: KOLONNE_FELT }
     : { varenummer, r: RADER.indexOf(plass.rad), k: plass.uke + 1 }
 }
+
+// ---------------------------------------------------------------------------
+// Virtualisering av tabellen: tiltak 2 i UX-DR35 (GitHub #51, NFR-5, arkitektur kap. 12)
+// ---------------------------------------------------------------------------
+
+/** Over så mange synlige deler tegnes bare delene i rulleområdet og en buffer. Under det tegnes alle, som før. */
+export const VIRTUALISER_OVER_DELER = 100
+
+/** Antall deler som tegnes over og under det som vises, så en rask rulling ikke viser tomt. */
+export const BUFFER_DELER = 3
+
+/** Radhøyden i tabellen (UX-DR21), i px. Seks rader gir høyden en del regnes med før noen del er målt. */
+export const RADHOYDE = 32
+
+/**
+ * Høyden til hver del, i px. Målte deler har sin målte høyde. De andre får `estimat`, eller seks radhøyder før første
+ * måling. Estimatet settes én gang (snittet av første måling, se `snitt`), så nye målinger ikke endrer høyden på
+ * hundrevis av ikke målte deler og fyllet over vinduet.
+ */
+export function delhoyder(varenumre: readonly string[], maalte: ReadonlyMap<string, number>, estimat: number | null): number[] {
+  const ukjent = estimat !== null && Number.isFinite(estimat) && estimat > 0 ? estimat : RADER.length * RADHOYDE
+  return varenumre.map((varenummer) => maalte.get(varenummer) ?? ukjent)
+}
+
+/** Snittet av de målte høydene, eller null når ingen er målt. */
+export function snitt(maalte: ReadonlyMap<string, number>): number | null {
+  if (maalte.size === 0) return null
+  let sum = 0
+  for (const hoyde of maalte.values()) sum += hoyde
+  return sum / maalte.size
+}
+
+/**
+ * Delene som tegnes, som indekser i stigende rekkefølge, og høyden på de tomme fyllradene rundt dem. `fyll[i]` står foran
+ * `deler[i]`, og `fyll[deler.length]` står etter den siste.
+ */
+export type Delvindu = { deler: number[]; fyll: number[] }
+
+/** Et endelig, ikke-negativt tall, ellers 0. */
+function gyldig(tall: number): number {
+  return Number.isFinite(tall) && tall > 0 ? tall : 0
+}
+
+/**
+ * Hvilke deler som tegnes (GitHub #51). Over `VIRTUALISER_OVER_DELER` deler tegnes delene som ligger i rulleområdet, pluss
+ * `BUFFER_DELER` over og under, og delen med tabulatorstoppet, også når den ligger utenfor (så fokus aldri forsvinner).
+ * Resten blir fyllrader med samme høyde. Under grensen tegnes alle, uten fyll. Ugyldige tall klemmes til gyldige indekser.
+ *
+ * @param hoyder høyden til hver synlige del, i px (se `delhoyder`)
+ * @param rullTopp rulleposisjonen i tabellkroppen: hvor langt under toppen av første del området viser
+ * @param omraadehoyde høyden på rulleområdet
+ * @param plass indeksen til delen med tabulatorstoppet, eller null
+ */
+export function delvindu(hoyder: readonly number[], rullTopp: number, omraadehoyde: number, plass: number | null): Delvindu {
+  const antall = hoyder.length
+  if (antall <= VIRTUALISER_OVER_DELER) {
+    return { deler: Array.from({ length: antall }, (_, i) => i), fyll: Array.from({ length: antall + 1 }, () => 0) }
+  }
+  const h = hoyder.map(gyldig)
+  const topp = gyldig(rullTopp)
+  const bunn = topp + gyldig(omraadehoyde)
+
+  // Første del som når ned i området, og siste del som starter over bunnen av det.
+  let forste = -1
+  let siste = -1
+  let y = 0
+  for (let i = 0; i < antall; i++) {
+    const neste = y + (h[i] ?? 0)
+    if (forste < 0 && neste > topp) forste = i
+    if (y < bunn) siste = i
+    y = neste
+  }
+  if (forste < 0) forste = antall - 1 // Rullet forbi slutten.
+  siste = Math.max(siste, forste)
+
+  const fra = Math.max(0, forste - BUFFER_DELER)
+  const til = Math.min(antall, siste + 1 + BUFFER_DELER)
+  const deler = Array.from({ length: til - fra }, (_, i) => fra + i)
+  if (plass !== null && Number.isInteger(plass) && plass >= 0 && plass < antall) {
+    if (plass < fra) deler.unshift(plass)
+    else if (plass >= til) deler.push(plass)
+  }
+
+  const fyll: number[] = []
+  let forrige = 0
+  for (const indeks of deler) {
+    let sum = 0
+    for (let i = forrige; i < indeks; i++) sum += h[i] ?? 0
+    fyll.push(sum)
+    forrige = indeks + 1
+  }
+  let etter = 0
+  for (let i = forrige; i < antall; i++) etter += h[i] ?? 0
+  fyll.push(etter)
+  return { deler, fyll }
+}
+
+/** Tegner to vinduer de samme delene? Da er fyllet også likt så lenge høydene er det. */
+export function sammeDeler(a: Delvindu, b: Delvindu): boolean {
+  return a.deler.length === b.deler.length && a.deler.every((indeks, i) => indeks === b.deler[i])
+}

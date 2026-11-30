@@ -729,6 +729,12 @@ h2[tabindex='-1']:focus {
   border-top: 2px solid var(--line-faint);
 }
 
+/* Fyllradene i en virtualisert tabell (GitHub #51): bare høyde, ingen linjer. Høyden settes i Resultattabell.tsx. */
+.tabellfyll td {
+  padding: 0;
+  border: 0;
+}
+
 .delfelt {
   position: sticky;
   left: 0;
