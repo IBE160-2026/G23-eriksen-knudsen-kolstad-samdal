@@ -33,3 +33,22 @@ Sebastian ba meg starte med punkt 1 i anbefalingen fra `bmad-help`: føre forsla
 ### Åpne punkter
 - Merk PR #49 klar og flett den når gruppen har godkjent sprint change proposal (ett review, AD-18).
 - Når forslaget er godkjent: sett `status` i `sprint-change-proposal-2026-11-30.md` til godkjent av gruppen.
+
+## 2026-11-30 kl. 17:38 — Sebastian
+
+### Oppgave
+Gruppen godkjente sprint change proposal på kuttmøtet. Sebastian ba meg føre inn forslag 1–6.
+
+### Plan
+- Forslag 1–6 var allerede ført inn på `docs/sprint-change-2026-11-30` (PR #49, se økta over). Jeg kontrollerte at alle seks finnes, og at ingen gamle datoer står igjen.
+- Godkjenningen føres inn i forslaget i et midlertidig worktree, så `Sebastian/Branch` ikke berøres.
+- PR #49 merkes klar, men flettes ikke (AD-18: en annen i gruppen godkjenner).
+
+### Resultat
+- Kontrollert: forslag 1–6 står i `prd.md`, `epics.md` og EXPERIENCE.md. `2.–7.12` står bare som «flyttet fra» i AD-17-sammendraget. Branchen fletter uten konflikter mot `main` (b6e99bd, med 2.7 og 2.8).
+- Commit ea64283 på `docs/sprint-change-2026-11-30`, pushet: `status: godkjent av gruppen på kuttmøtet 30.11`, og innledningen sier at gruppen godkjente forslaget, og at endringene er i samme PR.
+- PR #49 er merket klar for gjennomgang. Ingen gjennomgåer er satt.
+
+### Åpne punkter
+- Flett PR #49 når en annen i gruppen har godkjent den (AD-18).
+- Før inn i `epics.md` hvem som fikk Epic 3, Epic 4 og gjennomgangene på kuttmøtet, og hvem som gjør prøvetesten (EXPERIENCE.md, spørsmål 2). Fordelingen er ikke gitt til Claude.
