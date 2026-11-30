@@ -25,7 +25,7 @@ Testpersonene er folk vi kjenner godt. Det blir ikke tatt opp film eller lyd, og
 
 | Fil | Hva | Skrives ut |
 |---|---|---|
-| [vurderingsskjema.md](vurderingsskjema.md) | Notater per testperson, fasiten og vurderingen av oppgave 2 | Del 1 per test. Fasiten på eget ark |
+| [vurderingsskjema.md](vurderingsskjema.md) | Notatene per test, fasiten og vurderingen av oppgave 2 | Skjemaet per test. Fasiten på eget ark |
 | [brukertest-resultat.md](brukertest-resultat.md) | Resultatet som PRD §8.1 krever | Nei, fylles ut i repoet |
 
 ## Datoer

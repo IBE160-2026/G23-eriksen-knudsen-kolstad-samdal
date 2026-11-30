@@ -68,7 +68,7 @@ Teller ikke med i resultatet (PRD §8.1).
 
 ## 4. Testpersonene
 
-Anonymisert. Bakgrunnen i grove kategorier (vurderingsskjema.md › Del 1).
+Anonymisert. Bakgrunnen i grove kategorier (vurderingsskjema.md).
 
 | Kode | Dato | Testleder | Innkjøp eller produksjonsplanlegging | Excel | Fagbakgrunn |
 |---|---|---|---|---|---|
@@ -83,7 +83,7 @@ Anonymisert. Bakgrunnen i grove kategorier (vurderingsskjema.md › Del 1).
 
 ## 5. Resultat per oppgave
 
-Løst = ✓, feilet = ✗. Tid i mm:ss. Feiltype og vei med ord fra vurderingsskjemaet.
+Løst = ✓, feilet = ✗. Tid i mm:ss. Vei og feiltype fra notatene i vurderingsskjemaet.
 
 ### Oppgave 1: Finn en kritisk del
 
