@@ -4,11 +4,11 @@
 // «! 50 forfalt» gjør det samme som linjen for delen i Kritiske deler: ruller tabellen til delen og flytter fokus til
 // cellen med delens tidligste eksepsjon. Et klikk andre steder på raden gjør ingenting.
 
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, type UIEvent } from 'react'
 import type { Eksepsjon, Kjoring, Resultat } from '../../domene/typer.ts'
 import { useTilstand } from '../../app/tilstand-handlinger.ts'
 import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
-import { antallPerUke, filtrerUke } from './forslag-modell.ts'
+import { antallPerUke, filtrerUke, synligeRader, VIRTUALISER_OVER } from './forslag-modell.ts'
 import { Markor } from './Markor.tsx'
 
 type Props = {
@@ -27,6 +27,9 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
   const [valgtUke, setValgtUke] = useState<number | null>(null)
   const rot = useRef<HTMLDivElement>(null)
   const alleUkerKnapp = useRef<HTMLButtonElement>(null)
+  const liste = useRef<HTMLDivElement>(null)
+  // Rulleposisjon, høyden på området og høyden på en rad. Radene måles i nettleseren, så tabellen og de tegnede radene stemmer.
+  const [rull, setRull] = useState({ topp: 0, hoyde: 360, rad: 33 })
   const { send } = useTilstand()
 
   const perUke = useMemo(() => antallPerUke(forslag, kjoring.horisont), [forslag, kjoring.horisont])
@@ -44,6 +47,17 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
     rot.current?.style.setProperty('--antall-rader', String(Math.min(forslag.length, MAKS_SYNLIGE_RADER)))
   }, [forslag.length])
 
+  // Over `VIRTUALISER_OVER` forslag tegnes bare radene i området og en buffer (NFR-5). Resten er to tomme rader som holder høyden.
+  const virtuell = synlige.length > VIRTUALISER_OVER
+  const vindu = synligeRader(synlige.length, rull.topp, rull.hoyde, rull.rad)
+  useLayoutEffect(() => {
+    const element = liste.current
+    if (element === null) return
+    const rad = element.querySelector('tbody tr:not(.forslag-avstand)')?.getBoundingClientRect().height ?? 0
+    const hoyde = element.clientHeight
+    setRull((forrige) => (rad > 0 && (forrige.rad !== rad || forrige.hoyde !== hoyde) ? { ...forrige, rad, hoyde } : forrige))
+  }, [synlige.length, valgtUke])
+
   if (forslag.length === 0) {
     return (
       <div className="informasjonsboks">
@@ -55,8 +69,20 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
   /** Bytter uke og kunngjør det i appens statusregion, så skjermleseren hører det også når to uker har like mange forslag. */
   function velgUke(uke: number | null) {
     setValgtUke(uke)
+    setRull((forrige) => ({ ...forrige, topp: 0 }))
+    if (liste.current !== null) liste.current.scrollTop = 0
     const antall = uke === null ? forslag.length : (perUke[uke - 1] ?? 0)
     send({ type: 'VIS_STATUSMELDING', melding: t.kunngjoring(uke, antall, forslag.length) })
+  }
+
+  function rulles(hendelse: UIEvent<HTMLDivElement>) {
+    if (!virtuell) return
+    const topp = hendelse.currentTarget.scrollTop
+    setRull((forrige) => {
+      const for_ = synligeRader(synlige.length, forrige.topp, forrige.hoyde, forrige.rad)
+      const na = synligeRader(synlige.length, topp, forrige.hoyde, forrige.rad)
+      return for_.fra === na.fra && for_.til === na.til ? forrige : { ...forrige, topp }
+    })
   }
 
   const uker = Array.from({ length: kjoring.horisont }, (_, i) => i + 1)
@@ -111,8 +137,8 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
 
       {synlige.length > 0 && (
         // Egen rulling. Området er et tabulatorstopp, så tastaturet kan rulle det også når ingen rad har en knapp.
-        <div className="forslagomrade" role="region" aria-label={t.listeNavn} tabIndex={0}>
-          <table className="forslagtabell">
+        <div className="forslagomrade" role="region" aria-label={t.listeNavn} tabIndex={0} ref={liste} onScroll={rulles}>
+          <table className="forslagtabell" aria-rowcount={virtuell ? synlige.length + 1 : undefined}>
             <thead>
               <tr>
                 <th scope="col">{t.kolonner.uke}</th>
@@ -126,8 +152,19 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
               </tr>
             </thead>
             <tbody>
-              {synlige.map((f, indeks) => (
-                <tr key={`${f.varenummer}-${f.frigivelsesuke}-${indeks}`} className={f.frigivelsesuke === 1 ? 'forslag-uke1' : undefined}>
+              {virtuell && vindu.fra > 0 && (
+                <tr className="forslag-avstand" aria-hidden="true">
+                  <td colSpan={6} style={{ height: vindu.fra * rull.rad }} />
+                </tr>
+              )}
+              {synlige.slice(vindu.fra, vindu.til).map((f, plass) => {
+                const indeks = vindu.fra + plass
+                return (
+                <tr
+                  key={`${f.varenummer}-${f.frigivelsesuke}-${indeks}`}
+                  className={f.frigivelsesuke === 1 ? 'forslag-uke1' : undefined}
+                  aria-rowindex={virtuell ? indeks + 2 : undefined}
+                >
                   <td>{f.frigivelsesuke}</td>
                   <td className="forslag-varenummer">{f.varenummer}</td>
                   <td>
@@ -154,7 +191,13 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
                     )}
                   </td>
                 </tr>
-              ))}
+                )
+              })}
+              {virtuell && vindu.til < synlige.length && (
+                <tr className="forslag-avstand" aria-hidden="true">
+                  <td colSpan={6} style={{ height: (synlige.length - vindu.til) * rull.rad }} />
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

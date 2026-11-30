@@ -10,7 +10,13 @@ import { startTilstand, Tilstandskontekst } from '../../src/app/tilstand-handlin
 import type { Bestillingsforslag as Forslag, Kjoring, Resultat as ResultatData } from '../../src/domene/typer.ts'
 import { resultat as tekster } from '../../src/tekster/nb.ts'
 import { Resultat } from '../../src/ui/resultat/Resultat.tsx'
-import { antallPerUke, filtrerUke } from '../../src/ui/resultat/forslag-modell.ts'
+import {
+  antallPerUke,
+  BUFFER_RADER,
+  filtrerUke,
+  synligeRader,
+  VIRTUALISER_OVER,
+} from '../../src/ui/resultat/forslag-modell.ts'
 import { KJORING_TABELL, RESULTAT_TABELL } from './resultattabell-eksempel.ts'
 
 const KJORER: Kjorer = { kjor: () => Promise.resolve({ type: 'OPPTATT' }), pagar: () => false }
@@ -203,6 +209,45 @@ describe('Bestillingsforslag: ukefilteret (UX-DR19)', () => {
   it('filteret endrer ikke tallboksene', () => {
     const html = tegn()
     expect(tekst(html)).toContain('5 Bestillingsforslag i alt')
+  })
+})
+
+describe('synligeRader: bare radene i området og en buffer tegnes (NFR-5)', () => {
+  const RAD = 33
+  const HOYDE = 360
+
+  it('under grensen tegnes alle rader, og høyden og rulleposisjonen spiller ingen rolle', () => {
+    expect(synligeRader(VIRTUALISER_OVER, 0, HOYDE, RAD)).toEqual({ fra: 0, til: VIRTUALISER_OVER })
+    expect(synligeRader(59, 1000, HOYDE, RAD)).toEqual({ fra: 0, til: 59 })
+  })
+
+  it('øverst tegnes området og bufferen under, og ikke noe over', () => {
+    const { fra, til } = synligeRader(5406, 0, HOYDE, RAD)
+    expect(fra).toBe(0)
+    expect(til).toBe(Math.ceil(HOYDE / RAD) + BUFFER_RADER)
+  })
+
+  it('midt i listen tegnes området med buffer på begge sider, og begge ender står igjen som tomme rader', () => {
+    const topp = 1000 * RAD
+    const { fra, til } = synligeRader(5406, topp, HOYDE, RAD)
+    expect(fra).toBe(1000 - BUFFER_RADER)
+    expect(til).toBe(Math.ceil((topp + HOYDE) / RAD) + BUFFER_RADER)
+    expect(til - fra).toBeLessThan(50)
+  })
+
+  it('nederst stopper de tegnede radene ved siste rad, også ved en rulleposisjon forbi enden', () => {
+    const antall = 5406
+    expect(synligeRader(antall, antall * RAD, HOYDE, RAD).til).toBe(antall)
+    expect(synligeRader(antall, antall * RAD * 2, HOYDE, RAD).til).toBe(antall)
+  })
+
+  it('en negativ rulleposisjon (som Safari kan gi) og en radhøyde på 0 gir en gyldig avgrensning', () => {
+    expect(synligeRader(5406, -50, HOYDE, RAD).fra).toBe(0)
+    expect(synligeRader(5406, 0, HOYDE, 0)).toEqual({ fra: 0, til: 5406 })
+  })
+
+  it('hele listen er innenfor grensen for testeksempel 01 (59 rader), så den tegnes helt', () => {
+    expect(59).toBeLessThanOrEqual(VIRTUALISER_OVER)
   })
 })
 

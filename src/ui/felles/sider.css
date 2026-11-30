@@ -1141,6 +1141,12 @@ h2[tabindex='-1']:focus {
   border-bottom: 1px solid var(--line);
 }
 
+/* De to tomme radene i en virtualisert liste: bare høyde, ingen linjer. Høyden settes i Bestillingsforslag.tsx. */
+.forslagtabell .forslag-avstand td {
+  padding: 0;
+  border: 0;
+}
+
 .forslagtabell .forslag-tall {
   text-align: right;
   font-variant-numeric: tabular-nums;

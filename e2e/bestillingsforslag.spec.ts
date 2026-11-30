@@ -9,6 +9,7 @@ import type { Page } from '@playwright/test'
 import { expect, test } from './csp-vakt.ts'
 
 const TESTEKSEMPEL_01 = join(import.meta.dirname, '..', 'testdata', 'testeksempel-01.xlsx')
+const YTELSESFIL = join(import.meta.dirname, '..', 'testdata', 'ytelse-1000.xlsx')
 const TESTEKSEMPEL_05 = join(import.meta.dirname, '..', 'testdata', 'testeksempel-05.xlsx')
 
 async function beregn(page: Page, fil: string) {
@@ -17,12 +18,12 @@ async function beregn(page: Page, fil: string) {
   await page.getByRole('button', { name: 'Velg fil' }).click()
   await (await dialog).setFiles(fil)
   await page.getByRole('button', { name: 'Beregn' }).click()
-  await expect(page).toHaveURL(/#\/resultat$/)
+  await expect(page).toHaveURL(/#\/resultat$/, { timeout: 20_000 })
 }
 
 const beregnTesteksempel01 = (page: Page) => beregn(page, TESTEKSEMPEL_01)
 
-const rader = (page: Page) => page.locator('.forslagtabell tbody tr')
+const rader = (page: Page) => page.locator('.forslagtabell tbody tr:not(.forslag-avstand)')
 
 test.describe('Bestillingsforslag med testeksempel 01', () => {
 
@@ -67,7 +68,7 @@ test.describe('Bestillingsforslag med testeksempel 01', () => {
     const alle = await rader(page).count()
     await expect(page.getByRole('button', { name: /^Alle uker/ })).toHaveAttribute('aria-pressed', 'true')
     await page.getByRole('button', { name: /^Uke 1,/ }).click()
-    for (const uke of await page.locator('.forslagtabell tbody tr td:first-child').allInnerTexts()) expect(uke).toBe('1')
+    for (const uke of await page.locator('.forslagtabell tbody tr:not(.forslag-avstand) td:first-child').allInnerTexts()) expect(uke).toBe('1')
     const hjul = rader(page).filter({ has: page.locator('.forslag-varenummer', { hasText: '300-003' }) })
     await expect(hjul.locator('.forslag-mengde')).toHaveText('175')
     await expect(hjul.getByRole('button', { name: '50 forfalt: se eksepsjonen for 300-003 Hjul' })).toBeVisible()
@@ -112,5 +113,31 @@ test.describe('Bestillingsforslag med testeksempel 01', () => {
     })
     expect(fokus).toEqual({ del: '300-003', r: 3, k: 2 })
     await expect(page.locator('tbody.del-markert[data-del="300-003"]')).toHaveCount(1)
+  })
+})
+
+test.describe('Bestillingsforslag med ytelse-1000.xlsx (NFR-5)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('bare radene i området og en buffer er i DOM-en, og rulling viser resten', async ({ page }) => {
+    await beregn(page, YTELSESFIL)
+    const tabell = page.locator('.forslagtabell')
+    const totalt = Number(await tabell.getAttribute('aria-rowcount'))
+    expect(totalt).toBeGreaterThan(1000)
+    expect(await rader(page).count()).toBeLessThan(100)
+    const omraade = page.locator('.forslagomrade')
+    await omraade.evaluate((e) => (e.scrollTop = e.scrollHeight))
+    // Siste rad er tegnet og har sin plass i listen, og det er fortsatt bare et utvalg i DOM-en.
+    await expect(page.locator(`.forslagtabell tbody tr[aria-rowindex="${totalt}"]`)).toBeVisible({ timeout: 15_000 })
+    expect(await rader(page).count()).toBeLessThan(100)
+  })
+
+  test('et ukebytte starter øverst i listen, og filteret viser bare den uken', async ({ page }) => {
+    await beregn(page, YTELSESFIL)
+    const omraade = page.locator('.forslagomrade')
+    await omraade.evaluate((e) => (e.scrollTop = 3000))
+    await page.getByRole('button', { name: /^Uke 1,/ }).click()
+    await expect(omraade).toHaveJSProperty('scrollTop', 0)
+    for (const uke of await page.locator('.forslagtabell tbody tr:not(.forslag-avstand) td:first-child').allInnerTexts()) expect(uke).toBe('1')
   })
 })
