@@ -36,3 +36,21 @@ Hente siste versjon fra GitHub og flette `main` inn i `Sebastian/Branch`, så gr
 
 ### Åpne punkter
 Ingen.
+
+## 2026-11-30 kl. 17:50 — Sebastian
+
+### Oppgave
+Gjøre `Sebastian/Branch` lik `main` igjen etter at PR #49 og #50 ble squash-flettet.
+
+### Plan
+- Flette `origin/main` inn med en vanlig merge-commit, som i morges. Reset og force-push ville tatt loggene, som bare finnes på branchen, ut av den.
+- Ved konflikt: ta `main` sin versjon av alt utenfor `.logs/`, og kontrollere at diffen mot `main` utenom `.logs/` er tom.
+
+### Resultat
+- Før: 4 commits bak (2.7 #39, 2.8 #40, #49, #50) og 30 foran (logger, og forslaget, README og Node-endringene som nå er squashet på `main`).
+- Konflikt i `arkitektur.md`, `epics.md` og `sprint-change-proposal-2026-11-30.md`, fordi de samme endringene ble squashet. Løst med `main` sin versjon. Ingen konflikter i `.logs/`.
+- Merge-commit ef99714, pushet. `git diff origin/main HEAD -- . ':(exclude).logs'` er tom, så branchen er lik `main` (23b3f87) utenom loggene. De eneste linjene på `main` som ikke er på branchen, er gamle åpne punkter i `issues.md` som branchen har lukket.
+- Lokal `main` står på 23b3f87, som `origin/main`.
+
+### Åpne punkter
+Ingen.
