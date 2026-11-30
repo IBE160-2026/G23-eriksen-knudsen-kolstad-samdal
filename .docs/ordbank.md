@@ -94,6 +94,8 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Fremskyndet mottak | Et planlagt mottak som beregningen regner med fra en tidligere uke enn det er lagt inn i, fordi det trengs da. Regnes med én gang, fra uken det er fremskyndet til (PRD FR-6). | – |
 | Forventet lagerbeholdning (*projected on-hand*) | Disponibel beholdning + planlagt ordremottak − fremskyndede mottak som ennå ikke er kommet. Det er lagerbeholdningen resultattabellen viser (PRD FR-7). | forventet lager, forventet beholdning, beregnet lager |
 | Forfalt frigivelse | En planlagt ordrefrigivelse der t − L < 1. Den legges i uke 1 og blir bruttobehov i uke 1 for underkomponentene. | bestilling før planstart, uke 0 |
+| Innkjøp og produksjonsordre | Arten til et bestillingsforslag. Innkjøp er en del som kjøpes inn (bestilles hos leverandøren), produksjonsordre er en del som produseres selv. Vises i kolonnen «Innkjøp eller produksjonsordre» i listen over bestillingsforslag (Story 2.11). | bestilling, produksjonsstart |
+| Forfalt mengde | Den delen av et bestillingsforslags mengde som skulle vært bestilt før uke 1 (forfalt frigivelse). Vises som «! 50 forfalt» i listen, og knappen hopper til delens eksepsjon i resultattabellen (Story 2.11). | forsinket mengde |
 | Bestillingsforslag | Det brukeren handler på: del, frigivelsesuke og mengde. | – |
 | Frigivelsesuke | Uken et bestillingsforslag må sendes til leverandøren eller settes i produksjon, altså uken med planlagt ordrefrigivelse (t − L). Varene kommer ledetiden senere. En forfalt frigivelse har frigivelsesuke 1 (PRD FR-17). Lagt inn 22.11. | bestillingsuke, ordreuke, startuke |
 | Bestillingsregel (*lot sizing rule*) | Regelen som gjør nettobehov om til planlagt ordremottak. | – |
