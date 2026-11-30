@@ -368,14 +368,14 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 
 1. **Testbygg:** én fast adresse for 7.–10.12 (flyttet på kuttmøtet 30.11), som ikke endres i testuka. Radiogruppen er skjult, så Beregn gir bestillingsplanen (§8.1: bare trinn 1–2). Før første test bekreftes SM-1 og SM-2 for testeksempel 01 på akkurat den adressen.
 2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. PRD §8.1 sier at et gruppemedlem løser oppgavene. Sebastian foreslår en person utenfor gruppen (se Åpne designbeslutninger). Introduksjonen og oppgavelappene låses etterpå.
-3. **Samtykke:** skriftlig samtykke til opptak av skjerm og lyd. Opptaket slettes etter vurderingen.
+3. **Ingen opptak:** det tas ikke opp film eller lyd. Testpersonene er folk gruppen kjenner godt, og de sier muntlig ja før testen. Testlederen skriver svarene ordrett (endret 30.11, se `.docs/brukertest/`).
 
 **Oppsett per testperson.**
 
 1. Samme nettleser for alle (Chrome eller Edge), maksimert vindu og 100 % zoom.
 2. Et nytt privat vindu per testperson, så ingen lagret kjøring eller introduksjonsside henger igjen. Testpersonen ser da introduksjonssiden først (FR-27).
 3. Bare `testeksempel-01.xlsx` ligger på skrivebordet, og det er den samme filen som appen deler ut. Fasiten ligger ikke på testmaskinen.
-4. Testlederen leser introduksjonen ordrett fra et ark (cirka 1 minutt). Den forklarer ikke «kritisk del» eller «eksepsjon».
+4. Testpersonen leser introduksjonen selv fra et ark (cirka 1 minutt, endret 30.11). Den forklarer ikke «kritisk del» eller «eksepsjon».
 5. Testpersonen laster selv opp testeksempel 01. Opplastingen tas ikke tid på.
 6. **Kontroll før oppgave 1:** Endringer vises ikke i seksjonsmenyen, det står ingen statusmelding i kjøringslinjen, og kjøringslinjen viser «Kontorstol Basic (100-002)» og «Horisont: 10 uker».
 

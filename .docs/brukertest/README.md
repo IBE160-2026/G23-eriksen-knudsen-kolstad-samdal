@@ -9,49 +9,40 @@ author: Sebastian (med Claude Code)
 
 # Brukertestpakken
 
-Alt testlederen trenger til brukertesten (PRD SM-3 og §8.1). Innholdet bygger på EXPERIENCE.md › Brukertest og fasiten for testeksempel 01. **Alt er forslag** til gruppen har godkjent introduksjonen og oppgavene (PRD §9 nr. 4) innen fredag 4.12. Etter prøvetesten lørdag 5.12 låses introduksjonen og oppgavelappene (EXPERIENCE.md › Brukertest).
+Alt arrangørene trenger til brukertesten (PRD SM-3 og §8.1). Innholdet bygger på EXPERIENCE.md › Brukertest og fasiten for testeksempel 01. **Alt er forslag** til gruppen har godkjent introduksjonen og oppgavene (PRD §9 nr. 4) innen fredag 4.12. Etter prøvetesten lørdag 5.12 endres de ikke.
 
-## Filene
+Testpersonene er folk vi kjenner godt. Det blir ikke tatt opp film eller lyd, og det trengs ikke noe skriftlig samtykke. Testpersonene sier muntlig ja før testen.
+
+## Start her
 
 | Fil | Hva | Skrives ut |
 |---|---|---|
-| [introduksjon.md](introduksjon.md) | Testlederens manus: oppsett, introduksjonen ordrett, regler under oppgavene og avslutning | 1 per testleder |
-| [oppgavelapper.md](oppgavelapper.md) | De tre oppgavene, én lapp per oppgave, uten fasit | 1 sett per testperson |
-| [vurderingsskjema.md](vurderingsskjema.md) | Notatskjema per testperson, fasit og rubrikken for oppgave 2 | 1 skjema per testperson. Fasiten ligger hos testlederen, ikke på testmaskinen |
-| [samtykkeskjema.md](samtykkeskjema.md) | Samtykke til deltakelse og opptak | 2 per testperson (ett til testpersonen, ett til testlederen) |
-| [brukertest-resultat.md](brukertest-resultat.md) | Resultatet: testbygg, prøvetest, resultat per testperson og oppgave, funn og endringer (PRD §8.1) | Nei. Fylles ut i repoet |
+| [forberedelser.md](forberedelser.md) | Stegene for arrangørene: før testuka, før hver test, under oppgavene og etterpå | Nei, testlederen har den åpen |
+| [introduksjon.md](introduksjon.md) | Teksten testpersonen leser før oppgavene | 1 ark per test |
+| [oppgavelapper.md](oppgavelapper.md) | De tre oppgavene, én lapp per oppgave | 1 sett per test |
 
-## Plan
+## Til notatene og resultatet
 
-| Når | Hva | Hvem |
+| Fil | Hva | Skrives ut |
 |---|---|---|
-| 1.–3.12 | Gruppen leser pakken og kommenterer i PR-en | Alle |
-| Fr 4.12 | Introduksjonen, oppgavelappene og rubrikken godkjent (PRD §9 nr. 4). Avgjort hvem som gjør prøvetesten (EXPERIENCE.md, spørsmål 2) | Gruppen |
-| Fr 4.12 | Hver testleder har avtalt tid med sine 1–2 testpersoner | Alle |
-| Lø 5.12 | Brukertestbygget klart, og prøvetesten gjort med full prosedyre og tidtaking (Story 3.5). Resultatet føres i `brukertest-resultat.md` | Etter fordeling |
-| Lø–sø 5.–6.12 | Rettelser etter prøvetesten. Introduksjonen og lappene låses | Gruppen |
-| 7.–10.12 | Brukertest med 4–8 testpersoner på den frosne adressen | Alle |
-| 11.12 | Rubrikken for oppgave 2 vurdert av to gruppemedlemmer hver for seg | To etter fordeling |
-| 11.–14.12 | Rettelser, `brukertest-resultat.md` ferdig og opptakene slettet | Gruppen |
+| [vurderingsskjema.md](vurderingsskjema.md) | Notater per testperson, fasiten og vurderingen av oppgave 2 | Del 1 per test. Fasiten på eget ark |
+| [brukertest-resultat.md](brukertest-resultat.md) | Resultatet som PRD §8.1 krever | Nei, fylles ut i repoet |
 
-## Sjekkliste for testlederen
+## Datoer
 
-- [ ] Samtykkeskjemaet er signert før opptaket starter.
-- [ ] Testmaskinen er satt opp som i introduksjon.md › Før testpersonen kommer.
-- [ ] Oppgavelappene, vurderingsskjemaet og en stoppeklokke (mobil) ligger klare. Fasiten ligger med forsiden ned hos testlederen.
-- [ ] Etter testen: vurderingsskjemaet er ført inn i `brukertest-resultat.md` med kode (T1, T2 …), ikke navn.
-- [ ] Opptaket er slettet når vurderingen er ferdig, og senest 15.12.
+| Når | Hva |
+|---|---|
+| Fr 4.12 | Introduksjonen og oppgavene godkjent. Testpersoner og tider avtalt |
+| Lø 5.12 | Prøvetest og rettelser |
+| 7.–10.12 | Brukertest med 4–8 testpersoner |
+| 11.–14.12 | Oppgave 2 vurdert, `brukertest-resultat.md` ferdig og rettelser gjort |
 
-## Personvern
+## Anonymt i repoet
 
-- Navn og signerte samtykkeskjemaer står bare på papir hos testlederen. De legges aldri i repoet, Teams eller chatten.
-- I repoet heter testpersonene T1–T8. Bakgrunnen føres i grove kategorier, så ingen kan kjennes igjen.
-- Opptak lagres bare lokalt på testlederens maskin. Ikke i en mappe som synkroniseres (OneDrive, Teams, GitHub).
+Navn skrives bare på papir hos testlederen. I repoet heter testpersonene T1–T8, og bakgrunnen føres i grove kategorier.
 
 ## Åpne punkter
 
-1. **Introduksjonen og oppgavene** (PRD §9 nr. 4) må godkjennes av gruppen innen 4.12.
-2. **Hvem gjør prøvetesten:** et gruppemedlem, som PRD §8.1 sier, eller en person utenfor gruppen (EXPERIENCE.md, spørsmål 2). Velger gruppen en person utenfor, rettes §8.1.
-3. **Opptak med lyd:** stemme og skjermopptak av en person kan være personopplysninger. Spør faglærer om opptaket krever melding til Sikt for et studentprosjekt. Krever det melding, er alternativet å droppe opptaket og la testlederen skrive svarene ordrett. Da vurderes rubrikken for oppgave 2 ut fra notatene.
-4. **Uenighet om rubrikken:** forslaget er at et tredje gruppemedlem avgjør når de to vurdererne er uenige (vurderingsskjema.md).
-5. **Spørsmålene etter oppgavene** (introduksjon.md › Etter oppgavene) er nye og ikke med i EXPERIENCE.md. De teller ikke i SM-3, og gruppen kan stryke dem.
+1. Gruppen godkjenner introduksjonen og oppgavene innen 4.12 (PRD §9 nr. 4).
+2. Hvem gjør prøvetesten: et gruppemedlem, som PRD §8.1 sier, eller en person utenfor gruppen (EXPERIENCE.md, spørsmål 2).
+3. Forslag som ikke står i EXPERIENCE.md: et tredje gruppemedlem avgjør når de to som vurderer oppgave 2 er uenige, og de to spørsmålene etter oppgavene.

@@ -9,7 +9,7 @@ author: Sebastian (med Claude Code)
 
 # Resultat av brukertesten (SM-3)
 
-Dokumentasjonen som PRD §8.1 krever: introduksjonen, oppgavene, resultatet per testperson (anonymisert) og endringene testen førte til. Prosedyren står i [introduksjon.md](introduksjon.md), og fasiten og rubrikken i [vurderingsskjema.md](vurderingsskjema.md).
+Dokumentasjonen som PRD §8.1 krever: introduksjonen, oppgavene, resultatet per testperson (anonymisert) og endringene testen førte til. Prosedyren står i [forberedelser.md](forberedelser.md), og fasiten og rubrikken i [vurderingsskjema.md](vurderingsskjema.md).
 
 **Mål (SM-3):** alle testpersonene løser alle de tre oppgavene. En oppgave er løst når svaret er riktig innen 3 minutter, uten hjelp. **Regel:** feiler to eller flere testpersoner på samme oppgave, endres teksten eller layouten.
 
@@ -19,7 +19,7 @@ Dokumentasjonen som PRD §8.1 krever: introduksjonen, oppgavene, resultatet per 
 
 Godkjent av gruppen: _dato_ (PRD §9 nr. 4). Låst etter prøvetesten: _dato_.
 
-**Introduksjonen, slik den ble lest:**
+**Introduksjonen testpersonene leste:**
 
 > _Lim inn den endelige teksten fra introduksjon.md etter prøvetesten._
 
@@ -70,16 +70,16 @@ Teller ikke med i resultatet (PRD §8.1).
 
 Anonymisert. Bakgrunnen i grove kategorier (vurderingsskjema.md › Del 1).
 
-| Kode | Dato | Testleder | Innkjøp eller produksjonsplanlegging | Excel | Fagbakgrunn | Opptak |
-|---|---|---|---|---|---|---|
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| Kode | Dato | Testleder | Innkjøp eller produksjonsplanlegging | Excel | Fagbakgrunn |
+|---|---|---|---|---|---|
+| T1 | | | | | |
+| T2 | | | | | |
+| T3 | | | | | |
+| T4 | | | | | |
+| T5 | | | | | |
+| T6 | | | | | |
+| T7 | | | | | |
+| T8 | | | | | |
 
 ## 5. Resultat per oppgave
 
@@ -107,10 +107,10 @@ Løst = ✓, feilet = ✗. Tid i mm:ss. Feiltype og vei med ord fra vurderingssk
 
 | Kode | Mengde | Uke | Tid | Løst | Vei | Feiltype |
 |---|---|---|---|---|---|---|
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
+| T1 | | | | | |
+| T2 | | | | | |
+| T3 | | | | | |
+| T4 | | | | | |
 
 _Legg til rader for T5–T8._
 
@@ -126,7 +126,7 @@ _Legg til rader for T5–T8._
 
 ## 6. Funn og endringer
 
-Fra notatene, spørsmålene etter oppgavene og opptakene. Regelen fra SM-3 gjelder: to eller flere feil på samme oppgave gir en endring i tekst eller layout.
+Fra notatene og spørsmålene etter oppgavene. Regelen fra SM-3 gjelder: to eller flere feil på samme oppgave gir en endring i tekst eller layout.
 
 | # | Funn | Hvor mange | Endring | Status (PR, `issues.md` eller ikke rettet med begrunnelse) |
 |---|---|---|---|---|
@@ -140,10 +140,3 @@ Hjelp som ble gitt, tekniske problemer, feil oppsett og annet som kan ha påvirk
 |---|---|---|
 | | | |
 
-## 8. Opptakene
-
-| Kode | Slettet dato | Av |
-|---|---|---|
-| | | |
-
-Alle opptak slettet senest 15.12.2026: _ja / nei_

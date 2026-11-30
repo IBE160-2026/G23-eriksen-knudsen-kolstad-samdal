@@ -13,7 +13,7 @@ Skriv ut del 1 én gang per testperson. Del 2 (fasiten) og del 3 (rubrikken) lig
 
 ## Del 1: Skjema per testperson
 
-**Kode:** T__ (prøvetest: P) **Dato:** ______ **Testleder:** ______ **Opptak:** ja / nei
+**Kode:** T__ (prøvetest: P) **Dato:** ______ **Testleder:** ______
 
 **Bakgrunn** (sett ring):
 
@@ -84,7 +84,7 @@ Meldingen i appen for hjul: «Lager blir -20 i uke 1. Bestillingen på 50 måtte
 
 ## Del 3: Rubrikk for oppgave 2
 
-Vurderes av to gruppemedlemmer hver for seg, ut fra opptaket eller det ordrette svaret. Ingen av dem er testlederen for den testpersonen, hvis det lar seg gjøre.
+Vurderes av to gruppemedlemmer hver for seg, ut fra det ordrette svaret i skjemaet. Skriv derfor svaret så ordrett som mulig. Ingen av dem er testlederen for den testpersonen, hvis det lar seg gjøre.
 
 | Del | Må være med (med egne ord) | Eksempler på godkjent |
 |---|---|---|
