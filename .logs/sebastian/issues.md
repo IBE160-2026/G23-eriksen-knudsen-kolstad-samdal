@@ -91,4 +91,5 @@
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — lint og Firefox-e2e kan ikke kjøres direkte på denne PC-en (Smart App Control blokkerer oxlint og Playwrights Firefox). Kjør dem i Docker, eller la en annen i gruppen kjøre dem før fletting
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — noen med tilgang til Vercel bekrefter Node 24 i byggeloggen og at toolbaren er av på forhåndsvisningene (Story 1.3)
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — NVDA-test av feiloppsummeringen (Story 1.12) før levering, som gruppen har bestemt
-- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — skriv om notisen «Utkast. Appen er ikke laget ennå» øverst i README
+- [x] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — skriv om notisen «Utkast. Appen er ikke laget ennå» øverst i README (løst 2026-11-30: statusnotis, 74b201f)
+- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — oppdater statusnotisen øverst i README når Epic 2 er flettet, og ved levering 15.12
