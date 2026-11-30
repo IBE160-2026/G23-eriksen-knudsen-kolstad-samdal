@@ -74,10 +74,10 @@ export const felles = {
         tekst: 'Du kan laste opp én Excel-fil (.xlsx). Filen blir i nettleseren din.',
       },
       beregn: {
-        // Tittelen er fra akseptkriteriene (Story 1.4). Teksten sier hva Beregn gjør nå: valget av beregning
-        // kommer i Epic 5 og selve beregningen i Epic 2 (deferred-work.md, Story 1.11).
+        // Tittelen er fra akseptkriteriene (Story 1.4). Teksten sier hva Beregn gjør nå (Story 2.5): valget av beregning
+        // (Bestillingsplan, Produksjonskapasitet eller Begge) kommer i Epic 5.
         tittel: 'Velg hva du vil beregne, og beregn',
-        tekst: 'Trykk Beregn når filen er valgt. Foreløpig leser og kontrollerer appen filen. Bestillingsplanen beregnes ikke ennå.',
+        tekst: 'Trykk Beregn når filen er valgt. Appen leser og kontrollerer filen og beregner bestillingsplanen.',
       },
     },
     // Opplastingssonen (Story 1.11, UX-DR8, EXPERIENCE.md › Component Patterns og Voice and Tone).
@@ -95,9 +95,12 @@ export const felles = {
       beregn: 'Beregn',
       leserFilen: 'Leser filen …',
       beregner: 'Beregner …',
-      // Antallene («59 bestillingsforslag, 4 kritiske deler») kommer når beregningen er bygd (Epic 2).
-      // Til da sier meldingen ærlig at bare lesingen og kontrollen er gjort.
-      ferdig: 'Kjøringen er ferdig. Filen er lest og har ingen feil. Bestillingsplanen beregnes ikke ennå.',
+      /** «Kjøringen er ferdig: 59 bestillingsforslag, 4 kritiske deler.» Kunngjøres etter Beregn (Story 2.5, UX-DR4). */
+      ferdig: (bestillingsforslag: number, kritiskeDeler: number) =>
+        `Kjøringen er ferdig: ${tall(bestillingsforslag)} bestillingsforslag, ` +
+        `${tall(kritiskeDeler)} ${kritiskeDeler === 1 ? 'kritisk del' : 'kritiske deler'}.`,
+      /** Når bestillingsplanen ikke er beregnet (bare produksjonskapasitet er valgt, Epic 5). */
+      ferdigUtenPlan: 'Kjøringen er ferdig. Filen er lest og har ingen feil.',
     },
   },
   // Veiledning (Story 1.4, UX-DR31): hvordan nettsiden brukes. Utfyllingen av malen står i malens ark Veiledning.
@@ -122,7 +125,7 @@ export const felles = {
         overskrift: '3. Les resultatet',
         avsnitt: [
           'Når filen ikke har feil, går appen til Resultat. Linjen øverst viser ferdigproduktet, horisonten, filen og når den ble lest. «Last opp ny fil» tar deg tilbake til Ny kjøring.',
-          'Selve bestillingsplanen beregnes ikke ennå. Disse seksjonene kommer i en senere versjon av appen:',
+          'Øverst står fire tallbokser og en meny som tar deg til seksjonene. Innholdet i seksjonene kommer i en senere versjon av appen:',
         ],
         punkter: [
           { navn: 'Kritiske deler', tekst: 'delene der planen ikke går opp, og hva du kan gjøre.' },
@@ -746,6 +749,79 @@ export const resultat = {
     kritiskeDeler: 'Kritiske deler er delene der planen ikke går opp. Start her.',
     bestillingsforslag: 'Bestillingsforslag viser hva du må bestille eller sette i produksjon, og i hvilken uke.',
     resultattabell: 'Resultattabellen viser hele planen per del og uke, med eksepsjonene markert der planen ikke går opp.',
+  },
+
+  // Resultattabellen (Story 2.7, UX-DR21–UX-DR24, FR-14–FR-16).
+  tabell: {
+    /** `<caption>`: ferdigproduktet og horisonten (FR-14). */
+    bildetekst: (beskrivelse: string, varenummer: string, horisont: number) =>
+      `Resultattabell for ${beskrivelse} (${varenummer}), horisont ${horisont} ${horisont === 1 ? 'uke' : 'uker'}`,
+    ukeOrd: 'Uke',
+    /** Radnavnene i rekkefølgen fra FR-14. */
+    rader: {
+      bruttobehov: 'Bruttobehov',
+      planlagteMottak: 'Planlagte mottak',
+      forventetLagerbeholdning: 'Forventet lagerbeholdning',
+      nettobehov: 'Nettobehov',
+      planlagteOrdremottak: 'Planlagte ordremottak',
+      planlagteOrdrefrigivelser: 'Planlagte ordrefrigivelser',
+    },
+    delstyper: {
+      FERDIGVARE: 'Ferdigvare',
+      KJOPES_INN: 'Komponent (Kjøpes inn)',
+      PRODUSERES_SELV: 'Komponent (Produseres selv)',
+    } satisfies Record<Delstype, string>,
+    /** Delens felt: kort for øyet, fullt navn for skjermleseren. */
+    felt: {
+      lager: (n: number) => ({ kort: `Lager ${formaterTall(n)}`, lang: `lagerbeholdning ${formaterTall(n)}` }),
+      sikkerhetslager: (n: number) => ({ kort: `SS ${formaterTall(n)}`, lang: `sikkerhetslager ${formaterTall(n)}` }),
+      ledetid: (n: number) => ({
+        kort: `L ${formaterTall(n)}`,
+        lang: `ledetid ${formaterTall(n)} ${n === 1 ? 'uke' : 'uker'}`,
+      }),
+      /** «Antall: 5 per 100-002». */
+      antall: (antall: number, overordnet: string) => `Antall: ${formaterTall(antall)} per ${overordnet}`,
+    },
+    kritiskDel: 'Kritisk del',
+    /** Typenavnene fra ordbanken, i rekkefølgen i PRD §4.3. */
+    eksepsjonsnavn: {
+      LEDETID_OVERSKRIDER_HORISONT: 'Ledetid overskrider horisont',
+      BESTILLING_FORSINKET: 'Bestilling forsinket',
+      BRUK_AV_SIKKERHETSLAGER: 'Bruk av sikkerhetslager',
+      MOTTAK_FORSINKET: 'Mottak forsinket',
+      KANSELLER_MOTTAK: 'Kanseller mottak',
+    } satisfies Record<Eksepsjonskode, string>,
+    /** Det tilgjengelige navnet på markøren: «Bestilling forsinket, uke 1» eller «…, hele delen» (FR-15). */
+    markornavn: (navn: string, uke: number | null) => `${navn}, ${uke === null ? 'hele delen' : `uke ${uke}`}`,
+    tegnforklaring: { navn: 'Tegnforklaring', kritiskDel: 'Kritisk del', valgtCelle: 'Valgt celle' },
+    /**
+     * Det skjermleseren leser når en celle får fokus (UX-DR22): del, rad, uke og verdi, for eksempel
+     * «300-003 Hjul, Nettobehov, Uke 1, 50», med eksepsjonene til slutt.
+     */
+    celleNavn: (varenummer: string, beskrivelse: string, rad: string, uke: number, verdi: number, eksepsjoner: string[]) =>
+      [`${varenummer} ${beskrivelse}`, rad, `Uke ${uke}`, formaterTall(verdi), ...eksepsjoner].join(', '),
+    radnavnNavn: (varenummer: string, beskrivelse: string, rad: string) => `${varenummer} ${beskrivelse}, ${rad}`,
+    feltNavn: (varenummer: string, beskrivelse: string, type: string, kritisk: boolean, eksepsjoner: string[]) =>
+      [`${varenummer} ${beskrivelse}`, type, ...(kritisk ? ['Kritisk del'] : []), ...eksepsjoner].join(', '),
+    filter: {
+      bareKritiske: 'Vis bare kritiske deler',
+      viser: (synlige: number, totalt: number) => `Viser ${formaterTall(synlige)} av ${formaterTall(totalt)} deler`,
+      visAlle: 'Vis alle deler',
+    },
+  },
+
+  // Kritiske deler (Story 2.10, FR-16, UX-DR17).
+  kritiskeDeler: {
+    ingen: 'Ingen kritiske deler. Planen går opp for alle delene.',
+    typeOgNivaa: (type: string, nivaa: string) => `${type} · nivå ${nivaa}`,
+    /** «Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag i alt». */
+    forsteForslag: (mengde: number, uke: number, forfalt: number, antall: number) =>
+      `Første bestillingsforslag: ${formaterTall(mengde)} i uke ${uke}${forfalt > 0 ? `, ${formaterTall(forfalt)} forfalt` : ''} · ${formaterTall(antall)} forslag i alt`,
+    ingenForslag: 'Ingen bestillingsforslag',
+    seForklaring: 'Se forklaring →',
+    /** Det tilgjengelige navnet på hele linjen: «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring». */
+    knappNavn: (varenummer: string, beskrivelse: string, merker: string[], setninger: string[]) =>
+      `${varenummer} ${beskrivelse}, ${merker.join(', ')}. ${setninger.join(' ')} Se forklaring`,
   },
 } as const
 
