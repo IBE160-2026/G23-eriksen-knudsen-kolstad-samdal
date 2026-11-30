@@ -387,9 +387,7 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 4. **Testlederen** sier bare «Hva ser du etter nå?» og «Fortsett slik du ville gjort selv.» Alt annet regnes som hjelp og noteres.
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 
-**Introduksjon (forslag):**
-
-> «Takk for at du vil hjelpe oss. Tenk deg at du er Kari. Hun er innkjøper i en liten møbelfabrikk, og hver morgen må hun finne ut hva som skal bestilles. Hun bruker COSI - MRP til dette: Hun laster opp en Excel-fil med stykklisten, lageret og behovene, og appen regner ut bestillingsplanen. Det er appen vi tester, ikke deg. Du kan klikke på det du vil vite mer om. Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Først laster du opp filen testeksempel 01, som ligger på skrivebordet. Deretter får du tre korte oppgaver, én om gangen.»
+**Introduksjon (forslag):** teksten testpersonen leser, står i `.docs/brukertest/introduksjon.md` (endret 30.11: testpersonen leser den selv, med tre korte steg til slutt). Teksten står bare der, så den ikke kan bli ulik to steder.
 
 **Oppgavelapper og fasitsvar** (fra `testdata/testeksempel-01-fasit.xlsx`):
 
@@ -401,7 +399,7 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 
 **Rubrikk for oppgave 2:** **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1. **B, hva hun bør gjøre:** bestille nå, be om raskere levering eller si fra at leveransen blir forsinket. Ikke godkjent: «leverandøren er sen», «hjulene er ødelagt» og en forklaring av bruttobehovet alene. Vurderes av to gruppemedlemmer hver for seg.
 
-**Rapport:** `.docs/brukertest/brukertest-resultat.md`, per oppgave løst eller feilet, tid, vei og feiltype (PRD §8.1).
+**Rapport:** `.docs/brukertest/brukertest-resultat.md`, med introduksjonen, oppgavene og rubrikken, og løst eller ikke løst per oppgave og testperson, med merknad (PRD §8.1). Tid, vei og hjelp står i vurderingsskjemaet og brukes i merknaden ved behov (endret 30.11, så registreringen blir enkel).
 
 ## Før bygging
 
@@ -429,7 +427,7 @@ Besluttet 22.11 og ikke lenger åpent: rekkefølgen (U14), én lang side (U1), u
 
 | # | Spørsmål | Forslag i dette utkastet | Frist | Ansvarlig | Kilde |
 |---|---|---|---|---|---|
-| 1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset (se Brukertest). Den er kort, som gruppen bestemte 9.11 | **Innen 4.12, før prøvetesten 5.12** | Gruppen | PRD §9 nr. 4 |
+| 1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset, i `.docs/brukertest/introduksjon.md` (se Brukertest). Den er kort, som gruppen bestemte 9.11 | **Innen 4.12, før prøvetesten 5.12** | Gruppen | PRD §9 nr. 4 |
 | 2 | Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen? | Følg PRD-en, eller endre §8.1 hvis gruppen vil ha en utenfor gruppen | **Innen 4.12, før prøvetesten 5.12** | Gruppen | Sebastian mot PRD §8.1 |
 | ~~3~~ | ~~Skriften: selvhostet (NFR-4) eller fra Google Fonts som i prototypen?~~ | **Avgjort i arkitekturen 22.11 (AD-1):** IBM Plex Sans, IBM Plex Sans Condensed og IBM Plex Mono selvhostes i appen via `@fontsource`. Prototypen kan beholde Google Fonts | Lukket | Arkitekturen | DESIGN.md, Sebastian |
 | 4 | Endelig ordlyd i meldingene (FR-13) | Tekstene over prøves i prøvetesten og språkvaskes etterpå | Etter prøvetesten | Gruppen | Sebastian, fasitene |

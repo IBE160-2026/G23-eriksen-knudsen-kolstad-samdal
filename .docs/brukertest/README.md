@@ -46,3 +46,10 @@ Navn skrives bare på papir hos testlederen. I repoet heter testpersonene T1–T
 1. Gruppen godkjenner introduksjonen og oppgavene innen 4.12 (PRD §9 nr. 4).
 2. Hvem gjør prøvetesten: et gruppemedlem, som PRD §8.1 sier, eller en person utenfor gruppen (EXPERIENCE.md, spørsmål 2).
 3. Forslag som ikke står i EXPERIENCE.md: et tredje gruppemedlem avgjør når de to som vurderer oppgave 2 er uenige, og de to spørsmålene etter oppgavene.
+4. Gruppen godtar endringene i EXPERIENCE.md › Brukertest fra 30.11: ingen opptak og muntlig ja, testpersonen leser introduksjonen selv, introduksjonen står bare i `introduksjon.md`, og rapporten er forenklet til løst eller ikke løst med merknad.
+
+## Senere (etter prøvetesten 5.12)
+
+5. **Lås introduksjonen og oppgavene.** Kopier dem og rubrikken på nytt inn i `brukertest-resultat.md` › Introduksjonen og oppgavene hvis prøvetesten endret noe, og fyll inn datoen. Det er der PRD §8.1 og Story 3.5 krever at de står.
+6. **Lukk PRD §9 nr. 4.** Henvis til `.docs/brukertest/introduksjon.md` (ikke EXPERIENCE.md), og flytt spørsmålet til addendum. Valgte gruppen en person utenfor gruppen til prøvetesten, rettes også PRD §8.1 (Story 3.5).
+7. **PR til `main`** med `.docs/brukertest/` og endringene i EXPERIENCE.md og ordbanken, når gruppen har godkjent pakken.

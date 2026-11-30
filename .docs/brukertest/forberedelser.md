@@ -39,7 +39,7 @@ Stegene arrangørene følger, så hver test gjennomføres likt (PRD §8.1). Det 
 1. **Si kort hva som skjer:** tre korte oppgaver, cirka 20 minutter. Ingenting tas opp, og navnet står ikke på svarene. Spør om det er greit.
 2. **Gi testpersonen introduksjonen.** Testpersonen leser den selv. Spør testpersonen om «kritisk del» eller «eksepsjon», svar: «Det får du se i appen.»
 3. **Testpersonen laster opp** testeksempel 01 selv. Det tas ikke tid på opplastingen. Stopper testpersonen på introduksjonssiden eller startsiden, kan du si: «Last opp filen fra skrivebordet.»
-4. **Sjekk uten å si noe:** kjøringslinjen viser «Kontorstol Basic (100-002)» og «Horisont: 10 uker», og det står ingen statusmelding. Stemmer det ikke, start på nytt i et nytt privat vindu, og noter det.
+4. **Sjekk uten å si noe:** kjøringslinjen viser «Kontorstol Basic (100-002)» og «Horisont: 10 uker», det står ingen statusmelding, og «Endringer» vises ikke i seksjonsmenyen (da er ingen tidligere kjøring lagret). Stemmer det ikke, start på nytt i et nytt privat vindu, og noter det.
 
 ## Under oppgavene
 
