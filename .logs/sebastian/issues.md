@@ -89,7 +89,9 @@
 - [ ] 2026-11-30 [correct-course-kuttmote](960-2026-11-30-09-32-38-correct-course-kuttmote.md) — valgfritt: kjør `bmad-sprint-planning` for å lage `sprint-status.yaml` når endringene er ført inn
 - [ ] 2026-11-30 [correct-course-kuttmote](960-2026-11-30-09-32-38-correct-course-kuttmote.md) — holder ikke Epic 3 til 4.12, flyttes prøvetesten til 6.12, ikke brukertesten
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — lint og Firefox-e2e kan ikke kjøres direkte på denne PC-en (Smart App Control blokkerer oxlint og Playwrights Firefox). Kjør dem i Docker, eller la en annen i gruppen kjøre dem før fletting
-- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — noen med tilgang til Vercel bekrefter Node 24 i byggeloggen og at toolbaren er av på forhåndsvisningene (Story 1.3)
+- [x] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — noen med tilgang til Vercel bekrefter Node 24 i byggeloggen og at toolbaren er av på forhåndsvisningene (Story 1.3) (løst 2026-11-30: Vercel står på 26.x, og dokumentene godtar 24 eller 26, de18a79. Toolbaren er ført som eget punkt)
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — NVDA-test av feiloppsummeringen (Story 1.12) før levering, som gruppen har bestemt
 - [x] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — skriv om notisen «Utkast. Appen er ikke laget ennå» øverst i README (løst 2026-11-30: statusnotis, 74b201f)
 - [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — oppdater statusnotisen øverst i README når Epic 2 er flettet, og ved levering 15.12
+- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — bekreft i Vercel (Settings → General → Vercel Toolbar) at toolbaren er av på forhåndsvisningene (Story 1.3)
+- [ ] 2026-11-30 [kontroll-epic-1](959-2026-11-30-10-25-06-kontroll-epic-1.md) — gruppen godkjenner «Node 24 eller 26 LTS» (arkitektur kap. 5 og kap. 12, epics.md og Story 1.3, de18a79), og endringen flettes til main med PR
