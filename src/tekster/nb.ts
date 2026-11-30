@@ -809,6 +809,20 @@ export const resultat = {
       visAlle: 'Vis alle deler',
     },
   },
+
+  // Kritiske deler (Story 2.10, FR-16, UX-DR17).
+  kritiskeDeler: {
+    ingen: 'Ingen kritiske deler. Planen går opp for alle delene.',
+    typeOgNivaa: (type: string, nivaa: string) => `${type} · nivå ${nivaa}`,
+    /** «Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag i alt». */
+    forsteForslag: (mengde: number, uke: number, forfalt: number, antall: number) =>
+      `Første bestillingsforslag: ${formaterTall(mengde)} i uke ${uke}${forfalt > 0 ? `, ${formaterTall(forfalt)} forfalt` : ''} · ${formaterTall(antall)} forslag i alt`,
+    ingenForslag: 'Ingen bestillingsforslag',
+    seForklaring: 'Se forklaring →',
+    /** Det tilgjengelige navnet på hele linjen: «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring». */
+    knappNavn: (varenummer: string, beskrivelse: string, merker: string[], setninger: string[]) =>
+      `${varenummer} ${beskrivelse}, ${merker.join(', ')}. ${setninger.join(' ')} Se forklaring`,
+  },
 } as const
 
 /**
