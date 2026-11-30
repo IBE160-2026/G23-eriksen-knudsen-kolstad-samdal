@@ -66,3 +66,4 @@
 - [ ] 2026-11-30 [verifisering-pr-39-42](981-2026-11-30-18-41-40-verifisering-pr-39-42.md) — gruppen må avgjøre punkt 6 i Sebastians gjennomgang av #42: hopp til delens felt når delen også har Ledetid overskrider horisont (f.eks. 300-022 i testeksempel 04)
 - [ ] 2026-11-30 [verifisering-pr-39-42](981-2026-11-30-18-41-40-verifisering-pr-39-42.md) — appen mangler favicon, så e2e-testene feiler på 404 i vanlig (ikke-headless) Chrome
 - [ ] 2026-11-30 [verifisering-pr-39-42](981-2026-11-30-18-41-40-verifisering-pr-39-42.md) — #48 ble flettet mens den sto med «Changes requested». Sjekk at de etterspurte endringene er gjort
+- [ ] 2026-11-30 [gjennomgang-pr-53-spec-3-1](980-2026-11-30-20-09-47-gjennomgang-pr-53-spec-3-1.md) — sjekk at Idun har rettet de fem punktene i spec-en for 3.1 (PR #53), og godkjenn deretter formelt
