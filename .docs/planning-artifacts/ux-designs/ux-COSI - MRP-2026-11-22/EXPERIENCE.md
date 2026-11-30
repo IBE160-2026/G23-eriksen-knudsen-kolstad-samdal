@@ -6,7 +6,7 @@ authors:
   - Sebastian (resultattabell, tekster, tilgjengelighet og brukertest, 13.11)
   - Oda (prototypene v1–v4 og avklaringene 22.11)
 created: 2026-11-12
-updated: 2026-11-22
+updated: 2026-11-30
 sources:
   - ../../prds/prd-COSI - MRP-2026-10-19/prd.md
   - ../../prds/prd-COSI - MRP-2026-10-19/addendum.md
@@ -26,7 +26,7 @@ sources:
 
 - **Form:** én nettside for PC i nyere Chrome, Edge og Firefox (NFR-6). Ikke tilpasset mobil i v1, men mus, tastatur og berøring skal virke (FR-18). Minste skjerm er 1366 × 768, i praksis et vindu på cirka 1366 × 630 px ved 100 % zoom. I mindre vinduer og ved zoom opp til 200 % ruller siden loddrett, resultattabellen ruller i sitt eget område, og ingenting skjules.
 - **Data:** alt skjer i brukerens nettleser. Ingen innlogging og ingen server for data (NFR-4). Filen forlater aldri maskinen. Siste vellykkede kjøring per ferdigprodukt lagres lokalt (FR-19, NFR-10). Ingen analyse eller måling fra tredjepart i v1.
-- **Omfang:** kjernen er trinn 1–3 i PRD §7.1. Produksjonskapasiteten (trinn 4) kuttes først, så resten av opplevelsen avhenger ikke av den. Skjermene for trinn 1–2 (resultattabellen, eksepsjonene, bestillingsforslagene og forklaringspanelet) må være klare før prøvetesten rundt 27. november.
+- **Omfang:** kjernen er trinn 1–3 i PRD §7.1. Produksjonskapasiteten (trinn 4) kuttes først, så resten av opplevelsen avhenger ikke av den. Skjermene for trinn 1–2 (resultattabellen, eksepsjonene, bestillingsforslagene og forklaringspanelet) må være klare før prøvetesten 5. desember (flyttet på kuttmøtet 30. november).
 - **Språk:** all tekst på norsk bokmål, samlet slik at engelsk kan legges til (NFR-7). Begrepene følger ordbanken ordrett.
 - **UI-system:** vanlig HTML og CSS fra UX-prototypen v3, skrevet om til React-komponenter, uten komponentbibliotek (ikke shadcn/ui, Radix eller Tailwind). Avgjort i arkitekturen 22.11 (AD-1). Dialoger, nedtrekkslister og radioknapper er vanlig HTML, med tastatur- og fokusoppførselen i dette dokumentet. Tokenene i DESIGN.md blir CSS-variabler.
 - **Visuell identitet:** [DESIGN.md](DESIGN.md). Visuell referanse: [prototypen v4](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/blob/Oda/Branch/.docs/planning-artifacts/ux-designs/ux-avklaringer-2026-11-22/prototype/index.html) (på `Oda/Branch`, last ned og åpne lokalt).
@@ -362,12 +362,12 @@ Med i v1, men kuttes først (PRD §7.1), og planlegges som et eget, senere epic 
 
 ## Brukertest (SM-3)
 
-Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen er åpen (PRD §9 nr. 4) og skal avgjøres av gruppen før prøvetesten rundt 27.11. Forslaget under er Sebastians, tilpasset avklaringene 22.11. `[ASSUMPTION]` til gruppen har godkjent det.
+Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen er åpen (PRD §9 nr. 4) og skal avgjøres av gruppen innen 4.12, før prøvetesten 5.12. Forslaget under er Sebastians, tilpasset avklaringene 22.11. `[ASSUMPTION]` til gruppen har godkjent det.
 
 **Før testuka.**
 
-1. **Testbygg:** én fast adresse for 2.–7.12, som ikke endres i testuka. Radiogruppen er skjult, så Beregn gir bestillingsplanen (§8.1: bare trinn 1–2). Før første test bekreftes SM-1 og SM-2 for testeksempel 01 på akkurat den adressen.
-2. **Prøvetest** rundt 27.11 med full prosedyre og tidtaking. PRD §8.1 sier at et gruppemedlem løser oppgavene. Sebastian foreslår en person utenfor gruppen (se Åpne designbeslutninger). Introduksjonen og oppgavelappene låses etterpå.
+1. **Testbygg:** én fast adresse for 7.–10.12 (flyttet på kuttmøtet 30.11), som ikke endres i testuka. Radiogruppen er skjult, så Beregn gir bestillingsplanen (§8.1: bare trinn 1–2). Før første test bekreftes SM-1 og SM-2 for testeksempel 01 på akkurat den adressen.
+2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. PRD §8.1 sier at et gruppemedlem løser oppgavene. Sebastian foreslår en person utenfor gruppen (se Åpne designbeslutninger). Introduksjonen og oppgavelappene låses etterpå.
 3. **Samtykke:** skriftlig samtykke til opptak av skjerm og lyd. Opptaket slettes etter vurderingen.
 
 **Oppsett per testperson.**
@@ -429,8 +429,8 @@ Besluttet 22.11 og ikke lenger åpent: rekkefølgen (U14), én lang side (U1), u
 
 | # | Spørsmål | Forslag i dette utkastet | Frist | Ansvarlig | Kilde |
 |---|---|---|---|---|---|
-| 1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset (se Brukertest). Den er kort, som gruppen bestemte 9.11 | **Før prøvetesten, rundt 27.11** | Gruppen | PRD §9 nr. 4 |
-| 2 | Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen? | Følg PRD-en, eller endre §8.1 hvis gruppen vil ha en utenfor gruppen | **Før prøvetesten, rundt 27.11** | Gruppen | Sebastian mot PRD §8.1 |
+| 1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset (se Brukertest). Den er kort, som gruppen bestemte 9.11 | **Innen 4.12, før prøvetesten 5.12** | Gruppen | PRD §9 nr. 4 |
+| 2 | Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen? | Følg PRD-en, eller endre §8.1 hvis gruppen vil ha en utenfor gruppen | **Innen 4.12, før prøvetesten 5.12** | Gruppen | Sebastian mot PRD §8.1 |
 | ~~3~~ | ~~Skriften: selvhostet (NFR-4) eller fra Google Fonts som i prototypen?~~ | **Avgjort i arkitekturen 22.11 (AD-1):** IBM Plex Sans, IBM Plex Sans Condensed og IBM Plex Mono selvhostes i appen via `@fontsource`. Prototypen kan beholde Google Fonts | Lukket | Arkitekturen | DESIGN.md, Sebastian |
 | 4 | Endelig ordlyd i meldingene (FR-13) | Tekstene over prøves i prøvetesten og språkvaskes etterpå | Etter prøvetesten | Gruppen | Sebastian, fasitene |
 | 5 | Diskret tegn i cellen for fremskyndet mottak og mottak med forfalt frigivelse | Prøves mot SM-C3 i prøvetesten | Etter prøvetesten eller brukertesten | Gruppen | Sebastian |

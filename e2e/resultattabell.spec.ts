@@ -1,8 +1,7 @@
 // Resultattabellen gjennom hele appen (Story 2.7, FR-14–FR-16, UX-DR21–UX-DR24).
 //
-// Som e2e/resultat-toppen.spec.ts trenger testene en kjøring med beregnet bestillingsplan, og den kommer først med
-// Story 2.5. Til da er `kjoring.resultat` null i den ekte appen, så testene er merket `fixme`. Når Story 2.5 er
-// flettet inn: fjern `fixme`, og godkjenn tabellen mot testeksempel 01 (arkitektur kap. 8).
+// Testene kjører gjennom hele appen med testeksempel 01 (beregnet i worker-en, Story 2.5). Tabellen er godkjent mot
+// testeksempel 01 (arkitektur kap. 8).
 //
 // Oppbyggingen, markørenes plassering og filterets modell er dekket av tests/ui/resultattabell.test.ts. Her testes
 // klikk, filter og rulling i nettleseren. Tastaturstyringen kommer i Story 2.9.
@@ -27,7 +26,6 @@ const celle = (page: Page, varenummer: string, rad: string, uke: number): Locato
   del(page, varenummer).locator(`td[data-rad="${rad}"][data-uke="${uke}"]`)
 
 test.describe('Resultattabellen med testeksempel 01', () => {
-  test.fixme(true, 'Venter på Story 2.5: kjoring.resultat er null til beregningen er koblet til kjøringen.')
 
   test('300-003 Hjul i uke 1 har bruttobehov 100, forventet lagerbeholdning 30, nettobehov 50 og frigivelse 175', async ({ page }) => {
     await beregnTesteksempel01(page)
