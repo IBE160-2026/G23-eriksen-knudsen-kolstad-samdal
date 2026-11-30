@@ -81,8 +81,11 @@ export function synligeDeler(resultat: Resultat, bareKritiske: boolean): DelResu
 /** Valgt celle. Beholdes til en annen velges (UX-DR24, FR-18). */
 export type ValgtCelle = { varenummer: string; rad: RadId; uke: number }
 
-/** Er den valgte cellen i en del som fortsatt vises? Ellers nullstilles valget. */
-export function valgEtterFilter(valgt: ValgtCelle | null, synlige: readonly DelResultat[]): ValgtCelle | null {
+/**
+ * Er den valgte cellen (eller forklaringsmålet, Story 3.2) i en del som fortsatt vises? Ellers nullstilles det.
+ * Generisk over alt som peker på en del, med samme oppførsel som før for `ValgtCelle`.
+ */
+export function valgEtterFilter<T extends { varenummer: string }>(valgt: T | null, synlige: readonly DelResultat[]): T | null {
   if (valgt === null) return null
   return synlige.some((del) => del.del.varenummer === valgt.varenummer) ? valgt : null
 }
@@ -191,4 +194,61 @@ export function hoppPlass(eksepsjoner: readonly Eksepsjon[], varenummer: string)
   return plass.type === 'DEL'
     ? { varenummer, r: 0, k: KOLONNE_FELT }
     : { varenummer, r: RADER.indexOf(plass.rad), k: plass.uke + 1 }
+}
+
+// ---------------------------------------------------------------------------
+// Forklaringspanelet (Story 3.2, FR-18, UX-DR26)
+// ---------------------------------------------------------------------------
+
+/**
+ * Det panelet forklarer: en celle, et radnavn (raden) eller delens felt (hele delen). Lokal tilstand i Resultattabell
+ * (AD-13), ved siden av `valgt`. `null` betyr at panelet er lukket.
+ */
+export type Forklaringsmal =
+  | { type: 'CELLE'; varenummer: string; rad: RadId; uke: number }
+  | { type: 'RAD'; varenummer: string; rad: RadId }
+  | { type: 'DEL'; varenummer: string }
+
+/** Målet for cellen med fokus: delens felt gir DEL, radnavnet RAD og en ukecelle CELLE. */
+export function malFraPlass(plass: Rutenettplass): Forklaringsmal | null {
+  const { varenummer } = plass
+  if (plass.k === KOLONNE_FELT) return { type: 'DEL', varenummer }
+  const rad = RADER[plass.r]
+  if (rad === undefined) return null
+  if (plass.k === KOLONNE_RADNAVN) return { type: 'RAD', varenummer, rad }
+  return { type: 'CELLE', varenummer, rad, uke: plass.k - 1 }
+}
+
+/**
+ * Cellen i rutenettet målet står på, så fokus kan settes tilbake dit når panelet lukkes. Delens felt husker raden
+ * Kari kom fra når fokus står i samme del (som `plassFra` i Resultattabell).
+ */
+export function plassFraMal(mal: Forklaringsmal, plass: Rutenettplass | null): Rutenettplass {
+  switch (mal.type) {
+    case 'CELLE':
+      return { varenummer: mal.varenummer, r: RADER.indexOf(mal.rad), k: mal.uke + 1 }
+    case 'RAD':
+      return { varenummer: mal.varenummer, r: RADER.indexOf(mal.rad), k: KOLONNE_RADNAVN }
+    case 'DEL':
+      return { varenummer: mal.varenummer, r: plass?.varenummer === mal.varenummer ? plass.r : 0, k: KOLONNE_FELT }
+  }
+}
+
+/** Cellen en henvisning i lag 3 peker på (Story 3.1: `{ varenummer, rad, uke }`, samme form som `ValgtCelle`). */
+export function henvisningsplass(henvisning: ValgtCelle): Rutenettplass {
+  return { varenummer: henvisning.varenummer, r: RADER.indexOf(henvisning.rad), k: henvisning.uke + 1 }
+}
+
+/**
+ * Eksepsjonene panelet viser øverst (FR-15), i den sorterte rekkefølgen: for en celle de som er markert i cellen
+ * (`markorplass`), for delens felt alle delens, og for et radnavn ingen.
+ */
+export function eksepsjonerFor(mal: Forklaringsmal, eksepsjoner: readonly Eksepsjon[]): Eksepsjon[] {
+  if (mal.type === 'RAD') return []
+  const delens = eksepsjoner.filter((e) => e.varenummer === mal.varenummer)
+  if (mal.type === 'DEL') return delens
+  return delens.filter((e) => {
+    const plass = markorplass(e)
+    return plass.type === 'CELLE' && plass.rad === mal.rad && plass.uke === mal.uke
+  })
 }
