@@ -15,7 +15,7 @@ type Props = {
   onHopp: (varenummer: string) => void
 }
 
-function Linje({ del, eksepsjoner, resultat, onHopp }: { del: DelResultat; eksepsjoner: Eksepsjon[]; resultat: Resultat; onHopp: Props['onHopp'] }) {
+export function Linje({ del, eksepsjoner, resultat, onHopp }: { del: DelResultat; eksepsjoner: Eksepsjon[]; resultat: Resultat; onHopp: Props['onHopp'] }) {
   const { varenummer, beskrivelse, type, nivaa } = del.del
   const t = tekster.kritiskeDeler
   const tidligste = eksepsjoner[0]
@@ -39,15 +39,15 @@ function Linje({ del, eksepsjoner, resultat, onHopp }: { del: DelResultat; eksep
           <span className="kritisk-linje-meta">{t.typeOgNivaa(tekster.tabell.delstyper[type], nivaa)}</span>
         </span>
         <span className="kritisk-linje-eksepsjoner">
-          {eksepsjoner.map((e) => {
+          {eksepsjoner.map((e, i) => {
             const visning = EKSEPSJONSVISNING[e.kode]
             return (
-              <span key={`${e.kode}-${e.uke}`} className="kritisk-eksepsjon">
+              <span key={`${e.kode}-${i}`} className="kritisk-eksepsjon">
                 <span className="kritisk-eksepsjon-merke">
                   <span className={`markor ${visning.klasse}`} aria-hidden="true">
                     {visning.symbol}
                   </span>
-                  <span className="kritisk-eksepsjon-navn">{t.merke(tekster.tabell.eksepsjonsnavn[e.kode], e.uke)}</span>
+                  <span className="kritisk-eksepsjon-navn">{eksTekster.melding(e).merke}</span>
                 </span>
                 <span className="kritisk-eksepsjon-setning">{eksTekster.setning(e)}</span>
               </span>

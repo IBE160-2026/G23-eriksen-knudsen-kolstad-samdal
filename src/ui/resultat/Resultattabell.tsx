@@ -19,7 +19,6 @@ import type { Kjoring, Resultat } from '../../domene/typer.ts'
 import { resultat as tekster } from '../../tekster/nb.ts'
 import { DelTbody } from './DelTbody.tsx'
 import { EKSEPSJONSVISNING, KODER } from './eksepsjonsvisning.ts'
-import { overskriftId } from './seksjoner.ts'
 import { rullInnIBildet, rullTilDel } from './rull.ts'
 import {
   erLik,
@@ -36,6 +35,9 @@ import {
   type Rutenettplass,
   type ValgtCelle,
 } from './tabell-modell.ts'
+
+/** `id` på bildeteksten, som gir tabellområdet navn. */
+const BILDETEKST_ID = 'resultattabell-bildetekst'
 
 function Tegnforklaring() {
   const t = tekster.tabell
@@ -84,12 +86,15 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
 
   const velg = useCallback((celle: ValgtCelle) => setValgt(celle), [])
 
+  const filterboks = useRef<HTMLInputElement>(null)
   // Tastaturstyringen (Story 2.9): én tabulatorstopp for hele tabellen (roving tabindex), og fokus flyttes med piltaster.
   const [aktiv, setAktiv] = useState<Rutenettplass | null>(null)
   const omraade = useRef<HTMLDivElement>(null)
   const skalFokusere = useRef(false)
   const skalRulleTilDel = useRef(false)
-  const [markert, setMarkert] = useState<string | null>(null)
+  // `n` teller hoppene, så et nytt hopp til samme del starter markeringen og tidtakeren på nytt.
+  const [markert, setMarkert] = useState<{ varenummer: string; n: number } | null>(null)
+  const antallHopp = useRef(0)
   const varenumre = useMemo(() => synlige.map((del) => del.del.varenummer), [synlige])
   // Skjules delen med tabulatorstoppet av filteret, flytter stoppet til første del som vises.
   const plass = useMemo(
@@ -129,7 +134,7 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         skalFokusere.current = true
         skalRulleTilDel.current = true
         setAktiv(mal)
-        setMarkert(varenummer)
+        setMarkert({ varenummer, n: ++antallHopp.current })
       },
     }),
     [resultat.eksepsjoner],
@@ -185,7 +190,7 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         <Tegnforklaring />
         {harKritiske && (
           <label className="tabellfilter">
-            <input type="checkbox" checked={bareKritiske} onChange={(hendelse) => byttFilter(hendelse.target.checked)} />{' '}
+            <input ref={filterboks} type="checkbox" checked={bareKritiske} onChange={(hendelse) => byttFilter(hendelse.target.checked)} />{' '}
             {t.filter.bareKritiske}
           </label>
         )}
@@ -193,15 +198,20 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
       {bareKritiske && (
         <p className="filterstatus">
           {t.filter.viser(synlige.length, resultat.deler.length)} ·{' '}
-          <button type="button" className="lenkeknapp" onClick={() => byttFilter(false)}>
+          <button type="button" className="lenkeknapp" onClick={() => {
+              byttFilter(false)
+              // Knappen fjernes sammen med linjen, så fokus flyttes til avkrysningsboksen og tastaturbrukeren beholder plassen sin.
+              filterboks.current?.focus()
+            }}>
             {t.filter.visAlle}
           </button>
         </p>
       )}
-      {/* Egen rulling i begge retninger. Tabulatorstoppet står i tabellen (rutenettet), ikke på området. */}
-      <div className="tabellomrade" role="region" aria-labelledby={overskriftId('resultattabell')} ref={omraade}>
+      {/* Egen rulling i begge retninger. Tabulatorstoppet står i tabellen (rutenettet). tabIndex -1 hindrer at Firefox, som gjør rullbare områder fokuserbare, får et eget stopp foran cellen. */}
+      {/* Regionen har navn etter bildeteksten og ikke etter overskriften, så skjermleseren ikke finner to landemerker som heter «Resultattabell». */}
+      <div className="tabellomrade" role="region" aria-labelledby={BILDETEKST_ID} tabIndex={-1} ref={omraade}>
         <table className="resultattabell-tabell" role="grid" onKeyDown={tast} onClick={klikk}>
-          <caption>{t.bildetekst(beskrivelse, varenummer, kjoring.horisont)}</caption>
+          <caption id={BILDETEKST_ID}>{t.bildetekst(beskrivelse, varenummer, kjoring.horisont)}</caption>
           <thead>
             <tr>
               <td className="tabellhjorne" colSpan={2} />
@@ -227,7 +237,7 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
               valgtUke={valgt?.varenummer === del.del.varenummer ? valgt.uke : null}
               aktivR={plass?.varenummer === del.del.varenummer ? plass.r : null}
               aktivK={plass?.varenummer === del.del.varenummer ? plass.k : null}
-              markert={markert === del.del.varenummer}
+              markert={markert?.varenummer === del.del.varenummer}
               onVelg={velg}
             />
           ))}

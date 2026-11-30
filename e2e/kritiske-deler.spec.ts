@@ -13,7 +13,7 @@ import { expect, test } from './csp-vakt.ts'
 const TESTEKSEMPEL_01 = join(import.meta.dirname, '..', 'testdata', 'testeksempel-01.xlsx')
 
 async function beregnTesteksempel01(page: Page) {
-  await page.goto('/')
+  await page.goto('/#/ny-kjoring')
   const dialog = page.waitForEvent('filechooser')
   await page.getByRole('button', { name: 'Velg fil' }).click()
   await (await dialog).setFiles(TESTEKSEMPEL_01)
@@ -68,6 +68,26 @@ test.describe('Kritiske deler med testeksempel 01', () => {
     expect(await rekkefolge()).toEqual(for_)
     // Markeringen går bort av seg selv.
     await expect(page.locator('.del-markert')).toHaveCount(0, { timeout: 5000 })
+  })
+
+  test('et nytt hopp til samme del innen markeringstiden starter markeringen på nytt', async ({ page }) => {
+    await beregnTesteksempel01(page)
+    const linje = page.getByRole('button', { name: /^300-005 Gassfjær/ })
+    await linje.click()
+    await page.waitForTimeout(1000)
+    await linje.click()
+    // 0,9 s etter det andre hoppet er det første ville vært over 1,6 s. Markeringen skal stå fra det andre.
+    await page.waitForTimeout(900)
+    await expect(page.locator('tbody.del-markert[data-del="300-005"]')).toHaveCount(1)
+    await expect(page.locator('.del-markert')).toHaveCount(0, { timeout: 5000 })
+  })
+
+  test('første bestillingsforslag stemmer med fasiten for testeksempel 01', async ({ page }) => {
+    await beregnTesteksempel01(page)
+    const seksjon = page.getByRole('region', { name: 'Kritiske deler' })
+    await expect(seksjon.getByRole('button', { name: /^300-003 Hjul/ })).toContainText('175 i uke 1, 50 forfalt · 9 forslag i alt')
+    await expect(seksjon.getByRole('button', { name: /^300-005 Gassfjær/ })).toContainText('20 i uke 5 · 4 forslag i alt')
+    await expect(seksjon.getByRole('button', { name: /^300-006 Stolfot/ })).toContainText('Ingen bestillingsforslag')
   })
 
   test('Enter på linjen til 300-006 Stolfot flytter fokus til delens felt, og cellen er ikke skjult', async ({ page }) => {

@@ -122,16 +122,17 @@ function tegn(resultat = RESULTAT_TABELL): string {
 describe('Resultattabell: rutenettet i HTML (UX-DR22)', () => {
   const html = tegn()
 
-  it('er en ekte <table> med role="grid", og området med rulling har ikke eget tabulatorstopp', () => {
+  it('er en ekte <table> med role="grid", og området med rulling er ikke et tabulatorstopp', () => {
     expect(html).toMatch(/<table class="resultattabell-tabell" role="grid"/)
     expect(html).toMatch(/<div class="tabellomrade" role="region"[^>]*>/)
-    expect(/<div class="tabellomrade"[^>]*>/.exec(html)?.[0]).not.toContain('tabindex')
+    // tabindex="-1" hindrer at Firefox, som gjør rullbare områder fokuserbare, gir området et eget stopp foran cellen.
+    expect(/<div class="tabellomrade"[^>]*>/.exec(html)?.[0]).toContain('tabindex="-1"')
   })
 
   it('hele tabellen har én tabulatorstopp: bare én celle har tabindex, og den er "0"', () => {
-    expect(html.match(/tabindex="/g)).toHaveLength(1)
-    expect(html).toContain('tabindex="0"')
-    expect(html).not.toContain('tabindex="-1"')
+    expect(html.match(/tabindex="0"/g)).toHaveLength(1)
+    // Det eneste andre tabindex-attributtet er -1 på området med rulling, som ikke står i tabulatorrekkefølgen.
+    expect(html.match(/tabindex="/g)).toHaveLength(2)
   })
 
   it('tabulatorstoppet står på første uke i første rad i første del, med navnet fra EXPERIENCE.md', () => {
