@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-11-26
+updated: 2026-11-30
 ---
 
 # Ordbank: COSI - MRP
@@ -191,6 +191,9 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Personavhengighet | At viktig kunnskap eller arbeid bare finnes hos én person, så bedriften blir sårbar når personen er borte. Problemet verktøyet skal løse. | – |
 | Minstekrav for innlevering | Det som skal være ferdig og bestå SM-1, SM-2 og SM-4 ved innlevering: trinn 1–3 i PRD §7.1 (besluttet 2026-11-13). | MVP-grense, minstegrense |
 | Kuttes først | Merking av funksjoner som kuttes først hvis tiden ikke strekker til: trinn 4 (produksjonskapasitet) og trinn 5 (fast partistørrelse) i PRD §7.1. Gruppen avgjør kuttet 30. november 2026. | – |
+| Kuttmøte | Gruppemøtet 30. november 2026 der gruppen avgjør om trinn 4 og 5 i PRD §7.1 startes. Er trinn 1–3 ikke testet, startes de ikke (PRD §7.1). Lagt inn 30.11. | kuttbeslutningsmøte |
+| Reserverekkefølge | Rekkefølgen Epic 4 bygges i hvis det ligger etter på sjekkpunktet 9.12. Det som kommer sist, kuttes først, og et kutt bryter minstekravet for innlevering (`epics.md` › Ny plan etter kuttmøtet 30.11). Lagt inn 30.11. | nødplan, fallback |
+| Sprint change proposal | BMAD-dokumentet som beskriver en vesentlig endring i planen, konsekvensene for PRD, epics, arkitektur og UX, og forslag til endringer med før og etter (`bmad-correct-course`). Engelsk navn, som de andre BMAD-dokumentene. Lagt inn 30.11. | endringsforslag (om hele dokumentet) |
 | Videreutvikling | Funksjonalitet som bevisst ikke er med i v1, men som verktøyet er designet for å kunne få senere. | – |
 | Hva-om-scenario (*what-if*) | Alternativ versjon av planen der en forutsetning endres for å se konsekvensene. Sammenligning av flere scenarier side om side er videreutvikling. | – |
 
