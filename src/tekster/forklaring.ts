@@ -226,7 +226,7 @@ function nettobehov(k: Kontekst): Forklaring {
   const forrigeCelle = t === 1 ? del.del.lagerbeholdning : (del.forventetLagerbeholdning[t - 2] ?? 0)
 
   // Lag 2: disponibel beholdning med kjernens tall, så fremskyndingen steg for steg, så nettobehovet.
-  const forrigeTekst = igjenFraForrige > 0 ? `(${tall(forrigeCelle)} + ${tall(igjenFraForrige)} regnet med fra uke ${tidligere[0]?.fraUke ?? t})` : tall(u.beholdningForrigeUke)
+  const forrigeTekst = igjenFraForrige > 0 ? `(${tall(forrigeCelle)} + ${tall(igjenFraForrige)} regnet med fra uke ${[...new Set(tidligere.map((m) => m.fraUke))].join(' og ')})` : tall(u.beholdningForrigeUke)
   const steg = [
     `Disponibel beholdning = ${forrigeTekst} + ${tall(u.planlagteMottak)} − ${tall(u.bruttobehov)} = ${tall(u.disponibelForFremskynding)}`,
   ]
@@ -305,7 +305,7 @@ function planlagteOrdrefrigivelser(k: Kontekst): Forklaring {
   const deler: { uke: number; mengde: number; forfalt: boolean }[] = []
   for (let s = fra; s <= Math.min(til, k.horisont); s++) {
     const mengde = del.planlagteOrdremottak[s - 1] ?? 0
-    if (mengde > 0) deler.push({ uke: s, mengde, forfalt: s - ledetid < 1 })
+    if (mengde > 0) deler.push({ uke: s, mengde, forfalt: (del.utregning[s - 1]?.forfaltMengde ?? 0) > 0 })
   }
   const forfalt = deler.filter((d) => d.forfalt).reduce((s, d) => s + d.mengde, 0)
   const kommer = ledetid === 0 ? 'i samme uke' : `i uke ${t + ledetid}`

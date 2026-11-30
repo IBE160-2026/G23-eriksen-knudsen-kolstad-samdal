@@ -692,9 +692,6 @@ export const eksepsjoner = {
   setning: (e: Eksepsjon): string => lagMelding(e, undefined).setning,
 } as const
 
-// --- Forklaringer ---------------------------------------------------------
-export const forklaringer = {} as const
-
 // --- Resultat -------------------------------------------------------------
 export const resultat = {
   utenKjoring: 'Det er ingen kjøring å vise. Resultatet finnes bare til siden lastes på nytt. Last opp filen på Ny kjøring.',
