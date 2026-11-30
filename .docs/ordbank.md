@@ -178,6 +178,10 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Prøvetest | En prøve av brukertesten med et gruppemedlem, for å se at introduksjonen og oppgavene fungerer. Teller ikke med i resultatet (PRD §8.1). | pilottest |
 | Testperson | En person som deltar i brukertesten. Trenger ikke ha brukt appen før. 4–8 i alt, 1–2 per gruppemedlem (PRD §8.1). | testbruker |
 | Testleder | Gruppemedlemmet som gjennomfører brukertesten med en testperson. Kan hjelpe med tekniske problemer, men ikke med oppgavene (PRD §8.1). | – |
+| Oppgavelapp | Arket med én av de tre oppgavene i brukertesten, som testpersonen får én om gangen og har synlig hele oppgaven. Uten fasit (`.docs/brukertest/oppgavelapper.md`). Lagt inn 30.11. | oppgavekort, oppgaveark |
+| Vurderingsskjema | Testlederens skjema per testperson med svar ordrett, tid, vei, hjelp og løst eller feilet for hver oppgave (`.docs/brukertest/vurderingsskjema.md`). Lagt inn 30.11. | observasjonsskjema, notatark |
+| Rubrikk | Kriteriene for når svaret på oppgave 2 i brukertesten er løst: A, hva som er galt, og B, hva Kari bør gjøre. Vurderes av to gruppemedlemmer hver for seg (EXPERIENCE.md › Brukertest). Lagt inn 30.11. | vurderingsmatrise, rubric |
+| Samtykkeskjema | Skjemaet testpersonen signerer før brukertesten, om deltakelse og opptak av skjerm og lyd. Ligger bare på papir hos testlederen (`.docs/brukertest/samtykkeskjema.md`). Lagt inn 30.11. | samtykkeerklæring |
 | Sikkerhetshode | Et HTTP-hode som ber nettleseren beskytte siden, for eksempel CSP, `X-Content-Type-Options` og `Referrer-Policy` i `vercel.json` (arkitektur AD-17). Lagt inn 23.11. | sikkerhetsheader |
 | CSP-vakt | Den felles kontrollen i `e2e/csp-vakt.ts` som får hver e2e-test til å feile ved brudd på CSP-en, konsollfeil og unntak (arkitektur AD-17). Lagt inn 23.11. | – |
 | Grensetilfelle (*edge case*) | Testtilfelle i ytterkanten av det normale, f.eks. behov i uke 1, eller ledetid lik eller lengre enn horisonten. | – |
