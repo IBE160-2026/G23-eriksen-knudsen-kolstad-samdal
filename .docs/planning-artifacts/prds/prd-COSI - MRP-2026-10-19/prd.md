@@ -2,7 +2,7 @@
 title: COSI - MRP PRD
 status: final
 created: 2026-10-19
-updated: 2026-11-23
+updated: 2026-11-30
 ---
 
 # PRD: COSI - MRP
@@ -578,6 +578,8 @@ Funksjonene bygges i denne rekkefølgen. Strekker ikke tiden til, kuttes det som
 
 **Kuttbeslutning 30. november 2026:** Trinn 1–3 skal være testet innen 30. november. Gruppen avgjør da sammen på et møte om trinn 4 og 5 startes. Er trinn 1–3 ikke testet, startes de ikke, og tiden går til kjernen og brukertesten. Rettelser etter brukertesten (§8.1) går foran trinn 4.
 
+**Kuttmøtet 30. november 2026 besluttet:** Trinn 1–3 var ikke testet. Trinn 2 (forklaringene) og trinn 3 var ikke bygd, og deler av trinn 1 lå til gjennomgang. Trinn 4 og 5 startes derfor ikke i v1, og FR-24–FR-26 og FR-30–FR-34 blir stående som beskrevet for en senere versjon. Minstekravet for innlevering er uendret. Ny plan for trinn 1–3 og brukertesten står i `sprint-change-proposal-2026-11-30.md`.
+
 ### 7.2 Ikke med i v1
 
 - **Mer enn tre nivåer i stykklisten** – videreutvikling.
@@ -618,15 +620,15 @@ Testene gjennomføres hver for seg og etter samme prosedyre, så resultatene kan
 
 Oppgavene og grensen for når en oppgave er løst, står i SM-3. Testen bruker bare trinn 1 og 2 i §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-- **Tid:** Brukertesten gjennomføres 2.–7. desember 2026, etter kuttbeslutningen 30. november (§7.1). Da er det åtte dager igjen til fristen for rettelser.
-- **Prøvetest:** Rundt 27. november løser et gruppemedlem oppgavene som en prøve, for å se at introduksjonen og oppgavene fungerer. Prøvetesten teller ikke med i resultatet.
+- **Tid:** Brukertesten gjennomføres 7.–10. desember 2026. Datoen ble flyttet fra 2.–7. desember på kuttmøtet 30. november (§7.1), fordi forklaringene (trinn 2) ikke var bygd. Etter siste test er det fire dager igjen til fristen for rettelser og dokumentasjon (11.–14. desember).
+- **Prøvetest:** Lørdag 5. desember løser et gruppemedlem oppgavene som en prøve, for å se at introduksjonen og oppgavene fungerer. Prøvetesten teller ikke med i resultatet.
 - **Dokumentasjon:** Introduksjonen, oppgavene og resultatet per testperson (anonymisert) dokumenteres i `.docs/brukertest/brukertest-resultat.md`, sammen med endringene testen førte til.
 
 ## 9. Åpne spørsmål
 
 Spørsmålene beholder nummeret sitt, så andre dokumenter kan vise til dem. De lukkede spørsmålene (1–3 og 5–12) står i addendum med samme nummer.
 
-4. Hva inneholder den korte introduksjonen til brukertesten (SM-3)? Testpersonene og prosedyren (§8.1), oppgavene (SM-3), tidspunktet og hvor resultatet dokumenteres (§8.1) er besluttet. **Ansvarlig:** gruppen. **Tas opp:** i UX-steget, før prøvetesten rundt 27. november. Hindrer ikke arkitektur eller epics.
+4. Hva inneholder den korte introduksjonen til brukertesten (SM-3)? Testpersonene og prosedyren (§8.1), oppgavene (SM-3), tidspunktet og hvor resultatet dokumenteres (§8.1) er besluttet. **Ansvarlig:** gruppen. **Tas opp:** innen fredag 4. desember, før prøvetesten 5. desember (§8.1). Forslaget står i EXPERIENCE.md › Brukertest. Hindrer ikke arkitektur eller epics.
 
 ## 10. Antagelser
 
