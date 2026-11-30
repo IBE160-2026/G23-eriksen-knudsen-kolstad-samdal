@@ -121,3 +121,4 @@
 - [x] 2026-11-30 [fletting-av-story-2-11](955-2026-11-30-22-00-00-fletting-av-story-2-11.md) — Epic 2 (2.1–2.11) er i `main`. Gjenstår: K2, NFR-5 i Firefox og manuell test i Chrome/NVDA
 - [ ] 2026-11-30 [henting-av-main-og-ordbank](954-2026-11-30-22-30-00-henting-av-main-og-ordbank.md) — «Forfalt mengde» i ordbanken: `main` har min definisjon fra #44, `Idun/Branch` har den eldste. Må samsvare via en PR
 - [ ] 2026-11-30 [spec-story-3-1](953-2026-11-30-23-00-00-spec-story-3-1.md) — PR #53 (utkast til spec for Story 3.1) venter på gruppens svar på V1–V6 før koden bygges
+- [ ] 2026-12-01 [tilbakemelding-spec-story-3-1](952-2026-12-01-00-00-00-tilbakemelding-spec-story-3-1.md) — PR #53: Carmen er fornøyd etter eksport, `null`-henvisning og ordlyd. SebbaMR og Oda har ikke svart på V1–V6
