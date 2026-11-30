@@ -20,6 +20,8 @@ Brukeren fyller ut en fast Excel-mal med stykkliste, prognostiserte behov (MPS),
 
 Alt skjer i brukerens nettleser. Appen publiseres på Vercel, men ingen data sendes til en server. Hele kravspesifikasjonen står i [PRD-en](.docs/planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/prd.md).
 
+**Appen:** <https://g23-eriksen-knudsen-kolstad-samdal.vercel.app>. Den viser `main`, og hver branch som pushes, får en egen forhåndsvisning på Vercel.
+
 ## Kom i gang
 
 **Forutsetninger:** [Node.js](https://nodejs.org/) 24 eller 26 (LTS), eller 22.12 eller nyere i 22-serien, og Git. Prosjektet bygges og testes på Node 24. Node 23 og 25 støttes ikke av Vitest, og `npm ci` stopper på dem. Appen trenger ingen API-nøkler, betalte kontoer eller tjenester som gruppen driver (PRD NFR-3).
@@ -42,7 +44,7 @@ npx playwright install chromium firefox   # én gang: nettleserne til testene i 
 | `npm run preview` | Viser bygget fra `dist/` lokalt, med den samme Content Security Policy og de samme sikkerhetshodene som `vercel.json` setter |
 | `npm run test:e2e` | Bygger appen og kjører testene i nettleser (Playwright) i Chromium og Firefox. Er ikke med i `npm test` |
 
-`npm test`, `npm run lint` og `npm run build` må være grønne før en pull request flettes. Endrer storyen `src/ui/`, `src/worker/` eller `src/excel/`, må også `npm run test:e2e` være grønn (arkitektur AD-18). `npm run dev` har ingen CSP, fordi utviklingsserveren trenger inline-skript, så brudd på CSP-en viser seg først i `npm run test:e2e`, der alle testene feiler ved brudd. Lenken til appen på Vercel kommer når publiseringen er satt opp (Story 1.3).
+`npm test`, `npm run lint` og `npm run build` må være grønne før en pull request flettes. Endrer storyen `src/ui/`, `src/worker/` eller `src/excel/`, må også `npm run test:e2e` være grønn (arkitektur AD-18). `npm run dev` har ingen CSP, fordi utviklingsserveren trenger inline-skript, så brudd på CSP-en viser seg først i `npm run test:e2e`, der alle testene feiler ved brudd.
 
 **Avhengigheter** har eksakte versjoner, uten `^` og `~`, og `package-lock.json` ligger i repoet. Bruk `npm ci`, ikke `npm install`, når du bare skal kjøre prosjektet. SheetJS installeres fra `cdn.sheetjs.com`, ikke fra npm (arkitektur AD-15).
 
