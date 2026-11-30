@@ -130,3 +130,4 @@
 - [ ] 2026-11-30 [bygging-av-story-3-1](947-2026-11-30-23-59-45-bygging-av-story-3-1.md) — PR #53 (Story 3.1, koden) venter på gjennomgang. Carmen må vite at `forklarCelle` har en fjerde parameter og at funksjonene importeres fra `tekster/forklaring.ts`
 - [ ] 2026-11-30 [story-3-1-ordlyd-og-odas-godkjenning](946-2026-11-30-23-59-50-story-3-1-ordlyd-og-odas-godkjenning.md) — PR #53 (Story 3.1) venter på Carmens gjennomgang av koden. Prøvetesten 5.12: «høyere enn −20» og stor forbokstav i delnavn
 - [ ] 2026-11-30 [status-story-3-2-og-3-3](945-2026-11-30-23-59-55-status-story-3-2-og-3-3.md) — 3.2 (Carmen) finnes ikke på GitHub ennå. Be henne pushe og åpne utkast-PR. 3.3 venter på 3.2 og K2
+- [x] 2026-11-30 [fletting-av-story-3-1](944-2026-11-30-23-59-58-fletting-av-story-3-1.md) — Story 3.1 er i `main` (#53). Gjenstår: 3.2 (Carmen), K2 før 3.3, #54 og prøvetesten 5.12 (ordlyd)
