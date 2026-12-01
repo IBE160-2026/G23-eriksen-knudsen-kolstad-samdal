@@ -857,6 +857,33 @@ export const resultat = {
     knappNavn: (varenummer: string, beskrivelse: string, merker: string[], setninger: string[]) =>
       `${varenummer} ${beskrivelse}, ${merker.join(', ')}. ${setninger.join(' ')} Se forklaring`,
   },
+
+  // Forklaringspanelet (Story 3.2, FR-18, UX-DR26). Forklaringstekstene selv står i tekster/forklaring.ts (Story 3.1).
+  panel: {
+    /** Navnet på `<aside>` (EXPERIENCE.md › Forklaringspanel). */
+    navn: 'Forklaring',
+    lukk: 'Lukk',
+    /** «300-003 Hjul – Nettobehov, uke 1», «300-003 Hjul – Nettobehov» eller «300-003 Hjul». */
+    overskrift: {
+      celle: (varenummer: string, beskrivelse: string, rad: string, uke: number) => `${varenummer} ${beskrivelse} – ${rad}, uke ${uke}`,
+      rad: (varenummer: string, beskrivelse: string, rad: string) => `${varenummer} ${beskrivelse} – ${rad}`,
+      del: (varenummer: string, beskrivelse: string) => `${varenummer} ${beskrivelse}`,
+    },
+    /** Overskriftene til lag 2–4. Lag 1 (svaret) står uten overskrift rett under eksepsjonene. */
+    lag: { utregning: 'Utregning', tall: 'Tallene', regel: 'Regelen' },
+    /** Ledetekstene i eksepsjonsmeldingen (de fire delene fra Story 2.4). */
+    melding: 'Melding:',
+    hvorfor: 'Hvorfor:',
+    /** Delens felt uten eksepsjoner. */
+    ingenEksepsjoner: 'Ingen eksepsjoner',
+    /**
+     * Etter en henvisning til en del som filteret «Vis bare kritiske deler» skjuler. Midlertidig til gruppen har avgjort G1
+     * (Carmen 30.11): henvisningen er ren tekst, og filteret endres ikke.
+     */
+    skjultAvFilter: '(skjult av filteret)',
+    /** Det et lite element i panelet kunngjør cirka 300 ms etter at målet har stoppet: overskriften og første kort. */
+    kunngjoring: (overskrift: string, forste: string) => `${overskrift}. ${forste}`,
+  },
 } as const
 
 /**

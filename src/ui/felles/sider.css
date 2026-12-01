@@ -1247,3 +1247,210 @@ h2[tabindex='-1']:focus {
     overflow-wrap: anywhere;
   }
 }
+
+/* --- Forklaringspanelet (Story 3.2, UX-DR26, UX-DR34, DESIGN.md › Components › Forklaringspanel og Layout) --------- */
+
+/* Når panelet er åpent, blir arbeidsflaten to kolonner: siden gir plass til høyre, så panelet aldri dekker tabellen,
+   kritiske deler eller tallboksene. Resultatside endres ikke, plassen settes her med :has(). */
+.resultatside:has(.forklaringspanel) {
+  padding-right: calc(var(--spacing-panel-width) + var(--spacing-4));
+}
+
+/* Fast til høyre under kjøringslinjen, med egen rulling. Høyrekanten følger høyrekanten av innholdet, som er høyst
+   1500 px bredt (.visning) og står etter appmenyen (232 px). */
+.forklaringspanel {
+  position: fixed;
+  z-index: 15;
+  top: calc(var(--kjoringslinje-hoyde, 0px) + var(--spacing-6) + var(--spacing-2));
+  right: max(var(--spacing-gutter), calc(100vw - 232px - 1500px - var(--spacing-gutter)));
+  bottom: var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  width: var(--spacing-panel-width);
+  padding: var(--spacing-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--typography-body-size);
+  line-height: var(--typography-body-line-height);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-lg);
+  animation: forklaring-inn 160ms ease-out;
+}
+
+@keyframes forklaring-inn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+.forklaringspanel p,
+.forklaringspanel ul,
+.forklaringspanel h3,
+.forklaringspanel h4 {
+  margin: 0;
+}
+
+.forklaringspanel-topp {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+.forklaringspanel-overskrift {
+  font-size: var(--typography-label-size);
+  font-weight: var(--typography-label-weight);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--ink-secondary);
+}
+
+.forklaringspanel-verdi {
+  font-size: var(--typography-section-size);
+  font-weight: var(--typography-section-weight);
+  line-height: var(--typography-section-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.forklaringspanel h4 {
+  font-size: var(--typography-label-size);
+  font-weight: var(--typography-label-weight);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--ink-secondary);
+}
+
+.eksepsjonskort-liste,
+.forklaring-tall,
+.forklaring-delfakta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: 0;
+  list-style: none;
+}
+
+.eksepsjonskort {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: var(--spacing-3);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-md);
+}
+
+.eksepsjonskort-merke {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.eksepsjonskort-setning {
+  font-weight: 600;
+}
+
+.forklaring-utregning {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.forklaring-utregning th,
+.forklaring-utregning td {
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.forklaring-utregning th {
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+.forklaring-utregning .forklaring-resultat th,
+.forklaring-utregning .forklaring-resultat td {
+  font-weight: 700;
+  color: var(--ink-primary);
+  background: var(--accent-soft);
+  border-bottom: 0;
+}
+
+.forklaring-tall .lenkeknapp {
+  text-align: left;
+}
+
+.forklaring-skjult {
+  color: var(--ink-secondary);
+}
+
+.forklaring-regel {
+  padding: var(--spacing-2) var(--spacing-3);
+  background: var(--surface-sunken);
+  border-radius: var(--rounded-md);
+}
+
+/* Ark nederst under 1200 px (D5, Carmen 30.11), på inntil 60 % av høyden, med den eneste skyggen i appen. Siden får plass
+   nederst, så cellen med fokus kan rulles fri av arket (rull.ts, WCAG 2.4.11). */
+@media (max-width: 1199.98px) {
+  .resultatside:has(.forklaringspanel) {
+    /* Høyden på arket: inntil 60 % av vinduet. Over arket skal det være plass til ukeoverskriften og delens felt
+       (seks rader, 240 px med luft), så fokus aldri skjules (UX-DR22, WCAG 2.4.11). Er det ikke plass til det uten at
+       arket blir lavere enn 200 px (høy zoom), får tabellen minst ukeoverskriften og én rad (120 px). Kjøringslinjen
+       er høy på smal skjerm, fordi seksjonsmenyen brytes. */
+    --ark-hoyde: min(
+      60vh,
+      max(
+        calc(100vh - var(--kjoringslinje-hoyde, 0px) - 240px),
+        min(200px, calc(100vh - var(--kjoringslinje-hoyde, 0px) - 120px))
+      )
+    );
+    padding-right: 0;
+    padding-bottom: 60vh;
+  }
+
+  /* Tabellområdet er aldri høyere enn plassen mellom kjøringslinjen og arket (med 4 px luft over og under, som i
+     rull.ts). Da kan området selv rulle til de siste radene, og siden trenger aldri å rulle ukeoverskriften bak
+     kjøringslinjen for å få dem fri av arket (UX-DR22). Gjelder bare mens arket er åpent. */
+  .resultatside:has(.forklaringspanel) .tabellomrade {
+    min-height: 0;
+    max-height: calc(100vh - var(--kjoringslinje-hoyde, 0px) - var(--ark-hoyde) - 2 * var(--spacing-1));
+  }
+
+  .forklaringspanel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 232px;
+    width: auto;
+    /* Fast høyde, så arket ikke hopper når målet byttes, og så tabellområdet vet hvor mye plass det har. */
+    height: var(--ark-hoyde);
+    border-radius: var(--rounded-lg) var(--rounded-lg) 0 0;
+    box-shadow: 0 -6px 18px color-mix(in srgb, var(--ink-primary) 18%, transparent);
+    animation-name: forklaring-opp;
+  }
+}
+
+/* Under 900 px står appmenyen øverst, så arket går over hele bredden. */
+@media (max-width: 899.98px) {
+  .forklaringspanel {
+    left: 0;
+  }
+}
+
+@keyframes forklaring-opp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* Med redusert bevegelse vises panelet uten å gli inn. Det blir ikke et ark av det (D1). */
+@media (prefers-reduced-motion: reduce) {
+  .forklaringspanel {
+    animation: none;
+  }
+}
