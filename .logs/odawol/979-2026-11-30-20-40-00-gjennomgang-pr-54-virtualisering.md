@@ -22,7 +22,6 @@ Oda ville se på Sebastians PR #54. Den gjør tabellen virtualisert slik at NFR-
 - Oda prøvde ikke appen selv. Sebastian fullfører #51, og deretter skal Epic 2 kontrolltestes.
 
 ### Åpne punkter
-- Kontrolltest av Epic 2 når #54 (GitHub #51) er flettet.
 - Sjekk at Sebastian har forklart eller skilt ut omskrivingen av `epic-2-context.md` (merknad 1) på #54, og godkjenn deretter formelt.
 
 ## 2026-12-01 kl. 18:32 — Odawol
@@ -38,7 +37,7 @@ Sebastian rakk ikke å fullføre #54 og ga Oda lov til å rette resten på branc
 - Det som gjensto: Carmens funn (ukekolonnene endret bredde 60–92 px ved rulling, så cellen med fokus kunne havne utenfor høyre kant etter PageUp, 2 av 40), og linjen i kap. 12 (gruppens godkjenning, og at ulempen også gjelder bestillingsforslag over 200). `epic-2-context.md` var allerede satt tilbake av Sebastian (`d240c4d`), og Idun hadde godkjent.
 - Rettet i `357fb89`, pushet til `story/gh-51-ytelse-nfr5`, og svar til Carmen: https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/54#issuecomment-7319536671. Rettelsen: minstebredden per ukekolonne regnes ut fra alle delene (`ukeinnhold`/`ukebredde` i `tabell-modell.ts`) og settes på ukeoverskriftene når tabellen er virtualisert. Ny regresjonstest i `e2e/ytelse.spec.ts` med 40 × PageUp i uke 12 og `ytelse-1000.xlsx`. Testen feiler uten rettelsen og består 20/20 med den. Linjen i kap. 12 er oppdatert.
 - vitest 1402/1402, `tsc`, lint og bygg uten feil, e2e 234 bestått (de to ✘ er vakttesten `oppstart.spec.ts:40`, som skal feile).
+- Oda bekreftet at #54 var i orden, og ba om godkjenning og fletting. Godkjent fra Odas konto og squash-flettet til `main` som `9b3ce78` (1.12 kl. 19:31). GitHub #51 er lukket, og worktreen `C:\IBE160-pr54` er fjernet.
 
 ### Åpne punkter
-- Vent på at Carmen godkjenner rettelsen på #54, og godkjenn PR-en formelt.
-- Kontrolltest av Epic 2 når #54 (GitHub #51) er flettet.
+- Kontrolltest av Epic 2 på `main` (#54 er flettet).
