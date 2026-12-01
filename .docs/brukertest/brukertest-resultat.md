@@ -23,7 +23,8 @@ Mål: én fast versjon som alle testpersonene bruker, så testen måler appen og
 | # | Krav | Gjort (dato, av hvem) | Merknad |
 |---|---|---|---|
 | 1 | Branchen `brukertest` er laget fra `main` når **Story 3.2, 3.3 og eventuelle rettelser fra 3.4** er flettet (Carmen, 1. desember). 3.4 er et testdokument og stopper ikke bygget. Forklaringspanelet og hoppene er med | | commit: |
-| 2 | Branchen har en fast adresse på Vercel som ikke endres 7.–10. desember | | adresse: |
+| 2 | Branchen har en fast adresse på Vercel som ikke endres 7.–10. desember. **Adressen er åpen uten innlogging.** Vercel krever innlogging for forhåndsvisninger av brancher, men ikke for produksjonsadressen, så testbygget trenger et eget Vercel-prosjekt med `brukertest` som produksjonsbranch, eller at beskyttelsen for forhåndsvisninger er slått av. Den som lager bygget, gjør dette sammen med Sebastian | | adresse: |
+| 2b | **Adressen er åpnet i et privat vindu uten innlogging og viser appen** (ingen innloggingsside fra Vercel). Gjøres på akkurat den adressen testpersonene får | | |
 | 3 | Prøvetesten 5. desember kjøres på brukertest-adressen. **Én oppdatering er tillatt etter prøvetesten** (rettelser fra den). Fra **7. desember** er branchen **frosset** til 10. desember: ingen flettinger og ingen rettelser, heller ikke «bare en liten tekst». Adressen endres ikke | | |
 | 4 | Bygget viser bare bestillingsplanen (§8.1: trinn 1–2). Produksjonskapasiteten er ikke bygd (Epic 5 er kuttet), og flagget `VITE_KAPASITET` er ikke innført, så vilkåret «er den flettet inn, skjules den» slår aldri til. Radiogruppen «Hva vil du beregne?» **finnes ikke** i bygget (den kommer i Epic 5): kontroller at Ny kjøring ikke viser noe valg | | |
 | 5 | **SM-1 og SM-2 for testeksempel 01 er bekreftet på akkurat den adressen** før første test: Beregn gir 59 bestillingsforslag og 4 kritiske deler (300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær og 300-006 Stolfot). Fasittestene (`tests/fasit/`) er grønne på akkurat den commiten | | |
@@ -120,7 +121,7 @@ Fritt notat (hva testpersonen sa høyt, hva hun lette etter, hva som forvirret):
 
 ## 8. Samtykke og personvern (forslag)
 
-**B7 i #60: ingen opptak** (Carmen har sagt ja, og #60 er flettet). Det som velges, står likt her og i EXPERIENCE.md › Brukertest.
+**B7 i #60: forslag om ingen opptak** (Carmen: ja. Ikke avgjort ennå). Det som velges, står likt her og i EXPERIENCE.md › Brukertest.
 
 - **Alternativ 1, uten opptak (Carmens forslag, ja 1. desember):** ingen opptak. Notatføreren skriver svaret ordrett og veien (tallbokser, seksjonsmeny, rulling, tabell, panel), og vurderingen gjøres fra notatene. Testpersonen gir **samtykke til å delta** (muntlig holder) og til at **notatene brukes anonymisert**. Enklere for personvernet. EXPERIENCE.md › Brukertest (oppsett, punkt 3) er rettet tilsvarende i samme PR.
 - **Alternativ 2, med opptak (EXPERIENCE.md og det første utkastet):** skriftlig samtykke fra hver testperson til opptak av skjerm og lyd, før testen. Samtykket sier hva opptaket brukes til (å vurdere appen), at bare gruppen ser det, at resultatet anonymiseres, og at opptaket **slettes etter vurderingen**.
@@ -188,7 +189,7 @@ Kjente punkter å se etter i prøvetesten (fra tidligere stories):
 - Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. «Tabellen viser 30 i uke 1, høyere enn −20» er uklart (Odas funn, Story 3.1), og delnavnet har stor forbokstav midt i setningen («mangler det 50 Hjul»).
 - Åpne designbeslutninger #4 (endelig ordlyd i meldingene, FR-13) og #5 (diskret tegn i cellen for fremskyndet mottak og forfalt frigivelse) prøves her.
 - Forhåndsprøven av forklaringspanelet (avsnitt 9) skal være gjort og funnene rettet før prøvetesten.
-- D1, D5, G1, K2/V1, V2, V7 og V10 er avgjort 1. desember i #60, og #56 og #57 er flettet. Ingen av dem ligger på oppgaveveien, så de var ikke krav før prøvetesten.
+- D1, D5 og G1 er avgjort 1. desember i #60, og #56 og #57 er flettet. K2/V1, V2, V7 og V10 står i #60 som «meldt av Idun» til Oda har bekreftet dem skriftlig. Ingen av dem ligger på oppgaveveien, så de var ikke krav før prøvetesten.
 
 ## 11. Resultat fra brukertesten 7.–10. desember
 
