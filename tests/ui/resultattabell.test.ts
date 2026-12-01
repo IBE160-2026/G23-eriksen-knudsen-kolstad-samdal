@@ -6,17 +6,27 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import type { Eksepsjon } from '../../src/domene/typer.ts'
 import { DelTbody } from '../../src/ui/resultat/DelTbody.tsx'
+import { formaterTall } from '../../src/tekster/nb.ts'
 import { Markor } from '../../src/ui/resultat/Markor.tsx'
 import { Resultattabell } from '../../src/ui/resultat/Resultattabell.tsx'
 import {
+  BUFFER_DELER,
   celleNokkel,
+  delhoyder,
+  delvindu,
   grupperMarkorer,
   innrykkNivaa,
   markorerFor,
   markorplass,
   RADER,
+  RADHOYDE,
+  sammeDeler,
+  snitt,
   synligeDeler,
+  ukebredde,
+  ukeinnhold,
   valgEtterFilter,
+  VIRTUALISER_OVER_DELER,
 } from '../../src/ui/resultat/tabell-modell.ts'
 import { EKSEPSJONER_01, KANSELLER_MOTTAK_02, LASESKIVE_04 } from '../domene/typer-eksempler.ts'
 import { DELER_01, KJORING_TABELL, RESULTAT_TABELL } from './resultattabell-eksempel.ts'
@@ -357,5 +367,176 @@ describe('Resultattabell: unike React-nøkler og landemerker (Carmens F2 og navn
     expect(html).toContain('role="region" aria-labelledby="resultattabell-bildetekst"')
     expect(html.match(/id="resultattabell-bildetekst"/g)).toHaveLength(1)
     expect(html).not.toContain('aria-labelledby="seksjon-resultattabell"')
+  })
+})
+
+describe('tabell-modell: virtualisering av tabellen (GitHub #51, NFR-5)', () => {
+  const STOR = Array.from({ length: 651 }, () => 200)
+  const sum = (tall: number[]) => tall.reduce((a, b) => a + b, 0)
+  /** Fyll og tegnede deler gir til sammen hele høyden, så rullefeltet er like langt som uten virtualisering. */
+  const helHoyde = (hoyder: number[], vindu: { deler: number[]; fyll: number[] }) =>
+    sum(vindu.fyll) + sum(vindu.deler.map((i) => hoyder[i] ?? 0))
+
+  it('liten fil (testeksempel 01, 9 deler): alle deler tegnes, uten fyll', () => {
+    const vindu = delvindu(Array.from({ length: 9 }, () => 200), 500, 400, 0)
+    expect(vindu.deler).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8])
+    expect(vindu.fyll.every((h) => h === 0)).toBe(true)
+  })
+
+  it('grensen: 100 deler virtualiseres ikke, 101 gjør det', () => {
+    expect(VIRTUALISER_OVER_DELER).toBe(100)
+    expect(delvindu(Array.from({ length: 100 }, () => 200), 0, 400, null).deler).toHaveLength(100)
+    expect(delvindu(Array.from({ length: 101 }, () => 200), 0, 400, null).deler.length).toBeLessThan(101)
+  })
+
+  it('stor fil øverst: de første delene og bufferen, og en fyllrad under med resten av høyden', () => {
+    const vindu = delvindu(STOR, 0, 500, 0)
+    // Del 0–2 er i området (0–600 px), og bufferen gir tre til.
+    expect(vindu.deler).toEqual([0, 1, 2, 3, 4, 5])
+    expect(vindu.fyll.slice(0, -1).every((h) => h === 0)).toBe(true)
+    expect(vindu.fyll.at(-1)).toBe((651 - 6) * 200)
+    expect(helHoyde(STOR, vindu)).toBe(651 * 200)
+  })
+
+  it('midt i: delene i området med buffer over og under, og fyll på begge sider', () => {
+    const vindu = delvindu(STOR, 100 * 200 + 50, 400, 100)
+    expect(vindu.deler).toEqual([97, 98, 99, 100, 101, 102, 103, 104, 105])
+    expect(vindu.fyll[0]).toBe(97 * 200)
+    expect(vindu.fyll.at(-1)).toBe((651 - 106) * 200)
+    expect(helHoyde(STOR, vindu)).toBe(651 * 200)
+  })
+
+  it('rulling til bunnen: siste del tegnes, med fyll over', () => {
+    const vindu = delvindu(STOR, 651 * 200 - 500, 500, 0)
+    expect(vindu.deler.at(-1)).toBe(650)
+    expect(vindu.fyll.at(-1)).toBe(0)
+    expect(vindu.fyll[1]).toBeGreaterThan(0)
+    expect(helHoyde(STOR, vindu)).toBe(651 * 200)
+  })
+
+  it('delen med tabulatorstoppet tegnes alltid, også langt utenfor området, på riktig plass', () => {
+    const under = delvindu(STOR, 0, 500, 650)
+    expect(under.deler).toEqual([0, 1, 2, 3, 4, 5, 650])
+    expect(under.fyll).toEqual([0, 0, 0, 0, 0, 0, (650 - 6) * 200, 0])
+    const over = delvindu(STOR, 400 * 200, 500, 2)
+    expect(over.deler[0]).toBe(2)
+    expect(over.fyll[0]).toBe(2 * 200)
+    expect(over.deler[1]).toBe(400 - BUFFER_DELER)
+    expect(helHoyde(STOR, under)).toBe(651 * 200)
+    expect(helHoyde(STOR, over)).toBe(651 * 200)
+  })
+
+  it('ulike delhøyder: fyllet er summen av høydene til delene som ikke er tegnet', () => {
+    const hoyder = Array.from({ length: 200 }, (_, i) => 150 + (i % 5) * 10)
+    for (const topp of [0, 1234, 9999, 30_000, 40_000]) expect(helHoyde(hoyder, delvindu(hoyder, topp, 450, 7))).toBe(sum(hoyder))
+  })
+
+  it('ugyldige tall klemmes til gyldige indekser uten unntak', () => {
+    expect(delvindu(STOR, -500, 500, null).deler[0]).toBe(0)
+    expect(delvindu(STOR, 0, 0, null).deler).toEqual([0, 1, 2, 3])
+    expect(delvindu(STOR, Number.NaN, Number.POSITIVE_INFINITY, null).deler[0]).toBe(0)
+    expect(delvindu(STOR, 10_000_000, 500, null).deler.at(-1)).toBe(650)
+    expect(delvindu(STOR, 0, 500, -1).deler).not.toContain(-1)
+    expect(delvindu(STOR, 0, 500, 9999).deler).not.toContain(9999)
+    expect(delvindu(STOR, 0, 500, 1.5).deler).toEqual([0, 1, 2, 3, 4, 5])
+    expect(delvindu([], 0, 500, 0)).toEqual({ deler: [], fyll: [0] })
+    const negativ = Array.from({ length: 200 }, (_, i) => (i === 3 ? -50 : 200))
+    expect(() => delvindu(negativ, 300, 400, 0)).not.toThrow()
+  })
+
+  it('sammeDeler sammenligner bare hvilke deler som tegnes', () => {
+    expect(sammeDeler(delvindu(STOR, 0, 500, 0), delvindu(STOR, 10, 500, 0))).toBe(true)
+    expect(sammeDeler(delvindu(STOR, 0, 500, 0), delvindu(STOR, 2000, 500, 0))).toBe(false)
+  })
+
+  it('delhøyder: målte deler har sin høyde, de andre det faste estimatet, eller seks radhøyder før første måling', () => {
+    expect(delhoyder(['a', 'b'], new Map(), null)).toEqual([6 * RADHOYDE, 6 * RADHOYDE])
+    expect(delhoyder(['a', 'b', 'c'], new Map([['a', 100], ['b', 200]]), 150)).toEqual([100, 200, 150])
+    // Nye målinger endrer ikke estimatet for delene som ikke er målt.
+    expect(delhoyder(['a', 'b', 'c', 'd'], new Map([['a', 100], ['b', 200], ['c', 900]]), 150)).toEqual([100, 200, 900, 150])
+    expect(delhoyder(['a'], new Map(), 0)).toEqual([6 * RADHOYDE])
+  })
+
+  it('snitt: estimatet fra første måling, eller null uten målinger', () => {
+    expect(snitt(new Map())).toBeNull()
+    expect(snitt(new Map([['a', 100], ['b', 200]]))).toBe(150)
+  })
+})
+
+describe('Resultattabell: virtualisert over 100 deler (GitHub #51)', () => {
+  const mange = Array.from({ length: 120 }, (_, i) => {
+    const del = DELER_01[i % DELER_01.length]!
+    return { ...del, del: { ...del.del, varenummer: `V-${String(i).padStart(3, '0')}` } }
+  })
+
+  it('tegner bare de første delene, med fyllrad under, aria-rowcount og aria-rowindex', () => {
+    const html = tegn({ ...RESULTAT_TABELL, deler: mange, eksepsjoner: [], kritiskeDeler: [] })
+    const deler = html.match(/<tbody class="del[^"]*" data-del="/g) ?? []
+    expect(deler.length).toBeGreaterThan(0)
+    expect(deler.length).toBeLessThan(20)
+    expect(html).toContain(`aria-rowcount="${1 + 6 * 120}"`)
+    // React skriver `colSpan` med stor S i server-HTML.
+    expect(html).toMatch(/<tbody class="tabellfyll" aria-hidden="true"><tr><td colspan="12" style="height:\d+(\.\d+)?px"><\/td><\/tr><\/tbody>/i)
+    expect(html).toContain('<tr aria-rowindex="1">')
+    expect(tbody(html, 'V-000')).toContain('<tr aria-rowindex="2">')
+    expect(tbody(html, 'V-001')).toContain('<tr aria-rowindex="13">')
+    expect(tbody(html, 'V-000')).toContain('<tr aria-rowindex="7">')
+  })
+
+  it('under grensen er tabellen som før: ingen fyllrader eller aria-rowcount', () => {
+    const html = tegn()
+    expect(html).not.toContain('tabellfyll')
+    expect(html).not.toContain('aria-rowcount')
+    expect(html).not.toContain('aria-rowindex')
+  })
+})
+
+describe('tabell-modell: faste ukekolonner i en virtualisert tabell (Carmens funn i PR #54)', () => {
+  it('finner flest tegn og flest markører i hver uke over alle delene', () => {
+    const markorer = grupperMarkorer(EKSEPSJONER_01)
+    const innhold = ukeinnhold(DELER_01, markorer, 10, formaterTall)
+    expect(innhold).toHaveLength(10)
+    for (let uke = 1; uke <= 10; uke++) {
+      let tegn = 1
+      let antall = 0
+      for (const del of DELER_01) {
+        for (const rad of RADER) {
+          tegn = Math.max(tegn, formaterTall(del[rad][uke - 1] ?? 0).length)
+          antall = Math.max(antall, markorerFor(markorer, del.del.varenummer).celler.get(celleNokkel(rad, uke))?.length ?? 0)
+        }
+      }
+      expect(innhold[uke - 1]).toEqual({ tegn, markorer: antall })
+    }
+    // Hjul (300-003) har Bestilling forsinket i uke 1, så minst én markør der.
+    expect(innhold[0]?.markorer).toBeGreaterThanOrEqual(1)
+  })
+
+  it('negative tall og tusenskille teller med, og tomme lister gir ett tegn og ingen markører', () => {
+    const del = DELER_01[0]!
+    const stor = { ...del, nettobehov: del.nettobehov.map((_, i) => (i === 2 ? -12_345 : 0)) }
+    const innhold = ukeinnhold([stor], new Map(), 3, formaterTall)
+    expect(innhold[2]?.tegn).toBe(formaterTall(-12_345).length)
+    expect(ukeinnhold([], new Map(), 2, formaterTall)).toEqual([
+      { tegn: 1, markorer: 0 },
+      { tegn: 1, markorer: 0 },
+    ])
+    expect(ukeinnhold(DELER_01, new Map(), 0, formaterTall)).toEqual([])
+  })
+
+  it('bredden som CSS: 1,15 ch per tegn, 24 px per markør, 24 px luft og aldri under 56 px', () => {
+    expect(ukebredde({ tegn: 3, markorer: 0 })).toBe('max(56px, calc(3.45ch + 24px))')
+    expect(ukebredde({ tegn: 6, markorer: 2 })).toBe('max(56px, calc(6.90ch + 72px))')
+  })
+
+  it('virtualisert: hver ukeoverskrift får min-width. Under grensen: ingen', () => {
+    const mange = Array.from({ length: 120 }, (_, i) => {
+      const del = DELER_01[i % DELER_01.length]!
+      return { ...del, del: { ...del.del, varenummer: `V-${String(i).padStart(3, '0')}` } }
+    })
+    const html = tegn({ ...RESULTAT_TABELL, deler: mange, eksepsjoner: [], kritiskeDeler: [] })
+    const overskrifter = html.match(/<th scope="col"[^>]*>/g) ?? []
+    expect(overskrifter).toHaveLength(10)
+    for (const th of overskrifter) expect(th).toMatch(/style="min-width:max\(56px, calc\(\d+\.\d{2}ch \+ \d+px\)\)"/)
+    expect(tegn()).not.toContain('min-width:max')
   })
 })
