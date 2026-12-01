@@ -70,3 +70,6 @@ Spørsmålet ligger allerede i spec-utkastet for 3.3 (#57, V1/V2) og i gruppens 
 
 #### Resultat av kontrolltesten
 Kontrolltest av Epic 2 på `main` (`9b3ce78`), del A–D: **41 av 43 OK, 2 avvik, 0 ikke sjekket.** Avvikene er A17 (kolonnene i bestillingsforslag flytter seg ca. 0,5 cm sidelengs mellom Alle uker/Uke 1 og de andre ukene) og B4 (tallboksen viser «1 / Kritiske deler / Deler der planen ikke går opp.» med én kritisk del). Ingen av dem bryter akseptkriteriene. Begge står som åpne punkter i `issues.md` og rettes i én liten PR.
+
+#### Retrospektiv for Epic 2
+Kjørt med `bmad-retrospective` (interaktiv, uten teamdiskusjon). Dokument: `.docs/implementation-artifacts/epic-2-retro-2026-12-01.md` (ikke committet, venter på at gruppen ser det). Konklusjon: **accepted-with-open-items**. Ni funn (F1–F9) og åtte foreslåtte tiltak (T1–T8). Viktigst: NFR-5 ble godkjent i 2.8 på en syntetisk måling (F1), #48 ble flettet uten APPROVED-review (F2), og kolonnebredder har feilet to ganger (F5). Ingen `sprint-status.yaml`, så sprint-status er ikke oppdatert. Dokumentet er skrevet på norsk, selv om `document_output_language` i config er English, fordi alle prosjektdokumentene er på norsk.
