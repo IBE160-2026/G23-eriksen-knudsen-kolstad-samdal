@@ -7,6 +7,8 @@
 // har `tabindex="0"`, og bare den har et navn for skjermleseren. Alle de andre er uten `tabindex`, så 1000 rader
 // ikke får titusener av ekstra attributter. Fokus flyttes av Resultattabell.
 //
+// Er tabellen virtualisert (GitHub #51), får hver rad `aria-rowindex`, så skjermleseren vet hvor i tabellen raden står.
+//
 // Etter et hopp fra kritiske deler vises fokusringen på målcellen mens delen er markert (`fokusring`), også når hoppet
 // kom fra et museklikk, der nettleseren ellers ikke viser :focus-visible.
 
@@ -38,6 +40,8 @@ type Props = {
   /** Delen er markert kort etter et hopp fra kritiske deler (Story 2.10). */
   markert: boolean
   onVelg: (celle: ValgtCelle) => void
+  /** `aria-rowindex` til delens første rad når tabellen er virtualisert (GitHub #51), ellers udefinert. */
+  radindeksStart?: number | undefined
 }
 
 function tallKlasse(verdi: number): string {
@@ -106,7 +110,18 @@ function Delfelt({ del, markorer, aktiv, ring }: FeltProps) {
   )
 }
 
-export const DelTbody = memo(function DelTbody({ del, markorer, uker, valgtRad, valgtUke, aktivR, aktivK, markert, onVelg }: Props) {
+export const DelTbody = memo(function DelTbody({
+  del,
+  markorer,
+  uker,
+  valgtRad,
+  valgtUke,
+  aktivR,
+  aktivK,
+  markert,
+  onVelg,
+  radindeksStart,
+}: Props) {
   const { varenummer, beskrivelse } = del.del
 
   function klikk(hendelse: MouseEvent<HTMLTableSectionElement>) {
@@ -122,7 +137,7 @@ export const DelTbody = memo(function DelTbody({ del, markorer, uker, valgtRad, 
         const radnavn = tekster.tabell.rader[rad]
         const radnavnAktiv = aktivK === KOLONNE_RADNAVN && aktivR === indeks
         return (
-          <tr key={rad}>
+          <tr key={rad} aria-rowindex={radindeksStart === undefined ? undefined : radindeksStart + indeks}>
             {indeks === 0 && <Delfelt del={del} markorer={markorer} aktiv={aktivK === KOLONNE_FELT} ring={markert && aktivK === KOLONNE_FELT} />}
             <th
               scope="row"
