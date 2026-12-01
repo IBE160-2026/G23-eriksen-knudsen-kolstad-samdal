@@ -136,3 +136,4 @@
 - [ ] 2026-12-01 [kode-story-3-3](941-2026-12-01-01-30-00-kode-story-3-3.md) — Koden til 3.3 er bygget lokalt (`tmp/3.3-bygg`, `430851f`) men ikke pushet: venter på at #56 flettes og at spec-en (#57) godkjennes
 - [ ] 2026-12-01 [kode-story-3-3](941-2026-12-01-01-30-00-kode-story-3-3.md) — #56: `forklaringspanel.test.ts` («ingen tekst … for alle mål») bruker 6–8 s under full kjøring mot 5 s tidsavbrudd. Gi den eget tidsavbrudd
 - [ ] 2026-12-01 [godkjenning-av-pr-56](940-2026-12-01-02-00-00-godkjenning-av-pr-56.md) — #56 godkjent av Idun, venter på gruppens avgjørelse av D1, D5 og G1 før fletting. 3.3-koden (`tmp/3.3-pa-3.2`, `17182fb`) pushes når #56 er flettet og spec-en (#57) er godkjent
+- [ ] 2026-12-01 [start-story-3-4](939-2026-12-01-03-00-00-start-story-3-4.md) — PR #58 (3.4): to manuelle tester (tastatur og NVDA) må gjøres av en person, fredag 4.12, på et bygg med 3.2 og 3.3. Testskjemaet står klart med tomme resultatfelt. Velg ansvarlige og reviewer
