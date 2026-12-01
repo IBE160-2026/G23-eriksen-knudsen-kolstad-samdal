@@ -146,3 +146,4 @@
 - [ ] 2026-12-01 [rettelser-etter-carmens-svar-pa-60](932-2026-12-01-10-00-00-rettelser-etter-carmens-svar-pa-60.md) — #60 omskrevet med Carmens regel, #57/#59 rettet, Carmen og Oda til ny kontroll. Oda må svare på D1, D5, G1 og K2/V1; navn innen 3.12
 - [ ] 2026-12-01 [review-pa-pr-61-epic-2-retro](931-2026-12-01-11-00-00-review-pa-pr-61-epic-2-retro.md) — review (kommentar) på Odas retrospektiv #61 med fire rettelser. Idun må svare på T1–T8 og godkjenne etter rettelsene
 - [ ] 2026-12-01 [review-pa-pr-62-t1-avvik](930-2026-12-01-12-00-00-review-pa-pr-62-t1-avvik.md) — review (kommentar) på #62, testene grønne (1469 vitest, 252 e2e). A17 og B4 må gjøres for hånd før godkjenning
+- [ ] 2026-12-01 [carmens-rettelser-pa-3-3](929-2026-12-01-13-00-00-carmens-rettelser-pa-3-3.md) — spec for 3.3 rettet etter Carmen, to kodefeil rettet lokalt (`44a4295`), Carmen til ny kontroll. #58 (B17, kjent punkt 5) må oppdateres etter V4 og V7. Koden pushes når Idun sier fra
