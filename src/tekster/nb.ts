@@ -891,8 +891,11 @@ export const resultat = {
       /** «Bestilling forsinket, uke 1», eller «Ledetid overskrider horisont, hele delen». */
       navn: (typenavn: string, uke: string) => `${typenavn}, ${uke}`,
       vis: 'Vis',
-      /** Det tilgjengelige navnet på knappen, som starter med den synlige teksten: «Vis Bestilling forsinket, uke 1». */
-      visNavn: (navn: string) => `Vis ${navn}`,
+      /**
+       * Det tilgjengelige navnet på knappen. Det starter med den synlige teksten og har setningen fra 2.4 med, så to eksepsjoner
+       * av samme type og uke får ulike navn: «Vis Mottak forsinket, uke 2. Mottaket i uke 3 trengs allerede i uke 2.»
+       */
+      visNavn: (navn: string, setning: string) => `Vis ${navn}. ${setning}`,
     },
     /** Lenken som er neste tabulatorstopp etter tabellen når panelet er åpent, og som flytter fokus til overskriften (Story 3.3). */
     gaTilForklaringen: 'Gå til forklaringen',

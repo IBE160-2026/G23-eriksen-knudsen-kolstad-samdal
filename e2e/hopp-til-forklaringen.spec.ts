@@ -100,6 +100,67 @@ test.describe('Hopp fra kritiske deler og «! forfalt» åpner panelet (testekse
   })
 })
 
+test.describe('Hopp og valgt celle (O1)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('hopp til en celle oppdaterer valgt celle, og hopp til delens felt beholder det forrige valget', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-001', 'bruttobehov', 2).click()
+    await expect(celle(page, '300-001', 'bruttobehov', 2)).toHaveClass(/celle-valgt/)
+    // 300-005 Gassfjær: hoppet lander i Nettobehov uke 3 (en celle), som blir valgt.
+    await page.locator('.kritisk-linje', { hasText: '300-005' }).click()
+    await expect(celle(page, '300-005', 'nettobehov', 3)).toHaveClass(/celle-valgt/)
+    await expect(page.locator('.celle-valgt')).toHaveCount(1)
+    // 300-006 Stolfot (Ledetid): hoppet lander i delens felt, så valgt celle står uendret.
+    await page.locator('.kritisk-linje', { hasText: '300-006' }).click()
+    expect(await fokus(page)).toEqual({ del: '300-006', r: 0, k: 0 })
+    await expect(overskrift(page)).toHaveText('300-006 Stolfot')
+    await expect(celle(page, '300-005', 'nettobehov', 3)).toHaveClass(/celle-valgt/)
+    await expect(page.locator('.celle-valgt')).toHaveCount(1)
+  })
+})
+
+test.describe('Esc fra hele resultatsiden (V7)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('står fokus på en kontroll utenfor panelet, lukker Esc panelet og fokus blir der det var', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await page.locator('.kritisk-linje', { hasText: '300-003' }).click()
+    await expect(panel(page)).toBeVisible()
+    const filter = page.getByRole('checkbox', { name: 'Vis bare kritiske deler' })
+    await filter.focus()
+    await page.keyboard.press('Escape')
+    await expect(panel(page)).toHaveCount(0)
+    await expect(filter).toBeFocused()
+    // Fra en linje i kritiske deler: panelet åpnes av hoppet, og Esc lukker det uten å flytte fokus dit tilbake.
+    const linje = page.locator('.kritisk-linje', { hasText: '300-004' })
+    await linje.click()
+    await expect(panel(page)).toBeVisible()
+    await linje.focus()
+    await page.keyboard.press('Escape')
+    await expect(panel(page)).toHaveCount(0)
+    await expect(linje).toBeFocused()
+  })
+
+  test('fra tabellen, panelet og «Gå til forklaringen» går fokus tilbake til cellen som før', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await page.locator('.kritisk-linje', { hasText: '300-003' }).click()
+    await page.getByRole('button', { name: 'Lukk' }).focus()
+    await page.keyboard.press('Escape')
+    await expect(panel(page)).toHaveCount(0)
+    expect(await fokus(page)).toEqual({ del: '300-003', r: 3, k: 2 })
+  })
+
+  test('Esc uten åpent panel gjør ingenting', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    const filter = page.getByRole('checkbox', { name: 'Vis bare kritiske deler' })
+    await filter.focus()
+    await page.keyboard.press('Escape')
+    await expect(filter).toBeFocused()
+    await expect(panel(page)).toHaveCount(0)
+  })
+})
+
 test.describe('Linjen «Hjul har N eksepsjoner … → Vis»', () => {
   test.use({ viewport: { width: 1366, height: 768 } })
 
@@ -118,7 +179,7 @@ test.describe('Linjen «Hjul har N eksepsjoner … → Vis»', () => {
     })
     expect(rekkefolge).toBe(true)
 
-    await andre(page).getByRole('button', { name: 'Vis Bestilling forsinket, uke 1' }).click()
+    await andre(page).getByRole('button', { name: /^Vis Bestilling forsinket, uke 1\. / }).click()
     await expect(overskrift(page)).toHaveText('300-003 Hjul – Nettobehov, uke 1')
     await expect(celle(page, '300-003', 'nettobehov', 1)).toHaveClass(/celle-valgt/)
     expect(await fokus(page)).toEqual({ del: '300-003', r: 3, k: 2 })
@@ -127,10 +188,11 @@ test.describe('Linjen «Hjul har N eksepsjoner … → Vis»', () => {
     await expect(panel(page).locator('.eksepsjonskort')).toHaveCount(1)
   })
 
-  test('et radnavn i en kritisk del får linjen, og delens felt og en del uten eksepsjon får den ikke', async ({ page }) => {
+  test('bare celler får linjen (V3): radnavnet, delens felt og en del uten eksepsjon får den ikke', async ({ page }) => {
     await beregn(page, 'testeksempel-01.xlsx')
     await radnavn(page, '300-003', 'Bruttobehov').click()
-    await expect(andre(page)).toContainText('Hjul har 1 eksepsjon:')
+    await expect(overskrift(page)).toHaveText('300-003 Hjul – Bruttobehov')
+    await expect(andre(page)).toHaveCount(0)
     await del(page, '300-003').locator('.delfelt').click()
     await expect(overskrift(page)).toHaveText('300-003 Hjul')
     await expect(andre(page)).toHaveCount(0)
@@ -144,7 +206,7 @@ test.describe('Linjen «Hjul har N eksepsjoner … → Vis»', () => {
     await beregn(page, 'testeksempel-01.xlsx')
     await celle(page, '300-006', 'bruttobehov', 1).click()
     await expect(andre(page)).toContainText(/Stolfot har 1 eksepsjon:\s*Ledetid overskrider horisont, hele delen\s*→\s*Vis/)
-    await andre(page).getByRole('button', { name: 'Vis Ledetid overskrider horisont, hele delen' }).click()
+    await andre(page).getByRole('button', { name: /^Vis Ledetid overskrider horisont, hele delen\. / }).click()
     await expect(overskrift(page)).toHaveText('300-006 Stolfot')
     expect(await fokus(page)).toEqual({ del: '300-006', r: 0, k: 0 })
     await expect(panel(page).locator('.eksepsjonskort')).toHaveCount(1)
@@ -156,17 +218,22 @@ test.describe('Flere eksepsjoner i samme del (testeksempel 04)', () => {
 
   test('én «Vis» per eksepsjon, og hver flytter til sin celle', async ({ page }) => {
     await beregn(page, 'testeksempel-04.xlsx')
-    // 300-028 Hodestøtte har flere eksepsjoner. Radnavnet har ingen selv, så linjen står der.
-    await radnavn(page, '300-028', 'Bruttobehov').click()
+    // 300-028 Hodestøtte har flere eksepsjoner. Bruttobehovet i uke 1 har ingen selv, så linjen står der.
+    await celle(page, '300-028', 'bruttobehov', 1).click()
     const innledning = await andre(page).locator('p').first().innerText()
     const antall = Number(/har (\d+) eksepsjoner:/.exec(innledning)?.[1])
     expect(antall).toBeGreaterThanOrEqual(2)
     const knapper = andre(page).getByRole('button', { name: /^Vis / })
     await expect(knapper).toHaveCount(antall)
-    const navn = await knapper.first().getAttribute('aria-label')
+    // Hver «Vis» har et eget tilgjengelig navn (V4), også de to Mottak forsinket i uke 2.
+    const navn = await knapper.evaluateAll((e) => e.map((k) => k.getAttribute('aria-label')))
+    expect(new Set(navn).size).toBe(antall)
+    expect(navn.filter((n) => n?.startsWith('Vis Mottak forsinket, uke 2')).length).toBeGreaterThanOrEqual(2)
+    // Er to navn like, står setningen synlig, så Kari kan skille dem.
+    await expect(andre(page).locator('.andre-setning').first()).toBeVisible()
     await knapper.first().click()
     // Målet er en celle (eller delens felt), og panelet viser eksepsjonen først.
-    await expect(panel(page).locator('.eksepsjonskort').first()).toContainText(navn!.replace('Vis ', '').split(',')[0]!)
+    await expect(panel(page).locator('.eksepsjonskort').first()).toContainText(navn[0]!.replace('Vis ', '').split(',')[0]!)
     expect((await fokus(page))?.del).toBe('300-028')
   })
 })
@@ -251,6 +318,49 @@ test.describe('«Gå til forklaringen»', () => {
   })
 })
 
+test.describe('«Gå til forklaringen» står øverst til venstre over tabellen ved fokus (V6, DESIGN.md)', () => {
+  for (const [bredde, hoyde] of [
+    [1366, 768],
+    [1024, 768],
+    [800, 700],
+  ] as const) {
+    test(`${bredde} px: lenken er synlig, over tabellen og ikke dekket, også med arket nederst`, async ({ page }) => {
+      await page.setViewportSize({ width: bredde, height: hoyde })
+      await beregn(page, 'testeksempel-01.xlsx')
+      await celle(page, '300-004', 'bruttobehov', 2).click()
+      await expect(panel(page)).toBeVisible()
+      await page.keyboard.press('Tab')
+      await expect(hopplenke(page)).toBeFocused()
+      const mal = await hopplenke(page).evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        const tabell = document.querySelector('.tabellomrade')!.getBoundingClientRect()
+        const linje = document.querySelector('.kjoringslinje')!.getBoundingClientRect().bottom
+        const ark = document.querySelector('.forklaringspanel')
+        const arkTopp = ark && getComputedStyle(ark).bottom === '0px' ? ark.getBoundingClientRect().top : Infinity
+        const midt = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+        return {
+          storre: r.width > 2 && r.height > 2,
+          overTabellen: r.bottom <= tabell.top + 1,
+          tilVenstre: Math.abs(r.left - tabell.left) < 40,
+          ikkeBakKjoringslinjen: r.top >= linje - 1,
+          ikkeBakArket: r.bottom <= Math.min(innerHeight, arkTopp),
+          ikkeDekket: midt === e,
+        }
+      })
+      expect(mal).toEqual({
+        storre: true,
+        overTabellen: true,
+        tilVenstre: true,
+        ikkeBakKjoringslinjen: true,
+        ikkeBakArket: true,
+        ikkeDekket: true,
+      })
+      await page.keyboard.press('Enter')
+      await expect(overskrift(page)).toBeFocused()
+    })
+  }
+})
+
 test.describe('Smale skjermer: hoppet åpner arket', () => {
   for (const bredde of [800, 1024]) {
     test(`${bredde} px: arket åpnes, og cellen med fokus og ukeoverskriften er synlige`, async ({ page }) => {
@@ -300,10 +410,53 @@ test.describe('Store datamengder: ytelse-1000.xlsx (virtualisert tabell)', () =>
     await expect.poll(() => synligITabellen(page.locator(':focus'))).toBe(true)
 
     // En celle uten eksepsjon i samme (kritiske) del: linjen med «Vis», og «Vis» virker i den virtualiserte tabellen.
-    await radnavn(page, f!.del!, 'Bruttobehov').click()
+    await celle(page, f!.del!, 'bruttobehov', 1).click()
     await expect(andre(page)).toBeVisible()
     await andre(page).getByRole('button', { name: /^Vis / }).first().click()
     expect((await fokus(page))?.del).toBe(f!.del)
     await expect(panel(page).locator('.eksepsjonskort').first()).toBeVisible()
   })
+})
+
+test.describe('Alle kritiske deler og alle forfalte bestillinger i testeksempel 01–05 (O3)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  for (const nr of ['01', '02', '03', '04', '05']) {
+    test(`testeksempel ${nr}: hver linje i kritiske deler og hver «! forfalt» åpner panelet på delen`, async ({ page }) => {
+      test.setTimeout(120_000)
+      await beregn(page, `testeksempel-${nr}.xlsx`)
+      const linjer = page.locator('.kritisk-linje')
+      const antall = await linjer.count()
+      for (let i = 0; i < antall; i++) {
+        const linje = linjer.nth(i)
+        const varenummer = (await linje.locator('.kritisk-linje-varenummer').innerText()).trim()
+        await linje.scrollIntoViewIfNeeded()
+        await linje.click()
+        await expect(panel(page), `${nr} ${varenummer}`).toBeVisible()
+        await expect(overskrift(page), `${nr} ${varenummer}`).toHaveText(new RegExp(`^${varenummer} `))
+        // Eksepsjonene står øverst (celle med eksepsjon eller delens felt), og fokus står i delen.
+        await expect(panel(page).locator('.eksepsjonskort').first(), `${nr} ${varenummer}`).toBeVisible()
+        expect((await fokus(page))?.del, `${nr} ${varenummer}`).toBe(varenummer)
+        await page.keyboard.press('Escape')
+        await expect(panel(page)).toHaveCount(0)
+      }
+      const forfalt = page.locator('.forfalt-knapp')
+      const antallForfalt = await forfalt.count()
+      for (let i = 0; i < antallForfalt; i++) {
+        const knapp = forfalt.nth(i)
+        const navn = (await knapp.getAttribute('aria-label')) ?? ''
+        const varenummer = /for (\d{3}-\d{3}) /.exec(navn)?.[1]
+        expect(varenummer, navn).toBeTruthy()
+        await knapp.scrollIntoViewIfNeeded()
+        await knapp.click()
+        await expect(panel(page), navn).toBeVisible()
+        await expect(overskrift(page), navn).toHaveText(new RegExp(`^${varenummer} `))
+        await expect(panel(page).locator('.eksepsjonskort').first(), navn).toBeVisible()
+        await page.keyboard.press('Escape')
+        await expect(panel(page)).toHaveCount(0)
+      }
+      test.info().annotations.push({ type: 'kritiske deler og forfalte bestillinger', description: `${antall} og ${antallForfalt}` })
+      expect(antall).toBeGreaterThan(0)
+    })
+  }
 })

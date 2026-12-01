@@ -405,12 +405,13 @@ export function eksepsjonerFor(mal: Forklaringsmal, eksepsjoner: readonly Ekseps
 }
 
 /**
- * De andre eksepsjonene i delen når målet selv ikke har noen (Story 3.3, UX-DR26): en celle uten eksepsjon eller et radnavn
- * i en del som har eksepsjoner. Panelet viser dem som linjen «Hjul har 1 eksepsjon: … → Vis». Tom for delens felt, som alt
- * viser alle delens eksepsjoner, for en celle som selv har eksepsjoner, og for en del uten eksepsjoner.
+ * De andre eksepsjonene i delen når målet selv ikke har noen (Story 3.3, UX-DR26): en celle uten eksepsjon i en del som har
+ * eksepsjoner. Panelet viser dem som linjen «Hjul har 1 eksepsjon: … → Vis». Bare celler får linjen (Carmen, V3). Tom for
+ * delens felt, som alt viser alle delens eksepsjoner, for et radnavn, for en celle som selv har eksepsjoner, og for en del
+ * uten eksepsjoner.
  */
 export function andreEksepsjoner(mal: Forklaringsmal, eksepsjoner: readonly Eksepsjon[]): Eksepsjon[] {
-  if (mal.type === 'DEL') return []
+  if (mal.type !== 'CELLE') return []
   if (eksepsjonerFor(mal, eksepsjoner).length > 0) return []
   return eksepsjoner.filter((e) => e.varenummer === mal.varenummer)
 }

@@ -90,17 +90,23 @@ function Utregning({ steg }: { steg: readonly string[] }) {
  */
 function AndreEksepsjoner({ beskrivelse, andre, onVis }: { beskrivelse: string; andre: readonly Eksepsjon[]; onVis: (e: Eksepsjon) => void }) {
   const t = tekster.panel.andreEksepsjoner
+  const meldinger = andre.map((e) => {
+    const m = eksTekster.melding(e)
+    return { e, setning: m.setning, navn: t.navn(m.typenavn, m.uke) }
+  })
+  // Setningen står synlig bare når to eksepsjoner har samme navn (to Mottak forsinket i samme uke), så Kari kan skille dem.
+  // Det tilgjengelige navnet på «Vis» har alltid setningen med, og er dermed unikt.
+  const likeNavn = new Set(meldinger.filter((x, i) => meldinger.findIndex((y) => y.navn === x.navn) !== i).map((x) => x.navn))
   return (
     <div className="andre-eksepsjoner">
       <p>{t.innledning(beskrivelse, andre.length)}</p>
       <ul>
-        {andre.map((e, i) => {
-          const m = eksTekster.melding(e)
-          const navn = t.navn(m.typenavn, m.uke)
+        {meldinger.map(({ e, navn, setning }, i) => {
           return (
             <li key={`${e.kode}-${e.uke ?? 'del'}-${i}`}>
-              <span>{navn}</span>{' '}
-              <button type="button" className="lenkeknapp" aria-label={t.visNavn(navn)} onClick={() => onVis(e)}>
+              <span className="andre-navn">{navn}</span>{' '}
+              {likeNavn.has(navn) && <span className="andre-setning">{setning} </span>}
+              <button type="button" className="lenkeknapp" aria-label={t.visNavn(navn, setning)} onClick={() => onVis(e)}>
                 <span aria-hidden="true">→ </span>
                 {t.vis}
               </button>

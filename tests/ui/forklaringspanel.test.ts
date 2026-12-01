@@ -238,10 +238,10 @@ describe('Tekstene i resultat.panel', () => {
 describe('De andre eksepsjonene i delen (Story 3.3, UX-DR26)', () => {
   const HJUL_BRUTTOBEHOV_3: Forklaringsmal = { type: 'CELLE', varenummer: '300-003', rad: 'bruttobehov', uke: 3 }
 
-  it('en celle uten eksepsjon i en del med eksepsjoner gir delens eksepsjoner, og et radnavn også', () => {
+  it('en celle uten eksepsjon i en del med eksepsjoner gir delens eksepsjoner, men et radnavn gir ingen (V3, Carmen)', () => {
     const e = andreEksepsjoner(HJUL_BRUTTOBEHOV_3, R01.eksepsjoner)
     expect(e.map((x) => x.kode)).toEqual(['BESTILLING_FORSINKET'])
-    expect(andreEksepsjoner({ type: 'RAD', varenummer: '300-003', rad: 'nettobehov' }, R01.eksepsjoner)).toHaveLength(1)
+    expect(andreEksepsjoner({ type: 'RAD', varenummer: '300-003', rad: 'nettobehov' }, R01.eksepsjoner)).toEqual([])
   })
 
   it('ikke for en celle som selv har eksepsjon, ikke for delens felt og ikke for en del uten eksepsjoner', () => {
@@ -266,7 +266,7 @@ describe('De andre eksepsjonene i delen (Story 3.3, UX-DR26)', () => {
   it('HTML: «Hjul har 1 eksepsjon:» med navn og «Vis», og ingenting for en celle med egen eksepsjon', () => {
     const html = tegn(R01, HJUL_BRUTTOBEHOV_3)
     expect(tekst(html)).toContain('Hjul har 1 eksepsjon: Bestilling forsinket, uke 1 → Vis')
-    expect(html).toContain('aria-label="Vis Bestilling forsinket, uke 1"')
+    expect(html).toContain('aria-label="Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1."')
     expect(html).toContain('class="andre-eksepsjoner"')
     expect(tegn(R01, HJUL_NETTOBEHOV_1)).not.toContain('andre-eksepsjoner')
     expect(tegn(R01, { type: 'DEL', varenummer: '300-003' })).not.toContain('andre-eksepsjoner')
@@ -282,7 +282,7 @@ describe('De andre eksepsjonene i delen (Story 3.3, UX-DR26)', () => {
     const per = new Map<string, number>()
     for (const e of R04.eksepsjoner) per.set(e.varenummer, (per.get(e.varenummer) ?? 0) + 1)
     const [varenummer, antall] = [...per.entries()].find(([, n]) => n >= 2)!
-    const html = tegn(R04, { type: 'RAD', varenummer, rad: 'bruttobehov' })
+    const html = tegn(R04, { type: 'CELLE', varenummer, rad: 'bruttobehov', uke: 1 })
     expect(tekst(html)).toContain(`har ${antall} eksepsjoner:`)
     expect(html.match(/aria-label="Vis /g)).toHaveLength(antall)
   })
@@ -296,7 +296,44 @@ describe('De andre eksepsjonene i delen (Story 3.3, UX-DR26)', () => {
     const t = tekster.panel
     expect(t.andreEksepsjoner.innledning('Hjul', 1)).toBe('Hjul har 1 eksepsjon:')
     expect(t.andreEksepsjoner.innledning('Hodestøtte', 2)).toBe('Hodestøtte har 2 eksepsjoner:')
-    expect(t.andreEksepsjoner.visNavn('Bestilling forsinket, uke 1')).toBe('Vis Bestilling forsinket, uke 1')
+    expect(t.andreEksepsjoner.visNavn('Bestilling forsinket, uke 1', 'Bestillingen skulle vært sendt før uke 1.')).toBe(
+      'Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1.',
+    )
     expect(t.gaTilForklaringen).toBe('Gå til forklaringen')
+  })
+})
+
+describe('Unike navn på «Vis»-knappene (Story 3.3, V4, Carmen)', () => {
+  const navnPaVisknapper = (html: string): string[] => [...html.matchAll(/aria-label="(Vis [^"]*)"/g)].map((m) => m[1]!)
+
+  it('i alle deler med flere eksepsjoner i testeksempel 01 og 04 har hver «Vis» et eget navn, også to Mottak forsinket i samme uke', () => {
+    for (const resultat of [R01, R04]) {
+      const per = new Map<string, number>()
+      for (const e of resultat.eksepsjoner) per.set(e.varenummer, (per.get(e.varenummer) ?? 0) + 1)
+      for (const [varenummer, antall] of per) {
+        if (antall < 2) continue
+        const navn = navnPaVisknapper(tegn(resultat, { type: 'CELLE', varenummer, rad: 'bruttobehov', uke: 1 }))
+        expect(navn, varenummer).toHaveLength(antall)
+        expect(new Set(navn).size, `${varenummer}: ${navn.join(' | ')}`).toBe(antall)
+      }
+    }
+  })
+
+  it('300-028 Hodestøtte i testeksempel 04 har to Mottak forsinket i uke 2, med ulike navn', () => {
+    const navn = navnPaVisknapper(tegn(R04, { type: 'CELLE', varenummer: '300-028', rad: 'bruttobehov', uke: 1 }))
+    const mottak = navn.filter((n) => n.startsWith('Vis Mottak forsinket, uke 2'))
+    expect(mottak.length).toBeGreaterThanOrEqual(2)
+    expect(new Set(mottak).size).toBe(mottak.length)
+  })
+})
+
+describe('Bare celler får linjen (V3) og delens felt og radnavn gir ingen (Story 3.3)', () => {
+  it('ingen del i testeksempel 01–04 gir linjen for et radnavn eller delens felt', () => {
+    for (const r of [R01, R04]) {
+      for (const d of r.deler) {
+        expect(andreEksepsjoner({ type: 'RAD', varenummer: d.del.varenummer, rad: 'bruttobehov' }, r.eksepsjoner)).toEqual([])
+        expect(andreEksepsjoner({ type: 'DEL', varenummer: d.del.varenummer }, r.eksepsjoner)).toEqual([])
+      }
+    }
   })
 })
