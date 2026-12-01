@@ -85,6 +85,27 @@ test.describe('Bestillingsforslag med testeksempel 01', () => {
     await expect(page.locator('.tallboks', { hasText: 'Bestillingsforslag i alt' })).toContainText(String(alle))
   })
 
+  test('kolonnene står stille når ukefilteret byttes (avvik A17 i kontrolltesten av Epic 2)', async ({ page }) => {
+    await beregnTesteksempel01(page)
+    // Kolonnenes venstre kant og bredde, målt på overskriftene.
+    const kolonner = () =>
+      page.locator('.forslagtabell thead th').evaluateAll((celler) =>
+        celler.map((c) => {
+          const r = c.getBoundingClientRect()
+          return `${Math.round(r.left * 10) / 10}:${Math.round(r.width * 10) / 10}`
+        }),
+      )
+    const alleUker = await kolonner()
+    // Uke 1 har «! 50 forfalt» og markører. Uke 2 og 3 har ingen av dem.
+    for (const uke of [1, 2, 3]) {
+      await page.getByRole('button', { name: new RegExp(`^Uke ${uke},`) }).click()
+      await expect(page.locator('.filterstatus')).toContainText('Viser')
+      expect(await kolonner(), `uke ${uke}`).toEqual(alleUker)
+    }
+    await page.getByRole('button', { name: /^Alle uker/ }).click()
+    expect(await kolonner()).toEqual(alleUker)
+  })
+
   test('en uke uten forslag viser meldingen og «Vis alle uker», og listen har samme høyde etterpå', async ({ page }) => {
     // Testeksempel 05 har 8 uker og ingen forslag i uke 8.
     await beregn(page, TESTEKSEMPEL_05)
@@ -140,4 +161,58 @@ test.describe('Bestillingsforslag med ytelse-1000.xlsx (NFR-5)', () => {
     await expect(omraade).toHaveJSProperty('scrollTop', 0)
     for (const uke of await page.locator('.forslagtabell tbody tr:not(.forslag-avstand) td:first-child').allInnerTexts()) expect(uke).toBe('1')
   })
+})
+
+// De faste kolonnebreddene er regnet ut i forslag-modell.ts. Her sjekkes det at innholdet får plass i alle filene:
+// ingen celle er bredere enn kolonnen, og radene har samme høyde (ingen tekst brytes til to linjer).
+for (const [navn, fil] of [
+  ...(['01', '02', '03', '04', '05'] as const).map((nr) => [`testeksempel ${nr}`, join(import.meta.dirname, '..', 'testdata', `testeksempel-${nr}.xlsx`)]),
+  ['ytelse-1000.xlsx', YTELSESFIL],
+] as const) {
+  test(`bestillingsforslag med ${navn}: kolonnene står stille for hver uke og ved rulling, og innholdet får plass`, async ({ page }) => {
+    await page.setViewportSize({ width: 1366, height: 768 })
+    await beregn(page, fil)
+    await expect(rader(page).first()).toBeVisible()
+    const kolonner = () =>
+      page.locator('.forslagtabell thead th').evaluateAll((celler) => celler.map((c) => Math.round(c.getBoundingClientRect().width * 10) / 10))
+    const alleUker = await kolonner()
+    // Rull til bunnen av listen. Over 200 forslag (ytelse-1000.xlsx) bytter det hvilke rader som er tegnet.
+    await page.locator('.forslagomrade').evaluate((o) => (o.scrollTop = o.scrollHeight))
+    await page.waitForTimeout(100)
+    expect(await kolonner(), 'rullet til bunnen').toEqual(alleUker)
+    for (const knapp of await page.getByRole('button', { name: /^Uke \d+, [1-9]/ }).all()) {
+      await knapp.click()
+      expect(await kolonner(), (await knapp.getAttribute('aria-label')) ?? '').toEqual(alleUker)
+    }
+    await page.getByRole('button', { name: /^Alle uker/ }).click()
+    const maal = await page.locator('.forslagtabell').evaluate((tabell) => {
+      const celler = [...tabell.querySelectorAll<HTMLElement>('thead th, tbody tr:not(.forslag-avstand) td')]
+      const forStore = celler.filter((c) => c.scrollWidth > c.clientWidth + 1).map((c) => c.textContent)
+      const hoyder = new Set(
+        [...tabell.querySelectorAll<HTMLElement>('tbody tr:not(.forslag-avstand)')].map((r) => Math.round(r.getBoundingClientRect().height)),
+      )
+      // Hver del av en celle må ligge innenfor cellen, innenfor polstringen til høyre (12 px, `.forslagtabell td`, med 1 px slark).
+      // Et merke eller en knapp som stikker ut, gir ikke scrollWidth i en tabellcelle.
+      const utenfor = celler
+        .filter((c) => {
+          const kant = c.getBoundingClientRect().right - parseFloat(getComputedStyle(c).paddingRight) + 1
+          return [...c.querySelectorAll('*')].some((e) => e.getBoundingClientRect().right > kant)
+        })
+        .map((c) => c.textContent)
+      return { forStore, hoyder: [...hoyder], utenfor }
+    })
+    expect(maal.forStore).toEqual([])
+    expect(maal.utenfor).toEqual([])
+    expect(maal.hoyder).toHaveLength(1)
+  })
+}
+
+test('med én kritisk del står tallboksen i entall: «1 Kritisk del» (avvik B4 i kontrolltesten av Epic 2)', async ({ page }) => {
+  await beregn(page, TESTEKSEMPEL_05)
+  const boks = page.locator('.tallboks').first()
+  await expect(boks.locator('.tallboks-tall')).toContainText('1')
+  await expect(boks.locator('.tallboks-tittel')).toHaveText('Kritisk del')
+  await expect(boks.locator('.tallboks-forklaring')).toHaveText('Delen der planen ikke går opp.')
+  // Seksjonsmenyen og overskriften er navn på seksjonen.
+  await expect(page.getByRole('heading', { level: 2, name: 'Kritiske deler' })).toBeVisible()
 })

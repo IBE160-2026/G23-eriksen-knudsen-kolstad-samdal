@@ -4,11 +4,11 @@
 // «! 50 forfalt» gjør det samme som linjen for delen i Kritiske deler: ruller tabellen til delen og flytter fokus til
 // cellen med delens tidligste eksepsjon. Et klikk andre steder på raden gjør ingenting.
 
-import { useLayoutEffect, useMemo, useRef, useState, type UIEvent } from 'react'
-import type { Eksepsjon, Kjoring, Resultat } from '../../domene/typer.ts'
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode, type UIEvent } from 'react'
+import type { Bestillingsforslag as Forslag, Eksepsjon, Kjoring, Resultat } from '../../domene/typer.ts'
 import { useTilstand } from '../../app/tilstand-handlinger.ts'
 import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
-import { antallPerUke, filtrerUke, synligeRader, VIRTUALISER_OVER } from './forslag-modell.ts'
+import { antallPerUke, filtrerUke, maalerader, synligeRader, VIRTUALISER_OVER } from './forslag-modell.ts'
 import { Markor } from './Markor.tsx'
 
 type Props = {
@@ -40,6 +40,11 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
     for (const e of resultat.eksepsjoner) per.set(e.varenummer, [...(per.get(e.varenummer) ?? []), e])
     return per
   }, [resultat.eksepsjoner])
+  // De bredeste forslagene blant alle, til målerade under listen. Kolonnene får da samme bredde uansett uke (avvik A17).
+  const maal = useMemo(() => {
+    const markorer = new Map([...eksepsjonerPerDel].map(([varenummer, liste]) => [varenummer, liste.length]))
+    return maalerader(forslag, markorer, { forfalt: t.forfalt, tall: formaterTall })
+  }, [forslag, eksepsjonerPerDel, t])
 
   // Høyden er fast og regnes ut av alle forslagene, ikke de som vises, så siden ikke hopper når Kari bytter uke.
   // Variabelen står på roten, som ikke fjernes når en uke uten forslag er valgt. Området under arver den.
@@ -73,6 +78,45 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
     if (liste.current !== null) liste.current.scrollTop = 0
     const antall = uke === null ? forslag.length : (perUke[uke - 1] ?? 0)
     send({ type: 'VIS_STATUSMELDING', melding: t.kunngjoring(uke, antall, forslag.length) })
+  }
+
+  /**
+   * Cellene i en rad. I målerade ligger innholdet i en usynlig blokk med høyde 0, så raden ikke synes, men bredden teller
+   * med i kolonnene i alle nettlesere (`visibility: collapse` på raden gjør ikke det i Firefox). Knappen kan ikke få fokus.
+   */
+  function celler(f: Forslag, maalerad = false) {
+    const inni = (innhold: ReactNode) => (maalerad ? <div className="forslag-maal-innhold">{innhold}</div> : innhold)
+    return (
+      <>
+        <td>{inni(f.frigivelsesuke)}</td>
+        <td className="forslag-varenummer">{inni(f.varenummer)}</td>
+        <td>
+          {inni(
+            <span className="forslag-beskrivelse">
+              {f.beskrivelse}
+              {eksepsjonerPerDel.get(f.varenummer)?.map((e, i) => <Markor key={`${e.kode}-${i}`} eksepsjon={e} />)}
+            </span>,
+          )}
+        </td>
+        <td className="forslag-tall forslag-mengde">{inni(formaterTall(f.mengde))}</td>
+        <td>{inni(<span className="art-merke">{t.art[f.art]}</span>)}</td>
+        <td>
+          {f.forfaltMengde > 0 &&
+            inni(
+              <button
+                type="button"
+                className="forfalt-knapp"
+                aria-label={t.forfaltNavn(f.forfaltMengde, f.varenummer, f.beskrivelse)}
+                tabIndex={maalerad ? -1 : undefined}
+                onClick={() => onHopp(f.varenummer)}
+              >
+                <span aria-hidden="true">! </span>
+                {t.forfalt(f.forfaltMengde)}
+              </button>,
+            )}
+        </td>
+      </>
+    )
   }
 
   function rulles(hendelse: UIEvent<HTMLDivElement>) {
@@ -165,31 +209,7 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
                   className={f.frigivelsesuke === 1 ? 'forslag-uke1' : undefined}
                   aria-rowindex={virtuell ? indeks + 2 : undefined}
                 >
-                  <td>{f.frigivelsesuke}</td>
-                  <td className="forslag-varenummer">{f.varenummer}</td>
-                  <td>
-                    <span className="forslag-beskrivelse">
-                      {f.beskrivelse}
-                      {eksepsjonerPerDel.get(f.varenummer)?.map((e, i) => <Markor key={`${e.kode}-${i}`} eksepsjon={e} />)}
-                    </span>
-                  </td>
-                  <td className="forslag-tall forslag-mengde">{formaterTall(f.mengde)}</td>
-                  <td>
-                    <span className="art-merke">{t.art[f.art]}</span>
-                  </td>
-                  <td>
-                    {f.forfaltMengde > 0 && (
-                      <button
-                        type="button"
-                        className="forfalt-knapp"
-                        aria-label={t.forfaltNavn(f.forfaltMengde, f.varenummer, f.beskrivelse)}
-                        onClick={() => onHopp(f.varenummer)}
-                      >
-                        <span aria-hidden="true">! </span>
-                        {t.forfalt(f.forfaltMengde)}
-                      </button>
-                    )}
-                  </td>
+                  {celler(f)}
                 </tr>
                 )
               })}
@@ -199,6 +219,13 @@ export function Bestillingsforslag({ kjoring, resultat, onHopp }: Props) {
                 </tr>
               )}
             </tbody>
+            {/* Målerade: de bredeste forslagene blant alle, usynlige og uten høyde. De teller med når nettleseren regner ut
+                kolonnebreddene. Derfor står kolonnene stille når Kari bytter uke eller ruller (avvik A17). */}
+            <tfoot className="forslag-maal" aria-hidden="true">
+              {maal.map((f, i) => (
+                <tr key={`${f.varenummer}-${f.frigivelsesuke}-${i}`}>{celler(f, true)}</tr>
+              ))}
+            </tfoot>
           </table>
         </div>
       )}
