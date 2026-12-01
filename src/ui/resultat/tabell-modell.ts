@@ -193,10 +193,7 @@ export function erLik(a: Rutenettplass | null, b: Rutenettplass | null): boolean
 export function hoppPlass(eksepsjoner: readonly Eksepsjon[], varenummer: string): Rutenettplass | null {
   const eksepsjon = hoppEksepsjon(eksepsjoner.filter((e) => e.varenummer === varenummer))
   if (eksepsjon === undefined) return null
-  const plass = markorplass(eksepsjon)
-  return plass.type === 'CELLE'
-    ? { varenummer, r: RADER.indexOf(plass.rad), k: plass.uke + 1 }
-    : { varenummer, r: 0, k: KOLONNE_FELT }
+  return eksepsjonsplass(eksepsjon)
 }
 
 /**

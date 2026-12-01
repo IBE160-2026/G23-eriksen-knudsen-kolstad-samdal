@@ -1,7 +1,7 @@
 // Seksjonen Kritiske deler (Story 2.10, FR-16, UX-DR17, DESIGN.md › Components › Linje i kritiske deler).
 // Én linje per kritisk del i stykklisterekkefølge, før bestillingsforslagene. Hele linjen er én knapp: klikk eller Enter
 // ruller tabellen til delen, flytter fokus til cellen med delens første eksepsjon som har en celle (Story 3.3) og lyser opp delen kort.
-// «Se forklaring →» åpner forklaringspanelet først i Epic 3. Til da er hoppet hele handlingen.
+// Hoppet åpner også forklaringspanelet på cellen det lander i (Story 3.3).
 //
 // Uten kritiske deler står bare en kort melding i en informasjonsboks, uten overskrift og liste (Resultatside.tsx).
 
@@ -12,7 +12,7 @@ import { hoppEksepsjon } from './tabell-modell.ts'
 
 type Props = {
   resultat: Resultat
-  /** Ruller tabellen til delen og flytter fokus til cellen med den tidligste eksepsjonen. */
+  /** Ruller tabellen til delen og flytter fokus til cellen med delens første eksepsjon som har en celle, og åpner forklaringspanelet (Story 3.3). */
   onHopp: (varenummer: string) => void
 }
 
@@ -20,13 +20,13 @@ export function Linje({ del, eksepsjoner, resultat, onHopp }: { del: DelResultat
   const { varenummer, beskrivelse, type, nivaa } = del.del
   const t = tekster.kritiskeDeler
   // Eksepsjonen hoppet lander på: den første med en celle, ellers den første (Story 3.3, K2/V1).
-  const tidligste = hoppEksepsjon(eksepsjoner)
+  const hoppmal = hoppEksepsjon(eksepsjoner)
   const forslag = resultat.bestillingsforslag.filter((f) => f.varenummer === varenummer)
   const forste = forslag[0]
   const merker = eksepsjoner.map((e) => tekster.tabell.markornavn(tekster.tabell.eksepsjonsnavn[e.kode], e.uke))
   const setninger = eksepsjoner.map((e) => eksTekster.setning(e))
   // Fargen på venstrekanten er fargen til eksepsjonen hoppet lander på, så kant og hopp stemmer overens.
-  const kant = tidligste ? ` kant-${EKSEPSJONSVISNING[tidligste.kode].klasse}` : ''
+  const kant = hoppmal ? ` kant-${EKSEPSJONSVISNING[hoppmal.kode].klasse}` : ''
   return (
     <li>
       <button

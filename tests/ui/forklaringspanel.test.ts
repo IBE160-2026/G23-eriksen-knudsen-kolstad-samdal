@@ -362,6 +362,16 @@ describe('«har også»: eksepsjonene i delen utenom cellens egne (Story 3.3, K2
     expect(html).toContain('eksepsjonskort')
   })
 
+  it('«har også» står under cellens egne eksepsjonskort, ikke over (Carmen, #57)', () => {
+    const celle = egne.map((e) => markorplass(e)).find((p) => p.type === 'CELLE')!
+    if (celle.type !== 'CELLE') throw new Error('forventet en celle')
+    const html = tegn(R04, { type: 'CELLE', varenummer: M8, rad: celle.rad, uke: celle.uke })
+    const kort = html.indexOf('eksepsjonskort-liste')
+    const andre = html.indexOf('andre-eksepsjoner')
+    expect(kort).toBeGreaterThan(-1)
+    expect(andre).toBeGreaterThan(kort)
+  })
+
   it('en celle uten eksepsjon i samme del får «har», ikke «har også»', () => {
     const html = tegn(R04, { type: 'CELLE', varenummer: M8, rad: 'bruttobehov', uke: 1 })
     expect(tekst(html)).toMatch(/Skruesett M8 har \d+ eksepsjoner?:/)

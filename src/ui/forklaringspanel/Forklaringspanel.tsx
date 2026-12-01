@@ -211,8 +211,6 @@ export const Forklaringspanel = memo(function Forklaringspanel({ mal, del, deler
       {verdi !== null && <p className={`forklaringspanel-verdi${verdi < 0 ? ' tall-negativ' : ''}`}>{formaterTall(verdi)}</p>}
       <Kunngjoring tekst={t.kunngjoring(overskrift, forste)} />
 
-      {andre.length > 0 && <AndreEksepsjoner beskrivelse={del.del.beskrivelse} andre={andre} harEgen={eksepsjoner.length > 0} onVis={onVis} />}
-
       {eksepsjoner.length > 0 && (
         <ul className="eksepsjonskort-liste">
           {eksepsjoner.map((e, i) => (
@@ -224,6 +222,9 @@ export const Forklaringspanel = memo(function Forklaringspanel({ mal, del, deler
           ))}
         </ul>
       )}
+
+      {/* Under kortene: cellens egne eksepsjoner står øverst (FR-15, EXPERIENCE.md), og «har også» kommer etter dem (Carmen, #57). */}
+      {andre.length > 0 && <AndreEksepsjoner beskrivelse={del.del.beskrivelse} andre={andre} harEgen={eksepsjoner.length > 0} onVis={onVis} />}
 
       {celle !== null && (
         <>

@@ -1466,8 +1466,8 @@ h2[tabindex='-1']:focus {
   }
 }
 
-/* «Gå til forklaringen» (Story 3.3): neste tabulatorstopp etter tabellen når panelet er åpent. Skjult for øyet til den får
-   fokus, og står i flyten rett under tabellen, så den ikke havner bak ukeoverskriften, venstrekolonnene eller kjøringslinjen. */
+/* «Gå til forklaringen» (Story 3.3): neste tabulatorstopp etter tabellen når panelet er åpent. Skjult for øyet (men ikke for
+   skjermleseren) til den får fokus. Hvor den vises ved fokus, står i regelen under. */
 .forklaring-hopplenke:not(:focus) {
   position: absolute;
   width: 1px;

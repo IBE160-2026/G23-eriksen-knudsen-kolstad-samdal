@@ -493,6 +493,13 @@ test.describe('Hopp lander på cellen, ikke delens felt, og hele delen lyses opp
       await expect(panel(page).locator('.eksepsjonskort').first()).toBeVisible()
       await expect(andre(page)).toContainText(/har også \d+ (annen eksepsjon|andre eksepsjoner):/)
       await expect(andre(page)).toContainText('Ledetid overskrider horisont, hele delen')
+      // «har også» står under cellens egne eksepsjonskort (eksepsjonen først, Carmen).
+      const under = await panel(page).evaluate((p) => {
+        const kort = p.querySelector('.eksepsjonskort-liste')
+        const annet = p.querySelector('.andre-eksepsjoner')
+        return !!kort && !!annet && !!(kort.compareDocumentPosition(annet) & Node.DOCUMENT_POSITION_FOLLOWING)
+      })
+      expect(under).toBe(true)
       // Hele delen lyses opp, ikke bare delens felt: en vanlig celle i delen har animasjonen.
       await expect(del(page, varenummer)).toHaveClass(/del-markert/)
       await expect(celle(page, varenummer, 'bruttobehov', 3)).toHaveCSS('animation-name', 'del-markert')
