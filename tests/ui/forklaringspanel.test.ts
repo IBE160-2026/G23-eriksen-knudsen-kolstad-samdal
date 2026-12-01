@@ -14,8 +14,11 @@ import { resultat as tekster } from '../../src/tekster/nb.ts'
 import { Forklaringspanel } from '../../src/ui/forklaringspanel/Forklaringspanel.tsx'
 import { lagBestillingsplan } from '../../src/worker/kjor.ts'
 import {
+  andreEksepsjoner,
   eksepsjonerFor,
+  eksepsjonsplass,
   henvisningsplass,
+  hoppPlass,
   KOLONNE_FELT,
   KOLONNE_RADNAVN,
   malFraPlass,
@@ -56,9 +59,11 @@ function tegn(resultat: Resultat, mal: Forklaringsmal, synlige = alle(resultat))
       del: del(resultat, mal.varenummer),
       deler: resultat.deler,
       eksepsjoner: eksepsjonerFor(mal, resultat.eksepsjoner),
+      andre: andreEksepsjoner(mal, resultat.eksepsjoner),
       synlige,
       onLukk: () => {},
       onHenvisning: () => {},
+      onVis: () => {},
     }),
   )
 }
@@ -127,7 +132,7 @@ describe('Panelet (Forklaringspanel.tsx) med testeksempel 01', () => {
     const html = tegn(R01, HJUL_NETTOBEHOV_1)
     expect(html).toMatch(/^<aside class="forklaringspanel" aria-label="Forklaring">/)
     expect(html).not.toContain('aria-live="assertive"')
-    expect(html).toContain('<h3 class="forklaringspanel-overskrift">300-003 Hjul – Nettobehov, uke 1</h3>')
+    expect(html).toContain('<h3 class="forklaringspanel-overskrift" id="forklaringspanel-overskrift" tabindex="-1">300-003 Hjul – Nettobehov, uke 1</h3>')
     const t = tekst(html)
     // Rekkefølgen: overskrift, Lukk, verdien, eksepsjonen, lag 1, utregningen, tallene og regelen.
     const rekkefolge = [
@@ -227,5 +232,156 @@ describe('Tekstene i resultat.panel', () => {
     expect(tekster.panel.overskrift.rad('300-003', 'Hjul', 'Nettobehov')).toBe('300-003 Hjul – Nettobehov')
     expect(tekster.panel.overskrift.del('300-003', 'Hjul')).toBe('300-003 Hjul')
     expect(tekster.panel.kunngjoring('300-003 Hjul', 'Ingen eksepsjoner')).toBe('300-003 Hjul. Ingen eksepsjoner')
+  })
+})
+
+describe('De andre eksepsjonene i delen (Story 3.3, UX-DR26)', () => {
+  const HJUL_BRUTTOBEHOV_3: Forklaringsmal = { type: 'CELLE', varenummer: '300-003', rad: 'bruttobehov', uke: 3 }
+
+  it('en celle uten eksepsjon i en del med eksepsjoner gir delens eksepsjoner, men et radnavn gir ingen (V3, Carmen)', () => {
+    const e = andreEksepsjoner(HJUL_BRUTTOBEHOV_3, R01.eksepsjoner)
+    expect(e.map((x) => x.kode)).toEqual(['BESTILLING_FORSINKET'])
+    expect(andreEksepsjoner({ type: 'RAD', varenummer: '300-003', rad: 'nettobehov' }, R01.eksepsjoner)).toEqual([])
+  })
+
+  it('ikke for en celle som selv har eksepsjon, ikke for delens felt og ikke for en del uten eksepsjoner', () => {
+    expect(andreEksepsjoner(HJUL_NETTOBEHOV_1, R01.eksepsjoner)).toEqual([])
+    expect(andreEksepsjoner({ type: 'DEL', varenummer: '300-003' }, R01.eksepsjoner)).toEqual([])
+    const utenEksepsjon = R01.deler.find((d) => !R01.eksepsjoner.some((e) => e.varenummer === d.del.varenummer))!
+    expect(andreEksepsjoner({ type: 'RAD', varenummer: utenEksepsjon.del.varenummer, rad: 'nettobehov' }, R01.eksepsjoner)).toEqual([])
+  })
+
+  it('«Vis» flytter til cellen eksepsjonen er markert i, og til delens felt for Ledetid overskrider horisont', () => {
+    const hjul = R01.eksepsjoner.find((e) => e.varenummer === '300-003')!
+    expect(eksepsjonsplass(hjul)).toEqual({ varenummer: '300-003', r: RADER.indexOf('nettobehov'), k: 2 })
+    const stolfot = R01.eksepsjoner.find((e) => e.kode === 'LEDETID_OVERSKRIDER_HORISONT')!
+    expect(eksepsjonsplass(stolfot)).toEqual({ varenummer: stolfot.varenummer, r: 0, k: KOLONNE_FELT })
+  })
+
+  it('«Vis» går til samme celle som et hopp fra kritiske deler, når delen har én eksepsjon', () => {
+    const hjul = R01.eksepsjoner.find((e) => e.varenummer === '300-003')!
+    expect(eksepsjonsplass(hjul)).toEqual(hoppPlass(R01.eksepsjoner, '300-003'))
+  })
+
+  it('HTML: «Hjul har 1 eksepsjon:» med navn og «Vis», og ingenting for en celle med egen eksepsjon', () => {
+    const html = tegn(R01, HJUL_BRUTTOBEHOV_3)
+    expect(tekst(html)).toContain('Hjul har 1 eksepsjon: Bestilling forsinket, uke 1 → Vis')
+    expect(html).toContain('aria-label="Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1."')
+    expect(html).toContain('class="andre-eksepsjoner"')
+    expect(tegn(R01, HJUL_NETTOBEHOV_1)).not.toContain('andre-eksepsjoner')
+    expect(tegn(R01, { type: 'DEL', varenummer: '300-003' })).not.toContain('andre-eksepsjoner')
+  })
+
+  it('HTML: Ledetid overskrider horisont står som «hele delen»', () => {
+    const stolfot = R01.eksepsjoner.find((e) => e.kode === 'LEDETID_OVERSKRIDER_HORISONT')!
+    const html = tegn(R01, { type: 'CELLE', varenummer: stolfot.varenummer, rad: 'bruttobehov', uke: 1 })
+    expect(tekst(html)).toContain(`${stolfot.beskrivelse} har 1 eksepsjon: Ledetid overskrider horisont, hele delen → Vis`)
+  })
+
+  it('HTML: en del med flere eksepsjoner får én «Vis» per eksepsjon, og flertall i innledningen (testeksempel 04)', () => {
+    const per = new Map<string, number>()
+    for (const e of R04.eksepsjoner) per.set(e.varenummer, (per.get(e.varenummer) ?? 0) + 1)
+    const [varenummer, antall] = [...per.entries()].find(([, n]) => n >= 2)!
+    const html = tegn(R04, { type: 'CELLE', varenummer, rad: 'bruttobehov', uke: 1 })
+    expect(tekst(html)).toContain(`har ${antall} eksepsjoner:`)
+    expect(html.match(/aria-label="Vis /g)).toHaveLength(antall)
+  })
+
+  it('overskriften har en fast id og tabindex -1, så «Gå til forklaringen» kan flytte fokus dit', () => {
+    const html = tegn(R01, HJUL_NETTOBEHOV_1)
+    expect(html).toMatch(/<h3 class="forklaringspanel-overskrift" id="forklaringspanel-overskrift" tabindex="-1">/)
+  })
+
+  it('teksten: «1 eksepsjon» og «2 eksepsjoner», «Vis» og «Gå til forklaringen»', () => {
+    const t = tekster.panel
+    expect(t.andreEksepsjoner.innledning('Hjul', 1)).toBe('Hjul har 1 eksepsjon:')
+    expect(t.andreEksepsjoner.innledning('Hodestøtte', 2)).toBe('Hodestøtte har 2 eksepsjoner:')
+    expect(t.andreEksepsjoner.visNavn('Bestilling forsinket, uke 1', 'Bestillingen skulle vært sendt før uke 1.')).toBe(
+      'Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1.',
+    )
+    expect(t.gaTilForklaringen).toBe('Gå til forklaringen')
+  })
+})
+
+describe('Unike navn på «Vis»-knappene (Story 3.3, V4, Carmen)', () => {
+  const navnPaVisknapper = (html: string): string[] => [...html.matchAll(/aria-label="(Vis [^"]*)"/g)].map((m) => m[1]!)
+
+  it('i alle deler med flere eksepsjoner i testeksempel 01 og 04 har hver «Vis» et eget navn, også to Mottak forsinket i samme uke', () => {
+    for (const resultat of [R01, R04]) {
+      const per = new Map<string, number>()
+      for (const e of resultat.eksepsjoner) per.set(e.varenummer, (per.get(e.varenummer) ?? 0) + 1)
+      for (const [varenummer, antall] of per) {
+        if (antall < 2) continue
+        const navn = navnPaVisknapper(tegn(resultat, { type: 'CELLE', varenummer, rad: 'bruttobehov', uke: 1 }))
+        expect(navn, varenummer).toHaveLength(antall)
+        expect(new Set(navn).size, `${varenummer}: ${navn.join(' | ')}`).toBe(antall)
+      }
+    }
+  })
+
+  it('300-028 Hodestøtte i testeksempel 04 har to Mottak forsinket i uke 2, med ulike navn', () => {
+    const navn = navnPaVisknapper(tegn(R04, { type: 'CELLE', varenummer: '300-028', rad: 'bruttobehov', uke: 1 }))
+    const mottak = navn.filter((n) => n.startsWith('Vis Mottak forsinket, uke 2'))
+    expect(mottak.length).toBeGreaterThanOrEqual(2)
+    expect(new Set(mottak).size).toBe(mottak.length)
+  })
+})
+
+describe('Bare celler får linjen (V3) og delens felt og radnavn gir ingen (Story 3.3)', () => {
+  it('ingen del i testeksempel 01–04 gir linjen for et radnavn eller delens felt', () => {
+    for (const r of [R01, R04]) {
+      for (const d of r.deler) {
+        expect(andreEksepsjoner({ type: 'RAD', varenummer: d.del.varenummer, rad: 'bruttobehov' }, r.eksepsjoner)).toEqual([])
+        expect(andreEksepsjoner({ type: 'DEL', varenummer: d.del.varenummer }, r.eksepsjoner)).toEqual([])
+      }
+    }
+  })
+})
+
+describe('«har også»: eksepsjonene i delen utenom cellens egne (Story 3.3, K2/V1)', () => {
+  /** 300-022 Skruesett M8 i testeksempel 04: Ledetid overskrider horisont og Bestilling forsinket. */
+  const M8 = '300-022'
+  const egne = R04.eksepsjoner.filter((e) => e.varenummer === M8)
+
+  it('300-022 har Ledetid overskrider horisont og en eksepsjon med celle', () => {
+    expect(egne.map((e) => e.kode)).toContain('LEDETID_OVERSKRIDER_HORISONT')
+    expect(egne.some((e) => markorplass(e).type === 'CELLE')).toBe(true)
+  })
+
+  it('cellen med Bestilling forsinket får Ledetid som «andre», og ikke seg selv', () => {
+    const celle = egne.map((e) => markorplass(e)).find((p) => p.type === 'CELLE')!
+    if (celle.type !== 'CELLE') throw new Error('forventet en celle')
+    const mal: Forklaringsmal = { type: 'CELLE', varenummer: M8, rad: celle.rad, uke: celle.uke }
+    const andre = andreEksepsjoner(mal, R04.eksepsjoner)
+    expect(andre.map((e) => e.kode)).toContain('LEDETID_OVERSKRIDER_HORISONT')
+    expect(andre.length).toBe(egne.length - eksepsjonerFor(mal, R04.eksepsjoner).length)
+    const html = tegn(R04, mal)
+    expect(tekst(html)).toMatch(/har også \d+ (annen eksepsjon|andre eksepsjoner):/)
+    expect(tekst(html)).toContain('Ledetid overskrider horisont, hele delen')
+    // Cellens egne eksepsjoner står som kort, og er ikke med blant «andre».
+    expect(html).toContain('eksepsjonskort')
+  })
+
+  it('«har også» står under cellens egne eksepsjonskort, ikke over (Carmen, #57)', () => {
+    const celle = egne.map((e) => markorplass(e)).find((p) => p.type === 'CELLE')!
+    if (celle.type !== 'CELLE') throw new Error('forventet en celle')
+    const html = tegn(R04, { type: 'CELLE', varenummer: M8, rad: celle.rad, uke: celle.uke })
+    const kort = html.indexOf('eksepsjonskort-liste')
+    const andre = html.indexOf('andre-eksepsjoner')
+    expect(kort).toBeGreaterThan(-1)
+    expect(andre).toBeGreaterThan(kort)
+  })
+
+  it('en celle uten eksepsjon i samme del får «har», ikke «har også»', () => {
+    const html = tegn(R04, { type: 'CELLE', varenummer: M8, rad: 'bruttobehov', uke: 1 })
+    expect(tekst(html)).toMatch(/Skruesett M8 har \d+ eksepsjoner?:/)
+    expect(tekst(html)).not.toContain('har også')
+  })
+
+  it('teksten: «har også 1 annen eksepsjon:» og «har også 2 andre eksepsjoner:»', () => {
+    const t = tekster.panel.andreEksepsjoner
+    expect(t.innledning('Skruesett M8', 1, true)).toBe('Skruesett M8 har også 1 annen eksepsjon:')
+    expect(t.innledning('Skruesett M8', 2, true)).toBe('Skruesett M8 har også 2 andre eksepsjoner:')
+    expect(t.innledning('Hjul', 1)).toBe('Hjul har 1 eksepsjon:')
   })
 })

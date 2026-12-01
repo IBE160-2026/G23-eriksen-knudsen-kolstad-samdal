@@ -20,22 +20,25 @@ import {
   useMemo,
   useRef,
   useState,
+  type FocusEvent,
   type KeyboardEvent,
   type MouseEvent,
   type Ref,
   type UIEvent,
 } from 'react'
-import type { Kjoring, Resultat } from '../../domene/typer.ts'
+import type { Eksepsjon, Kjoring, Resultat } from '../../domene/typer.ts'
 import type { Henvisning } from '../../tekster/forklaring.ts'
 import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
-import { Forklaringspanel } from '../forklaringspanel/Forklaringspanel.tsx'
+import { Forklaringspanel, PANELOVERSKRIFT_ID } from '../forklaringspanel/Forklaringspanel.tsx'
 import { DelTbody } from './DelTbody.tsx'
 import { EKSEPSJONSVISNING, KODER } from './eksepsjonsvisning.ts'
-import { rullInnIBildet, rullTilDel } from './rull.ts'
+import { ARK_MEDIA, rullInnIBildet, rullTilDel } from './rull.ts'
 import {
+  andreEksepsjoner,
   delhoyder,
   delvindu,
   eksepsjonerFor,
+  eksepsjonsplass,
   erLik,
   flytt,
   forstePlass,
@@ -279,8 +282,13 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         skalRulleTilDel.current = true
         setAktiv(mal)
         setMarkert({ varenummer, n: ++antallHopp.current })
-        // Er panelet åpent, følger målet cellen hoppet lander i. Å åpne panelet ved hoppet er Story 3.3.
-        if (malNaa.current !== null) folgMal(mal)
+        // Hoppet åpner panelet på cellen det lander i (Story 3.3), eller bytter målet når det alt er åpent.
+        // Fokus blir i tabellen, og cellen rulles inn i bildet når panelet har lagt seg ut (skalRulleTilMal).
+        skalRulleTilMal.current = true
+        folgMal(mal)
+        // Lander hoppet i delens felt (bare Ledetid overskrider horisont), fjernes en gammel valgt celle i samme del, så det ikke
+        // står to markeringer samtidig (Story 3.3, B, Odas observasjon). Valgt celle i en annen del står uendret.
+        if (mal.k === KOLONNE_FELT) setValgt((forrige) => (forrige?.varenummer === varenummer ? null : forrige))
       },
     }),
     [resultat.eksepsjoner, folgMal],
@@ -309,14 +317,30 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
 
 
   // Stabile tilbakekall, så det memoiserte panelet ikke tegnes på nytt når bare tabellen endres.
-  const lukk = useCallback(() => {
+  const lukk = useCallback((returnerFokus = true) => {
     const naa = malNaa.current
     if (naa === null) return
     setMal(null)
-    // Fokus tilbake på elementet målet står på. Delens felt beholder raden når fokus står i samme del.
+    // Fokus tilbake på elementet målet står på. Delens felt beholder raden når fokus står i samme del. Lukkes panelet fra en
+    // kontroll utenfor tabellen og panelet (Story 3.3, V7), beholder kontrollen fokus.
+    if (!returnerFokus) return
     skalFokusere.current = true
     setAktiv(plassFraMal(naa, plassNaa.current))
   }, [])
+
+  // Esc lukker panelet fra hele siden mens det er åpent (Story 3.3, V7). Tabellen, panelet og «Gå til forklaringen» tar Esc selv og
+  // setter fokus tilbake på cellen. Står fokus på en annen kontroll (filteret, en tallboks, en linje i kritiske deler), lukkes
+  // panelet uten å flytte fokus.
+  const panelApent = mal !== null
+  useEffect(() => {
+    if (!panelApent) return
+    const tast = (hendelse: globalThis.KeyboardEvent) => {
+      if (hendelse.key !== 'Escape' || hendelse.defaultPrevented) return
+      lukk(false)
+    }
+    document.addEventListener('keydown', tast)
+    return () => document.removeEventListener('keydown', tast)
+  }, [panelApent, lukk])
 
   const folgHenvisning = useCallback((henvisning: Henvisning) => {
     const celle: ValgtCelle = { varenummer: henvisning.varenummer, rad: henvisning.rad, uke: henvisning.uke }
@@ -325,6 +349,49 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
     skalFokusere.current = true
     setAktiv(henvisningsplass(celle))
   }, [])
+
+  // «Vis» på en av de andre eksepsjonene i panelet (Story 3.3): målet, valgt celle og fokus flyttes til eksepsjonens celle
+  // gjennom tabulatorstoppet, som en henvisning. Aldri rett til et DOM-element, siden delen kan være utenfor vinduet (#54).
+  const visEksepsjon = useCallback((e: Eksepsjon) => {
+    const ny = eksepsjonsplass(e)
+    const nyttMal = malFraPlass(ny)
+    if (nyttMal === null) return
+    setMal(nyttMal)
+    if (nyttMal.type === 'CELLE') setValgt({ varenummer: nyttMal.varenummer, rad: nyttMal.rad, uke: nyttMal.uke })
+    // «Vis» for en eksepsjon som gjelder hele delen går til delens felt: en gammel valgt celle i samme del fjernes, som ved et
+    // hopp (Carmen, #57), så det ikke står to markeringer samtidig. Valgt celle i en annen del står uendret.
+    else setValgt((forrige) => (forrige?.varenummer === nyttMal.varenummer ? null : forrige))
+    skalFokusere.current = true
+    setAktiv(ny)
+  }, [])
+
+  /** «Gå til forklaringen» (Story 3.3): flytter fokus til overskriften i panelet. */
+  function gaTilForklaringen() {
+    document.getElementById(PANELOVERSKRIFT_ID)?.focus()
+  }
+
+  /**
+   * Lenken vises øverst til venstre over tabellen når den har fokus. Der kan siden stå rullet så toppen av tabellen ligger bak
+   * kjøringslinjen (etter et hopp, og særlig når panelet er et ark). Da rulles siden så lenken står rett under kjøringslinjen
+   * (WCAG 2.4.11).
+   */
+  function hopplenkeFokus(hendelse: FocusEvent<HTMLButtonElement>) {
+    const linje = document.querySelector('.kjoringslinje')?.getBoundingClientRect().bottom ?? 0
+    // Under 1200 px er panelet et ark nederst på skjermen, og lenken skal ikke stå bak det.
+    const ark = document.querySelector('.forklaringspanel')
+    const bunn = window.innerHeight - (ark instanceof HTMLElement && window.matchMedia(ARK_MEDIA).matches ? ark.offsetHeight : 0)
+    const r = hendelse.currentTarget.getBoundingClientRect()
+    if (r.bottom > bunn - 4) window.scrollBy(0, r.bottom - (bunn - 4))
+    const topp = hendelse.currentTarget.getBoundingClientRect().top
+    if (topp < linje + 4) window.scrollBy(0, topp - (linje + 4))
+  }
+
+  /** Esc på «Gå til forklaringen» lukker panelet, som i tabellen og i panelet (Story 3.3). */
+  function hopplenkeTast(hendelse: KeyboardEvent<HTMLButtonElement>) {
+    if (hendelse.key !== 'Escape') return
+    hendelse.preventDefault()
+    lukk()
+  }
 
   function tast(hendelse: KeyboardEvent<HTMLTableElement>) {
     if (hendelse.altKey || hendelse.metaKey || hendelse.shiftKey) return
@@ -373,6 +440,7 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
   const malDel = useMemo(() => (mal === null ? undefined : resultat.deler.find((d) => d.del.varenummer === mal.varenummer)), [mal, resultat.deler])
   const malEksepsjoner = useMemo(() => (mal === null ? [] : eksepsjonerFor(mal, resultat.eksepsjoner)), [mal, resultat.eksepsjoner])
   const synligeSett = useMemo(() => new Set(varenumre), [varenumre])
+  const andre = useMemo(() => (mal === null ? [] : andreEksepsjoner(mal, resultat.eksepsjoner)), [mal, resultat.eksepsjoner])
 
   function tegnDel(del: (typeof synlige)[number], indeks: number) {
     const v = del.del.varenummer
@@ -464,14 +532,22 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         </table>
       </div>
       {mal !== null && malDel !== undefined && (
+        // Neste tabulatorstopp etter tabellen når panelet er åpent: synlig bare ved fokus, og flytter fokus til overskriften.
+        <button type="button" className="forklaring-hopplenke" onClick={gaTilForklaringen} onKeyDown={hopplenkeTast} onFocus={hopplenkeFokus}>
+          {tekster.panel.gaTilForklaringen}
+        </button>
+      )}
+      {mal !== null && malDel !== undefined && (
         <Forklaringspanel
           mal={mal}
           del={malDel}
           deler={resultat.deler}
           eksepsjoner={malEksepsjoner}
+          andre={andre}
           synlige={synligeSett}
           onLukk={lukk}
           onHenvisning={folgHenvisning}
+          onVis={visEksepsjon}
         />
       )}
     </div>

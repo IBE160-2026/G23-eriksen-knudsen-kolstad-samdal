@@ -135,6 +135,9 @@ test.describe('Forklaringspanelet med testeksempel 01 på 1366 × 768', () => {
   test('Tab fra tabellen går inn i panelet, og Esc eller «Lukk» der setter fokus tilbake på cellen', async ({ page }) => {
     await beregn(page, 'testeksempel-01.xlsx')
     await celle(page, '300-004', 'bruttobehov', 2).click()
+    // Neste stopp etter tabellen er «Gå til forklaringen» (Story 3.3), og så kommer panelet.
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Gå til forklaringen' })).toBeFocused()
     await page.keyboard.press('Tab')
     await expect(panel(page).getByRole('button', { name: 'Lukk' })).toBeFocused()
     await page.keyboard.press('Escape')
@@ -233,12 +236,13 @@ test.describe('Forklaringspanelet med testeksempel 01 på 1366 × 768', () => {
     await expect(celle(page, '300-005', 'nettobehov', 3)).toHaveClass(/celle-valgt/)
   })
 
-  test('et hopp fra kritiske deler med panelet lukket åpner det ikke og endrer ikke valgt celle (åpning ved hopp er 3.3)', async ({ page }) => {
+  test('et hopp fra kritiske deler med panelet lukket åpner det på cellen hoppet lander i, og fokus blir i tabellen (Story 3.3)', async ({ page }) => {
     await beregn(page, 'testeksempel-01.xlsx')
     await page.locator('.kritisk-linje', { hasText: '300-005' }).click()
     expect(await fokus(page)).toEqual({ del: '300-005', r: 3, k: 4 })
-    await expect(panel(page)).toHaveCount(0)
-    await expect(page.locator('.celle-valgt')).toHaveCount(0)
+    await expect(panel(page)).toBeVisible()
+    await expect(overskrift(page)).toHaveText('300-005 Gassfjær – Nettobehov, uke 3')
+    await expect(celle(page, '300-005', 'nettobehov', 3)).toHaveClass(/celle-valgt/)
   })
 
   test('kunngjøringen står tom når panelet åpnes og kommer cirka 300 ms etter at målet har stoppet', async ({ page }) => {
