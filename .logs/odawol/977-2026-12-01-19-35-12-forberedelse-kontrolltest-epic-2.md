@@ -67,3 +67,6 @@ Spørsmålet ligger allerede i spec-utkastet for 3.3 (#57, V1/V2) og i gruppens 
 2. **Forvirring i testen:** Uke 7 var valgt fra et tidligere klikk. Etter hoppet sto lilla delens felt og den valgte cellen i uke 7 synlig samtidig, og det så ut som hoppet hadde valgt uke 7. Spec-utkastet sier at et hopp til delens felt ikke endrer `valgt` (O1), så det samme kan skje for Kari i brukertesten.
 3. **Ønske til 3.3:** Gruppen avgjør K2/V1 og V2 før 3.3 bygges, og avgjørelsen skrives inn i spec-en med begrunnelse. Avgjøres det å beholde delens felt, bør 3.3 også bestemme hva som skjer med en gammel valgt celle i samme del ved hopp til delens felt, slik at to markeringer ikke står samtidig.
 4. **Test i 3.3:** Begge delene med to eksepsjoner (300-005 i 02 og 300-022 i 04) testes i e2e for hopp fra kritiske deler og fra «! forfalt», med en valgt celle i delen fra før.
+
+#### Resultat av kontrolltesten
+Kontrolltest av Epic 2 på `main` (`9b3ce78`), del A–D: **41 av 43 OK, 2 avvik, 0 ikke sjekket.** Avvikene er A17 (kolonnene i bestillingsforslag flytter seg ca. 0,5 cm sidelengs mellom Alle uker/Uke 1 og de andre ukene) og B4 (tallboksen viser «1 / Kritiske deler / Deler der planen ikke går opp.» med én kritisk del). Ingen av dem bryter akseptkriteriene. Begge står som åpne punkter i `issues.md` og rettes i én liten PR.
