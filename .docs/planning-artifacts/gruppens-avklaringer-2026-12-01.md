@@ -58,9 +58,9 @@ Carmen har gjennomgått spec-en. Koden er bygget og testet lokalt, og pushes ett
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|
-| T1 | Hvem tester med **NVDA**, på Windows, og i hvilken nettleser? | Helst den samme nettleseren som i brukertesten (Chrome eller Edge). NVDA fungerer i Chrome, Firefox og Edge | **Trenger navn innen 3. desember** |
+| T1 | Hvem tester med **NVDA**, på Windows, og i hvilken nettleser? | Helst den samme nettleseren som i brukertesten (Chrome eller Edge). NVDA fungerer i Chrome, Firefox og Edge | **Sebastian** tester med NVDA (Idun 1. desember). Nettleser: avklares med Sebastian |
 | T2 | Hvem tester med **bare tastatur**? | En annen enn den som tester med NVDA, hvis mulig | **Carmen** tester del A (Idun 1. desember) |
-| T3 | Hvem fører funnloggen og konklusjonen? | Den som tester med NVDA | **Trenger navn innen 3. desember** |
+| T3 | Hvem fører funnloggen og konklusjonen? | Den som tester med NVDA | **Oda** fører funnloggen og konklusjonen (Idun 1. desember) |
 | T4 | Hva gjør vi hvis 3.3 ikke er klar 4. desember? | Teste 3.2 da, føre stegene som krever 3.3 som «ikke testet», og ta dem før prøvetesten 5. desember (Carmen) | Carmen: ja (1. desember) |
 | T5 | Hvilket bygg testes på? | En pushet commit eller Vercel-adresse som har 3.2, og 3.3 når det er flettet. Forhåndsmålingene er gjort på `2a6af55` (#56) | Carmen: ja (1. desember) |
 
