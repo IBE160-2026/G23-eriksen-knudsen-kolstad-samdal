@@ -881,6 +881,27 @@ export const resultat = {
      * (Carmen 30.11): henvisningen er ren tekst, og filteret endres ikke.
      */
     skjultAvFilter: '(skjult av filteret)',
+    /**
+     * Linjen øverst i panelet for en celle uten eksepsjon i en del som har eksepsjoner (Story 3.3, UX-DR26):
+     * «Hjul har 1 eksepsjon:» og så hver eksepsjon som «Bestilling forsinket, uke 1 → Vis». «Vis» flytter valgt celle til
+     * eksepsjonens celle. Beskrivelsen står slik den er i Excel.
+     */
+    andreEksepsjoner: {
+      innledning: (beskrivelse: string, antall: number, harEgen = false) =>
+        harEgen
+          ? `${beskrivelse} har også ${antall} ${antall === 1 ? 'annen eksepsjon' : 'andre eksepsjoner'}:`
+          : `${beskrivelse} har ${antall} ${antall === 1 ? 'eksepsjon' : 'eksepsjoner'}:`,
+      /** «Bestilling forsinket, uke 1», eller «Ledetid overskrider horisont, hele delen». */
+      navn: (typenavn: string, uke: string) => `${typenavn}, ${uke}`,
+      vis: 'Vis',
+      /**
+       * Det tilgjengelige navnet på knappen. Det starter med den synlige teksten og har setningen fra 2.4 med, så to eksepsjoner
+       * av samme type og uke får ulike navn: «Vis Mottak forsinket, uke 2. Mottaket i uke 3 trengs allerede i uke 2.»
+       */
+      visNavn: (navn: string, setning: string) => `Vis ${navn}. ${setning}`,
+    },
+    /** Lenken som er neste tabulatorstopp etter tabellen når panelet er åpent, og som flytter fokus til overskriften (Story 3.3). */
+    gaTilForklaringen: 'Gå til forklaringen',
     /** Det et lite element i panelet kunngjør cirka 300 ms etter at målet har stoppet: overskriften og første kort. */
     kunngjoring: (overskrift: string, forste: string) => `${overskrift}. ${forste}`,
   },

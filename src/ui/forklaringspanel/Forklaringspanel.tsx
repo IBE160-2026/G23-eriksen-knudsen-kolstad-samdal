@@ -6,6 +6,9 @@
 // Bare visning: tilstanden (målet, valgt celle og fokus) eies av Resultattabell (AD-13). Ingen tall regnes her (AD-8),
 // og all tekst kommer fra `tekster/` (AD-9). En henvisning i lag 3 er en knapp som ber tabellen flytte valgt celle.
 // Er henvisningen tom, eller ligger cellen i en del filteret skjuler (midlertidig til G1 er avgjort), er den ren tekst.
+//
+// Story 3.3: for en celle uten eksepsjon i en del som har eksepsjoner, står linjen «Hjul har 1 eksepsjon: Bestilling forsinket,
+// uke 1 → Vis» øverst. Overskriften har en fast id og `tabIndex={-1}`, så lenken «Gå til forklaringen» kan flytte fokus hit.
 
 import { memo, type KeyboardEvent } from 'react'
 import type { DelResultat, Eksepsjon } from '../../domene/typer.ts'
@@ -15,6 +18,9 @@ import type { Forklaringsmal } from '../resultat/tabell-modell.ts'
 import { Eksepsjonskort } from './Eksepsjonskort.tsx'
 import { Kunngjoring } from './Kunngjoring.tsx'
 
+/** `id` på overskriften. «Gå til forklaringen» (Story 3.3) flytter fokus hit. */
+export const PANELOVERSKRIFT_ID = 'forklaringspanel-overskrift'
+
 type Props = {
   mal: Forklaringsmal
   /** Delen målet står i. */
@@ -23,10 +29,14 @@ type Props = {
   deler: readonly DelResultat[]
   /** Eksepsjonene som hører til målet (`eksepsjonerFor`), i sortert rekkefølge. */
   eksepsjoner: readonly Eksepsjon[]
+  /** De andre eksepsjonene i delen når målet selv ikke har noen (`andreEksepsjoner`, Story 3.3). Tom ellers. */
+  andre: readonly Eksepsjon[]
   /** Varenumrene til delene som vises. En henvisning til en del som er skjult av filteret, blir ren tekst (G1). */
   synlige: ReadonlySet<string>
   onLukk: () => void
   onHenvisning: (henvisning: Henvisning) => void
+  /** «Vis» på en av de andre eksepsjonene: flytter målet, valgt celle og fokus til eksepsjonens celle (Story 3.3). */
+  onVis: (eksepsjon: Eksepsjon) => void
 }
 
 function overskriftFor(mal: Forklaringsmal, del: DelResultat): string {
@@ -70,6 +80,52 @@ function Utregning({ steg }: { steg: readonly string[] }) {
         })}
       </tbody>
     </table>
+  )
+}
+
+/**
+ * Linjen øverst for en celle uten eksepsjon i en del som har eksepsjoner (Story 3.3, UX-DR26): «Hjul har 1 eksepsjon:» og så
+ * hver eksepsjon med navn og «Vis». Typenavn og uke kommer fra eksepsjonsmeldingen (Story 2.4), så teksten er den samme som i
+ * kritiske deler og i eksepsjonskortene.
+ */
+function AndreEksepsjoner({
+  beskrivelse,
+  andre,
+  harEgen,
+  onVis,
+}: {
+  beskrivelse: string
+  andre: readonly Eksepsjon[]
+  /** Cellen har selv eksepsjoner (de står i kortene), så linjen sier «har også». */
+  harEgen: boolean
+  onVis: (e: Eksepsjon) => void
+}) {
+  const t = tekster.panel.andreEksepsjoner
+  const meldinger = andre.map((e) => {
+    const m = eksTekster.melding(e)
+    return { e, setning: m.setning, navn: t.navn(m.typenavn, m.uke) }
+  })
+  // Setningen står synlig bare når to eksepsjoner har samme navn (to Mottak forsinket i samme uke), så Kari kan skille dem.
+  // Det tilgjengelige navnet på «Vis» har alltid setningen med, og er dermed unikt.
+  const likeNavn = new Set(meldinger.filter((x, i) => meldinger.findIndex((y) => y.navn === x.navn) !== i).map((x) => x.navn))
+  return (
+    <div className="andre-eksepsjoner">
+      <p>{t.innledning(beskrivelse, andre.length, harEgen)}</p>
+      <ul>
+        {meldinger.map(({ e, navn, setning }, i) => {
+          return (
+            <li key={`${e.kode}-${e.uke ?? 'del'}-${i}`}>
+              <span className="andre-navn">{navn}</span>{' '}
+              {likeNavn.has(navn) && <span className="andre-setning">{setning} </span>}
+              <button type="button" className="lenkeknapp" aria-label={t.visNavn(navn, setning)} onClick={() => onVis(e)}>
+                <span aria-hidden="true">→ </span>
+                {t.vis}
+              </button>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 
@@ -122,7 +178,7 @@ function Delfakta({ del }: { del: DelResultat }) {
   )
 }
 
-export const Forklaringspanel = memo(function Forklaringspanel({ mal, del, deler, eksepsjoner, synlige, onLukk, onHenvisning }: Props) {
+export const Forklaringspanel = memo(function Forklaringspanel({ mal, del, deler, eksepsjoner, andre, synlige, onLukk, onHenvisning, onVis }: Props) {
   const t = tekster.panel
   const overskrift = overskriftFor(mal, del)
   const celle = mal.type === 'CELLE' ? forklarCelle(del, mal.rad, mal.uke, deler) : null
@@ -145,7 +201,7 @@ export const Forklaringspanel = memo(function Forklaringspanel({ mal, del, deler
   return (
     <aside className="forklaringspanel" aria-label={t.navn} onKeyDown={tast}>
       <div className="forklaringspanel-topp">
-        <h3 className="forklaringspanel-overskrift">
+        <h3 className="forklaringspanel-overskrift" id={PANELOVERSKRIFT_ID} tabIndex={-1}>
           {overskrift}
         </h3>
         <button type="button" className="knapp" onClick={onLukk}>
@@ -166,6 +222,9 @@ export const Forklaringspanel = memo(function Forklaringspanel({ mal, del, deler
           ))}
         </ul>
       )}
+
+      {/* Under kortene: cellens egne eksepsjoner står øverst (FR-15, EXPERIENCE.md), og «har også» kommer etter dem (Carmen, #57). */}
+      {andre.length > 0 && <AndreEksepsjoner beskrivelse={del.del.beskrivelse} andre={andre} harEgen={eksepsjoner.length > 0} onVis={onVis} />}
 
       {celle !== null && (
         <>
