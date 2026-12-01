@@ -24,3 +24,21 @@ Oda ville se på Sebastians PR #54. Den gjør tabellen virtualisert slik at NFR-
 ### Åpne punkter
 - Kontrolltest av Epic 2 når #54 (GitHub #51) er flettet.
 - Sjekk at Sebastian har forklart eller skilt ut omskrivingen av `epic-2-context.md` (merknad 1) på #54, og godkjenn deretter formelt.
+
+## 2026-12-01 kl. 18:32 — Odawol
+
+### Oppgave
+Sebastian rakk ikke å fullføre #54 og ga Oda lov til å rette resten på branchen hans. Oda ville vite hva som gjensto, og hvordan feilen Carmen fant kunne rettes.
+
+### Plan
+- Lese alle kommentarene og gjennomgangene på #54 og sette opp det som gjensto.
+- Rette feilen med `bmad-build` (oneshot) i worktreen `C:\IBE160-pr54` på `story/gh-51-ytelse-nfr5`. Spec: `.docs/implementation-artifacts/spec-gh-51-faste-kolonnebredder.md` på branchen.
+
+### Resultat
+- Det som gjensto: Carmens funn (ukekolonnene endret bredde 60–92 px ved rulling, så cellen med fokus kunne havne utenfor høyre kant etter PageUp, 2 av 40), og linjen i kap. 12 (gruppens godkjenning, og at ulempen også gjelder bestillingsforslag over 200). `epic-2-context.md` var allerede satt tilbake av Sebastian (`d240c4d`), og Idun hadde godkjent.
+- Rettet i `357fb89` (lokalt, ikke pushet): minstebredden per ukekolonne regnes ut fra alle delene (`ukeinnhold`/`ukebredde` i `tabell-modell.ts`) og settes på ukeoverskriftene når tabellen er virtualisert. Ny regresjonstest i `e2e/ytelse.spec.ts` med 40 × PageUp i uke 12 og `ytelse-1000.xlsx`. Testen feiler uten rettelsen og består 20/20 med den. Linjen i kap. 12 er oppdatert.
+- vitest 1402/1402, `tsc`, lint og bygg uten feil, e2e 234 bestått (de to ✘ er vakttesten `oppstart.spec.ts:40`, som skal feile).
+
+### Åpne punkter
+- Push `357fb89` til `story/gh-51-ytelse-nfr5`, svar Carmen på #54 og godkjenn PR-en formelt.
+- Kontrolltest av Epic 2 når #54 (GitHub #51) er flettet.
