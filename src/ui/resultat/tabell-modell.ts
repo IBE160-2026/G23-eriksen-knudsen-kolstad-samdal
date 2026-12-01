@@ -183,17 +183,21 @@ export function erLik(a: Rutenettplass | null, b: Rutenettplass | null): boolean
 }
 
 /**
- * Cellen et hopp fra kritiske deler lander i: cellen med delens tidligste eksepsjon (Story 2.10, UX-DR17). Eksepsjonene er
- * sortert på stykklisterekkefølge, uke (hele delen først) og type (arkitektur kap. 4), så den første for delen er den tidligste.
- * Ledetid overskrider horisont gjelder hele delen og lander i delens felt. Null når delen ikke har eksepsjoner.
+ * Cellen et hopp fra kritiske deler og «! forfalt» lander i (Story 2.10, UX-DR17, endret i Story 3.3, K2/V1): cellen med delens
+ * første eksepsjon **som har en celle**. Eksepsjonene er sortert på stykklisterekkefølge, uke (hele delen først) og type
+ * (arkitektur kap. 4), men «Ledetid overskrider horisont» gjelder hele delen og har ingen celle, og den står først i listen.
+ * Landet hoppet på den, ville Bestilling forsinket i Nettobehov, som Kari faktisk må gjøre noe med, verken fått fokus eller
+ * markering (300-022 i testeksempel 04). Har delen bare eksepsjoner som gjelder hele delen (Stolfot), lander hoppet i delens
+ * felt. Null når delen ikke har eksepsjoner.
  */
 export function hoppPlass(eksepsjoner: readonly Eksepsjon[], varenummer: string): Rutenettplass | null {
-  const eksepsjon = eksepsjoner.find((e) => e.varenummer === varenummer)
-  if (eksepsjon === undefined) return null
-  const plass = markorplass(eksepsjon)
-  return plass.type === 'DEL'
-    ? { varenummer, r: 0, k: KOLONNE_FELT }
-    : { varenummer, r: RADER.indexOf(plass.rad), k: plass.uke + 1 }
+  const delens = eksepsjoner.filter((e) => e.varenummer === varenummer)
+  if (delens.length === 0) return null
+  for (const eksepsjon of delens) {
+    const plass = markorplass(eksepsjon)
+    if (plass.type === 'CELLE') return { varenummer, r: RADER.indexOf(plass.rad), k: plass.uke + 1 }
+  }
+  return { varenummer, r: 0, k: KOLONNE_FELT }
 }
 
 // ---------------------------------------------------------------------------
@@ -405,15 +409,15 @@ export function eksepsjonerFor(mal: Forklaringsmal, eksepsjoner: readonly Ekseps
 }
 
 /**
- * De andre eksepsjonene i delen når målet selv ikke har noen (Story 3.3, UX-DR26): en celle uten eksepsjon i en del som har
- * eksepsjoner. Panelet viser dem som linjen «Hjul har 1 eksepsjon: … → Vis». Bare celler får linjen (Carmen, V3). Tom for
- * delens felt, som alt viser alle delens eksepsjoner, for et radnavn, for en celle som selv har eksepsjoner, og for en del
- * uten eksepsjoner.
+ * De andre eksepsjonene i delen (Story 3.3, UX-DR26): for en celle alle delens eksepsjoner som ikke er markert i cellen selv.
+ * Panelet viser dem som linjen «Hjul har 1 eksepsjon: … → Vis» når cellen ikke har noen, og «har også 1 annen eksepsjon:» når
+ * den har (for eksempel Ledetid overskrider horisont når hoppet landet på Bestilling forsinket, K2/V1). Bare celler får linjen
+ * (Carmen, V3). Tom for delens felt, som alt viser alle delens eksepsjoner, for et radnavn og for en del uten andre eksepsjoner.
  */
 export function andreEksepsjoner(mal: Forklaringsmal, eksepsjoner: readonly Eksepsjon[]): Eksepsjon[] {
   if (mal.type !== 'CELLE') return []
-  if (eksepsjonerFor(mal, eksepsjoner).length > 0) return []
-  return eksepsjoner.filter((e) => e.varenummer === mal.varenummer)
+  const egne = new Set(eksepsjonerFor(mal, eksepsjoner))
+  return eksepsjoner.filter((e) => e.varenummer === mal.varenummer && !egne.has(e))
 }
 
 /**

@@ -460,3 +460,70 @@ test.describe('Alle kritiske deler og alle forfalte bestillinger i testeksempel 
     })
   }
 })
+
+test.describe('Hopp lander på cellen, ikke delens felt, og hele delen lyses opp (K2/V1, V2, Odas observasjon)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  // Delene har Ledetid overskrider horisont (hele delen, står først i listen) og en eksepsjon med celle.
+  for (const [nr, varenummer] of [
+    ['04', '300-022'],
+    ['02', '300-005'],
+  ] as const) {
+    test(`${varenummer} i testeksempel ${nr}: hopp fra kritiske deler lander på cellen med eksepsjonen, med en valgt celle i delen fra før`, async ({ page }) => {
+      await beregn(page, `testeksempel-${nr}.xlsx`)
+      const cellen = del(page, varenummer).locator('td[data-rad]:has(.markor)').first()
+      const rad = (await cellen.getAttribute('data-rad'))!
+      const uke = Number(await cellen.getAttribute('data-uke'))
+      // En valgt celle i samme del fra før (ikke cellen hoppet lander i).
+      const gammel = celle(page, varenummer, rad === 'bruttobehov' ? 'planlagteMottak' : 'bruttobehov', 1)
+      await gammel.click()
+      await expect(gammel).toHaveClass(/celle-valgt/)
+      await page.locator('.kritisk-linje', { hasText: varenummer }).click()
+      // Fokus og valgt celle er cellen med eksepsjonen, og ikke delens felt. Det står bare én markering.
+      await expect(panel(page)).toBeVisible()
+      const f = await fokus(page)
+      expect(f?.del).toBe(varenummer)
+      expect(f?.k, 'ikke delens felt').toBeGreaterThanOrEqual(2)
+      await expect(celle(page, varenummer, rad, uke)).toHaveClass(/celle-valgt/)
+      await expect(page.locator('.celle-valgt')).toHaveCount(1)
+      // Panelet viser cellens egen eksepsjon først, og Ledetid som «har også».
+      await expect(panel(page).locator('.eksepsjonskort').first()).toBeVisible()
+      await expect(andre(page)).toContainText(/har også \d+ (annen eksepsjon|andre eksepsjoner):/)
+      await expect(andre(page)).toContainText('Ledetid overskrider horisont, hele delen')
+      // Hele delen lyses opp, ikke bare delens felt: en vanlig celle i delen har animasjonen.
+      await expect(del(page, varenummer)).toHaveClass(/del-markert/)
+      await expect(celle(page, varenummer, 'bruttobehov', 3)).toHaveCSS('animation-name', 'del-markert')
+      await expect(del(page, varenummer).locator('.delfelt')).toHaveCSS('animation-name', 'del-markert')
+    })
+
+    test(`${varenummer} i testeksempel ${nr}: «! forfalt» lander på samme sted som kritiske deler, uten dobbel markering`, async ({ page }) => {
+      await beregn(page, `testeksempel-${nr}.xlsx`)
+      const forfalt = page.getByRole('button', { name: new RegExp(`forfalt: se eksepsjonen for ${varenummer} `) }).first()
+      if ((await forfalt.count()) === 0) {
+        // Delen har ikke noe forfalt bestillingsforslag i dette testeksempelet. Da er det ingen knapp å teste.
+        test.info().annotations.push({ type: 'ingen forfalt-knapp', description: `${varenummer} i ${nr}` })
+        return
+      }
+      await celle(page, varenummer, 'bruttobehov', 1).click()
+      await forfalt.scrollIntoViewIfNeeded()
+      await forfalt.click()
+      await expect(panel(page)).toBeVisible()
+      const f = await fokus(page)
+      expect(f?.del).toBe(varenummer)
+      expect(f?.k).toBeGreaterThanOrEqual(2)
+      await expect(page.locator('.celle-valgt')).toHaveCount(1)
+      await expect(del(page, varenummer)).toHaveClass(/del-markert/)
+    })
+  }
+
+  test('en del som bare har Ledetid (300-006 Stolfot): hoppet lander i delens felt, og en gammel valgt celle i delen fjernes', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-006', 'bruttobehov', 1).click()
+    await expect(page.locator('.celle-valgt')).toHaveCount(1)
+    await page.locator('.kritisk-linje', { hasText: '300-006' }).click()
+    expect(await fokus(page)).toEqual({ del: '300-006', r: 0, k: 0 })
+    // Bare delens felt står markert, ikke en gammel celle (to markeringer samtidig forvirret Oda).
+    await expect(page.locator('.celle-valgt')).toHaveCount(0)
+    await expect(del(page, '300-006')).toHaveClass(/del-markert/)
+  })
+})

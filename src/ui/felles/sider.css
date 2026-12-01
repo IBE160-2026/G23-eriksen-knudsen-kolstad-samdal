@@ -1019,6 +1019,9 @@ h2[tabindex='-1']:focus {
 }
 
 /* Delen i tabellen er markert kort etter et hopp. Med prefers-reduced-motion står markeringen uten bevegelse. */
+/* Hele delen lyses opp når et hopp lander i den (Story 3.3): alle cellene, men ikke de som alt har en egen farge (eksepsjon, valgt
+   celle). Delens felt og radnavnene gjorde det før. */
+.del-markert td:not([class*='eks-']):not(.celle-valgt),
 .del-markert .delfelt,
 .del-markert .radnavn {
   animation: del-markert 1.6s ease-out;
@@ -1035,6 +1038,7 @@ h2[tabindex='-1']:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .del-markert td:not([class*='eks-']):not(.celle-valgt),
   .del-markert .delfelt,
   .del-markert .radnavn {
     animation: none;

@@ -337,3 +337,41 @@ describe('Bare celler får linjen (V3) og delens felt og radnavn gir ingen (Stor
     }
   })
 })
+
+describe('«har også»: eksepsjonene i delen utenom cellens egne (Story 3.3, K2/V1)', () => {
+  /** 300-022 Skruesett M8 i testeksempel 04: Ledetid overskrider horisont og Bestilling forsinket. */
+  const M8 = '300-022'
+  const egne = R04.eksepsjoner.filter((e) => e.varenummer === M8)
+
+  it('300-022 har Ledetid overskrider horisont og en eksepsjon med celle', () => {
+    expect(egne.map((e) => e.kode)).toContain('LEDETID_OVERSKRIDER_HORISONT')
+    expect(egne.some((e) => markorplass(e).type === 'CELLE')).toBe(true)
+  })
+
+  it('cellen med Bestilling forsinket får Ledetid som «andre», og ikke seg selv', () => {
+    const celle = egne.map((e) => markorplass(e)).find((p) => p.type === 'CELLE')!
+    if (celle.type !== 'CELLE') throw new Error('forventet en celle')
+    const mal: Forklaringsmal = { type: 'CELLE', varenummer: M8, rad: celle.rad, uke: celle.uke }
+    const andre = andreEksepsjoner(mal, R04.eksepsjoner)
+    expect(andre.map((e) => e.kode)).toContain('LEDETID_OVERSKRIDER_HORISONT')
+    expect(andre.length).toBe(egne.length - eksepsjonerFor(mal, R04.eksepsjoner).length)
+    const html = tegn(R04, mal)
+    expect(tekst(html)).toMatch(/har også \d+ (annen eksepsjon|andre eksepsjoner):/)
+    expect(tekst(html)).toContain('Ledetid overskrider horisont, hele delen')
+    // Cellens egne eksepsjoner står som kort, og er ikke med blant «andre».
+    expect(html).toContain('eksepsjonskort')
+  })
+
+  it('en celle uten eksepsjon i samme del får «har», ikke «har også»', () => {
+    const html = tegn(R04, { type: 'CELLE', varenummer: M8, rad: 'bruttobehov', uke: 1 })
+    expect(tekst(html)).toMatch(/Skruesett M8 har \d+ eksepsjoner?:/)
+    expect(tekst(html)).not.toContain('har også')
+  })
+
+  it('teksten: «har også 1 annen eksepsjon:» og «har også 2 andre eksepsjoner:»', () => {
+    const t = tekster.panel.andreEksepsjoner
+    expect(t.innledning('Skruesett M8', 1, true)).toBe('Skruesett M8 har også 1 annen eksepsjon:')
+    expect(t.innledning('Skruesett M8', 2, true)).toBe('Skruesett M8 har også 2 andre eksepsjoner:')
+    expect(t.innledning('Hjul', 1)).toBe('Hjul har 1 eksepsjon:')
+  })
+})

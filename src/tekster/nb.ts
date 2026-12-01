@@ -887,7 +887,10 @@ export const resultat = {
      * eksepsjonens celle. Beskrivelsen står slik den er i Excel.
      */
     andreEksepsjoner: {
-      innledning: (beskrivelse: string, antall: number) => `${beskrivelse} har ${antall} ${antall === 1 ? 'eksepsjon' : 'eksepsjoner'}:`,
+      innledning: (beskrivelse: string, antall: number, harEgen = false) =>
+        harEgen
+          ? `${beskrivelse} har også ${antall} ${antall === 1 ? 'annen eksepsjon' : 'andre eksepsjoner'}:`
+          : `${beskrivelse} har ${antall} ${antall === 1 ? 'eksepsjon' : 'eksepsjoner'}:`,
       /** «Bestilling forsinket, uke 1», eller «Ledetid overskrider horisont, hele delen». */
       navn: (typenavn: string, uke: string) => `${typenavn}, ${uke}`,
       vis: 'Vis',

@@ -286,6 +286,9 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         // Fokus blir i tabellen, og cellen rulles inn i bildet når panelet har lagt seg ut (skalRulleTilMal).
         skalRulleTilMal.current = true
         folgMal(mal)
+        // Lander hoppet i delens felt (bare Ledetid overskrider horisont), fjernes en gammel valgt celle i samme del, så det ikke
+        // står to markeringer samtidig (Story 3.3, B, Odas observasjon). Valgt celle i en annen del står uendret.
+        if (mal.k === KOLONNE_FELT) setValgt((forrige) => (forrige?.varenummer === varenummer ? null : forrige))
       },
     }),
     [resultat.eksepsjoner, folgMal],

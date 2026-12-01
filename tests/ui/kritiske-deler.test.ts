@@ -40,7 +40,7 @@ const forslag = (varenummer: string, uke: number, mengde: number, forfalt = 0): 
   art: 'INNKJOP',
 })
 
-describe('hoppPlass: cellen med delens tidligste eksepsjon (UX-DR17)', () => {
+describe('hoppPlass: cellen med delens første eksepsjon som har en celle (UX-DR17, K2/V1)', () => {
   it('Bestilling forsinket: Nettobehov i uke 1 (rad 3, kolonne 2)', () => {
     expect(hoppPlass(EKSEPSJONER_01, '300-003')).toEqual({ varenummer: '300-003', r: 3, k: 2 })
   })
@@ -57,10 +57,23 @@ describe('hoppPlass: cellen med delens tidligste eksepsjon (UX-DR17)', () => {
     expect(hoppPlass([KANSELLER_MOTTAK_02], '300-005')).toEqual({ varenummer: '300-005', r: 1, k: 6 })
   })
 
-  it('har delen flere eksepsjoner, gjelder den første i den sorterte listen (hele delen først)', () => {
+  it('har delen Ledetid overskrider horisont (hele delen, står først) og en eksepsjon med celle, lander hoppet i cellen (K2/V1)', () => {
     const horisont = EKSEPSJONER_01[3] as Eksepsjon
     const bestilling = { ...(EKSEPSJONER_01[0] as Eksepsjon), varenummer: '300-006' }
-    expect(hoppPlass([horisont, bestilling], '300-006')).toEqual({ varenummer: '300-006', r: 0, k: 0 })
+    // Som 300-022 Skruesett M8 i testeksempel 04: Bestilling forsinket i Nettobehov skal få fokus, ikke delens felt.
+    expect(hoppPlass([horisont, bestilling], '300-006')).toEqual({ varenummer: '300-006', r: 3, k: 2 })
+    expect(hoppPlass([bestilling, horisont], '300-006')).toEqual({ varenummer: '300-006', r: 3, k: 2 })
+  })
+
+  it('har delen bare eksepsjoner som gjelder hele delen, lander hoppet i delens felt', () => {
+    const horisont = EKSEPSJONER_01[3] as Eksepsjon
+    expect(hoppPlass([horisont], '300-006')).toEqual({ varenummer: '300-006', r: 0, k: 0 })
+  })
+
+  it('har delen flere eksepsjoner med celle, gjelder den første i den sorterte listen', () => {
+    const forst = EKSEPSJONER_01[0] as Eksepsjon
+    const senere = { ...(EKSEPSJONER_01[2] as Eksepsjon), varenummer: '300-003' }
+    expect(hoppPlass([forst, senere], '300-003')).toEqual({ varenummer: '300-003', r: 3, k: 2 })
   })
 
   it('en del uten eksepsjoner gir null', () => {

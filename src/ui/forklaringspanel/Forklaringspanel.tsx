@@ -88,7 +88,18 @@ function Utregning({ steg }: { steg: readonly string[] }) {
  * hver eksepsjon med navn og «Vis». Typenavn og uke kommer fra eksepsjonsmeldingen (Story 2.4), så teksten er den samme som i
  * kritiske deler og i eksepsjonskortene.
  */
-function AndreEksepsjoner({ beskrivelse, andre, onVis }: { beskrivelse: string; andre: readonly Eksepsjon[]; onVis: (e: Eksepsjon) => void }) {
+function AndreEksepsjoner({
+  beskrivelse,
+  andre,
+  harEgen,
+  onVis,
+}: {
+  beskrivelse: string
+  andre: readonly Eksepsjon[]
+  /** Cellen har selv eksepsjoner (de står i kortene), så linjen sier «har også». */
+  harEgen: boolean
+  onVis: (e: Eksepsjon) => void
+}) {
   const t = tekster.panel.andreEksepsjoner
   const meldinger = andre.map((e) => {
     const m = eksTekster.melding(e)
@@ -99,7 +110,7 @@ function AndreEksepsjoner({ beskrivelse, andre, onVis }: { beskrivelse: string; 
   const likeNavn = new Set(meldinger.filter((x, i) => meldinger.findIndex((y) => y.navn === x.navn) !== i).map((x) => x.navn))
   return (
     <div className="andre-eksepsjoner">
-      <p>{t.innledning(beskrivelse, andre.length)}</p>
+      <p>{t.innledning(beskrivelse, andre.length, harEgen)}</p>
       <ul>
         {meldinger.map(({ e, navn, setning }, i) => {
           return (
@@ -200,7 +211,7 @@ export const Forklaringspanel = memo(function Forklaringspanel({ mal, del, deler
       {verdi !== null && <p className={`forklaringspanel-verdi${verdi < 0 ? ' tall-negativ' : ''}`}>{formaterTall(verdi)}</p>}
       <Kunngjoring tekst={t.kunngjoring(overskrift, forste)} />
 
-      {andre.length > 0 && <AndreEksepsjoner beskrivelse={del.del.beskrivelse} andre={andre} onVis={onVis} />}
+      {andre.length > 0 && <AndreEksepsjoner beskrivelse={del.del.beskrivelse} andre={andre} harEgen={eksepsjoner.length > 0} onVis={onVis} />}
 
       {eksepsjoner.length > 0 && (
         <ul className="eksepsjonskort-liste">
