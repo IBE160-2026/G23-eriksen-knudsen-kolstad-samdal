@@ -75,3 +75,5 @@
 - [ ] 2026-12-01 [plan-mot-provetesten-5-12](978-2026-12-01-18-33-26-plan-mot-provetesten-5-12.md) — fordel ansvaret for 3.3, 3.4, brukertestbygget, testleder og testperson før prøvetesten 5.12
 - [ ] 2026-12-01 [plan-mot-provetesten-5-12](978-2026-12-01-18-33-26-plan-mot-provetesten-5-12.md) — følg avkrysningslisten mot prøvetesten 5.12 (frister 1.–5.12, reserve 6.12)
 - [ ] 2026-12-01 [forberedelse-kontrolltest-epic-2](977-2026-12-01-19-35-12-forberedelse-kontrolltest-epic-2.md) — manuell sjekk av Epic 2 i Chrome (testeksempel 01–05 og `ytelse-1000.xlsx`) etter at de automatiske testene på `main` er grønne
+- [ ] 2026-12-01 [vurdering-ledetid-hoppmal](976-2026-12-01-19-53-00-vurdering-ledetid-hoppmal.md) — legg anbefalingen for punkt 6 i #42 / punkt 8 i #44 / V1–V2 i #57 fram for gruppen (hopp til første eksepsjon med en celle, kanten følger målet, «! N forfalt» til det forfalte), og før svaret i alle tre PR-ene
+- [ ] 2026-12-01 [vurdering-ledetid-hoppmal](976-2026-12-01-19-53-00-vurdering-ledetid-hoppmal.md) — ved vedtak: oppdater epics.md (Story 2.10 og 3.3), DESIGN.md (`edge`), kommentaren i `hoppPlass` og testene for 300-022 i 04 og 300-005 i 02
