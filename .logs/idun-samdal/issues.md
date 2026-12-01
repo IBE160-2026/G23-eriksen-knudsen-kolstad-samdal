@@ -131,3 +131,4 @@
 - [ ] 2026-11-30 [story-3-1-ordlyd-og-odas-godkjenning](946-2026-11-30-23-59-50-story-3-1-ordlyd-og-odas-godkjenning.md) — PR #53 (Story 3.1) venter på Carmens gjennomgang av koden. Prøvetesten 5.12: «høyere enn −20» og stor forbokstav i delnavn
 - [ ] 2026-11-30 [status-story-3-2-og-3-3](945-2026-11-30-23-59-55-status-story-3-2-og-3-3.md) — 3.2 (Carmen) finnes ikke på GitHub ennå. Be henne pushe og åpne utkast-PR. 3.3 venter på 3.2 og K2
 - [x] 2026-11-30 [fletting-av-story-3-1](944-2026-11-30-23-59-58-fletting-av-story-3-1.md) — Story 3.1 er i `main` (#53). Gjenstår: 3.2 (Carmen), K2 før 3.3, #54 og prøvetesten 5.12 (ordlyd)
+- [ ] 2026-12-01 [review-av-pr-56-story-3-2](943-2026-12-01-00-10-00-review-av-pr-56-story-3-2.md) — PR #56 (3.2): flett #54 først, så løser Carmen konfliktene. Firefox-testen med `ytelse-1000.xlsx` feiler uten #54. D1, D5 og G1 venter på gruppen
