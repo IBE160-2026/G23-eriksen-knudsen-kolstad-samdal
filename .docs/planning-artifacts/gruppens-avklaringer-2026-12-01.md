@@ -59,7 +59,7 @@ Spec-en er gjennomgått av Carmen (1.12), og Sebastian og Oda har ikke sett den.
 | B5 | Hvem vurderer oppgave 2 (to gruppemedlemmer, hver for seg)? | To som ikke var testleder | |
 | B6 | Hvem er testleder, og hvem tar tiden og skriver notater? | | |
 | B7 | Samtykket og opptaket | Skriftlig samtykke til opptak av skjerm og lyd, som slettes etter vurderingen. Ingen persondata i repoet | |
-| B8 | Hvem lager branchen `brukertest` og den faste Vercel-adressen, og når? | Når 3.1–3.4 er flettet, og senest 6.12, siden den frosses 7.–10.12 | |
+| B8 | Hvem lager branchen `brukertest` og den faste Vercel-adressen, og når? | Når 3.1–3.4 er flettet, helst før prøvetesten 5.12 så den gjøres på det samme bygget. Branchen frosses 7.–10.12 | |
 
 ## Del 5. Annet
 
