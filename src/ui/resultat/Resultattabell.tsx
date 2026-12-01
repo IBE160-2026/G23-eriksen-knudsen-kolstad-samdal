@@ -358,6 +358,9 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
     if (nyttMal === null) return
     setMal(nyttMal)
     if (nyttMal.type === 'CELLE') setValgt({ varenummer: nyttMal.varenummer, rad: nyttMal.rad, uke: nyttMal.uke })
+    // «Vis» for en eksepsjon som gjelder hele delen går til delens felt: en gammel valgt celle i samme del fjernes, som ved et
+    // hopp (Carmen, #57), så det ikke står to markeringer samtidig. Valgt celle i en annen del står uendret.
+    else setValgt((forrige) => (forrige?.varenummer === nyttMal.varenummer ? null : forrige))
     skalFokusere.current = true
     setAktiv(ny)
   }, [])

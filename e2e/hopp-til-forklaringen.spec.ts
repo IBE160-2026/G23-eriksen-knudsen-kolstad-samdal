@@ -530,3 +530,27 @@ test.describe('Hopp lander på cellen, ikke delens felt, og hele delen lyses opp
     await expect(del(page, '300-006')).toHaveClass(/del-markert/)
   })
 })
+
+test.describe('«Vis» i «har også» og fokus på overskriften (Carmen, #57)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('«Vis» for Ledetid (hele delen) fjerner en gammel valgt celle i samme del, så det ikke står to markeringer', async ({ page }) => {
+    await beregn(page, 'testeksempel-04.xlsx')
+    await page.locator('.kritisk-linje', { hasText: '300-022' }).click()
+    await expect(page.locator('.celle-valgt')).toHaveCount(1)
+    await andre(page).getByRole('button', { name: /Ledetid/ }).click()
+    expect(await fokus(page)).toEqual(expect.objectContaining({ del: '300-022', k: 0 }))
+    await expect(page.locator('.celle-valgt')).toHaveCount(0)
+  })
+
+  test('«Gå til forklaringen» setter fokus på panelets overskrift, og fokusringen synes', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-004', 'bruttobehov', 2).click()
+    await page.keyboard.press('Tab')
+    await expect(hopplenke(page)).toBeFocused()
+    await page.keyboard.press('Enter')
+    const overskrift = panel(page).locator('h3').first()
+    await expect(overskrift).toBeFocused()
+    await expect(overskrift).not.toHaveCSS('outline-style', 'none')
+  })
+})

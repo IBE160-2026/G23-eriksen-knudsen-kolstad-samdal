@@ -1305,6 +1305,12 @@ h2[tabindex='-1']:focus {
   gap: var(--spacing-3);
 }
 
+/* «Gå til forklaringen» flytter fokus hit (Story 3.3): fokus skal synes, også når nettleseren ikke regner det som tastaturfokus. */
+.forklaringspanel-overskrift:focus {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
 .forklaringspanel-overskrift {
   font-size: var(--typography-label-size);
   font-weight: var(--typography-label-weight);
