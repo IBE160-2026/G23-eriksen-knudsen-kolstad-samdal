@@ -22,7 +22,7 @@ import {
   type UIEvent,
 } from 'react'
 import type { Kjoring, Resultat } from '../../domene/typer.ts'
-import { resultat as tekster } from '../../tekster/nb.ts'
+import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
 import { DelTbody } from './DelTbody.tsx'
 import { EKSEPSJONSVISNING, KODER } from './eksepsjonsvisning.ts'
 import { rullInnIBildet, rullTilDel } from './rull.ts'
@@ -41,6 +41,8 @@ import {
   sammeDeler,
   snitt,
   synligeDeler,
+  ukebredde,
+  ukeinnhold,
   valgEtterFilter,
   VIRTUALISER_OVER_DELER,
   type Rutenettplass,
@@ -143,6 +145,12 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
   const hoyder = useMemo(
     () => (virtuell ? delhoyder(varenumre, maalte, estimat) : []),
     [virtuell, varenumre, maalte, estimat],
+  )
+  // Faste ukekolonner (Carmens funn i PR #54): minstebredden regnes ut fra alle delene i resultatet, så kolonnene ikke
+  // endrer bredde når andre deler tegnes ved rulling eller når filteret slås av og på. Under grensen er tabellen som før.
+  const breddeIUke = useMemo(
+    () => (virtuell ? ukeinnhold(resultat.deler, markorer, kjoring.horisont, formaterTall).map(ukebredde) : null),
+    [virtuell, resultat.deler, markorer, kjoring.horisont],
   )
   const plassIndeks = plass === null ? null : varenumre.indexOf(plass.varenummer)
   const vindu = useMemo(
@@ -343,6 +351,7 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
                   key={uke}
                   scope="col"
                   className={[uke === 1 ? 'uke-1' : '', valgt?.uke === uke ? 'uke-valgt' : ''].join(' ').trim() || undefined}
+                  style={breddeIUke === null ? undefined : { minWidth: breddeIUke[uke - 1] }}
                 >
                   <span className="skjult-visuelt">{t.ukeOrd} </span>
                   {uke}

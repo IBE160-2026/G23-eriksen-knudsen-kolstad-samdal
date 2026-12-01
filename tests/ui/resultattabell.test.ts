@@ -6,6 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import type { Eksepsjon } from '../../src/domene/typer.ts'
 import { DelTbody } from '../../src/ui/resultat/DelTbody.tsx'
+import { formaterTall } from '../../src/tekster/nb.ts'
 import { Markor } from '../../src/ui/resultat/Markor.tsx'
 import { Resultattabell } from '../../src/ui/resultat/Resultattabell.tsx'
 import {
@@ -22,6 +23,8 @@ import {
   sammeDeler,
   snitt,
   synligeDeler,
+  ukebredde,
+  ukeinnhold,
   valgEtterFilter,
   VIRTUALISER_OVER_DELER,
 } from '../../src/ui/resultat/tabell-modell.ts'
@@ -485,5 +488,55 @@ describe('Resultattabell: virtualisert over 100 deler (GitHub #51)', () => {
     expect(html).not.toContain('tabellfyll')
     expect(html).not.toContain('aria-rowcount')
     expect(html).not.toContain('aria-rowindex')
+  })
+})
+
+describe('tabell-modell: faste ukekolonner i en virtualisert tabell (Carmens funn i PR #54)', () => {
+  it('finner flest tegn og flest markører i hver uke over alle delene', () => {
+    const markorer = grupperMarkorer(EKSEPSJONER_01)
+    const innhold = ukeinnhold(DELER_01, markorer, 10, formaterTall)
+    expect(innhold).toHaveLength(10)
+    for (let uke = 1; uke <= 10; uke++) {
+      let tegn = 1
+      let antall = 0
+      for (const del of DELER_01) {
+        for (const rad of RADER) {
+          tegn = Math.max(tegn, formaterTall(del[rad][uke - 1] ?? 0).length)
+          antall = Math.max(antall, markorerFor(markorer, del.del.varenummer).celler.get(celleNokkel(rad, uke))?.length ?? 0)
+        }
+      }
+      expect(innhold[uke - 1]).toEqual({ tegn, markorer: antall })
+    }
+    // Hjul (300-003) har Bestilling forsinket i uke 1, så minst én markør der.
+    expect(innhold[0]?.markorer).toBeGreaterThanOrEqual(1)
+  })
+
+  it('negative tall og tusenskille teller med, og tomme lister gir ett tegn og ingen markører', () => {
+    const del = DELER_01[0]!
+    const stor = { ...del, nettobehov: del.nettobehov.map((_, i) => (i === 2 ? -12_345 : 0)) }
+    const innhold = ukeinnhold([stor], new Map(), 3, formaterTall)
+    expect(innhold[2]?.tegn).toBe(formaterTall(-12_345).length)
+    expect(ukeinnhold([], new Map(), 2, formaterTall)).toEqual([
+      { tegn: 1, markorer: 0 },
+      { tegn: 1, markorer: 0 },
+    ])
+    expect(ukeinnhold(DELER_01, new Map(), 0, formaterTall)).toEqual([])
+  })
+
+  it('bredden som CSS: 1,15 ch per tegn, 24 px per markør, 24 px luft og aldri under 56 px', () => {
+    expect(ukebredde({ tegn: 3, markorer: 0 })).toBe('max(56px, calc(3.45ch + 24px))')
+    expect(ukebredde({ tegn: 6, markorer: 2 })).toBe('max(56px, calc(6.90ch + 72px))')
+  })
+
+  it('virtualisert: hver ukeoverskrift får min-width. Under grensen: ingen', () => {
+    const mange = Array.from({ length: 120 }, (_, i) => {
+      const del = DELER_01[i % DELER_01.length]!
+      return { ...del, del: { ...del.del, varenummer: `V-${String(i).padStart(3, '0')}` } }
+    })
+    const html = tegn({ ...RESULTAT_TABELL, deler: mange, eksepsjoner: [], kritiskeDeler: [] })
+    const overskrifter = html.match(/<th scope="col"[^>]*>/g) ?? []
+    expect(overskrifter).toHaveLength(10)
+    for (const th of overskrifter) expect(th).toMatch(/style="min-width:max\(56px, calc\(\d+\.\d{2}ch \+ \d+px\)\)"/)
+    expect(tegn()).not.toContain('min-width:max')
   })
 })

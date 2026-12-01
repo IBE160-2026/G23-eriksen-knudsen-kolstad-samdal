@@ -187,4 +187,51 @@ test.describe('Virtualisert resultattabell med ytelse-1000.xlsx (GitHub #51)', (
     await page.getByRole('checkbox', { name: 'Vis bare kritiske deler' }).uncheck()
     await expect(tabell).toHaveAttribute('aria-rowcount', String(radantall))
   })
+
+  // Carmens funn i PR #54: ukekolonnene endret bredde (60–92 px) når andre deler ble tegnet, så cellen med fokus i siste uke
+  // kunne havne delvis utenfor høyre kant etter PageUp (2 av 40). Kolonnebreddene skal være faste, og cellen helt synlig.
+  test('PageUp med fokus i siste uke: faste ukekolonner, og cellen med fokus er helt synlig hver gang', async ({ page }) => {
+    await page.goto('/#/ny-kjoring')
+    const dialog = page.waitForEvent('filechooser')
+    await page.getByRole('button', { name: 'Velg fil' }).click()
+    await (await dialog).setFiles(YTELSESFIL)
+    await page.getByRole('button', { name: 'Beregn' }).click()
+    const tabell = page.locator('table.resultattabell-tabell')
+    await tabell.locator('tbody.del').first().waitFor({ state: 'visible', timeout: 15_000 })
+    await page.locator('.tabellomrade').scrollIntoViewIfNeeded()
+
+    const bredder = () =>
+      tabell.locator('thead th[scope="col"]').evaluateAll((th) => th.map((celle) => Math.round(celle.getBoundingClientRect().width)))
+    // Hvor langt cellen med fokus stikker utenfor den synlige delen av området (0 når den er helt synlig), i px.
+    const utenfor = () =>
+      page.evaluate(() => {
+        const celle = document.activeElement as HTMLElement | null
+        const omraade = document.querySelector<HTMLElement>('.tabellomrade')
+        if (!celle || !omraade) return Number.POSITIVE_INFINITY
+        const r = omraade.getBoundingClientRect()
+        const c = celle.getBoundingClientRect()
+        const venstre = r.left + (omraade.querySelector('.tabellhjorne')?.getBoundingClientRect().width ?? 0)
+        const hoyre = r.left + omraade.clientLeft + omraade.clientWidth
+        const topp = r.top + (omraade.querySelector('thead')?.getBoundingClientRect().height ?? 0)
+        const bunn = r.top + omraade.clientTop + omraade.clientHeight
+        return Math.max(0, venstre - c.left, c.right - hoyre, topp - c.top, c.bottom - bunn)
+      })
+    // Vent to bilder, så vinduet har flyttet seg og layouten er ferdig etter rullingen.
+    const toBilder = () => page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok))))
+
+    const forBredder = await bredder()
+    await tabell.locator('tbody.del').first().locator('td[data-r="0"][data-k="2"]').click()
+    await page.keyboard.press('Control+End')
+    await expect.poll(async () => (await fokus(page))?.k).toBe(13)
+    await toBilder()
+    expect(await utenfor()).toBeLessThanOrEqual(0.5)
+
+    for (let i = 0; i < 40; i++) {
+      await page.keyboard.press('PageUp')
+      await toBilder()
+      expect((await fokus(page))?.k, `PageUp nr. ${i + 1}`).toBe(13)
+      expect(await utenfor(), `PageUp nr. ${i + 1}`).toBeLessThanOrEqual(0.5)
+      expect(await bredder(), `PageUp nr. ${i + 1}`).toEqual(forBredder)
+    }
+  })
 })

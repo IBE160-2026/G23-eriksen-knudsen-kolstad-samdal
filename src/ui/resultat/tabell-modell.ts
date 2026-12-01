@@ -293,3 +293,53 @@ export function delvindu(hoyder: readonly number[], rullTopp: number, omraadehoy
 export function sammeDeler(a: Delvindu, b: Delvindu): boolean {
   return a.deler.length === b.deler.length && a.deler.every((indeks, i) => indeks === b.deler[i])
 }
+
+// ---------------------------------------------------------------------------
+// Faste ukekolonner i en virtualisert tabell (GitHub #51, Carmens funn i PR #54)
+// ---------------------------------------------------------------------------
+
+/** Bredden en markør tar i en celle: 20 px firkant og 4 px mellomrom (`.markor`, `.celle-innhold`), i px. */
+export const MARKORBREDDE = 24
+
+/** Det bredeste innholdet i én ukekolonne: flest tegn i et tall og flest markører i én celle. */
+export type Ukeinnhold = { tegn: number; markorer: number }
+
+/**
+ * Det bredeste innholdet i hver ukekolonne over alle delene, ikke bare dem som er tegnet. En auto-tabell gjør hver kolonne
+ * like bred som det bredeste innholdet i radene som står i DOM-en. I en virtualisert tabell bytter radene ved rulling, og
+ * da endrer kolonnene bredde, så cellen med fokus kan havne utenfor høyre kant. Med en minstebredde ut fra alle delene er
+ * breddene de samme hvor man enn står. Lengde H, plass i er uke i + 1.
+ *
+ * @param formater samme formatering som cellene (`formaterTall`), så antall tegn stemmer
+ */
+export function ukeinnhold(
+  deler: readonly DelResultat[],
+  markorer: ReadonlyMap<string, DelensMarkorer>,
+  horisont: number,
+  formater: (verdi: number) => string,
+): Ukeinnhold[] {
+  const bredest = Array.from({ length: Math.max(0, horisont) }, () => ({ tegn: 1, markorer: 0 }))
+  for (const del of deler) {
+    const celler = markorer.get(del.del.varenummer)?.celler
+    for (const rad of RADER) {
+      const serie = del[rad]
+      for (let i = 0; i < bredest.length; i++) {
+        const kolonne = bredest[i]
+        if (kolonne === undefined) continue
+        kolonne.tegn = Math.max(kolonne.tegn, formater(serie[i] ?? 0).length)
+        kolonne.markorer = Math.max(kolonne.markorer, celler?.get(celleNokkel(rad, i + 1))?.length ?? 0)
+      }
+    }
+  }
+  return bredest
+}
+
+/**
+ * Minstebredden til en ukekolonne som CSS. `ch` er bredden av «0» i tabellens skrift, og alle sifrene er like brede
+ * (`tabular-nums`). Fet skrift i raden Planlagte ordrefrigivelser er litt bredere, så hvert tegn regnes som 1,15 ch.
+ * Tabellen bruker `box-sizing: border-box`, så bredden tar med luften i cellen (10 px på hver side) og 4 px margin: 24 px.
+ * Kolonnen blir aldri smalere enn 56 px, som er minstebredden til ukeoverskriften i CSS-en (`thead th`).
+ */
+export function ukebredde({ tegn, markorer }: Ukeinnhold): string {
+  return `max(56px, calc(${(tegn * 1.15).toFixed(2)}ch + ${markorer * MARKORBREDDE + 24}px))`
+}
