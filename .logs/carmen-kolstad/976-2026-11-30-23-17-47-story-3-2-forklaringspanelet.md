@@ -36,3 +36,35 @@ Bygge forklaringspanelet (Story 3.2, FR-18, UX-DR26) med BMAD Build mot den flet
 - Esc lukker panelet bare med fokus i tabellen eller panelet. Prøvetesten nullstilles med Esc (EXPERIENCE l.385). Tas med i 3.3/3.5 eller i instruksen til den som leder testen.
 - NVDA-test av panelet og kunngjøringen i 3.4.
 - PR #54 gir flettekonflikter i `Resultattabell.tsx` og `tabell-modell.ts` (behold begge sidene, én konflikt deler en avsluttende `}`).
+
+## 2026-12-01 kl. 19:40 — Carmen Kolstad
+
+### Oppgave
+Kontrollere Odas rettelse i PR #54 (faste ukekolonner, `357fb89`), og etter at #54 ble flettet, gjøre Story 3.2 kompatibel med oppdatert main, oppdatere PR #56 og be Idun om ny gjennomgang.
+
+### Plan
+- Uavhengig kontroll av `357fb89` i en egen kopi (#54 + main, og #54 + #56).
+- Gå gjennom Iduns kommentar på #56: Firefox-testen for panelet feilet 3 av 4 ganger hos henne (2,7–3,1 s mot 2 s) uten virtualisering, så #54 flettes først.
+- Etter at #54 ble flettet (`9b3ce78`): `git merge --no-ff --no-commit origin/main`, konfliktene løst for hånd, alle testene kjørt, og så commit etter Carmens godkjenning.
+
+### Resultat
+- **Kontroll av #54 (`357fb89`):** anbefalt GODKJENN.
+  - Ukekolonnene står fast ved rulling og filter.
+  - 0 av 40 PageUp-trykk med skjult fokus (før 2 av 40).
+  - Regresjonstesten feiler uten rettelsen.
+  - Testeksempel 01–05 er identiske med main.
+  - Kap. 12 dekker bestillingsforslagene og oppfølgingen i 3.4.
+- **Merge-commit `c3842f2`** («Merge origin/main inn i story/3.2-forklaringspanelet (etter #54)»):
+  - `Resultattabell.tsx`: toppkommentaren har begge avsnittene, importene er slått sammen (`formaterTall` og `Henvisning`), og panelets memoer står foran `tegnDel` og fyllradene.
+  - `tabell-modell.ts`: virtualiseringsblokken først, så panelblokken, hver med sin avsluttende `}`.
+- **Tester etter flettingen:**
+  - `tsc`, lint og build grønne, vitest 1476/1476, og `test:e2e` 278 bestått i Chromium og Firefox (også Firefox-testen som feilet hos Idun).
+  - Med `ytelse-1000.xlsx` åpnes panelet på 103–115 ms i Chromium og 171–236 ms i Firefox.
+  - Ctrl+End og 40 × PageUp med panelet åpent ga ingen skjult fokus og ingen breddeendring.
+  - En henvisning til en del som ikke var tegnet (100-900), tegner delen og flytter fokus dit.
+- PR #56 er oppdatert, og Idun er bedt om ny gjennomgang.
+- Lukket i `issues.md`: flettekonfliktene med #54.
+
+### Åpne punkter
+- D1, D5 og G1 er fortsatt åpne for gruppen. Idun støtter D1 (rette epics.md), D5 (med grensen ført inn i DESIGN.md) og G1 (ren tekst i v1). Oda og Sebastian har ikke svart. Ført i `issues.md` 30.11.
+- Spec-en for 3.2 er ikke gjennomgått av gruppen, slik 3.1 ble (Iduns punkt 4). Oda og Sebastian bør bes om å se på den.

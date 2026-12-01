@@ -14,4 +14,5 @@
 - [ ] 2026-11-30 [story-3-2-forklaringspanelet](976-2026-11-30-23-17-47-story-3-2-forklaringspanelet.md) — 3.4: høy zoom. Delens felt er delvis bak arket ved 150–200 %, og arket er 77 px ved 1366 × 630 med 200 %
 - [ ] 2026-11-30 [story-3-2-forklaringspanelet](976-2026-11-30-23-17-47-story-3-2-forklaringspanelet.md) — 3.3/3.5: Esc lukker panelet bare med fokus i tabellen eller panelet, mens prøvetesten nullstilles med Esc
 - [ ] 2026-11-30 [story-3-2-forklaringspanelet](976-2026-11-30-23-17-47-story-3-2-forklaringspanelet.md) — 3.4: NVDA-test av forklaringspanelet og kunngjøringen
-- [ ] 2026-11-30 [story-3-2-forklaringspanelet](976-2026-11-30-23-17-47-story-3-2-forklaringspanelet.md) — PR #54 gir flettekonflikter med 3.2 i Resultattabell.tsx og tabell-modell.ts, som må løses for hånd
+- [x] 2026-11-30 [story-3-2-forklaringspanelet](976-2026-11-30-23-17-47-story-3-2-forklaringspanelet.md) — PR #54 gir flettekonflikter med 3.2 i Resultattabell.tsx og tabell-modell.ts, som må løses for hånd (løst 2026-12-01: main flettet inn i #56, merge-commit c3842f2, alle testene grønne)
+- [ ] 2026-12-01 [story-3-2-forklaringspanelet](976-2026-11-30-23-17-47-story-3-2-forklaringspanelet.md) — Spec-en for 3.2 er ikke gjennomgått av gruppen (Iduns punkt 4). Oda og Sebastian bør bes om å se på den
