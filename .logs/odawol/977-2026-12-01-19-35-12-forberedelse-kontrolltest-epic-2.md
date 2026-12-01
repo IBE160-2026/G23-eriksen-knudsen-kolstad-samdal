@@ -58,3 +58,12 @@ Ikke avvik, men avklart underveis:
 ### Åpne punkter
 - Rett avvik 1 (faste kolonnebredder i bestillingsforslag) og 2 (entall i tallboksen) i én PR etter kontrolltesten.
 - Fullfør del C og D, og ta med eventuelle flere avvik.
+
+#### Innspill til Story 3.3 (K2/V1 og V2), fra kontrolltesten 1.12
+
+Spørsmålet ligger allerede i spec-utkastet for 3.3 (#57, V1/V2) og i gruppens avklaringer (#60, K2/V2), men er ikke avgjort. Innspill fra Oda, basert på det hun så i testen:
+
+1. **Observasjon:** Med testeksempel 04 lander et klikk på 300-022 Skruesett M8 i kritiske deler på delens felt med lilla markering (Ledetid overskrider horisont), slik det er bygd (`hoppPlass`, hele delen først). Bestilling forsinket i Nettobehov uke 7, som er det Kari faktisk må gjøre noe med, får verken fokus eller markering.
+2. **Forvirring i testen:** Uke 7 var valgt fra et tidligere klikk. Etter hoppet sto lilla delens felt og den valgte cellen i uke 7 synlig samtidig, og det så ut som hoppet hadde valgt uke 7. Spec-utkastet sier at et hopp til delens felt ikke endrer `valgt` (O1), så det samme kan skje for Kari i brukertesten.
+3. **Ønske til 3.3:** Gruppen avgjør K2/V1 og V2 før 3.3 bygges, og avgjørelsen skrives inn i spec-en med begrunnelse. Avgjøres det å beholde delens felt, bør 3.3 også bestemme hva som skjer med en gammel valgt celle i samme del ved hopp til delens felt, slik at to markeringer ikke står samtidig.
+4. **Test i 3.3:** Begge delene med to eksepsjoner (300-005 i 02 og 300-022 i 04) testes i e2e for hopp fra kritiske deler og fra «! forfalt», med en valgt celle i delen fra før.
