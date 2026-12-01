@@ -35,3 +35,26 @@ Starte kontrolltesten av Epic 2 med de automatiske testene på `main`, nå som #
 
 ### Åpne punkter
 - Manuell sjekk av Epic 2 i Chrome (testeksempel 01–05 og `ytelse-1000.xlsx`), og deretter retrospektiv for Epic 2.
+
+## 2026-12-01 kl. 21:10 — Odawol
+
+### Oppgave
+Manuell kontrolltest av Epic 2 i Chrome mot sjekklisten (https://claude.ai/artifact/8uU3GqeuRfP1BTJpbtG6w1), med appen fra `main` (`9b3ce78`) på http://localhost:4174. Oda ba om at avvikene noteres, så de kan rettes.
+
+### Plan
+- Del A med testeksempel 01. Punktene som ikke kan sjekkes med 01 (uke uten forslag, negative tall), sjekkes med 02 i del B.
+- Del B (02–05), C (`ytelse-1000.xlsx`) og D (smalt vindu).
+
+### Resultat
+Del A og B er gjennomgått. Avvik så langt:
+1. **Kolonnene i bestillingsforslag flytter seg sidelengs** (ca. 0,5 cm) når ukefilteret byttes mellom «Alle uker»/«Uke 1» og de andre ukene. Årsak: listen har auto-tabelloppsett uten faste kolonnebredder, og bare uke 1 har knappene «! 50 forfalt» og markører ved beskrivelsen. Samme type feil som Carmens funn i resultattabellen (#54). Bryter ikke akseptkriteriene i 2.11, men ser ustøtt ut. Retting: faste kolonnebredder i `.forslagtabell` (`src/ui/resultat/Bestillingsforslag.tsx`, `src/ui/felles/sider.css`).
+2. **Tallboksen for kritiske deler bøyes ikke i entall.** Med testeksempel 05 (én kritisk del) står det «● 1 / Kritiske deler / Deler der planen ikke går opp.» (skjermbilde `C:\IBE160\Kritisk eller kritiske deler.png`). Bør være «Kritisk del» og «Delen der planen ikke går opp.» når tallet er 1. Retting: `tallbokser.kritiskeDeler.tittel` og `forklaring` i `src/tekster/nb.ts` (linje 724–725) velges etter tallet, i `Tallbokser.tsx`. Statusmeldingen etter Beregn bøyes allerede riktig (`nb.ts:101`). Seksjonsmenyen og overskriftene beholder «Kritiske deler» (navn på seksjonen).
+
+Ikke avvik, men avklart underveis:
+- Hoppet fra kritiske deler for 300-022 i testeksempel 04 lander på delens felt med lilla markering, slik det er bygd (`hoppPlass`). Den valgte cellen i uke 7 på skjermbildet kom fra et tidligere klikk. Valget om hvor hoppet skal lande, er fortsatt punkt 6 for gruppen.
+- Testeksempel 01 har ingen uke uten forslag og ingen negative tall. Uke 10 i 02 og −20 i Forventet lagerbeholdning uke 3 for 200-002 Rygg i 02 brukes i stedet.
+- Home/End mangler på Odas PC. Fn+piltast eller skjermtastaturet kan brukes, og tastene er dekket i `e2e/resultattabell-tastatur.spec.ts`.
+
+### Åpne punkter
+- Rett avvik 1 (faste kolonnebredder i bestillingsforslag) og 2 (entall i tallboksen) i én PR etter kontrolltesten.
+- Fullfør del C og D, og ta med eventuelle flere avvik.
