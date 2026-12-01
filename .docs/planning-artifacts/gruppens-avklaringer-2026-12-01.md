@@ -1,6 +1,6 @@
 ---
 title: Det gruppen må avklare (Epic 3, 1. desember 2026)
-status: D1, D5 og G1 er avgjort, K2/V1, V2 og V10 og navnene mangler
+status: D1, D5, G1, K2/V1, V2, V7 og V10 er avgjort, navnene mangler
 created: 2026-12-01
 updated: 2026-12-01 (kveld)
 ---
@@ -23,7 +23,7 @@ Samlet liste over det som venter på en avgjørelse fra gruppen, med et forslag 
 
 | Hva | Frist |
 |---|---|
-| ~~D1, D5, G1 (del 1)~~ avgjort 1. desember, og K2/V1, V2 og V10 (del 2) | **2. desember** |
+| ~~D1, D5, G1 (del 1) og K2/V1, V2, V7 og V10 (del 2)~~ avgjort 1. desember | ~~2. desember~~ |
 | Navn på testere, testleder og forhåndsprøve (T1–T3, B4, B6, B11) | **3. desember** |
 | Resten av del 4 (brukertesten, PRD §9 nr. 4) | **4. desember** |
 
@@ -43,23 +43,23 @@ Carmen har gjennomgått spec-en. Koden er bygget og testet lokalt, og pushes ett
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|
-| K2 / V1 | Hvilken celle lander hoppet fra kritiske deler på når delen også har «Ledetid overskrider horisont» (for eksempel 300-005 i testeksempel 02 og 300-022 i 04)? | **Forslag (Idun, bygget og testet lokalt), etter Odas observasjon her:** hoppet lander på delens første eksepsjon **som har en celle**, og bare på delens felt når delen kun har eksepsjoner som gjelder hele delen (Stolfot). Lander hoppet i delens felt, fjernes en gammel valgt celle i samme del, så det ikke står to markeringer. Ledetid vises i panelet som «har også 1 annen eksepsjon». **Endrer oppførsel fra Story 2.10** (hvor hoppet lander og markeringen), og kantfargen på linjen i kritiske deler følger samme regel (i dag `eksepsjoner[0]`, altså lilla for 300-022) | Carmen: ja (1. desember). Oda: mangler. Sebastian: mangler |
-| V2 | Skal «! N forfalt» i bestillingsforslagene lande på samme sted? | **Forslag (Idun, bygget og testet lokalt):** ja, samme regel som K2/V1. For 300-022 er det Bestilling forsinket i Nettobehov, altså eksepsjonen med det forfalte (Sebastians ønske i #44) | Carmen: ja (1. desember). Oda: mangler. Sebastian: mangler |
+| K2 / V1 | Hvilken celle lander hoppet fra kritiske deler på når delen også har «Ledetid overskrider horisont» (for eksempel 300-005 i testeksempel 02 og 300-022 i 04)? | **Avgjort (forslag fra Idun, bygget og testet lokalt), etter Odas observasjon her:** hoppet lander på delens første eksepsjon **som har en celle**, og bare på delens felt når delen kun har eksepsjoner som gjelder hele delen (Stolfot). Lander hoppet i delens felt, fjernes en gammel valgt celle i samme del, så det ikke står to markeringer. Ledetid vises i panelet som «har også 1 annen eksepsjon». **Endrer oppførsel fra Story 2.10** (hvor hoppet lander og markeringen), og kantfargen på linjen i kritiske deler følger samme regel (i dag `eksepsjoner[0]`, altså lilla for 300-022) | **Avgjort 1. desember:** Carmen, Idun og Oda har sagt ja (meldt av Idun, 1. desember) |
+| V2 | Skal «! N forfalt» i bestillingsforslagene lande på samme sted? | **Avgjort (forslag fra Idun, bygget og testet lokalt):** ja, samme regel som K2/V1. For 300-022 er det Bestilling forsinket i Nettobehov, altså eksepsjonen med det forfalte (Sebastians ønske i #44) | **Avgjort 1. desember:** Carmen, Idun og Oda har sagt ja (meldt av Idun, 1. desember) |
 | V3 | Hvilke mål får linjen «Hjul har N eksepsjoner … → Vis»? | Bare celler (Carmen) | Carmen: ja (1. desember) |
 | V4 | Hva heter hver «Vis»-knapp? | Format som markørene, med setningen fra 2.4 i det tilgjengelige navnet, så to Mottak forsinket i samme uke får ulike navn | Carmen: ja (1. desember) |
 | V5 | Hva gjør «Vis» for «hele delen»? | Flytter målet til delens felt | Carmen: ja (1. desember) |
 | V6 | Hvor står «Gå til forklaringen»? | I DOM-en rett etter tabellen (EXPERIENCE.md), visuelt øverst til venstre over tabellen ved fokus (DESIGN.md), rullet fri av kjøringslinjen og arket | Carmen: ja (1. desember) |
-| V7 | Hvor virker Esc? | Fra hele resultatsiden mens panelet er åpent. Fokus går tilbake til cellen fra tabell, panel og lenke, og blir på en kontroll utenfor (Carmen). Dette endrer 3.2-regelen om at Esc bare virker i tabellen og panelet | Endrer en regel fra 3.2 (B12), så den godkjennes av Carmen, Idun og Oda (som D1, D5 og G1). Carmen: ja (1. desember). Idun: ja som forfatter. **Oda: mangler** |
+| V7 | Hvor virker Esc? | Fra hele resultatsiden mens panelet er åpent. Fokus går tilbake til cellen fra tabell, panel og lenke, og blir på en kontroll utenfor (Carmen). Dette endrer 3.2-regelen om at Esc bare virker i tabellen og panelet | **Avgjort 1. desember:** Carmen, Idun og Oda har sagt ja (meldt av Idun, 1. desember) |
 | V8 | Hopp når panelet allerede er åpent? | Målet byttes, og panelet blir stående | Carmen: ja (1. desember) |
 | V9 | Hvem godkjenner ordlyden i linjen? | Gruppen, og prøvetesten 5. desember kan endre den | Carmen: ja (1. desember) |
-| V10 | Hva lyses opp når hoppet lander? | **Forslag (Idun, bygget og testet lokalt):** hele den kritiske delen (alle cellene og radnavnene) lyses opp i 1,6 sekunder, og med redusert bevegelse står de lyse uten animasjon. I dag lyste bare delens felt og radnavnene. Endrer markeringen fra 2.10 | Carmen: ja (1. desember). Oda: mangler. Sebastian: mangler |
+| V10 | Hva lyses opp når hoppet lander? | **Avgjort (forslag fra Idun, bygget og testet lokalt):** hele den kritiske delen (alle cellene og radnavnene) lyses opp i 1,6 sekunder, og med redusert bevegelse står de lyse uten animasjon. I dag lyste bare delens felt og radnavnene. Endrer markeringen fra 2.10 | **Avgjort 1. desember:** Carmen, Idun og Oda har sagt ja (meldt av Idun, 1. desember) |
 
 ## Del 3. Story 3.4, tastatur- og NVDA-test (PR #58)
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|
 | T1 | Hvem tester med **NVDA**, på Windows, og i hvilken nettleser? | Helst den samme nettleseren som i brukertesten (Chrome eller Edge). NVDA fungerer i Chrome, Firefox og Edge | **Trenger navn innen 3. desember** |
-| T2 | Hvem tester med **bare tastatur**? | En annen enn den som tester med NVDA, hvis mulig | **Trenger navn innen 3. desember** |
+| T2 | Hvem tester med **bare tastatur**? | En annen enn den som tester med NVDA, hvis mulig | **Carmen** tester del A (Idun 1. desember) |
 | T3 | Hvem fører funnloggen og konklusjonen? | Den som tester med NVDA | **Trenger navn innen 3. desember** |
 | T4 | Hva gjør vi hvis 3.3 ikke er klar 4. desember? | Teste 3.2 da, føre stegene som krever 3.3 som «ikke testet», og ta dem før prøvetesten 5. desember (Carmen) | Carmen: ja (1. desember) |
 | T5 | Hvilket bygg testes på? | En pushet commit eller Vercel-adresse som har 3.2, og 3.3 når det er flettet. Forhåndsmålingene er gjort på `2a6af55` (#56) | Carmen: ja (1. desember) |
