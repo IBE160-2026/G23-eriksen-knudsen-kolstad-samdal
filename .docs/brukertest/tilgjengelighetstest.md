@@ -6,7 +6,7 @@ created: 2026-12-01
 
 # Tilgjengelighetstest (Story 3.4)
 
-Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermlesertesten før prøvetesten 5.12 (EXPERIENCE.md › Accessibility Floor, UX-DR33, UX-DR34, WCAG 2.1 AA, 2.4.11).
+Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermlesertesten før prøvetesten 5. desember (EXPERIENCE.md › Accessibility Floor, UX-DR33, UX-DR34, WCAG 2.1 AA, 2.4.11).
 
 **Regel (AK i Story 3.4):** appen testes **manuelt** med bare tastatur og med **NVDA**. Automatiske verktøy erstatter ikke de to testene. Målingene i del C og D er forhåndskontroller som sparer tid, og de teller ikke som test.
 
@@ -14,7 +14,7 @@ Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermleser
 
 ## Oppsett
 
-Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» og linjen «→ Vis», Esc fra hele siden) er merket «**Krever 3.3**». Er 3.3 ikke klar 4.12, testes 3.2 da, de merkede stegene føres som «ikke testet», og de tas før prøvetesten 5.12 (Carmen, 1.12).
+Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» og linjen «→ Vis», Esc fra hele siden) er merket «**Krever 3.3**». Er 3.3 ikke klar 4. desember, testes 3.2 da, de merkede stegene føres som «ikke testet», og de tas før prøvetesten 5. desember (Carmen, 1. desember).
 
 | | |
 |---|---|
@@ -88,7 +88,7 @@ NVDA i Chrome eller Firefox, med testeksempel 01. Skriv det NVDA faktisk leser, 
 | B15 | Panelet: hold inne en piltast | Køen fylles ikke. Bare siste mål kunngjøres | | |
 | B16 | **Krever 3.3.** «Gå til forklaringen» | Lenken leses, og fokus flyttes til overskriften | | |
 | B17 | **Krever 3.3.** Linjen «Hjul har 1 eksepsjon: … → Vis» | Leses som tekst og en knapp. Navnet har samme format som markørene og setningen fra 2.4 (V4 i spec-en for 3.3): «Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1.» | | |
-| B18 | **(AK)** Feiloppsummeringen | Får fokus og leses. «Filen har 3 feil. Ingenting er beregnet.» (når B18 er gjort, lukk punktet «Kort skjermlesertest med NVDA av feiloppsummeringen» i `.logs/carmen-kolstad/issues.md`, fra Story 1.12) | | |
+| B18 | **(AK)** Feiloppsummeringen | Får fokus og leses. «Filen har 3 feil. Ingenting er beregnet.» (når B18 er gjort, lukk punktet «Kort skjermlesertest med NVDA av feiloppsummeringen» i `.logs/carmen-kolstad/issues.md`, fra Story 1. desember) | | |
 | B19 | Tabellen med over 100 deler (`ytelse-1000.xlsx`) | `aria-rowcount` og `aria-rowindex` gir riktig plass. Lesemodus og søk finner bare delene som er tegnet (kjent avveining) | | |
 | B20 | Lukk panelet med Esc | Fokus tilbake på cellen, og NVDA leser cellen | | |
 
@@ -143,9 +143,9 @@ Målingen sjekker bare bredde. Den sier ikke om noe er **skjult** bak et fast la
 
 ## Gruppen må avgjøre
 
-1. **Hvem tester med NVDA, på Windows, og i hvilken nettleser?** Helst den samme som i brukertesten (Chrome eller Edge), og NVDA fungerer i Chrome, Firefox og Edge. Navn trengs innen 3.12 (T1–T3 i #60).
+1. **Hvem tester med NVDA, på Windows, og i hvilken nettleser?** Helst den samme som i brukertesten (Chrome eller Edge), og NVDA fungerer i Chrome, Firefox og Edge. Navn trengs innen 3. desember (T1–T3 i #60).
 2. **Hvem tester med bare tastatur?**
-3. **Hva gjør vi hvis 3.3 ikke er klar 4.12?** Forslag (Carmen): test 3.2 da, merk stegene som krever 3.3 «ikke testet», og ta dem før prøvetesten 5.12.
+3. **Hva gjør vi hvis 3.3 ikke er klar 4. desember?** Forslag (Carmen): test 3.2 da, merk stegene som krever 3.3 «ikke testet», og ta dem før prøvetesten 5. desember.
 4. **Hvem fører funnloggen og konklusjonen?**
 
 ## Kjente punkter som skal sjekkes i testen
@@ -162,7 +162,7 @@ Disse er funnet tidligere og er ført i `issues.md`. Testeren bør se særlig p�
 8. **«Kritisk del»** er hardkodet i `feltNavn` (`nb.ts`), selv om `tabell.kritiskDel` finnes.
 9. **Ukeknappene** i bestillingsforslagene er `aria-pressed`-knapper med hvert sitt tabulatorstopp (11 stopp ved H = 10). Et ett-valgs-filter passer bedre som `radiogroup` med piltaster (Sebastian, #44).
 10. **Radene i den virtualiserte listen** (over 200 forslag) har ingen egen tastaturnavigasjon. Bare rulling i området og «forfalt»-knappen.
-11. **Beslutningene D1, D5 og G1 i Story 3.2** (redusert bevegelse, arkgrensen på 1200 px, og en henvisning til en del som filteret skjuler) er støttet av Carmen, Idun og Oda i #56 (1.12), og #56 er flettet. Testen skal bekrefte at bygget gjør det som er bestemt (A24 for D1). Tabellen i #60 er oppdatert med det.
+11. **Beslutningene D1, D5 og G1 i Story 3.2** (redusert bevegelse, arkgrensen på 1200 px, og en henvisning til en del som filteret skjuler) er støttet av Carmen, Idun og Oda i #56 (1. desember), og #56 er flettet. Testen skal bekrefte at bygget gjør det som er bestemt (A24 for D1). Tabellen i #60 er oppdatert med det.
 
 ## Funnlogg
 
@@ -180,4 +180,4 @@ _Fylles ut etter at del A og B er gjort._
 - Skjermlesertesten (NVDA): _gjennomført / ikke gjennomført_, antall funn: _n_
 - Kontrast: _bekreftet i begge visninger, med unntak av …_
 - 1366 × 630 og 200 % zoom: _bekreftet, med unntak av …_
-- Klar for prøvetesten 5.12: _ja / nei, fordi …_
+- Klar for prøvetesten 5. desember: _ja / nei, fordi …_
