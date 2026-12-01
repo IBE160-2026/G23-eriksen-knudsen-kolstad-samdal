@@ -1,8 +1,8 @@
 ---
 title: Det gruppen må avklare (Epic 3, 1. desember 2026)
-status: venter på svar fra Oda og flere navn
+status: D1, D5 og G1 er avgjort, K2/V1, V2 og V10 og navnene mangler
 created: 2026-12-01
-updated: 2026-12-01
+updated: 2026-12-01 (kveld)
 ---
 
 # Det gruppen må avklare
@@ -23,7 +23,7 @@ Samlet liste over det som venter på en avgjørelse fra gruppen, med et forslag 
 
 | Hva | Frist |
 |---|---|
-| D1, D5, G1 (del 1) og K2/V1, V2 og V10 (del 2) | **2.12** |
+| ~~D1, D5, G1 (del 1)~~ avgjort 1.12, og K2/V1, V2 og V10 (del 2) | **2.12** |
 | Navn på testere, testleder og forhåndsprøve (T1–T3, B4, B6, B11) | **3.12** |
 | Resten av del 4 (brukertesten, PRD §9 nr. 4) | **4.12** |
 
@@ -33,9 +33,9 @@ Godkjennes av Carmen, Idun og Oda. Etter fletting rettes `epics.md` (D1), DESIGN
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|
-| D1 | Skal `prefers-reduced-motion` gjøre forklaringspanelet til et ark, eller bare fjerne animasjonen? | Bare fjerne animasjonen (EXPERIENCE.md og DESIGN.md). `epics.md` (Story 3.2) sier «et vindu smalere enn 900 px **eller** `prefers-reduced-motion`» gir ark, og rettes etter fletting | Carmen: ja (1.12). Idun: ikke bekreftet. **Oda: mangler** |
-| D5 | Grensen for arket: 900 px (DESIGN.md) eller 1200 px (Carmens beslutning 30.11)? | 1200 px. Panelet (340 px) og tabellens faste venstrekolonner (450 px) får ikke plass sammen med ukekolonnene mellom 900 og cirka 1300 px. DESIGN.md rettes etter fletting | Carmen: ja (1.12). Idun: ikke bekreftet. **Oda: mangler** |
-| G1 | En henvisning i panelet til en del som filteret «Vis bare kritiske deler» skjuler: ren tekst («(skjult av filteret)») eller slå av filteret? | Ren tekst. Filteret er av når siden åpnes, og brukertesten bruker ikke filteret. Panelet endrer ikke avkrysningsboksen | Carmen: ja (1.12). Idun: ikke bekreftet. **Oda: mangler** |
+| D1 | Skal `prefers-reduced-motion` gjøre forklaringspanelet til et ark, eller bare fjerne animasjonen? | Bare fjerne animasjonen (EXPERIENCE.md og DESIGN.md). `epics.md` (Story 3.2) sier «et vindu smalere enn 900 px **eller** `prefers-reduced-motion`» gir ark, og rettes etter fletting | **Avgjort 1.12:** Carmen, Idun og Oda har sagt ja i #56. Oda støttet alle tre 1.12 kl. 20:47 |
+| D5 | Grensen for arket: 900 px (DESIGN.md) eller 1200 px (Carmens beslutning 30.11)? | 1200 px. Panelet (340 px) og tabellens faste venstrekolonner (450 px) får ikke plass sammen med ukekolonnene mellom 900 og cirka 1300 px. DESIGN.md rettes etter fletting | **Avgjort 1.12:** Carmen, Idun og Oda har sagt ja i #56. Oda støttet alle tre 1.12 kl. 20:47 |
+| G1 | En henvisning i panelet til en del som filteret «Vis bare kritiske deler» skjuler: ren tekst («(skjult av filteret)») eller slå av filteret? | Ren tekst. Filteret er av når siden åpnes, og brukertesten bruker ikke filteret. Panelet endrer ikke avkrysningsboksen | **Avgjort 1.12:** Carmen, Idun og Oda har sagt ja i #56. Oda støttet alle tre 1.12 kl. 20:47 |
 
 ## Del 2. Story 3.3, hopp rett til forklaringen (spec i PR #57)
 
