@@ -368,7 +368,7 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 
 1. **Testbygg:** én fast adresse for 7.–10.12 (flyttet på kuttmøtet 30.11), som ikke endres i testuka. Radiogruppen er skjult, så Beregn gir bestillingsplanen (§8.1: bare trinn 1–2). Før første test bekreftes SM-1 og SM-2 for testeksempel 01 på akkurat den adressen.
 2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. PRD §8.1 sier at et gruppemedlem løser oppgavene. Sebastian foreslår en person utenfor gruppen (se Åpne designbeslutninger). Introduksjonen og oppgavelappene låses etterpå.
-3. **Samtykke:** skriftlig samtykke til opptak av skjerm og lyd. Opptaket slettes etter vurderingen.
+3. **Samtykke og notater:** ingen opptak. Testpersonen gir samtykke til å delta (muntlig holder) og til at notatene brukes anonymisert. Notatføreren skriver svaret ordrett og veien. Forslag fra Carmen 1.12, som gjelder når gruppen har godkjent det (beslutning 7 i `brukertest-resultat.md`).
 
 **Oppsett per testperson.**
 
