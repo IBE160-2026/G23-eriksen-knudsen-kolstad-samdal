@@ -2,8 +2,13 @@
 // Én <table> med seks rader per del og H ukekolonner, eksepsjonsmarkører i riktig celle, tegnforklaring,
 // valgt celle og filteret «Vis bare kritiske deler». Tastaturstyringen (Story 2.9) og forklaringen av en celle
 // (Epic 3) kommer senere: peking gjør ingenting annet enn en liten endring i ramme eller bakgrunn (FR-18).
+//
+// Virtualisering (GitHub #51, NFR-5, tiltak 2 i UX-DR35): over `VIRTUALISER_OVER_DELER` synlige deler tegnes bare delene i
+// rulleområdet, en buffer og delen med tabulatorstoppet. Resten er tomme fyllrader som holder høyden, og tabellen får
+// `aria-rowcount` og radene `aria-rowindex`. Delhøydene måles i nettleseren etter tegning.
 
 import {
+  Fragment,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -14,13 +19,16 @@ import {
   type KeyboardEvent,
   type MouseEvent,
   type Ref,
+  type UIEvent,
 } from 'react'
 import type { Kjoring, Resultat } from '../../domene/typer.ts'
-import { resultat as tekster } from '../../tekster/nb.ts'
+import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
 import { DelTbody } from './DelTbody.tsx'
 import { EKSEPSJONSVISNING, KODER } from './eksepsjonsvisning.ts'
 import { rullInnIBildet, rullTilDel } from './rull.ts'
 import {
+  delhoyder,
+  delvindu,
   erLik,
   flytt,
   forstePlass,
@@ -30,8 +38,13 @@ import {
   KOLONNE_FORSTE_UKE,
   markorerFor,
   RADER,
+  sammeDeler,
+  snitt,
   synligeDeler,
+  ukebredde,
+  ukeinnhold,
   valgEtterFilter,
+  VIRTUALISER_OVER_DELER,
   type Rutenettplass,
   type ValgtCelle,
 } from './tabell-modell.ts'
@@ -69,6 +82,27 @@ export type Tabellstyring = {
   hoppTilDel: (varenummer: string) => void
 }
 
+/** Rulleposisjonen i tabellkroppen (under bildeteksten og ukeoverskriften) og høyden på rulleområdet, i px. */
+type Rulling = { topp: number; hoyde: number }
+
+function lesRulling(omraade: HTMLElement): Rulling {
+  const caption = omraade.querySelector('caption')
+  const thead = omraade.querySelector('thead')
+  const kropp = (caption?.getBoundingClientRect().height ?? 0) + (thead?.getBoundingClientRect().height ?? 0)
+  return { topp: omraade.scrollTop - kropp, hoyde: omraade.clientHeight }
+}
+
+/** En tom rad som holder plassen til delene som ikke er tegnet. Høyden settes med `style` (CSSOM, tillatt av CSP-en). */
+function Fyllrad({ hoyde, kolonner }: { hoyde: number; kolonner: number }) {
+  return (
+    <tbody className="tabellfyll" aria-hidden="true">
+      <tr>
+        <td colSpan={kolonner} style={{ height: hoyde }} />
+      </tr>
+    </tbody>
+  )
+}
+
 /** Hvor lenge delen er markert etter et hopp, i ms. */
 const MARKERING_MS = 1600
 
@@ -101,6 +135,76 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
     () => (aktiv !== null && varenumre.includes(aktiv.varenummer) ? aktiv : forstePlass(varenumre)),
     [aktiv, varenumre],
   )
+
+  // Virtualiseringen (GitHub #51). Delhøydene måles per varenummer, og ikke målte deler regnes med et estimat.
+  const virtuell = synlige.length > VIRTUALISER_OVER_DELER
+  const [maalte, setMaalte] = useState<ReadonlyMap<string, number>>(() => new Map())
+  // Høyden ikke målte deler regnes med. Settes bare første gang noe er målt, så innholdet ikke flytter seg ved nye målinger.
+  const [estimat, setEstimat] = useState<number | null>(null)
+  const [rulling, setRulling] = useState<Rulling>({ topp: 0, hoyde: 600 })
+  const hoyder = useMemo(
+    () => (virtuell ? delhoyder(varenumre, maalte, estimat) : []),
+    [virtuell, varenumre, maalte, estimat],
+  )
+  // Faste ukekolonner (Carmens funn i PR #54): minstebredden regnes ut fra alle delene i resultatet, så kolonnene ikke
+  // endrer bredde når andre deler tegnes ved rulling eller når filteret slås av og på. Under grensen er tabellen som før.
+  const breddeIUke = useMemo(
+    () => (virtuell ? ukeinnhold(resultat.deler, markorer, kjoring.horisont, formaterTall).map(ukebredde) : null),
+    [virtuell, resultat.deler, markorer, kjoring.horisont],
+  )
+  const plassIndeks = plass === null ? null : varenumre.indexOf(plass.varenummer)
+  const vindu = useMemo(
+    () => (virtuell ? delvindu(hoyder, rulling.topp, rulling.hoyde, plassIndeks) : null),
+    [virtuell, hoyder, rulling, plassIndeks],
+  )
+
+  // Etter tegning: mål delene som er tegnet, og les rulleposisjonen (den kan ha endret seg uten rulling, for eksempel når
+  // filteret gjør tabellen kortere). Tilstanden settes bare når noe har endret seg, så det ikke blir løkker.
+  useLayoutEffect(() => {
+    const element = omraade.current
+    if (vindu === null || element === null) return
+    let neste: Map<string, number> | null = null
+    for (const del of element.querySelectorAll<HTMLElement>('tbody.del')) {
+      const varenummer = del.dataset.del
+      const hoyde = del.getBoundingClientRect().height
+      if (varenummer === undefined || hoyde <= 0) continue
+      const forrige = maalte.get(varenummer)
+      if (forrige !== undefined && Math.abs(forrige - hoyde) < 0.5) continue
+      neste ??= new Map(maalte)
+      neste.set(varenummer, hoyde)
+    }
+    if (neste !== null) {
+      setMaalte(neste)
+      if (estimat === null) setEstimat(snitt(neste))
+    }
+    const na = lesRulling(element)
+    setRulling((forrige) => (Math.abs(forrige.topp - na.topp) < 0.5 && forrige.hoyde === na.hoyde ? forrige : na))
+  }, [vindu, maalte, estimat])
+
+  // Området kan endre høyde uten rulling (vinduet endrer størrelse, zoom, `max-height` med `100vh`). Da leses rullingen på
+  // nytt, så bunnen ikke viser tomme fyllrader til Kari ruller.
+  useEffect(() => {
+    const element = omraade.current
+    if (!virtuell || element === null) return
+    const observator = new ResizeObserver(() => {
+      const na = lesRulling(element)
+      setRulling((forrige) => (Math.abs(forrige.topp - na.topp) < 0.5 && forrige.hoyde === na.hoyde ? forrige : na))
+    })
+    observator.observe(element)
+    return () => observator.disconnect()
+  }, [virtuell])
+
+  // Rulling gir ny tilstand bare når et annet sett med deler skal tegnes.
+  function rulles(hendelse: UIEvent<HTMLDivElement>) {
+    if (!virtuell) return
+    const na = lesRulling(hendelse.currentTarget)
+    setRulling((forrige) =>
+      forrige.hoyde === na.hoyde &&
+      sammeDeler(delvindu(hoyder, forrige.topp, forrige.hoyde, plassIndeks), delvindu(hoyder, na.topp, na.hoyde, plassIndeks))
+        ? forrige
+        : na,
+    )
+  }
 
   useLayoutEffect(() => {
     if (!skalFokusere.current || plass === null || omraade.current === null) return
@@ -183,6 +287,27 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
     setValgt((forrige) => valgEtterFilter(forrige, synligeDeler(resultat, pa)))
   }
 
+  function tegnDel(del: (typeof synlige)[number], indeks: number) {
+    const v = del.del.varenummer
+    return (
+      <DelTbody
+        key={v}
+        del={del}
+        markorer={markorerFor(markorer, v)}
+        uker={uker}
+        valgtRad={valgt?.varenummer === v ? valgt.rad : null}
+        valgtUke={valgt?.varenummer === v ? valgt.uke : null}
+        aktivR={plass?.varenummer === v ? plass.r : null}
+        aktivK={plass?.varenummer === v ? plass.k : null}
+        markert={markert?.varenummer === v}
+        onVelg={velg}
+        radindeksStart={virtuell ? 2 + RADER.length * indeks : undefined}
+      />
+    )
+  }
+
+  const kolonner = 2 + kjoring.horisont
+  const etter = vindu === null ? 0 : (vindu.fyll[vindu.deler.length] ?? 0)
   const { beskrivelse, varenummer } = kjoring.ferdigprodukt
   return (
     <div className="resultattabell">
@@ -209,17 +334,24 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
       )}
       {/* Egen rulling i begge retninger. Tabulatorstoppet står i tabellen (rutenettet). tabIndex -1 hindrer at Firefox, som gjør rullbare områder fokuserbare, får et eget stopp foran cellen. */}
       {/* Regionen har navn etter bildeteksten og ikke etter overskriften, så skjermleseren ikke finner to landemerker som heter «Resultattabell». */}
-      <div className="tabellomrade" role="region" aria-labelledby={BILDETEKST_ID} tabIndex={-1} ref={omraade}>
-        <table className="resultattabell-tabell" role="grid" onKeyDown={tast} onClick={klikk}>
+      <div className="tabellomrade" role="region" aria-labelledby={BILDETEKST_ID} tabIndex={-1} ref={omraade} onScroll={rulles}>
+        <table
+          className="resultattabell-tabell"
+          role="grid"
+          aria-rowcount={virtuell ? 1 + RADER.length * synlige.length : undefined}
+          onKeyDown={tast}
+          onClick={klikk}
+        >
           <caption id={BILDETEKST_ID}>{t.bildetekst(beskrivelse, varenummer, kjoring.horisont)}</caption>
           <thead>
-            <tr>
+            <tr aria-rowindex={virtuell ? 1 : undefined}>
               <td className="tabellhjorne" colSpan={2} />
               {uker.map((uke) => (
                 <th
                   key={uke}
                   scope="col"
                   className={[uke === 1 ? 'uke-1' : '', valgt?.uke === uke ? 'uke-valgt' : ''].join(' ').trim() || undefined}
+                  style={breddeIUke === null ? undefined : { minWidth: breddeIUke[uke - 1] }}
                 >
                   <span className="skjult-visuelt">{t.ukeOrd} </span>
                   {uke}
@@ -227,20 +359,21 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
               ))}
             </tr>
           </thead>
-          {synlige.map((del) => (
-            <DelTbody
-              key={del.del.varenummer}
-              del={del}
-              markorer={markorerFor(markorer, del.del.varenummer)}
-              uker={uker}
-              valgtRad={valgt?.varenummer === del.del.varenummer ? valgt.rad : null}
-              valgtUke={valgt?.varenummer === del.del.varenummer ? valgt.uke : null}
-              aktivR={plass?.varenummer === del.del.varenummer ? plass.r : null}
-              aktivK={plass?.varenummer === del.del.varenummer ? plass.k : null}
-              markert={markert?.varenummer === del.del.varenummer}
-              onVelg={velg}
-            />
-          ))}
+          {vindu === null
+            ? synlige.map((del, indeks) => tegnDel(del, indeks))
+            : vindu.deler.map((indeks, i) => {
+                const del = synlige[indeks]
+                if (del === undefined) return null
+                const fyll = vindu.fyll[i] ?? 0
+                // Fyllraden og delen står i samme fragment med fast plass, så delen ikke tegnes på nytt når vinduet flytter seg.
+                return (
+                  <Fragment key={del.del.varenummer}>
+                    {fyll > 0 && <Fyllrad hoyde={fyll} kolonner={kolonner} />}
+                    {tegnDel(del, indeks)}
+                  </Fragment>
+                )
+              })}
+          {etter > 0 && <Fyllrad hoyde={etter} kolonner={kolonner} />}
         </table>
       </div>
     </div>
