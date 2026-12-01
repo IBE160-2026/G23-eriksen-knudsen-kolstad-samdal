@@ -14,14 +14,14 @@ Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermleser
 
 ## Oppsett
 
-Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» og linjen «→ Vis», Esc fra hele siden) er merket «**Krever 3.3**». Er 3.3 ikke klar 4. desember, testes 3.2 da, de merkede stegene føres som «ikke testet», og de tas før prøvetesten 5. desember (Carmen, 1. desember).
+Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» og linjen «→ Vis», Esc fra hele siden) er merket «**Krever 3.3**». Er 3.3 ikke klar 4. desember, testes 3.2 da, de merkede stegene føres som «ikke testet», og de tas før prøvetesten 5. desember (Carmen, 1. desember). Forventningene i disse stegene (for eksempel A25 for V1 og V10, og B17 for V4) følger spec-en i #57 og er fortsatt forslag i #60. Stegene oppdateres hvis gruppen bestemmer noe annet.
 
 | | |
 |---|---|
 | Dato og tid | _fylles ut_ |
 | Tester (tastatur) | _navn_ |
 | Tester (NVDA) | _navn_ |
-| Bygg | _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg som har Story 3.2 og, når det er flettet, 3.3 (hoppene). Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2, oppå `main` `9b3ce78`). Story 3.3 er ikke med i dem |
+| Bygg | _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg som har Story 3.2 og, når det er flettet, 3.3 (hoppene). Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2, oppå `main` `9b3ce78`). Story 3.3 er ikke med i dem. `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56) |
 | Nettleser og versjon | _Chrome eller Firefox_ |
 | NVDA-versjon | _fylles ut_ |
 | Operativsystem | _fylles ut_ |
@@ -88,7 +88,7 @@ NVDA i Chrome eller Firefox, med testeksempel 01. Skriv det NVDA faktisk leser, 
 | B15 | Panelet: hold inne en piltast | Køen fylles ikke. Bare siste mål kunngjøres | | |
 | B16 | **Krever 3.3.** «Gå til forklaringen» | Lenken leses, og fokus flyttes til overskriften | | |
 | B17 | **Krever 3.3.** Linjen «Hjul har 1 eksepsjon: … → Vis» | Leses som tekst og en knapp. Navnet har samme format som markørene og setningen fra 2.4 (V4 i spec-en for 3.3): «Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1.» | | |
-| B18 | **(AK)** Feiloppsummeringen | Får fokus og leses. «Filen har 3 feil. Ingenting er beregnet.» (når B18 er gjort, lukk punktet «Kort skjermlesertest med NVDA av feiloppsummeringen» i `.logs/carmen-kolstad/issues.md`, fra Story 1. desember) | | |
+| B18 | **(AK)** Feiloppsummeringen | Får fokus og leses. «Filen har 3 feil. Ingenting er beregnet.» (når B18 er gjort, lukk punktet «Kort skjermlesertest med NVDA av feiloppsummeringen» i `.logs/carmen-kolstad/issues.md`, fra Story 1.12) | | |
 | B19 | Tabellen med over 100 deler (`ytelse-1000.xlsx`) | `aria-rowcount` og `aria-rowindex` gir riktig plass. Lesemodus og søk finner bare delene som er tegnet (kjent avveining) | | |
 | B20 | Lukk panelet med Esc | Fokus tilbake på cellen, og NVDA leser cellen | | |
 
