@@ -73,3 +73,7 @@ Kontrolltest av Epic 2 på `main` (`9b3ce78`), del A–D: **41 av 43 OK, 2 avvik
 
 #### Retrospektiv for Epic 2
 Kjørt med `bmad-retrospective` (interaktiv, uten teamdiskusjon). Dokument: `.docs/implementation-artifacts/epic-2-retro-2026-12-01.md` (ikke committet, venter på at gruppen ser det). Konklusjon: **accepted-with-open-items**. Ni funn (F1–F9) og åtte foreslåtte tiltak (T1–T8). Viktigst: NFR-5 ble godkjent i 2.8 på en syntetisk måling (F1), #48 ble flettet uten APPROVED-review (F2), og kolonnebredder har feilet to ganger (F5). Ingen `sprint-status.yaml`, så sprint-status er ikke oppdatert. Dokumentet er skrevet på norsk, selv om `document_output_language` i config er English, fordi alle prosjektdokumentene er på norsk.
+
+#### PR-er etter retrospektiven
+- **#61** Retrospektiv for Epic 2 (bare dokumentet, branch `docs/epic-2-retro`). Gruppen svarer på tiltakene T1–T8 der.
+- **#62** T1: A17, B4 og favicon (branch `fix/epic-2-t1-avvik-kontrolltest`, `4e30e24`, bygd med `bmad-build` oneshot). A17 er løst med usynlige målerader (`maalerader()`, `<tfoot>`) i stedet for faste bredder. Faste bredder gjorde tabellen for bred ved 800 og 1024 px, og `visibility: collapse` virket ikke i Firefox. vitest 1469/1469, e2e 252 bestått. Uten rettelsen feiler 14 tester. Worktrees: `scratchpad/retro2` og `scratchpad/t1`.
