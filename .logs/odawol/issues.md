@@ -74,3 +74,4 @@
 - [x] 2026-12-01 [gjennomgang-pr-54-virtualisering](979-2026-11-30-20-40-00-gjennomgang-pr-54-virtualisering.md) — vent på at Carmen godkjenner rettelsen av kolonnebreddene (357fb89, pushet 1.12) på #54, og godkjenn PR-en formelt (løst 2026-12-01: godkjent og flettet som 9b3ce78)
 - [ ] 2026-12-01 [plan-mot-provetesten-5-12](978-2026-12-01-18-33-26-plan-mot-provetesten-5-12.md) — fordel ansvaret for 3.3, 3.4, brukertestbygget, testleder og testperson før prøvetesten 5.12
 - [ ] 2026-12-01 [plan-mot-provetesten-5-12](978-2026-12-01-18-33-26-plan-mot-provetesten-5-12.md) — følg avkrysningslisten mot prøvetesten 5.12 (frister 1.–5.12, reserve 6.12)
+- [ ] 2026-12-01 [forberedelse-kontrolltest-epic-2](978-2026-12-01-18-33-26-plan-mot-provetesten-5-12.md) — manuell sjekk av Epic 2 i Chrome (testeksempel 01–05 og `ytelse-1000.xlsx`) etter at de automatiske testene på `main` er grønne
