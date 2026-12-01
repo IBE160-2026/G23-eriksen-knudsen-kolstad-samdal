@@ -29,7 +29,7 @@ Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» 
 | Vindu og zoom | 1366 × 768 ved 100 %, så 1366 × 630 og zoom opp til 200 % (del D) |
 | Visning | lys, så mørk (del C) |
 
-## Del A. Bare tastatur (cirka 30 minutter)
+## Del A. Bare tastatur (cirka 35–45 minutter)
 
 Legg musa bort. Gå gjennom UJ-1, UJ-2 og UJ-4 (EXPERIENCE.md › Key Flows). For hvert steg: gikk det å gjøre med bare tastaturet? Var fokus alltid synlig? Ble fokus aldri skjult bak et fast lag (kjøringslinjen, ukeoverskriften, venstrekolonnene, arket nederst)?
 
@@ -56,11 +56,12 @@ Fyll ut: **OK**, eller **Funn** med nummer i funnloggen nederst.
 | A17 | «Last opp ny fil» med en fil med tre feil (UJ-4) | Feiloppsummeringen får fokus og er leselig. Feilene står per ark med radnummer | | | |
 | A18 | Rett filen og last opp igjen (UJ-4 punkt 4) | Går gjennom. Filvalget var nullstilt | | | |
 | A19 | Bytt til mørk visning med tastaturet, og tilbake | Knappen nederst i appmenyen virker, fokus blir på knappen | | | |
-| A20 | **Nullstill** mellom oppgavene, slik prøvetesten gjør det (Story 3.5): Esc, «Alle uker», «Vis bare kritiske deler» av, og rull til toppen | Panelet lukkes, filtrene står som ved åpning. Merk om Esc virker uansett hvor fokus står (med 3.3) eller bare med fokus i tabellen eller panelet (før 3.3, kjent punkt 5) | | | |
+| A20 | **Nullstill** mellom oppgavene, slik Story 3.5 beskriver det: lukk panelet med **Lukk** (ikke Esc), velg «Alle uker», slå «Vis bare kritiske deler» av, og rull til toppen. **Tillegg:** prøv også Esc, og merk om Esc virker uansett hvor fokus står (med 3.3) eller bare med fokus i tabellen eller panelet (før 3.3, kjent punkt 5) | Panelet lukkes med Lukk, og filtrene står som ved åpning. Esc er en tilleggstest og ikke det prøvetesten bruker | | | |
 | A21 | Shift+Tab bakover fra panelet til toppen av siden | Rekkefølgen er motsatt, ingen tastaturfelle, og ingen stopp i skjulte elementer | | | |
 | A22 | Mellomrom (i stedet for Enter) på en celle, et radnavn, delens felt og en knapp | Det samme som Enter, og siden ruller ikke | | | |
 | A23 | `ytelse-1000.xlsx` (651 deler): Ctrl+End, PgUp i siste uke, og hopp til siste kritiske del (hopp: **krever 3.3** for panelet) | Cellen med fokus er alltid synlig og ikke bak faste lag. Tabellen henger ikke (virtualisert). Hoppet gir fokus og markering | | | |
 | A24 | Redusert bevegelse: slå av animasjonseffekter i Windows (Innstillinger › Tilgjengelighet › Visuelle effekter), åpne panelet og hopp (D1 i Story 3.2) | Panelet glir ikke inn, og det blir ikke et ark. Markeringen av delen etter hopp er kort og uten bevegelse | | | |
+| A25 | **Valgfritt, krever 3.3 (V1):** `testeksempel-04.xlsx`. Hopp til 300-022 fra kritiske deler og fra «! forfalt», og kontroller navigasjonen | Hoppet lander på cellen med Bestilling forsinket (Nettobehov, uke 7), ikke på delens felt. Det står bare én markering. Panelet viser «har også 1 annen eksepsjon: Ledetid overskrider horisont» med en «Vis»-knapp som er nåbar med Tab. Hele delen lyses opp kort | | | |
 
 ## Del B. Skjermleser med NVDA (cirka 15 minutter)
 
@@ -142,7 +143,7 @@ Målingen sjekker bare bredde. Den sier ikke om noe er **skjult** bak et fast la
 
 ## Gruppen må avgjøre
 
-1. **Hvem tester med NVDA, på Windows, og i hvilken nettleser?** Helst den samme som i brukertesten (Chrome eller Edge), og NVDA fungerer i Chrome og Firefox.
+1. **Hvem tester med NVDA, på Windows, og i hvilken nettleser?** Helst den samme som i brukertesten (Chrome eller Edge), og NVDA fungerer i Chrome, Firefox og Edge. Navn trengs innen 3.12 (T1–T3 i #60).
 2. **Hvem tester med bare tastatur?**
 3. **Hva gjør vi hvis 3.3 ikke er klar 4.12?** Forslag (Carmen): test 3.2 da, merk stegene som krever 3.3 «ikke testet», og ta dem før prøvetesten 5.12.
 4. **Hvem fører funnloggen og konklusjonen?**
@@ -161,7 +162,7 @@ Disse er funnet tidligere og er ført i `issues.md`. Testeren bør se særlig p�
 8. **«Kritisk del»** er hardkodet i `feltNavn` (`nb.ts`), selv om `tabell.kritiskDel` finnes.
 9. **Ukeknappene** i bestillingsforslagene er `aria-pressed`-knapper med hvert sitt tabulatorstopp (11 stopp ved H = 10). Et ett-valgs-filter passer bedre som `radiogroup` med piltaster (Sebastian, #44).
 10. **Radene i den virtualiserte listen** (over 200 forslag) har ingen egen tastaturnavigasjon. Bare rulling i området og «forfalt»-knappen.
-11. **Beslutningene D1, D5 og G1 i Story 3.2** (redusert bevegelse, arkgrensen på 1200 px, og en henvisning til en del som filteret skjuler) er ikke avgjort i gruppen.
+11. **Beslutningene D1, D5 og G1 i Story 3.2** (redusert bevegelse, arkgrensen på 1200 px, og en henvisning til en del som filteret skjuler) er støttet av Carmen, Idun og Oda i #56 (1.12), og #56 er flettet. Testen skal bekrefte at bygget gjør det som er bestemt (A24 for D1). Tabellen i #60 er oppdatert med det.
 
 ## Funnlogg
 
