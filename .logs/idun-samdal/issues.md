@@ -145,3 +145,4 @@
 - [ ] 2026-12-01 [k2-og-lyse-opp-delen](933-2026-12-01-09-00-00-k2-og-lyse-opp-delen.md) — K2/V1 og V2 avgjort av Idun (A med B), V10 (hele delen lyses opp). Koden er lokal (`tmp/3.3-pa-3.2`, `69eaf5f`) til #56 er flettet. #60: to av tre godkjenninger holder
 - [ ] 2026-12-01 [rettelser-etter-carmens-svar-pa-60](932-2026-12-01-10-00-00-rettelser-etter-carmens-svar-pa-60.md) — #60 omskrevet med Carmens regel, #57/#59 rettet, Carmen og Oda til ny kontroll. Oda må svare på D1, D5, G1 og K2/V1; navn innen 3.12
 - [ ] 2026-12-01 [review-pa-pr-61-epic-2-retro](931-2026-12-01-11-00-00-review-pa-pr-61-epic-2-retro.md) — review (kommentar) på Odas retrospektiv #61 med fire rettelser. Idun må svare på T1–T8 og godkjenne etter rettelsene
+- [ ] 2026-12-01 [review-pa-pr-62-t1-avvik](930-2026-12-01-12-00-00-review-pa-pr-62-t1-avvik.md) — review (kommentar) på #62, testene grønne (1469 vitest, 252 e2e). A17 og B4 må gjøres for hånd før godkjenning
