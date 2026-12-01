@@ -11,7 +11,7 @@ import type { Bestillingsforslag, Eksepsjon, Kjoring, Resultat as ResultatData }
 import { eksepsjoner as eksTekster } from '../../src/tekster/nb.ts'
 import { Linje } from '../../src/ui/resultat/KritiskeDeler.tsx'
 import { Resultat } from '../../src/ui/resultat/Resultat.tsx'
-import { hoppPlass } from '../../src/ui/resultat/tabell-modell.ts'
+import { hoppEksepsjon, hoppPlass } from '../../src/ui/resultat/tabell-modell.ts'
 import { EKSEPSJONER_01, KANSELLER_MOTTAK_02 } from '../domene/typer-eksempler.ts'
 import { KJORING_TABELL, RESULTAT_TABELL } from './resultattabell-eksempel.ts'
 
@@ -165,12 +165,14 @@ describe('Kritiske deler: linjene (FR-16, UX-DR17)', () => {
     expect(linjer[2]).toContain('kant-eks-mottak')
   })
 
-  it('en del med flere eksepsjoner viser alle, og kanten har fargen til den tidligste', () => {
+  it('en del med flere eksepsjoner viser alle, og kanten har fargen til eksepsjonen hoppet lander på (første med celle, Story 3.3)', () => {
     const horisont = { ...(EKSEPSJONER_01[3] as Eksepsjon), varenummer: '300-003' }
     const resultat = { ...RESULTAT_TABELL, eksepsjoner: [horisont, ...EKSEPSJONER_01.filter((e) => e.varenummer !== '300-006')] }
     const linje = [...seksjon(tegn(resultat)).matchAll(/<li><button[\s\S]*?<\/button><\/li>/g)].map((m) => m[0])[0] ?? ''
     expect(linje.match(/class="kritisk-eksepsjon"/g)).toHaveLength(2)
-    expect(linje).toContain('kant-eks-horisont')
+    // Ledetid gjelder hele delen og står først, men hoppet lander på Bestilling forsinket, så kanten er den kritiske fargen.
+    expect(linje).toContain('kant-eks-kritisk')
+    expect(linje).not.toContain('kant-eks-horisont')
     expect(linje).toContain('aria-label="300-003 Hjul, Ledetid overskrider horisont, hele delen, Bestilling forsinket, uke 1.')
   })
 
@@ -232,5 +234,32 @@ describe('Linje: unike React-nøkler (som Story 2.7)', () => {
     const liste = nokler(tre)
     expect(liste).toHaveLength(2)
     expect(new Set(liste).size).toBe(2)
+  })
+})
+
+describe('Kantfargen følger samme regel som hoppet (Story 3.3, K2/V1, Carmen)', () => {
+  it('en del med Ledetid overskrider horisont (hele delen, står først) og Bestilling forsinket får fargen til Bestilling forsinket', () => {
+    const horisont = { ...(EKSEPSJONER_01[3] as Eksepsjon), varenummer: '300-003' } as Eksepsjon
+    const bestilling = EKSEPSJONER_01[0] as Eksepsjon
+    const resultat: ResultatData = { ...RESULTAT_TABELL, eksepsjoner: [horisont, bestilling, ...EKSEPSJONER_01.slice(1, 3)] }
+    const linje = (seksjon(tegn(resultat)).match(/<li>[\s\S]*?<\/li>/g) ?? [])[0] ?? ''
+    expect(linje).toContain('300-003')
+    expect(linje).toContain('kant-eks-kritisk')
+    expect(linje).not.toContain('kant-eks-horisont')
+  })
+
+  it('en del som bare har Ledetid får lilla kant, som hoppet lander i delens felt', () => {
+    const horisont = EKSEPSJONER_01[3] as Eksepsjon
+    const resultat: ResultatData = { ...RESULTAT_TABELL, eksepsjoner: [horisont] }
+    const linjer = seksjon(tegn(resultat)).match(/<li>[\s\S]*?<\/li>/g) ?? []
+    expect(linjer.some((l) => l.includes('300-006') && l.includes('kant-eks-horisont'))).toBe(true)
+  })
+
+  it('hoppEksepsjon: første med celle, ellers første', () => {
+    const horisont = EKSEPSJONER_01[3] as Eksepsjon
+    const bestilling = EKSEPSJONER_01[0] as Eksepsjon
+    expect(hoppEksepsjon([horisont, bestilling])).toBe(bestilling)
+    expect(hoppEksepsjon([horisont])).toBe(horisont)
+    expect(hoppEksepsjon([])).toBeUndefined()
   })
 })

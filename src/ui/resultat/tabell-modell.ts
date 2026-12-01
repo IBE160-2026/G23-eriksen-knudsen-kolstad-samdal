@@ -191,13 +191,22 @@ export function erLik(a: Rutenettplass | null, b: Rutenettplass | null): boolean
  * felt. Null når delen ikke har eksepsjoner.
  */
 export function hoppPlass(eksepsjoner: readonly Eksepsjon[], varenummer: string): Rutenettplass | null {
-  const delens = eksepsjoner.filter((e) => e.varenummer === varenummer)
-  if (delens.length === 0) return null
-  for (const eksepsjon of delens) {
-    const plass = markorplass(eksepsjon)
-    if (plass.type === 'CELLE') return { varenummer, r: RADER.indexOf(plass.rad), k: plass.uke + 1 }
-  }
-  return { varenummer, r: 0, k: KOLONNE_FELT }
+  const eksepsjon = hoppEksepsjon(eksepsjoner.filter((e) => e.varenummer === varenummer))
+  if (eksepsjon === undefined) return null
+  const plass = markorplass(eksepsjon)
+  return plass.type === 'CELLE'
+    ? { varenummer, r: RADER.indexOf(plass.rad), k: plass.uke + 1 }
+    : { varenummer, r: 0, k: KOLONNE_FELT }
+}
+
+/**
+ * Eksepsjonen et hopp lander på, blant en dels eksepsjoner i sortert rekkefølge: den første som har en celle, ellers den første
+ * (som da gjelder hele delen). Kantfargen på linjen i kritiske deler følger samme regel, så fargen er fargen til eksepsjonen
+ * Kari kommer til (Story 3.3, K2/V1). Ledetid overskrider horisont gjelder hele delen, står først i listen og ville ellers gitt
+ * linjen lilla kant (300-022 i testeksempel 04) mens hoppet lander på Bestilling forsinket.
+ */
+export function hoppEksepsjon(delens: readonly Eksepsjon[]): Eksepsjon | undefined {
+  return delens.find((e) => markorplass(e).type === 'CELLE') ?? delens[0]
 }
 
 // ---------------------------------------------------------------------------

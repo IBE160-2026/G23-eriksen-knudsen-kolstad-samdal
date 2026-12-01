@@ -478,7 +478,10 @@ test.describe('Hopp lander på cellen, ikke delens felt, og hele delen lyses opp
       const gammel = celle(page, varenummer, rad === 'bruttobehov' ? 'planlagteMottak' : 'bruttobehov', 1)
       await gammel.click()
       await expect(gammel).toHaveClass(/celle-valgt/)
-      await page.locator('.kritisk-linje', { hasText: varenummer }).click()
+      const linje = page.locator('.kritisk-linje', { hasText: varenummer })
+      // Kantfargen følger samme regel som hoppet: ikke lilla (Ledetid), men fargen til eksepsjonen hoppet lander på.
+      await expect(linje).not.toHaveClass(/kant-eks-horisont/)
+      await linje.click()
       // Fokus og valgt celle er cellen med eksepsjonen, og ikke delens felt. Det står bare én markering.
       await expect(panel(page)).toBeVisible()
       const f = await fokus(page)
