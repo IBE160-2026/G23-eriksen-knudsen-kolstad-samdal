@@ -22,7 +22,7 @@ Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD �
 | 4 | Hvem gjør prøvetesten? PRD §8.1 sier et gruppemedlem. Sebastian foreslår en person utenfor gruppen | Følg PRD-en (et gruppemedlem). Velger gruppen en utenfor, må PRD §8.1 rettes | |
 | 5 | Hvem vurderer oppgave 2 (to gruppemedlemmer, hver for seg)? | To som ikke var testleder | |
 | 6 | Hvem er testleder, og hvem tar tiden og skriver notater? | | |
-| 7 | Samtykket og hva som skjer med opptaket (avsnitt 8) | Skriftlig samtykke til opptak av skjerm og lyd. Opptaket slettes etter vurderingen | |
+| 7 | Opptak eller ikke? Dokumentet og EXPERIENCE.md foreslår opptak av skjerm og lyd. Carmen foreslår **ingen opptak** (enklere for personvernet, og vurderingen gjøres fra svarene notatføreren skriver ned ordrett). Det som velges, må stå likt i begge dokumentene (avsnitt 8) | Ingen opptak (Carmen). Velges opptak, trengs skriftlig samtykke, og opptaket slettes etter vurderingen | |
 | 8 | Hvordan lukkes PRD §9 nr. 4, og rettes PRD §8.1 hvis valget i punkt 4 endrer den? | Etter at punkt 1–4 er besluttet | |
 
 ## 2. Testbygget (Story 3.5, AD-17, UX-DR36)
@@ -31,10 +31,10 @@ Mål: én fast versjon som alle testpersonene bruker, så testen måler appen og
 
 | # | Krav | Gjort (dato, av hvem) | Merknad |
 |---|---|---|---|
-| 1 | Branchen `brukertest` er laget fra `main` etter at Story 3.1–3.4 er flettet. Forklaringspanelet (3.2) og hoppene (3.3) er med | | commit: |
+| 1 | Branchen `brukertest` er laget fra `main` med **Story 3.2, 3.3 og rettelsene fra 3.4** (ikke bare «3.1–3.4 flettet»). Forklaringspanelet og hoppene er med | | commit: |
 | 2 | Branchen har en fast adresse på Vercel som ikke endres 7.–10.12 | | adresse: |
-| 3 | Branchen er **frosset** i testuka. Ingen flettinger og ingen rettelser, også ikke «bare en liten tekst» | | |
-| 4 | Bygget viser bare bestillingsplanen (§8.1: trinn 1–2). Produksjonskapasiteten er ikke bygd (Epic 5 er kuttet), og flagget `VITE_KAPASITET` er ikke innført, så vilkåret «er den flettet inn, skjules den» slår aldri til. Kontroller at radiogruppen «Hva vil du beregne?» ikke viser noe kapasitetsvalg | | |
+| 3 | Prøvetesten 5.12 kjøres på brukertest-adressen. **Én oppdatering er tillatt etter prøvetesten** (rettelser fra den). Fra **7.12** er branchen **frosset** til 10.12: ingen flettinger og ingen rettelser, heller ikke «bare en liten tekst». Adressen endres ikke | | |
+| 4 | Bygget viser bare bestillingsplanen (§8.1: trinn 1–2). Produksjonskapasiteten er ikke bygd (Epic 5 er kuttet), og flagget `VITE_KAPASITET` er ikke innført, så vilkåret «er den flettet inn, skjules den» slår aldri til. Radiogruppen «Hva vil du beregne?» **finnes ikke** i bygget (den kommer i Epic 5): kontroller at Ny kjøring ikke viser noe valg | | |
 | 5 | **SM-1 og SM-2 for testeksempel 01 er bekreftet på akkurat den adressen** før første test: Beregn gir 59 bestillingsforslag og 4 kritiske deler (300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær og 300-006 Stolfot). Fasittestene (`tests/fasit/`) er grønne på akkurat den commiten | | |
 | 6 | `testeksempel-01.xlsx` som appen deler ut, er **samme fil** som den som ligger på testmaskinen (sammenlignet med sjekksum) | | sjekksum: |
 | 7 | Fasiten ligger ikke på testmaskinen | | |
@@ -47,7 +47,7 @@ Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være
 
 **Oppsett per testperson** (EXPERIENCE.md › Brukertest):
 
-1. Samme nettleser for alle (Chrome eller Edge), maksimert vindu og 100 % zoom.
+1. Samme nettleser for alle (Chrome eller Edge), maksimert vindu og 100 % zoom. **Skjermen er minst 1366 × 768.** Forklaringspanelet blir et ark nederst under 1200 px (D5), og oppgavene er laget for panelet ved siden av tabellen.
 2. Et nytt privat vindu per testperson, så ingen lagret kjøring eller introduksjonsside henger igjen. Testpersonen ser da introduksjonssiden først.
 3. Bare `testeksempel-01.xlsx` ligger på skrivebordet. Fasiten ligger ikke på maskinen.
 4. Testlederen leser introduksjonen ordrett fra et ark (cirka 1 minutt). Den forklarer ikke «kritisk del» eller «eksepsjon».
@@ -57,7 +57,7 @@ Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være
 **Under oppgavene:**
 
 1. Oppgavene gis én og én på en lapp, som ligger synlig hele oppgaven.
-2. **Nullstill før hver lapp:** lukk panelet (Esc), sett ukefilteret til «Alle uker», slå av «Vis bare kritiske deler» og rull til toppen av resultatet. Det gjøres likt for alle og er ikke hjelp.
+2. **Nullstill før hver lapp:** lukk panelet med «Lukk» (ikke Esc: Esc lukker bare panelet når fokus står i tabellen eller panelet, og hva det blir i 3.3 er ikke avgjort), sett ukefilteret til «Alle uker», slå av «Vis bare kritiske deler» og rull til toppen av resultatet. Det gjøres likt for alle og er ikke hjelp.
 3. **Tidsregel:** klokka starter når testpersonen har lest lappen høyt, og stopper når hun sier at hun har svaret og begynner å si det. Ved 3:00 er oppgaven feilet.
 4. **Testlederen** sier bare «Hva ser du etter nå?» og «Fortsett slik du ville gjort selv.» Alt annet regnes som hjelp og noteres.
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
@@ -81,9 +81,19 @@ En oppgave er løst når svaret er riktig **innen 3 minutter**. Målet er at all
 
 ## 6. Rubrikk for oppgave 2
 
-- **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1.
-- **B, hva hun bør gjøre:** bestille nå, be om raskere levering eller si fra at leveransen blir forsinket.
+- **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1. **A er dekket når testpersonen sier minst én av de to** (at bestillingen er for sen, eller at det mangler hjul i uke 1) **og ikke sier noe feil.** Begge delene trenger ikke med, siden de henger sammen, og kravet skal ikke være strengere enn at en som ikke er fagperson kan klare det. Gruppen kan velge «begge må med» i stedet (beslutning 3).
+- **B, hva hun bør gjøre:** bestille nå, be om raskere levering eller si fra at leveransen blir forsinket. Én av de tre er nok.
+- **Oppgave 2 er løst når både A og B er dekket** innen 3 minutter (SM-3).
 - **Ikke godkjent:** «leverandøren er sen», «hjulene er ødelagt», og en forklaring av bruttobehovet alene.
+
+**Eksempler for de to vurdererne** (forslag, til gruppen er enig):
+
+| | Godkjent | Ikke godkjent |
+|---|---|---|
+| **A** | «Hjulene skulle vært bestilt før, så det mangler hjul i uke 1.» «Bestillingen kommer for sent, og lageret går tomt i første uke.» «Det blir ikke nok hjul i uke 1.» | «Leverandøren er sen.» «Hjulene er ødelagt.» «Det er for mange hjul.» «Hjul er en kritisk del» (gjentar bare typen). «Bruttobehovet er 100» (forklarer et tall, ikke hva som er galt) |
+| **B** | «Bestille hjul nå.» «Ringe leverandøren og be om raskere levering.» «Si fra til kunden at leveransen blir forsinket.» | «Vente til uke 2.» «Ikke gjøre noe.» «Produsere hjulene selv» (hjul kjøpes inn). «Se på tabellen» |
+
+Er svaret blandet (noe riktig og noe feil), regnes det som ikke godkjent for den delen. Uenighet mellom vurdererne noteres og avgjøres av gruppen.
 - Vurderes av **to gruppemedlemmer hver for seg**. Uenighet noteres og avgjøres av gruppen.
 
 ## 7. Notatskjema per testperson (kopieres per person, anonymisert)
@@ -104,15 +114,63 @@ En oppgave er løst når svaret er riktig **innen 3 minutter**. Målet er at all
 | 2 | | | | | | | |
 | 3 | | | | | | | |
 
+**Kategorier for «Feiltype»** (bruk koden i skjemaet):
+
+| Kode | Betydning |
+|---|---|
+| F1 | Fant ikke riktig sted i appen (navigasjon: tallboks, seksjonsmeny, rulling) |
+| F2 | Fant stedet, men misforsto teksten eller tallet |
+| F3 | Forsto riktig, men leste feil tall eller uke (for eksempel uke 3 i stedet for 2) |
+| F4 | Klarte ikke å bruke funksjonen (panel, filter, hopp, ukefilter) |
+| F5 | Teknisk feil eller tidsavbrudd, ikke testpersonens skyld |
+| F6 | Annet (skriv hva) |
+
 Fritt notat (hva testpersonen sa høyt, hva hun lette etter, hva som forvirret):
 
 ## 8. Samtykke og personvern (forslag)
 
-- **Skriftlig samtykke** fra hver testperson til opptak av skjerm og lyd, før testen. Samtykket sier hva opptaket brukes til (å vurdere appen), at det bare gruppen ser det, at resultatet anonymiseres, og at opptaket **slettes etter vurderingen**.
+**Beslutning 7 er ikke tatt.** Det som velges, må stå likt her og i EXPERIENCE.md › Brukertest (som i dag sier opptak av skjerm og lyd).
+
+- **Alternativ 1, uten opptak (Carmens forslag):** ingen opptak. Notatføreren skriver svaret ordrett og veien (tallbokser, seksjonsmeny, rulling, tabell, panel), og vurderingen gjøres fra notatene. Testpersonen gir muntlig eller skriftlig samtykke til at notatene brukes anonymt. Enklere for personvernet.
+- **Alternativ 2, med opptak (EXPERIENCE.md og det første utkastet):** skriftlig samtykke fra hver testperson til opptak av skjerm og lyd, før testen. Samtykket sier hva opptaket brukes til (å vurdere appen), at bare gruppen ser det, at resultatet anonymiseres, og at opptaket **slettes etter vurderingen**.
 - I `brukertest-resultat.md` står testpersonene bare med ID og bakgrunn, aldri navn.
 - Ingen persondata ligger i repoet. Samtykkene oppbevares utenfor repoet.
 
-## 9. Prøvetesten lørdag 5.12 (teller ikke med i resultatet)
+## 9. Forhåndsprøve av forklaringspanelet (AK 2 i Story 3.5)
+
+Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire kritiske delene i testeksempel 01 (300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær og 300-006 Stolfot). For Kanseller mottak brukes testeksempel 02. Funnene rettes eller føres i `issues.md` **før** prøvetesten. Dette er ikke prøvetesten, og den teller ikke med i SM-3.
+
+**Akseptsjekk for 1366 × 768 ved 100 % zoom** (fylles ut av den som gjør forhåndsprøven):
+
+| Sjekk | OK / funn | Merknad |
+|---|---|---|
+| Hele meldingen for 300-003 Hjul, Nettobehov uke 1, er synlig i panelet uten å rulle, når panelet åpnes fra kritiske deler | | |
+| Panelet legger seg ikke over tabellen, og cellen med fokus er synlig | | |
+| Eksepsjonen står øverst for hver av de fire delene | | |
+| Kanseller mottak (testeksempel 02) viser meldingen med «Hvorfor:» | | |
+
+| | |
+|---|---|
+| Dato | |
+| Bygg (pushet commit eller adresse) | |
+| Deltaker 1 (ID, bakgrunn uten navn) | |
+| Deltaker 2 (ID, bakgrunn uten navn), valgfri | |
+
+| Kritisk del | Deltaker | Åpnet panelet fra (kritiske deler / tabell) | Forklart med egne ord (kort) | Forstått (ja/delvis/nei) | Hva var uklart |
+|---|---|---|---|---|---|
+| 300-003 Hjul | | | | | |
+| 300-004 Armlene | | | | | |
+| 300-005 Gassfjær | | | | | |
+| 300-006 Stolfot | | | | | |
+| Kanseller mottak (testeksempel 02) | | | | | |
+
+**Funn og hva som rettes før prøvetesten:**
+
+| Nr | Funn | Tekst eller layout | Rettet eller `issues.md` | Ansvarlig |
+|---|---|---|---|---|
+| | | | | |
+
+## 10. Prøvetesten lørdag 5.12 (teller ikke med i resultatet)
 
 Prøvetesten gjøres med full prosedyre og tidtaking av en person gruppen har valgt (beslutning 4). Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
@@ -139,11 +197,12 @@ Kjente punkter å se etter i prøvetesten (fra tidligere stories):
 - Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. «Tabellen viser 30 i uke 1, høyere enn −20» er uklart (Odas funn, Story 3.1), og delnavnet har stor forbokstav midt i setningen («mangler det 50 Hjul»).
 - Åpne designbeslutninger #4 (endelig ordlyd i meldingene, FR-13) og #5 (diskret tegn i cellen for fremskyndet mottak og forfalt frigivelse) prøves her.
 - Beslutningene D1, D5 og G1 i Story 3.2 og K2 (hvilken celle et hopp lander på ved Ledetid) avgjøres før prøvetesten.
-- Forklaringspanelet skal prøves på 1–2 personer med de fire kritiske delene i testeksempel 01 og akseptsjekken for 1366 × 768 (hele meldingen for Hjul, Nettobehov uke 1, synlig uten å rulle). For Kanseller mottak brukes testeksempel 02.
+- Forhåndsprøven av forklaringspanelet (avsnitt 9) skal være gjort og funnene rettet før prøvetesten.
+- D1, D5, G1 og K2 ligger ikke på oppgaveveien, og er ikke krav før prøvetesten (Carmens forslag). De må likevel avgjøres før #56 kan flettes.
 
-## 10. Resultat fra brukertesten 7.–10.12
+## 11. Resultat fra brukertesten 7.–10.12
 
-Fylles ut etter at testene er gjort. Testpersonene står anonymisert.
+Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs.
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|
@@ -151,6 +210,10 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert.
 | T2 | | | | |
 | T3 | | | | |
 | T4 | | | | |
+| T5 | | | | |
+| T6 | | | | |
+| T7 | | | | |
+| T8 | | | | |
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 
