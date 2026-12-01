@@ -8,6 +8,8 @@ created: 2026-12-01
 
 Samlet liste over det som venter på en avgjørelse fra gruppen, med et forslag på hver. Bakgrunnen er at Story 3.2–3.5 står klare eller halvklare, men ikke kan flettes eller testes før dette er avgjort. Planen (sprint change proposal 30.11): Epic 3 bygges 2.–4.12, tastatur- og NVDA-testen er fredag 4.12, prøvetesten er lørdag 5.12, og brukertesten er 7.–10.12.
 
+**To av tre holder.** Det er nok at to av de tre reviewerne godkjenner denne PR-en (Idun 1.12). Da regnes forslagene som er uten motsigelse som avgjort.
+
 **Slik svarer dere:** skriv «ja» eller «endre til …» i kolonnen **Svar**, eller svar i en kommentar på denne PR-en med nummeret. Forslaget gjelder hvis ingen sier noe annet, men en avgjørelse er først tatt når den står i tabellen med dato og hvem som avgjorde den.
 
 **Mest presserende (helst 2.12):** del 1 (D1, D5, G1), og K2 og V2 i del 2. De blokkerer flettingen av 3.2 (#56) og dermed 3.3 og testbygget.
@@ -28,8 +30,8 @@ Spec-en er gjennomgått av Carmen (1.12), og Sebastian og Oda har ikke sett den.
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|
-| K2 / V1 | Hvilken celle lander hoppet fra kritiske deler på når delen også har «Ledetid overskrider horisont» (for eksempel 300-005 i testeksempel 02 og 300-022 i 04)? | Behold dagens regel: den første eksepsjonen i sortert rekkefølge, altså delens felt. Panelet for delens felt viser **alle** delens eksepsjoner, så Kari ser Ledetid *og* de andre uansett. K2 gjelder da bare fokus og farge. Alternativ: lande på den første eksepsjonen med en celle | |
-| V2 | Skal «! N forfalt» i bestillingsforslagene lande på samme sted? | Ja, som i dag. Alternativ (Sebastian i #44): lande på eksepsjonen med det forfalte (`BESTILLING_FORSINKET` eller `BRUK_AV_SIKKERHETSLAGER`). Avgjøres sammen med K2 | |
+| K2 / V1 | Hvilken celle lander hoppet fra kritiske deler på når delen også har «Ledetid overskrider horisont» (for eksempel 300-005 i testeksempel 02 og 300-022 i 04)? | **Avgjort av Idun 1.12 (alternativ A med B), etter Odas observasjon her:** hoppet lander på delens første eksepsjon **som har en celle**, og bare på delens felt når delen kun har eksepsjoner som gjelder hele delen (Stolfot). Lander hoppet i delens felt, fjernes en gammel valgt celle i samme del, så det ikke står to markeringer. Ledetid vises i panelet som «har også 1 annen eksepsjon». Bygget og testet lokalt, og står i spec-en (#57). Krever at to av tre godkjenner | |
+| V2 | Skal «! N forfalt» i bestillingsforslagene lande på samme sted? | **Avgjort av Idun 1.12:** ja, samme regel som K2/V1. For 300-022 er det Bestilling forsinket i Nettobehov, altså eksepsjonen med det forfalte (Sebastians ønske i #44) | |
 | V3 | Hvilke mål får linjen «Hjul har N eksepsjoner … → Vis»? | Bare celler (Carmen) | |
 | V4 | Hva heter hver «Vis»-knapp? | Format som markørene, med setningen fra 2.4 i det tilgjengelige navnet, så to Mottak forsinket i samme uke får ulike navn | |
 | V5 | Hva gjør «Vis» for «hele delen»? | Flytter målet til delens felt | |
@@ -37,6 +39,7 @@ Spec-en er gjennomgått av Carmen (1.12), og Sebastian og Oda har ikke sett den.
 | V7 | Hvor virker Esc? | Fra hele resultatsiden mens panelet er åpent. Fokus går tilbake til cellen fra tabell, panel og lenke, og blir på en kontroll utenfor (Carmen). Dette endrer 3.2-regelen om at Esc bare virker i tabellen og panelet | |
 | V8 | Hopp når panelet allerede er åpent? | Målet byttes, og panelet blir stående | |
 | V9 | Hvem godkjenner ordlyden i linjen? | Gruppen, og prøvetesten 5.12 kan endre den | |
+| V10 | Hva lyses opp når hoppet lander? | **Avgjort av Idun 1.12:** hele den kritiske delen (alle cellene og radnavnene) lyses opp i 1,6 sekunder, og med redusert bevegelse står de lyse uten animasjon. I dag lyste bare delens felt og radnavnene | |
 
 ## Del 3. Story 3.4, tastatur- og NVDA-test (PR #58)
 
