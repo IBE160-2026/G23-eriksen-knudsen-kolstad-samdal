@@ -403,3 +403,25 @@ export function eksepsjonerFor(mal: Forklaringsmal, eksepsjoner: readonly Ekseps
     return plass.type === 'CELLE' && plass.rad === mal.rad && plass.uke === mal.uke
   })
 }
+
+/**
+ * De andre eksepsjonene i delen når målet selv ikke har noen (Story 3.3, UX-DR26): en celle uten eksepsjon eller et radnavn
+ * i en del som har eksepsjoner. Panelet viser dem som linjen «Hjul har 1 eksepsjon: … → Vis». Tom for delens felt, som alt
+ * viser alle delens eksepsjoner, for en celle som selv har eksepsjoner, og for en del uten eksepsjoner.
+ */
+export function andreEksepsjoner(mal: Forklaringsmal, eksepsjoner: readonly Eksepsjon[]): Eksepsjon[] {
+  if (mal.type === 'DEL') return []
+  if (eksepsjonerFor(mal, eksepsjoner).length > 0) return []
+  return eksepsjoner.filter((e) => e.varenummer === mal.varenummer)
+}
+
+/**
+ * Cellen «Vis» flytter målet til for en eksepsjon: delens felt for en eksepsjon som gjelder hele delen (Ledetid overskrider
+ * horisont), ellers cellen eksepsjonen er markert i. Samme sted som et hopp fra kritiske deler lander (`hoppPlass`).
+ */
+export function eksepsjonsplass(e: Eksepsjon): Rutenettplass {
+  const plass = markorplass(e)
+  return plass.type === 'DEL'
+    ? { varenummer: e.varenummer, r: 0, k: KOLONNE_FELT }
+    : henvisningsplass({ varenummer: e.varenummer, rad: plass.rad, uke: plass.uke })
+}

@@ -1,0 +1,309 @@
+// Hopp rett til forklaringen (Story 3.3, FR-18, UX-DR17, UX-DR18, UX-DR26, UX-DR33).
+//
+// Hoppene fra kritiske deler og «! forfalt» åpner forklaringspanelet (Story 3.2) på cellen de lander i. Panelet har linjen
+// «Hjul har 1 eksepsjon: … → Vis» for en celle uten eksepsjon i en del som har eksepsjoner, og «Gå til forklaringen» er
+// neste tabulatorstopp etter tabellen. Testene kjører med testeksempel 01 og 04 og med ytelse-1000.xlsx, i Chromium og
+// Firefox. Spec: spec-3-3-hopp-rett-til-forklaringen.md.
+
+import { join } from 'node:path'
+import type { Locator, Page } from '@playwright/test'
+import { expect, test } from './csp-vakt.ts'
+
+const fil = (navn: string) => join(import.meta.dirname, '..', 'testdata', navn)
+
+async function beregn(page: Page, navn: string) {
+  await page.goto('/#/ny-kjoring')
+  const dialog = page.waitForEvent('filechooser')
+  await page.getByRole('button', { name: 'Velg fil' }).click()
+  await (await dialog).setFiles(fil(navn))
+  await page.getByRole('button', { name: 'Beregn' }).click()
+  await expect(page).toHaveURL(/#\/resultat$/, { timeout: 20_000 })
+  await page.locator('table.resultattabell-tabell tbody.del').first().waitFor()
+}
+
+const del = (page: Page, varenummer: string): Locator => page.locator(`tbody[data-del="${varenummer}"]`)
+const celle = (page: Page, varenummer: string, rad: string, uke: number): Locator =>
+  del(page, varenummer).locator(`td[data-rad="${rad}"][data-uke="${uke}"]`)
+const radnavn = (page: Page, varenummer: string, rad: string): Locator =>
+  del(page, varenummer).getByRole('rowheader', { name: rad, exact: true })
+const panel = (page: Page): Locator => page.getByRole('complementary', { name: 'Forklaring' })
+const overskrift = (page: Page): Locator => panel(page).getByRole('heading', { level: 3 })
+const hopplenke = (page: Page): Locator => page.getByRole('button', { name: 'Gå til forklaringen' })
+const andre = (page: Page): Locator => panel(page).locator('.andre-eksepsjoner')
+
+/** Cellen med fokus i rutenettet: del, rad og kolonne. */
+const fokus = (page: Page) =>
+  page.evaluate(() => {
+    const celle = document.activeElement?.closest<HTMLElement>('[data-k]')
+    if (!celle) return null
+    return { del: celle.closest<HTMLElement>('tbody')?.dataset.del, r: Number(celle.dataset.r), k: Number(celle.dataset.k) }
+  })
+
+/** Er elementet helt synlig inne i tabellområdet, under ukeoverskriften, og ikke bak arket nederst? */
+const synligITabellen = (element: Locator) =>
+  element.evaluate((c) => {
+    const omraade = c.closest('.tabellomrade')!
+    const o = omraade.getBoundingClientRect()
+    const r = c.getBoundingClientRect()
+    const hode = omraade.querySelector('thead th')!.getBoundingClientRect().bottom
+    const venstre =
+      Number((c as HTMLElement).dataset.k) >= 2 ? omraade.querySelector('.tabellhjorne')!.getBoundingClientRect().right : o.left
+    const hoyre = o.left + omraade.clientLeft + omraade.clientWidth
+    const bunn = o.top + omraade.clientTop + omraade.clientHeight
+    const ark = document.querySelector('.forklaringspanel')
+    const arkTopp = ark && getComputedStyle(ark).bottom === '0px' ? ark.getBoundingClientRect().top : Infinity
+    return r.top >= hode - 1 && r.bottom <= Math.min(bunn, arkTopp, innerHeight) + 1 && r.left >= venstre - 1 && r.right <= hoyre + 1
+  })
+
+test.describe('Hopp fra kritiske deler og «! forfalt» åpner panelet (testeksempel 01)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('300-003 Hjul i kritiske deler: panelet åpnes med Bestilling forsinket øverst, og Esc setter fokus på cellen', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await expect(panel(page)).toHaveCount(0)
+    await page.locator('.kritisk-linje', { hasText: '300-003' }).click()
+    await expect(panel(page)).toBeVisible()
+    await expect(overskrift(page)).toHaveText('300-003 Hjul – Nettobehov, uke 1')
+    await expect(panel(page).locator('.eksepsjonskort').first()).toContainText('Bestilling forsinket · uke 1')
+    // Fokus står i tabellen (ikke i panelet), og delen er markert som etter et hopp i 2.10.
+    expect(await fokus(page)).toEqual({ del: '300-003', r: 3, k: 2 })
+    await expect(page.locator('tbody.del-markert[data-del="300-003"]')).toHaveCount(1)
+    await page.keyboard.press('Escape')
+    await expect(panel(page)).toHaveCount(0)
+    expect(await fokus(page)).toEqual({ del: '300-003', r: 3, k: 2 })
+    await expect.poll(() => synligITabellen(page.locator(':focus'))).toBe(true)
+  })
+
+  test('«! 50 forfalt» for Hjul åpner panelet på samme måte', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await page.getByRole('button', { name: '50 forfalt: se eksepsjonen for 300-003 Hjul' }).first().click()
+    await expect(overskrift(page)).toHaveText('300-003 Hjul – Nettobehov, uke 1')
+    await expect(panel(page).locator('.eksepsjonskort').first()).toContainText('Bestilling forsinket · uke 1')
+    expect(await fokus(page)).toEqual({ del: '300-003', r: 3, k: 2 })
+  })
+
+  test('er panelet allerede åpent, bytter et hopp målet, og panelet blir stående', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-001', 'bruttobehov', 2).click()
+    await expect(overskrift(page)).toHaveText('300-001 Sete – Bruttobehov, uke 2')
+    await page.locator('.kritisk-linje', { hasText: '300-005' }).click()
+    await expect(panel(page)).toHaveCount(1)
+    await expect(overskrift(page)).toHaveText('300-005 Gassfjær – Nettobehov, uke 3')
+    await expect(celle(page, '300-005', 'nettobehov', 3)).toHaveClass(/celle-valgt/)
+  })
+
+  test('et hopp åpner ikke panelet ved peking, og lukket panel står lukket før et hopp', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await page.locator('.kritisk-linje', { hasText: '300-003' }).hover()
+    await expect(panel(page)).toHaveCount(0)
+    await expect(hopplenke(page)).toHaveCount(0)
+  })
+})
+
+test.describe('Linjen «Hjul har N eksepsjoner … → Vis»', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('en celle uten eksepsjon i en kritisk del: linjen står øverst, og «Vis» flytter målet, valgt celle og fokus', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-003', 'bruttobehov', 3).click()
+    await expect(overskrift(page)).toHaveText('300-003 Hjul – Bruttobehov, uke 3')
+    await expect(panel(page).locator('.eksepsjonskort')).toHaveCount(0)
+    await expect(andre(page)).toBeVisible()
+    await expect(andre(page)).toContainText(/Hjul har 1 eksepsjon:\s*Bestilling forsinket, uke 1\s*→\s*Vis/)
+    // Linjen står over lagene.
+    const rekkefolge = await panel(page).evaluate((p) => {
+      const linje = p.querySelector('.andre-eksepsjoner')!
+      const svar = p.querySelector('.forklaring-svar')!
+      return !!(linje.compareDocumentPosition(svar) & Node.DOCUMENT_POSITION_FOLLOWING)
+    })
+    expect(rekkefolge).toBe(true)
+
+    await andre(page).getByRole('button', { name: 'Vis Bestilling forsinket, uke 1' }).click()
+    await expect(overskrift(page)).toHaveText('300-003 Hjul – Nettobehov, uke 1')
+    await expect(celle(page, '300-003', 'nettobehov', 1)).toHaveClass(/celle-valgt/)
+    expect(await fokus(page)).toEqual({ del: '300-003', r: 3, k: 2 })
+    // Cellen har nå selv eksepsjonen, så linjen er borte og kortet står der.
+    await expect(andre(page)).toHaveCount(0)
+    await expect(panel(page).locator('.eksepsjonskort')).toHaveCount(1)
+  })
+
+  test('et radnavn i en kritisk del får linjen, og delens felt og en del uten eksepsjon får den ikke', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await radnavn(page, '300-003', 'Bruttobehov').click()
+    await expect(andre(page)).toContainText('Hjul har 1 eksepsjon:')
+    await del(page, '300-003').locator('.delfelt').click()
+    await expect(overskrift(page)).toHaveText('300-003 Hjul')
+    await expect(andre(page)).toHaveCount(0)
+    // En del uten eksepsjon (300-001 Sete).
+    await celle(page, '300-001', 'bruttobehov', 2).click()
+    await expect(overskrift(page)).toHaveText('300-001 Sete – Bruttobehov, uke 2')
+    await expect(andre(page)).toHaveCount(0)
+  })
+
+  test('Ledetid overskrider horisont står som «hele delen», og «Vis» flytter målet til delens felt', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-006', 'bruttobehov', 1).click()
+    await expect(andre(page)).toContainText(/Stolfot har 1 eksepsjon:\s*Ledetid overskrider horisont, hele delen\s*→\s*Vis/)
+    await andre(page).getByRole('button', { name: 'Vis Ledetid overskrider horisont, hele delen' }).click()
+    await expect(overskrift(page)).toHaveText('300-006 Stolfot')
+    expect(await fokus(page)).toEqual({ del: '300-006', r: 0, k: 0 })
+    await expect(panel(page).locator('.eksepsjonskort')).toHaveCount(1)
+  })
+})
+
+test.describe('Flere eksepsjoner i samme del (testeksempel 04)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('én «Vis» per eksepsjon, og hver flytter til sin celle', async ({ page }) => {
+    await beregn(page, 'testeksempel-04.xlsx')
+    // 300-028 Hodestøtte har flere eksepsjoner. Radnavnet har ingen selv, så linjen står der.
+    await radnavn(page, '300-028', 'Bruttobehov').click()
+    const innledning = await andre(page).locator('p').first().innerText()
+    const antall = Number(/har (\d+) eksepsjoner:/.exec(innledning)?.[1])
+    expect(antall).toBeGreaterThanOrEqual(2)
+    const knapper = andre(page).getByRole('button', { name: /^Vis / })
+    await expect(knapper).toHaveCount(antall)
+    const navn = await knapper.first().getAttribute('aria-label')
+    await knapper.first().click()
+    // Målet er en celle (eller delens felt), og panelet viser eksepsjonen først.
+    await expect(panel(page).locator('.eksepsjonskort').first()).toContainText(navn!.replace('Vis ', '').split(',')[0]!)
+    expect((await fokus(page))?.del).toBe('300-028')
+  })
+})
+
+test.describe('«Gå til forklaringen»', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('neste tabulatorstopp etter tabellen, synlig ved fokus, og Enter flytter fokus til overskriften', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await expect(hopplenke(page)).toHaveCount(0)
+    await celle(page, '300-004', 'bruttobehov', 2).click()
+    await page.keyboard.press('Tab')
+    await expect(hopplenke(page)).toBeFocused()
+    // Synlig, inne i vinduet og ikke bak kjøringslinjen eller det faste laget.
+    const synlig = await hopplenke(page).evaluate((e) => {
+      const r = e.getBoundingClientRect()
+      const linje = document.querySelector('.kjoringslinje')!.getBoundingClientRect().bottom
+      const midt = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      return { storreEnNull: r.width > 2 && r.height > 2, iVinduet: r.top >= linje && r.bottom <= innerHeight, ikkeDekket: midt === e }
+    })
+    expect(synlig).toEqual({ storreEnNull: true, iVinduet: true, ikkeDekket: true })
+    await page.keyboard.press('Enter')
+    await expect(overskrift(page)).toBeFocused()
+    // Esc fra overskriften lukker panelet.
+    await page.keyboard.press('Escape')
+    await expect(panel(page)).toHaveCount(0)
+  })
+
+  test('Esc på lenken lukker panelet og setter fokus på cellen, og lenken finnes ikke når panelet er lukket', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-004', 'bruttobehov', 2).click()
+    await page.keyboard.press('Tab')
+    await expect(hopplenke(page)).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(panel(page)).toHaveCount(0)
+    await expect(hopplenke(page)).toHaveCount(0)
+    expect(await fokus(page)).toEqual({ del: '300-004', r: 0, k: 3 })
+  })
+
+  test('tabulatorrekkefølgen følger EXPERIENCE.md: appmeny, kjøringslinje, seksjonsmeny, tallbokser, kritiske deler, bestillingsforslag, tabell, «Gå til forklaringen», panel', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await page.locator('.kritisk-linje', { hasText: '300-003' }).click()
+    await expect(panel(page)).toBeVisible()
+    // Starter i appmenyen, så nettleserens startpunkt for Tab ikke står igjen i tabellen etter hoppet.
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await page.getByRole('navigation', { name: 'Appmeny' }).getByRole('link').first().focus()
+    const grupper: string[] = ['appmeny']
+    for (let i = 0; i < 200; i++) {
+      await page.keyboard.press('Tab')
+      const gruppe = await page.evaluate(() => {
+        const e = document.activeElement
+        if (!e) return 'ingen'
+        const finn = (velger: string) => e.closest(velger) !== null
+        if (finn('.forklaringspanel')) return 'panel'
+        if (e.matches('.forklaring-hopplenke')) return 'hopplenke'
+        if (finn('.seksjonsmeny')) return 'seksjonsmeny'
+        if (finn('.kjoringslinje')) return 'kjoringslinje'
+        if (finn('.tallbokser')) return 'tallbokser'
+        if (e.matches('summary')) return 'slik-leser-du'
+        if (finn('.kritiske-deler')) return 'kritiske-deler'
+        if (finn('.bestillingsforslag')) return 'bestillingsforslag'
+        if (finn('.resultattabell')) return 'tabell'
+        if (finn('nav[aria-label="Appmeny"]') || e.matches('.appmeny-visning')) return 'appmeny'
+        return `annet:${e.tagName.toLowerCase()}.${e.className}`
+      })
+      if (grupper.at(-1) !== gruppe) grupper.push(gruppe)
+      if (gruppe === 'panel') break
+    }
+    // Tab-rekkefølgen står i EXPERIENCE.md. «Slik leser du resultatet» (en `<details>`) står mellom tallboksene og kritiske deler.
+    expect(grupper).toEqual([
+      'appmeny',
+      'kjoringslinje',
+      'seksjonsmeny',
+      'tallbokser',
+      'slik-leser-du',
+      'kritiske-deler',
+      'bestillingsforslag',
+      'tabell',
+      'hopplenke',
+      'panel',
+    ])
+  })
+})
+
+test.describe('Smale skjermer: hoppet åpner arket', () => {
+  for (const bredde of [800, 1024]) {
+    test(`${bredde} px: arket åpnes, og cellen med fokus og ukeoverskriften er synlige`, async ({ page }) => {
+      await page.setViewportSize({ width: bredde, height: 768 })
+      await beregn(page, 'testeksempel-01.xlsx')
+      await page.locator('.kritisk-linje', { hasText: '300-005' }).click()
+      await expect(panel(page)).toBeVisible()
+      await expect(overskrift(page)).toHaveText('300-005 Gassfjær – Nettobehov, uke 3')
+      await expect.poll(() => synligITabellen(page.locator(':focus'))).toBe(true)
+      const hodeSynlig = await page.evaluate(() => {
+        const th = document.querySelector('.tabellomrade thead th')!.getBoundingClientRect()
+        return th.top >= document.querySelector('.kjoringslinje')!.getBoundingClientRect().bottom - 1
+      })
+      expect(hodeSynlig).toBe(true)
+    })
+  }
+})
+
+test.describe('Redusert bevegelse', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('et hopp åpner panelet uten å gli inn, og det blir ikke et ark (D1 i 3.2)', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await beregn(page, 'testeksempel-01.xlsx')
+    await page.locator('.kritisk-linje', { hasText: '300-003' }).click()
+    await expect(panel(page)).toHaveCSS('animation-name', 'none')
+    await expect(panel(page)).not.toHaveCSS('bottom', '0px')
+  })
+})
+
+test.describe('Store datamengder: ytelse-1000.xlsx (virtualisert tabell)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('hopp til siste kritiske del åpner panelet med fokus og markering, og «Vis» når en celle i samme del', async ({ page }) => {
+    await beregn(page, 'ytelse-1000.xlsx')
+    const linjer = page.locator('.kritisk-linje')
+    const antall = await linjer.count()
+    expect(antall).toBeGreaterThan(100)
+    const siste = linjer.nth(antall - 1)
+    await siste.scrollIntoViewIfNeeded()
+    await siste.click()
+    await expect(panel(page)).toBeVisible()
+    const f = await fokus(page)
+    expect(f).not.toBeNull()
+    await expect(page.locator(`tbody.del-markert[data-del="${f!.del}"]`)).toHaveCount(1)
+    await expect(overskrift(page)).toHaveText(new RegExp(`^${f!.del} `))
+    await expect.poll(() => synligITabellen(page.locator(':focus'))).toBe(true)
+
+    // En celle uten eksepsjon i samme (kritiske) del: linjen med «Vis», og «Vis» virker i den virtualiserte tabellen.
+    await radnavn(page, f!.del!, 'Bruttobehov').click()
+    await expect(andre(page)).toBeVisible()
+    await andre(page).getByRole('button', { name: /^Vis / }).first().click()
+    expect((await fokus(page))?.del).toBe(f!.del)
+    await expect(panel(page).locator('.eksepsjonskort').first()).toBeVisible()
+  })
+})
