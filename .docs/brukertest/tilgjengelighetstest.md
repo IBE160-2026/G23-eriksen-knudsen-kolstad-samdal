@@ -14,14 +14,14 @@ Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermleser
 
 ## Oppsett
 
-Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» og linjen «→ Vis», Esc fra hele siden) er merket «**Krever 3.3**». Er 3.3 ikke klar 4. desember, testes 3.2 da, de merkede stegene føres som «ikke testet», og de tas før prøvetesten 5. desember (Carmen, 1. desember). Forventningene i disse stegene (for eksempel A25 for V1 og V10, og B17 for V4) følger spec-en i #57 og er fortsatt forslag i #60. Stegene oppdateres hvis gruppen bestemmer noe annet.
+Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» og linjen «→ Vis», Esc fra hele siden) er merket «**Krever 3.3**». **Story 3.3 er flettet til `main` (`3996828`) 1. desember, så alle stegene kan testes på et bygg fra `main`.** Forventningene i stegene følger spec-en for 3.3 (#57) og de beslutningene som er avgjort 1. desember i #60 (K2/V1, V2, V7 og V10). Blir noe endret etter 3. desember, oppdateres stegene.
 
 | | |
 |---|---|
 | Dato og tid | _fylles ut_ |
 | Tester (tastatur) | _navn_ |
 | Tester (NVDA) | _navn_ |
-| Bygg | _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg som har Story 3.2 og, når det er flettet, 3.3 (hoppene). Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2, oppå `main` `9b3ce78`). Story 3.3 er ikke med i dem. `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56) |
+| Bygg | _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Skriv inn adressen eller commiten her før testen. Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
 | Nettleser og versjon | _Chrome eller Firefox_ |
 | NVDA-versjon | _fylles ut_ |
 | Operativsystem | _fylles ut_ |
@@ -46,7 +46,7 @@ Fyll ut: **OK**, eller **Funn** med nummer i funnloggen nederst.
 | A7 | **Krever 3.3.** Kritiske deler: Enter på 300-003 Hjul | Tabellen ruller til delen, fokus på Nettobehov uke 1, panelet åpnes med «Bestilling forsinket» øverst (UJ-2 punkt 2) | | | |
 | A8 | **Krever 3.3.** Tab til «Gå til forklaringen», Enter | Fokus flyttes til panelets overskrift | | | |
 | A9 | Esc | Panelet lukkes, fokus tilbake på cellen | | | |
-| A10 | Bestillingsforslag («! 50 forfalt» åpner panelet først med 3.3): «Uke 1» med Enter, så «! 50 forfalt» | Filteret viser uke 1, og «! 50 forfalt» hopper til Hjul og åpner panelet (UJ-2 punkt 4) | | | |
+| A10 | Bestillingsforslag («! 50 forfalt» åpner panelet, Story 3.3): «Uke 1» med Enter, så «! 50 forfalt» | Filteret viser uke 1, og «! 50 forfalt» hopper til Hjul og åpner panelet (UJ-2 punkt 4) | | | |
 | A11 | «Vis alle uker» | Fokus går til «Alle uker» | | | |
 | A12 | Tabellen: piltaster, Home, End, Ctrl+Home, Ctrl+End, PgUp, PgDn | Fokus flytter én celle om gangen, stopper ved kanten, og cellen er alltid synlig | | | |
 | A13 | Enter på en celle med panelet lukket | Panelet åpnes. Piltast flytter målet, og panelet følger | | | |
@@ -145,7 +145,7 @@ Målingen sjekker bare bredde. Den sier ikke om noe er **skjult** bak et fast la
 
 1. **Hvem tester med NVDA, på Windows, og i hvilken nettleser?** Helst den samme som i brukertesten (Chrome eller Edge), og NVDA fungerer i Chrome, Firefox og Edge. Navn trengs innen 3. desember (T1–T3 i #60).
 2. **Hvem tester med bare tastatur?**
-3. **Hva gjør vi hvis 3.3 ikke er klar 4. desember?** Forslag (Carmen): test 3.2 da, merk stegene som krever 3.3 «ikke testet», og ta dem før prøvetesten 5. desember.
+3. **Hva gjør vi hvis 3.3 ikke er klar 4. desember?** Avklart: 3.3 er flettet til `main` (`3996828`) 1. desember, så alle stegene kan testes. Skulle bygget likevel ikke ha 3.3, testes 3.2 og stegene merket «Krever 3.3» føres som «ikke testet» og tas før prøvetesten 5. desember (Carmen).
 4. **Hvem fører funnloggen og konklusjonen?**
 
 ## Kjente punkter som skal sjekkes i testen
@@ -156,7 +156,7 @@ Disse er funnet tidligere og er ført i `issues.md`. Testeren bør se særlig p�
 2. **Kolonnebredder ved rulling i den virtualiserte tabellen:** er rettet i PR #54 (`357fb89`, med regresjonstest). **Verifiser at det er rettet:** ukekolonnene skal ikke flytte seg når delene byttes ut. Sjekk med `ytelse-1000.xlsx`.
 3. **Hopp når en lang beskrivelse brytes over flere linjer (PR #54, Odas funn):** delene som ikke er tegnet, har en anslått høyde. Er noen høyere, kan innholdet hoppe litt når man ruller oppover. Sjekk med `ytelse-1000.xlsx`.
 4. **Delens felt er høyere enn plassen over arket ved 150–200 % zoom (Story 3.2):** toppen vises, resten ligger bak arket. Det oppfyller WCAG 2.4.11 AA, men ikke UX-DR22 ordrett.
-5. **Esc:** i 3.2 lukker Esc bare panelet når fokus står i tabellen eller panelet (B12). Spec-en for 3.3 (V7, Carmens forslag) gjør at Esc lukker fra hele resultatsiden, og at fokus beholdes på en kontroll utenfor tabell og panel. Sjekk hva det bygget som testes, faktisk gjør (A20).
+5. **Esc:** 3.3 er flettet, og Esc lukker nå panelet fra hele resultatsiden (V7, avgjort 1. desember i #60). Fokus går tilbake til cellen fra tabell, panel og «Gå til forklaringen», og blir på en kontroll utenfor (filteret, en linje i kritiske deler). Sjekk at bygget som testes, gjør dette (A20).
 6. **«Viser 4 av 9 deler»** kunngjøres ikke for skjermleseren (PR #39). Forslag: send teksten til appens statusregion.
 7. **`aria-selected` og `aria-readonly`** på valgt celle og rutenettet er ikke satt (Story 2.9). Vurder om Enter gir tilbakemelding i NVDA, og om `aria-label` på cellen gir at NVDA leser rad og uke to ganger.
 8. **«Kritisk del»** er hardkodet i `feltNavn` (`nb.ts`), selv om `tabell.kritiskDel` finnes.
