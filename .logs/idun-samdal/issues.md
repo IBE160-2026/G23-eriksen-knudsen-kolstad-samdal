@@ -133,3 +133,5 @@
 - [x] 2026-11-30 [fletting-av-story-3-1](944-2026-11-30-23-59-58-fletting-av-story-3-1.md) — Story 3.1 er i `main` (#53). Gjenstår: 3.2 (Carmen), K2 før 3.3, #54 og prøvetesten 5.12 (ordlyd)
 - [ ] 2026-12-01 [review-av-pr-56-story-3-2](943-2026-12-01-00-10-00-review-av-pr-56-story-3-2.md) — PR #56 (3.2): flett #54 først, så løser Carmen konfliktene. Firefox-testen med `ytelse-1000.xlsx` feiler uten #54. D1, D5 og G1 venter på gruppen
 - [ ] 2026-12-01 [spec-story-3-3](942-2026-12-01-00-30-00-spec-story-3-3.md) — PR #57 (utkast til spec for 3.3) venter på Carmens svar på V1–V9. Koden bygges etter #54 og #56
+- [ ] 2026-12-01 [kode-story-3-3](941-2026-12-01-01-30-00-kode-story-3-3.md) — Koden til 3.3 er bygget lokalt (`tmp/3.3-bygg`, `430851f`) men ikke pushet: venter på at #56 flettes og at spec-en (#57) godkjennes
+- [ ] 2026-12-01 [kode-story-3-3](941-2026-12-01-01-30-00-kode-story-3-3.md) — #56: `forklaringspanel.test.ts` («ingen tekst … for alle mål») bruker 6–8 s under full kjøring mot 5 s tidsavbrudd. Gi den eget tidsavbrudd
