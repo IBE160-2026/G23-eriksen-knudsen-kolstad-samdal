@@ -58,8 +58,11 @@ Spec-en er gjennomgått av Carmen (1.12), og Sebastian og Oda har ikke sett den.
 | B4 | Hvem gjør **prøvetesten** 5.12? PRD §8.1 sier et gruppemedlem. Sebastian foreslår en person utenfor gruppen | Følg PRD-en (et gruppemedlem). Velger dere en utenfor gruppen, må PRD §8.1 rettes | |
 | B5 | Hvem vurderer oppgave 2 (to gruppemedlemmer, hver for seg)? | To som ikke var testleder | |
 | B6 | Hvem er testleder, og hvem tar tiden og skriver notater? | | |
-| B7 | Samtykket og opptaket | Skriftlig samtykke til opptak av skjerm og lyd, som slettes etter vurderingen. Ingen persondata i repoet | |
+| B7 | **Opptak eller ikke?** Dokumentet for 3.5 og EXPERIENCE.md › Brukertest foreslår opptak av skjerm og lyd. Carmen foreslår ingen opptak: det er enklere for personvernet, og vurderingen kan gjøres fra svarene notatføreren skriver ned ordrett. Det som velges, må stå likt i begge dokumentene | Ingen opptak (Carmen). Notatføreren skriver svaret ordrett og veien. Velger dere opptak, trengs skriftlig samtykke, og opptaket slettes etter vurderingen. Velges ingen opptak, rettes EXPERIENCE.md › Brukertest (samtykke og opptak) tilsvarende | |
 | B8 | Hvem lager branchen `brukertest` og den faste Vercel-adressen, og når? | Når 3.1–3.4 er flettet, helst før prøvetesten 5.12 så den gjøres på det samme bygget. Branchen frosses 7.–10.12 | |
+| B9 | Rubrikken for oppgave 2: må **begge** deler av A («for sent ute» og «mangler hjul i uke 1») med, eller er én nok? (Carmen) | Én av dem er nok, uten at testpersonen sier noe feil, og både A og B må være dekket for at oppgaven er løst. Eksempler på godkjente og ikke godkjente svar står i avsnitt 6 i `brukertest-resultat.md` | |
+| B10 | Skal D1, D5, G1 og K2 være krav før prøvetesten 5.12? (Carmen) | Nei. Ingen av dem ligger på oppgaveveien. De må likevel avgjøres før #56 kan flettes | |
+| B11 | Hvem gjør forhåndsprøven av forklaringspanelet på 1–2 personer (akseptkriterium 2 i Story 3.5), og når? | Før prøvetesten 5.12, på bygget som har 3.2 og 3.3. Funnene rettes før prøvetesten | |
 
 ## Del 5. Annet
 
