@@ -87,3 +87,4 @@
 - [x] 2026-12-01 [svar-pa-pr-60-del-1](974-2026-12-01-22-04-44-svar-pa-pr-60-del-1.md) — Idun må bekrefte D1, D5 og G1 i tabellen i #60 før de er avgjort og #56 kan flettes (løst 2026-12-02: avgjort 1.12, ført inn i #60)
 - [ ] 2026-12-02 [svar-pa-pr-60-del-1](974-2026-12-01-22-04-44-svar-pa-pr-60-del-1.md) — **FRIST 3.12:** navn for B4 (prøvetesten), B6 (testleder og notatfører) og B11 (forhåndsprøven) i #60
 - [ ] 2026-12-02 [svar-pa-pr-60-del-1](974-2026-12-01-22-04-44-svar-pa-pr-60-del-1.md) — T3 er Odas: funnlogg og konklusjon for brukertesten
+- [ ] 2026-12-02 [vercel-tilgang-og-tilgjengelighetstest-3-4](973-2026-12-02-19-23-32-vercel-tilgang-og-tilgjengelighetstest-3-4.md) — kjør del A–D av tilgjengelighetstesten (https://claude.ai/artifact/JZVic3oNwDJNyGWzUSvCHc) og før resultatene inn i skjemaet i PR #58
