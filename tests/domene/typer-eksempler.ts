@@ -300,6 +300,7 @@ export const KJORING_01 = {
 // ---------------------------------------------------------------------------
 
 export const SAMMENLIGNING_02_TIL_03 = {
+  forrigeTidspunkt: '2026-11-13T06:31:00.000Z',
   linjer: [
     { gruppe: 'BESTILLINGSFORSLAG', endring: 'ENDRET_MENGDE', varenummer: '100-001', uke: 1, mengdeFor: 45, mengdeEtter: 60 },
     { gruppe: 'BESTILLINGSFORSLAG', endring: 'ENDRET_MENGDE', varenummer: '200-001', uke: 1, mengdeFor: 55, mengdeEtter: 70 },
@@ -316,6 +317,7 @@ export const SAMMENLIGNING_02_TIL_03 = {
 } satisfies Sammenligning
 
 export const SAMMENLIGNING_03_TIL_02 = {
+  forrigeTidspunkt: '2026-11-13T06:31:00.000Z',
   linjer: [
     { gruppe: 'BESTILLINGSFORSLAG', endring: 'ENDRET_MENGDE', varenummer: '100-001', uke: 1, mengdeFor: 60, mengdeEtter: 45 },
     { gruppe: 'BESTILLINGSFORSLAG', endring: 'ENDRET_MENGDE', varenummer: '200-001', uke: 1, mengdeFor: 70, mengdeEtter: 55 },
@@ -333,6 +335,7 @@ export const SAMMENLIGNING_03_TIL_02 = {
 
 /** En del som er lagt til i stykklisten, vises som egen linje (FR-20). Ikke med i fasit 03. */
 export const SAMMENLIGNING_NY_DEL = {
+  forrigeTidspunkt: '2026-12-03T07:31:00.000Z',
   linjer: [{ gruppe: 'DEL', endring: 'NY', varenummer: '300-009', beskrivelse: 'Nakkestøtte' }],
 } satisfies Sammenligning
 

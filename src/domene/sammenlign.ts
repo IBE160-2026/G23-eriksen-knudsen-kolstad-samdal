@@ -22,6 +22,7 @@ type Eksepsjon = LagretKjoring['eksepsjoner'][number]
 export function sammenlign(forrige: LagretKjoring, ny: LagretKjoring): Sammenligning {
   const plass = delenesPlass(forrige, ny)
   return {
+    forrigeTidspunkt: forrige.tidspunkt,
     linjer: [...forslagslinjer(forrige, ny, plass), ...eksepsjonslinjer(forrige, ny, plass), ...dellinjer(forrige, ny, plass)],
   }
 }
