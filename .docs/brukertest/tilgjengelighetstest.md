@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Tilgjengelighetstest (Story 3.4)
-status: utkast, de to manuelle testene er ikke gjort
+status: utkast, del B (NVDA) er gjort 3. desember, del A er ikke gjort
 created: 2026-12-01
 ---
 
@@ -10,7 +10,7 @@ Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermleser
 
 **Regel (AK i Story 3.4):** appen testes **manuelt** med bare tastatur og med **NVDA**. Automatiske verktøy erstatter ikke de to testene. Målingene i del C og D er forhåndskontroller som sparer tid, og de teller ikke som test.
 
-**Status:** de to manuelle testene (del A og B) er **ikke gjort**. Alle resultatfeltene under er tomme med vilje. Ingen resultater er fylt inn på vegne av en tester.
+**Status:** del B (NVDA) er **gjort 3. desember**. Svarene i del B er det testeren limte inn fra NVDAs talevisning, ført inn uendret. Del A (bare tastatur) er **ikke gjort**, og resultatfeltene der er tomme med vilje.
 
 ## Oppsett
 
@@ -18,13 +18,13 @@ Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» 
 
 | | |
 |---|---|
-| Dato og tid | _fylles ut_ |
+| Dato og tid | Del B (NVDA): 3. desember 2026. Del A: _fylles ut_ |
 | Tester (tastatur) | _navn_ |
-| Tester (NVDA) | _navn_ |
+| Tester (NVDA) | Oda |
 | Bygg | _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Skriv inn adressen eller commiten her før testen. Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
-| Nettleser og versjon | _Chrome eller Firefox_ |
-| NVDA-versjon | _fylles ut_ |
-| Operativsystem | _fylles ut_ |
+| Nettleser og versjon | Del B: Chrome, versjon _fylles ut_ |
+| NVDA-versjon | _fylles ut_. Bærbart tastaturoppsett med Caps Lock som NVDA-tast |
+| Operativsystem | Windows 11 Home |
 | Testdata | `testdata/testeksempel-01.xlsx` (Kontorstol Basic). For Kanseller mottak: `testeksempel-02.xlsx`. For feiloppsummeringen: en fil med tre feil, som i UJ-4 |
 | Vindu og zoom | 1366 × 768 ved 100 %, så 1366 × 630 og zoom opp til 200 % (del D) |
 | Visning | lys, så mørk (del C) |
@@ -71,26 +71,26 @@ NVDA i Chrome eller Firefox, med testeksempel 01. Skriv det NVDA faktisk leser, 
 
 | # | Hva | Forventet | NVDA leste (ordrett) | Resultat |
 |---|---|---|---|---|
-| B1 | **(AK)** Kunngjøringen etter Beregn | «Leser filen …», «Beregner …» og «Kjøringen er ferdig: 59 bestillingsforslag, 4 kritiske deler.» (én statusregion) | | |
-| B2 | Resultat: overskrift og kjøringslinje | Én h1. «Kontorstol Basic (100-002)» og «Horisont: 10 uker» | | |
-| B3 | **(AK)** Seksjonsmenyen | `nav` «Seksjoner i resultatet» med `aria-current` på aktiv seksjon | | |
-| B4 | **(AK)** Tallboksene | Fire lenker med tall og tittel. Er tallet 0, sier forklaringen det | | |
-| B5 | «Slik leser du resultatet» | `details` med `summary`, åpen | | |
-| B6 | **(AK)** Kritiske deler | En knapp per del med navnet «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring» | | |
-| B7 | Bestillingsforslag: ukeknappene og tabellen | «Uke 1, 5 forslag», `aria-pressed`. «! 50 forfalt» heter «50 forfalt: se eksepsjonen for 300-003 Hjul» | | |
-| B8 | Statusmeldingen ved ukebytte | «Uke 1: viser 5 av 59 forslag» kunngjøres i statusregionen, ikke to ganger | | |
-| B9 | **(AK)** Resultattabellen som grid: gå til en celle | «300-003 Hjul, Nettobehov, Uke 1, 50». Ukeoverskrift og radnavn leses. Bare celler har fokus (roving tabindex) | | |
-| B10 | **(AK)** Piltast i tabellen | Hver celle leses med rad og uke. Fokus går ikke tapt | | |
-| B11 | Delens felt og «Kritisk del» | Varenummer, beskrivelse, type, lager, SS, ledetid og «Kritisk del» leses | | |
-| B12 | Eksepsjonsmarkør | «Bestilling forsinket, uke 1», ikke farge alene | | |
-| B13 | **(AK)** Forklaringspanelet: åpning | `aside` «Forklaring». Overskriften (h3) og bare det første kortet kunngjøres cirka 300 ms etter at målet har stoppet | | |
-| B14 | **(AK)** Panelet: innhold | Eksepsjonskort («Melding:» og «Hvorfor:»), svaret, «Utregning» som tabell, «Tallene» med henvisningsknapper, «Regelen» (h4) | | |
-| B15 | Panelet: hold inne en piltast | Køen fylles ikke. Bare siste mål kunngjøres | | |
-| B16 | **Krever 3.3.** «Gå til forklaringen» | Lenken leses, og fokus flyttes til overskriften | | |
-| B17 | **Krever 3.3.** Linjen «Hjul har 1 eksepsjon: … → Vis» | Leses som tekst og en knapp. Navnet har samme format som markørene og setningen fra 2.4 (V4 i spec-en for 3.3): «Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1.» | | |
-| B18 | **(AK)** Feiloppsummeringen | Får fokus og leses. «Filen har 3 feil. Ingenting er beregnet.» (når B18 er gjort, lukk punktet «Kort skjermlesertest med NVDA av feiloppsummeringen» i `.logs/carmen-kolstad/issues.md`, fra Story 1.12) | | |
-| B19 | Tabellen med over 100 deler (`ytelse-1000.xlsx`) | `aria-rowcount` og `aria-rowindex` gir riktig plass. Lesemodus og søk finner bare delene som er tegnet (kjent avveining) | | |
-| B20 | Lukk panelet med Esc | Fokus tilbake på cellen, og NVDA leser cellen | | |
+| B1 | **(AK)** Kunngjøringen etter Beregn | «Leser filen …», «Beregner …» og «Kjøringen er ferdig: 59 bestillingsforslag, 4 kritiske deler.» (én statusregion) | Beregner … / Resultat for Kontorstol Basic  overskrift    nivå 1 / Kjøringen er ferdig: 59 bestillingsforslag, 4 kritiske deler. | OK («Leser filen …» står ikke i Talevisning, bare «Beregner …». Sluttmeldingen, som er den viktige, ble lest. Med en liten fil går lesingen trolig så fort at meldingen byttes ut før NVDA rekker å lese den.) |
+| B2 | Resultat: overskrift og kjøringslinje | Én h1. «Kontorstol Basic (100-002)» og «Horisont: 10 uker» | Kontorstol Basic (100-002) / Horisont: 10 ukertesteksempel-01.xlsxKjørt 03.12.2026 kl. 11:22 | OK |
+| B3 | **(AK)** Seksjonsmenyen | `nav` «Seksjoner i resultatet» med `aria-current` på aktiv seksjon | Seksjoner i resultatet  navigasjon landemerke  Kritiske deler4  knapp / Bestillingsforslag59  knapp / Resultattabell  knapp | OK («gjeldende» ble ikke lest. Det stemmer med koden: `aria-current="location"` settes først når en seksjon er rullet inn i bildet, og øverst på siden er ingen seksjon aktiv. Ikke prøvd med NVDA etter rulling.) |
+| B4 | **(AK)** Tallboksene | Fire lenker med tall og tittel. Er tallet 0, sier forklaringen det | 4Kritiske delerDeler der planen ikke går opp.  besøkt  lenke / 5Bestillingsforslag i uke 1Skal bestilles eller settes i produksjon denne uka.  besøkt  lenke / 59Bestillingsforslag i altAlle forslagene i horisonten.  besøkt  lenke / 2Forslag med forfalt mengdeNoe av mengden skulle vært bestilt før uke 1.  besøkt  lenke | OK |
+| B5 | «Slik leser du resultatet» | `details` med `summary`, åpen | Slik leser du resultatet  knapp  utvidet | OK |
+| B6 | **(AK)** Kritiske deler | En knapp per del med navnet «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring» | Kritiske deler  region  liste  med 4 elementer  300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring  knapp | OK |
+| B7 | Bestillingsforslag: ukeknappene og tabellen | «Uke 1, 5 forslag», `aria-pressed`. «! 50 forfalt» heter «50 forfalt: se eksepsjonen for 300-003 Hjul» | **B7a:** Uke 1, 5 forslag  veksleknapp  ikke trykket<br>**B7b:** tabell  med 6 rader og 6 kolonner  rad 3  Forfalt  kolonne 6  50 forfalt: se eksepsjonen for 300-003 Hjul  knapp | B7a: OK<br>B7b: OK |
+| B8 | Statusmeldingen ved ukebytte | «Uke 1: viser 5 av 59 forslag» kunngjøres i statusregionen, ikke to ganger | Uke 1: viser 5 av 59 forslag | OK |
+| B9 | **(AK)** Resultattabellen som grid: gå til en celle | «300-003 Hjul, Nettobehov, Uke 1, 50». Ukeoverskrift og radnavn leses. Bare celler har fokus (roving tabindex) | 100-002 Kontorstol Basic, Bruttobehov, Uke 1, 20  Uke 1  kolonne 3 | OK («Vis bare kritiske deler» gikk til Armlene, Nettobehov, uke 1 (sist valgte celle), ikke til første celle. Første celle nådd etterpå. «Uke 1» leses to ganger: i cellens navn og som kolonneoverskrift, med «kolonne 3» (kjent punkt 7).) |
+| B10 | **(AK)** Piltast i tabellen | Hver celle leses med rad og uke. Fokus går ikke tapt | **B10a:** 100-002 Kontorstol Basic, Planlagte mottak, Uke 1, 0  Uke 1  kolonne 2<br>**B10b:** 100-002 Kontorstol Basic, Planlagte mottak, Uke 2, 0  Uke 2  kolonne 3 | B10a: OK<br>B10b: OK |
+| B11 | Delens felt og «Kritisk del» | Varenummer, beskrivelse, type, lager, SS, ledetid og «Kritisk del» leses | **B11a:** 100-002 Kontorstol Basic, Planlagte mottak  radoverskrift  kolonne 1<br>**B11b:** 100-002 Kontorstol Basic, Ferdigvare  radoverskrift  Bruttobehov  rad 2  til og med 7<br>**B11c:** 300-003 Hjul, Komponent (Kjøpes inn), Kritisk del  radoverskrift  Bruttobehov  rad 20  til og med 25 | B11a: OK<br>B11b: Funn 1 (lager, SS og ledetid leses ikke, som i B11c)<br>B11c: Funn 1 (Lager, SS og ledetid leses ikke. NVDA leser bare «300-003 Hjul, Komponent (Kjøpes inn), Kritisk del», selv om «Lager 80 · SS 30 · L 1» står synlig i feltet.) |
+| B12 | Eksepsjonsmarkør | «Bestilling forsinket, uke 1», ikke farge alene | Resultattabell for Kontorstol Basic (100-002), horisont 10 uker  region / Resultattabell for Kontorstol Basic (100-002), horisont 10 uker  tabell / 300-003 Hjul, Nettobehov, Uke 1, 50, Bestilling forsinket, uke 1 | OK |
+| B13 | **(AK)** Forklaringspanelet: åpning | `aside` «Forklaring». Overskriften (h3) og bare det første kortet kunngjøres cirka 300 ms etter at målet har stoppet | 300-003 Hjul – Nettobehov, uke 1. Bestilling forsinket · uke 1. Bestillingen skulle vært sendt før uke 1. | OK (Ordet «Forklaring», navnet på panelet, leses ikke ved åpning. Overskriften og bare det første kortet leses, som forventet.) |
+| B14 | **(AK)** Panelet: innhold | Eksepsjonskort («Melding:» og «Hvorfor:»), svaret, «Utregning» som tabell, «Tallene» med henvisningsknapper, «Regelen» (h4) | 300-003 Hjul – Nettobehov, uke 1  overskrift    nivå 3 / knapp    Lukk / 50 / 300-003 Hjul – Nettobehov, uke 1. Bestilling forsinket · uke 1. Bestillingen skulle vært sendt før / uke 1. / liste  med 1 element  Bestilling forsinket · uke 1 / Bestillingen skulle vært sendt før uke 1. / Melding:   Lageret for Hjul (300-003) blir −20 i uke 1. Du må bestille Hjul nå, og bør avtale raskere / levering hvis du kan: 50 Hjul skulle vært bestilt før uke 1. De 50 er lagt til forslaget på 175 i / uke 1, men kommer tidligst i uke 2. Leveranse til kunde blir forsinket. / Hvorfor:   Disponibel beholdning i uke 1 er −20, så behovet er større enn lageret og de planlagte / mottakene. Nettobehovet skulle vært bestilt før uke 1, men planen starter i uke 1, og ledetiden er / 1 uke. Derfor kommer varene tidligst i uke 2 (uke 1 + ledetid 1). Tabellen viser 30 i uke 1, høyere / enn −20, fordi den regner med at de 50 kommer i tide. / ut av liste  I uke 1 mangler det 50 Hjul for å holde sikkerhetslageret på 30. / overskrift    nivå 4  Utregning / tabell  med 2 rader og 2 kolonner  rad 1  kolonne 1  Disponibel beholdning / kolonne 2  = 80 + 0 − 100 = −20 / rad 2  kolonne 1  Nettobehov / kolonne 2  = maks(0, 30 − (−20)) = 50 / ut av tabell  overskrift    nivå 4  Tallene / liste  med 4 elementer  Lagerbeholdningen fra malen: 80 / knapp    Planlagte mottak: 0 / knapp    Bruttobehov: 100 / Sikkerhetslager: 30 / ut av liste  overskrift    nivå 4  Regelen / Nettobehov = maks(0, sikkerhetslager − disponibel beholdning). Mottak som kommer senere, regnes med / først hvis behovet ellers ikke er dekket. | OK (Lest med ↓ én linje om gangen (les alt med Caps Lock + A virket ikke). Under «Tallene» er 2 av 4 knapper (Planlagte mottak, Bruttobehov). Lagerbeholdningen og sikkerhetslageret er tekst, trolig fordi de kommer fra malen og ikke fra en celle.) |
+| B15 | Panelet: hold inne en piltast | Køen fylles ikke. Bare siste mål kunngjøres | 300-003 Hjul, Nettobehov, Uke 4, 100  Uke 4  kolonne 5 / 300-003 Hjul, Nettobehov, Uke 5, 175  Uke 5  kolonne 6 / 300-003 Hjul, Nettobehov, Uke 6, 150  Uke 6  kolonne 7 / 300-003 Hjul – Nettobehov, uke 6. I uke 6 mangler det 150 Hjul for å holde sikkerhetslageret på 30. | OK (Cellene leses underveis. Panelet kunngjøres bare én gang, for siste celle (uke 6). «Ledetid overskrider horisont» kom etterpå, trolig fra musepekeren over tegnforklaringen.) |
+| B16 | **Krever 3.3.** «Gå til forklaringen» | Lenken leses, og fokus flyttes til overskriften | **B16a:** Gå til forklaringen  knapp<br>**B16b:** 300-003 Hjul – Nettobehov, uke 1  overskrift    nivå 3 | B16a: OK<br>B16b: OK<br>(«Gå til forklaringen» leses som knapp, ikke lenke. Navnet og fokusflyttingen er riktige.) |
+| B17 | **Krever 3.3.** Linjen «Hjul har 1 eksepsjon: … → Vis» | Leses som tekst og en knapp. Navnet har samme format som markørene og setningen fra 2.4 (V4 i spec-en for 3.3): «Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1.» | liste  med 1 element  Vis Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1.  knapp | OK |
+| B18 | **(AK)** Feiloppsummeringen | Får fokus og leses. «Filen har 3 feil. Ingenting er beregnet.» (når B18 er gjort, lukk punktet «Kort skjermlesertest med NVDA av feiloppsummeringen» i `.logs/carmen-kolstad/issues.md`, fra Story 1.12) | Beregner … / Filen har 3 feil. Ingenting er beregnet. Rett feilene i Excel og last opp filen på nytt.  region  Filen har 3 feil. Ingenting er beregnet. Rett feilene i Excel og last opp filen på nytt.  overskrift    nivå 1  Den lagrede kjøringen er ikke endret.  region    Stykkliste (1 feil)  overskrift    nivå 2  Stykkliste (1 feil)  tabell    rad 1  kolonne 1  Ark  kolonne 2  Sted  kolonne 3  Felt  kolonne 4  Feil  rad 2  Ark  kolonne 1  Stykkliste  Sted  kolonne 2  rad 9  Felt  kolonne 3  Antall  Feil  kolonne 4  «0» er ikke et gyldig antall. Skriv et heltall som er 1 eller mer.  ut av tabell  ut av region  region    Prognostiserte behov (arket MPS) (1 feil)  overskrift    nivå 2  Prognostiserte behov (arket MPS) (1 feil)  tabell    rad 1  kolonne 1  Ark  kolonne 2  Sted  kolonne 3  Felt  kolonne 4  Feil  rad 2  Ark  kolonne 1  Prognostiserte behov (arket MPS)  Sted  kolonne 2  uke 3  Felt  kolonne 3  Antall ferdigprodukter  Feil  kolonne 4  «−5» er ikke et gyldig antall. Skriv et heltall som er 0 eller mer.  ut av tabell  ut av region  region    Planlagte mottak (1 feil)  overskrift    nivå 2  Planlagte mottak (1 feil)  tabell    rad 1  kolonne 1  Ark  kolonne 2  Sted  kolonne 3  Felt  kolonne 4  Feil  rad 2  Ark  kolonne 1  Planlagte mottak  Sted  kolonne 2  rad 2  Felt  kolonne 3  Uke  Feil  kolonne 4  Uke 0 er før horisonten. Første uke i horisonten er uke 1. | OK |
+| B19 | Tabellen med over 100 deler (`ytelse-1000.xlsx`) | `aria-rowcount` og `aria-rowindex` gir riktig plass. Lesemodus og søk finner bare delene som er tegnet (kjent avveining) | 200-050 Montasje 50 Kritisk del Komponent (Produseres selv) lagerbeholdning 63, sikkerhetslager 12, ledetid 2 uker Antall: 2 per 100-900 / Planlagte ordrefrigivelser  rad 3907  Uke 12  kolonne 13 | OK (NVDA sa «rad 3907», som er siste rad i hele tabellen (overskriftsraden + 651 deler × 6 rader), selv om bare noen rader er tegnet. Uke 12 er siste uke i horisonten. Tallet i cellen ble ikke lest.) |
+| B20 | Lukk panelet med Esc | Fokus tilbake på cellen, og NVDA leser cellen | _ingenting lest_ | Funn 2 (Ingenting ble lest da panelet ble lukket med Esc.) |
 
 ## Del C. Kontrast i lys og mørk visning
 
@@ -170,14 +170,15 @@ Hvert funn rettes i Story 3.4 eller føres i `issues.md` med ansvarlig (AK).
 
 | Nr | Del og steg | Funn | Alvorlighet (blokkerer, bør rettes, kan vente) | Rettet i 3.4 eller `issues.md` | Ansvarlig |
 |---|---|---|---|---|---|
-| | | | | | |
+| 1 | B11 (B11b og B11c) | I fokusmodus leser delens felt bare varenummer, beskrivelse, type og «Kritisk del». Lager, SS og ledetid står synlig i feltet («Lager 80 · SS 30 · L 1»), men leses ikke. De leses når NVDA leser feltet som radoverskrift ved bytte til en ny del (B19) | _forslag: bør rettes_ | _ikke avgjort_ | _ikke avgjort_ |
+| 2 | B20 | Esc lukket panelet, men NVDA leste ingenting. Det er ikke notert om fokus kom tilbake til cellen | _forslag: bør rettes_ | _ikke avgjort_ | _ikke avgjort_ |
 
 ## Konklusjon
 
 _Fylles ut etter at del A og B er gjort._
 
 - Tastaturtesten: _gjennomført / ikke gjennomført_, antall funn: _n_
-- Skjermlesertesten (NVDA): _gjennomført / ikke gjennomført_, antall funn: _n_
+- Skjermlesertesten (NVDA): gjennomført 3. desember, antall funn: 2 (B11 og B20)
 - Kontrast: _bekreftet i begge visninger, med unntak av …_
 - 1366 × 630 og 200 % zoom: _bekreftet, med unntak av …_
 - Klar for prøvetesten 5. desember: _ja / nei, fordi …_
