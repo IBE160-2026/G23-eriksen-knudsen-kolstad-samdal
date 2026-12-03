@@ -207,7 +207,7 @@ Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor grup
 | | | | | |
 
 Kjente punkter å se etter i prøvetesten (fra tidligere stories):
-- Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. «Tabellen viser 30 i uke 1, høyere enn −20» er uklart (Odas funn, Story 3.1), og delnavnet har stor forbokstav midt i setningen («mangler det 50 Hjul»).
+- Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. Odas to funn fra Story 3.1 er rettet 4. desember: «høyere enn −20» er byttet med «Uten dem blir lageret −20 i uke 1.», og delnavnet har liten forbokstav midt i setningen («mangler det 50 hjul»). Se om ordlyden ellers er forståelig.
 - Åpne designbeslutninger #4 (endelig ordlyd i meldingene, FR-13) og #5 (diskret tegn i cellen for fremskyndet mottak og forfalt frigivelse) prøves her.
 - Forhåndsprøven av forklaringspanelet (avsnitt 9) skal være gjort og funnene rettet før prøvetesten.
 - D1, D5 og G1 er avgjort 1. desember i #60, og #56 og #57 er flettet. K2/V1, V2, V7 og V10 står i #60 som «meldt av Idun» til Oda har bekreftet dem skriftlig. Ingen av dem ligger på oppgaveveien, så de var ikke krav før prøvetesten.
