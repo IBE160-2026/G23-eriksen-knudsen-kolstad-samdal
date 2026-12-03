@@ -71,7 +71,9 @@ function Delfelt({ del, markorer, aktiv, ring }: FeltProps) {
       data-k={KOLONNE_FELT}
       tabIndex={aktiv ? 0 : undefined}
       aria-label={
-        aktiv ? t.feltNavn(varenummer, beskrivelse, t.delstyper[type], del.kritisk, navnPaEksepsjoner(markorer.ved)) : undefined
+        aktiv
+          ? t.feltNavn(varenummer, beskrivelse, t.delstyper[type], [lager.lang, ss.lang, l.lang], del.kritisk, navnPaEksepsjoner(markorer.ved))
+          : undefined
       }
     >
       <div className={`delfelt-innhold innrykk-${innrykkNivaa(nivaa)}`}>
