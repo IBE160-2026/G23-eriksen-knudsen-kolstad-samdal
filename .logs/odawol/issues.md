@@ -18,3 +18,6 @@
 - [x] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — fr-2 (3.4) er krysset av i lista, men del A (tastatur) er ikke gjort (avkrysningen fjernet 2026-12-03)
 - [x] 2026-12-03 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — forkast de ucommittede endringene i prd.md, EXPERIENCE.md og ordbank.md på 3.4-grenen (dekket av #64) (løst 2026-12-03)
 - [ ] 2026-12-03 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — Carmen og Idun har ikke sagt ja til den strammede introduksjonsteksten
+- [ ] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — fyll ut feltene i samtykkeskjemaet (lagringssted, hvem som ser opptaket, slettedato, kontakt, veileder)
+- [ ] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — spør veilederen om meldeplikt til Sikt for lydopptak før 7.12
+- [ ] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — slett opptakene etter vurderingen (dato og ansvarlig settes)
