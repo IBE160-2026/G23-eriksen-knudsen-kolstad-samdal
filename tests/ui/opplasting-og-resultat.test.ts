@@ -88,9 +88,20 @@ describe('Resultat med en kjøring (UX-DR4, UX-DR13)', () => {
     expect(html).toContain('<a class="knapp" href="#/ny-kjoring">Last opp ny fil</a>')
   })
 
-  it('sier at bestillingsplanen ikke er beregnet, og viser ingen lagringsstatus før Story 4.1', () => {
+  it('sier at bestillingsplanen ikke er beregnet, og med blokkert lagring står «Ikke lagret» og statusmeldingen i kjøringslinjen (Story 4.1)', () => {
     expect(html).toContain('Bestillingsplanen beregnes ikke ennå.')
-    expect(html).not.toMatch(/lagre|Lagret/i)
+    expect(html).toContain('<span class="kjoringslinje-lagring">Ikke lagret</span>')
+    expect(html).toContain('<p class="kjoringslinje-statusmelding">Kjøringen blir ikke lagret, fordi nettleseren ikke tillater lagring.')
+  })
+
+  it('en lagret kjøring viser «Lagret i nettleseren» og ingen statusmelding (Story 4.1, UX-DR13)', () => {
+    const lagret = tegn(Resultat, { ...KJORING, lagring: 'LAGRET' })
+    expect(lagret).toContain('<span class="kjoringslinje-lagring">Lagret i nettleseren</span>')
+    expect(lagret).not.toContain('kjoringslinje-statusmelding')
+  })
+
+  it('full lagring viser samme statusmelding som blokkert (Story 4.1, V2)', () => {
+    expect(tegn(Resultat, { ...KJORING, lagring: 'IKKE_LAGRET_FULL' })).toContain('kjoringslinje-statusmelding')
   })
 
   it('uten kjøring vises fortsatt meldingen fra Story 1.3', () => {

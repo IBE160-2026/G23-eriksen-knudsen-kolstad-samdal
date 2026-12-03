@@ -20,7 +20,7 @@
 
 import { useEffect, useMemo, useReducer, useRef } from 'react'
 import { useTilstand } from '../../app/tilstand-handlinger.ts'
-import { felles, filfeilOgValidering } from '../../tekster/nb.ts'
+import { felles, filfeilOgValidering, resultat } from '../../tekster/nb.ts'
 import { Feiloppsummering } from './Feiloppsummering.tsx'
 import { lagOppsummering } from './feiloppsummering.ts'
 import { endreFilvalg, startFilvalg, type Filvalg, type FilvalgHandling } from './filvalg.ts'
@@ -108,11 +108,13 @@ export function NyKjoring() {
       switch (utfall.type) {
         case 'FERDIG': {
           const plan = utfall.kjoring.resultat
-          kunngjor(
+          const ferdig =
             plan === null
               ? tekst.beregning.ferdigUtenPlan
-              : tekst.beregning.ferdig(plan.bestillingsforslag.length, plan.kritiskeDeler.length),
-          )
+              : tekst.beregning.ferdig(plan.bestillingsforslag.length, plan.kritiskeDeler.length)
+          // Kan kjøringen ikke lagres, kommer meldingen etter ferdig-meldingen i samme kunngjøring (Story 4.1, V3).
+          const lagring = utfall.kjoring.lagring
+          kunngjor(lagring === 'IKKE_LAGRET_BLOKKERT' || lagring === 'IKKE_LAGRET_FULL' ? `${ferdig} ${resultat.ikkeLagret}` : ferdig)
           break
         }
         case 'FILFEIL':

@@ -4,7 +4,8 @@
 import { describe, expect, it } from 'vitest'
 import { lagKjorer, RESULTAT_ADRESSE, TIDSGRENSE_MS, type WorkerGrensesnitt } from '../../src/app/kjoring.ts'
 import type { Handling } from '../../src/app/tilstand-handlinger.ts'
-import type { Inndata, Valg, Valideringsresultat } from '../../src/domene/typer.ts'
+import type { Inndata, LagretKjoring, Lagringsstatus, Valg, Valideringsresultat } from '../../src/domene/typer.ts'
+import { RESULTAT_01 } from '../domene/typer-eksempler.ts'
 import type { WorkerInn } from '../../src/worker/meldinger.ts'
 
 class FalskWorker implements WorkerGrensesnitt {
@@ -32,11 +33,14 @@ class FalskWorker implements WorkerGrensesnitt {
 
 const NAA = '2026-11-24T12:00:00.000Z'
 
-function oppsett(alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean } = {}) {
+function oppsett(alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean; lagreSvar?: Lagringsstatus } = {}) {
   const workere: FalskWorker[] = []
   const tidtakere: { kall: () => void; millisekunder: number; fjernet: boolean }[] = []
   const handlinger: Handling[] = []
   const adresser: string[] = []
+  /** Rekkefølgen på kallene til lagringen og tilstanden, for å se at lagringen kommer før VIS_KJORING (AD-12). */
+  const logg: string[] = []
+  const lagret: LagretKjoring[] = []
   const kjorer = lagKjorer({
     lagWorker: () => {
       if (alternativer.lagWorkerKaster) throw new Error('Kunne ikke lage worker')
@@ -55,11 +59,21 @@ function oppsett(alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean
     naa: () => NAA,
     send: (handling) => {
       if (alternativer.sendKaster) throw new Error('Tilstanden kunne ikke endres')
+      logg.push(handling.type)
       handlinger.push(handling)
     },
     gaTil: (adresse) => void adresser.push(adresse),
+    lesForrige: (varenummer) => {
+      logg.push(`les ${varenummer}`)
+      return null
+    },
+    lagre: (utdrag) => {
+      logg.push('lagre')
+      lagret.push(utdrag)
+      return alternativer.lagreSvar ?? 'LAGRET'
+    },
   })
-  return { kjorer, workere, tidtakere, handlinger, adresser }
+  return { kjorer, workere, tidtakere, handlinger, adresser, logg, lagret }
 }
 
 const FIL = (valgt: Valg = 'BESTILLINGSPLAN') => ({ innhold: new ArrayBuffer(16), filnavn: 'testeksempel-01.xlsx', valg: valgt })
@@ -83,7 +97,9 @@ const INNDATA: Inndata = {
   planlagteMottak: [],
 }
 
-const GYLDIG = { type: 'GYLDIG', inndata: INNDATA, resultat: null, kapasitet: null }
+const GYLDIG = { type: 'GYLDIG', inndata: INNDATA, resultat: RESULTAT_01, kapasitet: null }
+/** Svaret når bare produksjonskapasiteten er valgt: ingen bestillingsplan. */
+const GYLDIG_BARE_KAPASITET = { ...GYLDIG, resultat: null }
 
 const VALIDERINGSFEIL: Valideringsresultat = {
   feil: [{ kode: 'ANTALL_UGYLDIG', ark: 'Stykkliste', sted: { type: 'CELLE', celle: 'D9', excelRad: 9 }, felt: 'Antall', verdi: 'fem' }],
@@ -120,10 +136,10 @@ describe('gyldig svar', () => {
       tidspunkt: NAA,
       ferdigprodukt: { varenummer: '100-002', beskrivelse: 'Kontorstol Basic' },
       horisont: 10,
-      resultat: null,
+      resultat: RESULTAT_01,
       kapasitet: null,
       sammenligning: null,
-      lagring: 'IKKE_LAGRET_BLOKKERT',
+      lagring: 'LAGRET',
     })
     expect(handlinger).toEqual([{ type: 'VIS_KJORING', kjoring: ferdig.kjoring }])
     expect(adresser).toEqual(['#/resultat'])
@@ -148,7 +164,7 @@ describe('gyldig svar', () => {
   it('bare kapasitet gir lagringsstatusen for bare kapasitet (FR-30)', async () => {
     const { kjorer, workere } = oppsett()
     const utfall = kjorer.kjor(FIL('PRODUKSJONSKAPASITET'))
-    workere[0]!.svar(GYLDIG)
+    workere[0]!.svar(GYLDIG_BARE_KAPASITET)
     const ferdig = await utfall
     expect(ferdig.type === 'FERDIG' && ferdig.kjoring.lagring).toBe('IKKE_LAGRET_BARE_KAPASITET')
   })
@@ -270,6 +286,8 @@ function oppsettMedSendefeil() {
     naa: () => NAA,
     send: () => undefined,
     gaTil: () => undefined,
+    lesForrige: () => null,
+    lagre: () => 'LAGRET',
   })
   return { kjorer, workere }
 }
@@ -360,5 +378,74 @@ describe('nytt kall under en kjøring (AD-12)', () => {
     expect(workere).toHaveLength(1)
     workere[0]!.svar({ type: 'FILFEIL', feil: { kode: 'TOM_FIL' } })
     await forste
+  })
+})
+
+describe('lagringen av kjøringen (Story 4.1, AD-12 steg 3 og 6)', () => {
+  it('med bestillingsplan leses forrige utdrag, og det nye lagres én gang før kjøringen gis til tilstanden', async () => {
+    const { kjorer, workere, logg, lagret } = oppsett()
+    const utfall = kjorer.kjor(FIL('BESTILLINGSPLAN'))
+    workere[0]!.svar(GYLDIG)
+    const ferdig = await utfall
+    expect(logg).toEqual(['les 100-002', 'lagre', 'VIS_KJORING'])
+    expect(lagret).toHaveLength(1)
+    expect(lagret[0]!.schemaVersjon).toBe(1)
+    expect(lagret[0]!.ferdigprodukt).toEqual({ varenummer: '100-002', beskrivelse: 'Kontorstol Basic' })
+    expect(lagret[0]!.tidspunkt).toBe(NAA)
+    expect(lagret[0]!.bestillingsforslag).toHaveLength(RESULTAT_01.bestillingsforslag.length)
+    expect(ferdig.type === 'FERDIG' && ferdig.kjoring.lagring).toBe('LAGRET')
+  })
+
+  it('med begge valgt lagres kjøringen også', async () => {
+    const { kjorer, workere, lagret } = oppsett()
+    const utfall = kjorer.kjor(FIL('BEGGE'))
+    workere[0]!.svar(GYLDIG)
+    await utfall
+    expect(lagret).toHaveLength(1)
+  })
+
+  it.each(['IKKE_LAGRET_BLOKKERT', 'IKKE_LAGRET_FULL'] as const)('svaret %s fra lagringen blir lagringsstatusen, og kjøringen vises likevel', async (svar) => {
+    const { kjorer, workere, handlinger } = oppsett({ lagreSvar: svar })
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    const ferdig = await utfall
+    expect(ferdig.type === 'FERDIG' && ferdig.kjoring.lagring).toBe(svar)
+    expect(handlinger).toHaveLength(1)
+  })
+
+  it('bare produksjonskapasitet lagrer ingenting og leser ikke forrige (FR-30)', async () => {
+    const { kjorer, workere, logg } = oppsett()
+    const utfall = kjorer.kjor(FIL('PRODUKSJONSKAPASITET'))
+    workere[0]!.svar(GYLDIG_BARE_KAPASITET)
+    await utfall
+    expect(logg).toEqual(['VIS_KJORING'])
+  })
+
+  it('valideringsfeil, filfeil, uventet feil og tidsgrense lagrer ingenting (FR-4, NFR-9)', async () => {
+    for (const svar of [
+      { type: 'VALIDERINGSFEIL', feil: VALIDERINGSFEIL },
+      { type: 'FILFEIL', feil: { kode: 'IKKE_XLSX' } },
+      { type: 'UVENTET_FEIL' },
+    ]) {
+      const { kjorer, workere, lagret } = oppsett()
+      const utfall = kjorer.kjor(FIL())
+      workere[0]!.svar(svar)
+      await utfall
+      expect(lagret, svar.type).toEqual([])
+    }
+    const { kjorer, tidtakere, lagret } = oppsett()
+    const utfall = kjorer.kjor(FIL())
+    tidtakere[0]!.kall()
+    await utfall
+    expect(lagret).toEqual([])
+  })
+
+  it('bestillingsplan valgt uten resultat i svaret gir uventet feil og ingen lagring', async () => {
+    const { kjorer, workere, lagret, handlinger } = oppsett()
+    const utfall = kjorer.kjor(FIL('BESTILLINGSPLAN'))
+    workere[0]!.svar(GYLDIG_BARE_KAPASITET)
+    expect(await utfall).toEqual({ type: 'UVENTET_FEIL' })
+    expect(lagret).toEqual([])
+    expect(handlinger).toEqual([])
   })
 })

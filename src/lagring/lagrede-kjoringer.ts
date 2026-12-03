@@ -1,17 +1,29 @@
 // Den eneste fila som bruker localStorage (AD-10). Hver lesing og skriving står i try/catch,
 // så appen virker også når lagringen er blokkert eller full.
 //
-// Nøklene hittil: introduksjonssiden (Story 1.3) og valget av lys eller mørk visning (Story 1.13).
-// Lagrede kjøringer (`cosi-mrp:kjoring:…`) kommer i en senere story.
+// Nøklene: introduksjonssiden (Story 1.3), valget av lys eller mørk visning (Story 1.13) og siste kjøring per
+// ferdigprodukt (`cosi-mrp:kjoring:<varenummer>`, Story 4.1).
 //
 // Unntak: `public/visning.js` leser `cosi-mrp:visning` før siden tegnes første gang, så siden ikke
 // blinker i feil visning (AD-1, AD-10). Den bruker samme nøkkel, og tests/ui/visning.test.ts sjekker det.
+
+import type { LagretKjoring, Lagringsstatus } from '../domene/typer.ts'
 
 /** Den delen av `Storage` fila bruker. Testene setter inn sin egen lager. */
 export type Lager = Pick<Storage, 'getItem' | 'setItem'>
 
 export const NOKKEL_INTRO_SETT = 'cosi-mrp:intro-sett'
 export const NOKKEL_VISNING = 'cosi-mrp:visning'
+/** Prefikset for lagrede kjøringer. Siden Lagrede kjøringer (Story 4.4) går gjennom nøklene med det (AD-10). */
+export const PREFIKS_KJORING = 'cosi-mrp:kjoring:'
+
+/** Nøkkelen for siste kjøring for et ferdigprodukt (varenummeret på nivå 0). */
+export function nokkelForKjoring(varenummer: string): string {
+  return `${PREFIKS_KJORING}${varenummer}`
+}
+
+/** Svaret når en kjøring lagres. `IKKE_LAGRET_BARE_KAPASITET` settes i `app/kjoring.ts`, ikke her. */
+export type Lagringssvar = Extract<Lagringsstatus, 'LAGRET' | 'IKKE_LAGRET_BLOKKERT' | 'IKKE_LAGRET_FULL'>
 
 /** Lys eller mørk visning (AD-10). */
 export type Visning = 'lys' | 'mork'
@@ -63,4 +75,64 @@ export function lagreVisning(visning: Visning, lager: Lager | null = nettleseren
   } catch {
     // Blokkert eller full lagring: valget gjelder til siden lukkes. Det ligger i `data-visning` på <html>.
   }
+}
+
+/**
+ * Lagrer utdraget av en kjøring (Story 4.1, FR-19). Et nytt utdrag erstatter det gamle for samme ferdigprodukt, og
+ * nøklene for andre ferdigprodukter røres ikke. Er lagringen full (`QuotaExceededError`), gir den `IKKE_LAGRET_FULL`.
+ * Alle andre feil, og en nettleser uten lagring, gir `IKKE_LAGRET_BLOKKERT` (AD-10).
+ */
+export function lagreKjoring(utdrag: LagretKjoring, lager: Lager | null = nettleserensLager()): Lagringssvar {
+  if (!lager) return 'IKKE_LAGRET_BLOKKERT'
+  try {
+    lager.setItem(nokkelForKjoring(utdrag.ferdigprodukt.varenummer), JSON.stringify(utdrag))
+    return 'LAGRET'
+  } catch (feil) {
+    return erFull(feil) ? 'IKKE_LAGRET_FULL' : 'IKKE_LAGRET_BLOKKERT'
+  }
+}
+
+/**
+ * Siste lagrede kjøring for et ferdigprodukt, eller null. Et utdrag med ukjent `schemaVersjon`, ødelagt JSON eller
+ * feil form regnes som om det ikke finnes, og blir erstattet ved neste vellykkede kjøring (AD-10).
+ */
+export function lesLagretKjoring(varenummer: string, lager: Lager | null = nettleserensLager()): LagretKjoring | null {
+  if (!lager) return null
+  let tekst: string | null
+  try {
+    tekst = lager.getItem(nokkelForKjoring(varenummer))
+  } catch {
+    return null
+  }
+  if (tekst === null) return null
+  try {
+    const data: unknown = JSON.parse(tekst)
+    return erLagretKjoring(data) && data.ferdigprodukt.varenummer === varenummer ? data : null
+  } catch {
+    return null
+  }
+}
+
+/** Firefox brukte tidligere et eget navn på feilen når lagringen er full. */
+function erFull(feil: unknown): boolean {
+  return feil instanceof Error && (feil.name === 'QuotaExceededError' || feil.name === 'NS_ERROR_DOM_QUOTA_REACHED')
+}
+
+const erObjekt = (verdi: unknown): verdi is Record<string, unknown> => typeof verdi === 'object' && verdi !== null
+const erTekst = (verdi: unknown): verdi is string => typeof verdi === 'string'
+const erTall = (verdi: unknown): verdi is number => typeof verdi === 'number' && Number.isFinite(verdi)
+const erDelNavn = (verdi: unknown): boolean => erObjekt(verdi) && erTekst(verdi.varenummer) && erTekst(verdi.beskrivelse)
+
+/** Om dataene har formen til `LagretKjoring` med `schemaVersjon` 1. Koden til en eksepsjon kontrolleres bare som tekst. */
+function erLagretKjoring(data: unknown): data is LagretKjoring {
+  if (!erObjekt(data) || data.schemaVersjon !== 1 || !erDelNavn(data.ferdigprodukt) || !erTekst(data.tidspunkt)) return false
+  const { deler, bestillingsforslag, eksepsjoner } = data
+  return (
+    Array.isArray(deler) &&
+    deler.every(erDelNavn) &&
+    Array.isArray(bestillingsforslag) &&
+    bestillingsforslag.every((f) => erObjekt(f) && erTekst(f.varenummer) && erTall(f.frigivelsesuke) && erTall(f.mengde)) &&
+    Array.isArray(eksepsjoner) &&
+    eksepsjoner.every((e) => erObjekt(e) && erTekst(e.varenummer) && (e.uke === null || erTall(e.uke)) && erTekst(e.kode))
+  )
 }

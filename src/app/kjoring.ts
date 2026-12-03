@@ -9,11 +9,16 @@
 //   med en falsk worker og falske tidtakere.
 //
 // Statusmeldingene («Leser filen …» og «Beregner …») og feilmeldingene hører til Story 1.11. Denne fila gir
-// feilene tilbake som en verdi, så skjermen kan vise dem. Lagring og sammenligning med forrige kjøring (AD-12,
-// punkt 3–6) kommer i Epic 4 (Story 4.1 og 4.2).
+// feilene tilbake som en verdi, så skjermen kan vise dem.
+//
+// Lagringen (Story 4.1, AD-12 steg 3 og 6): med bestillingsplan leses forrige utdrag for ferdigproduktet, og det nye
+// lagres som siste steg før kjøringen gis til tilstanden. Valideringsfeil, filfeil, uventet feil og tidsgrense lagrer
+// ingenting (FR-4, NFR-9). Sammenligningen med forrige utdrag (steg 4) kommer i Story 4.2 og 4.3.
 
 import type { Dispatch } from 'react'
-import type { Filfeil, Kjoring, Valg, Valideringsresultat } from '../domene/typer.ts'
+import type { Filfeil, Kjoring, LagretKjoring, Lagringsstatus, Valg, Valideringsresultat } from '../domene/typer.ts'
+import { lagUtdrag } from '../domene/utdrag.ts'
+import { lagreKjoring, lesLagretKjoring } from '../lagring/lagrede-kjoringer.ts'
 import { erWorkerSvar, type WorkerInn, type WorkerSvar } from '../worker/meldinger.ts'
 import type { Handling } from './tilstand-handlinger.ts'
 
@@ -43,6 +48,10 @@ export type KjoringAvhengigheter = {
   send: Dispatch<Handling>
   /** Går til en adresse i appen. */
   gaTil: (adresse: string) => void
+  /** Siste lagrede kjøring for ferdigproduktet, eller null (AD-10, steg 3). */
+  lesForrige: (varenummer: string) => LagretKjoring | null
+  /** Lagrer utdraget og gir lagringsstatusen (AD-10, steg 6). */
+  lagre: (utdrag: LagretKjoring) => Lagringsstatus
 }
 
 /** Det som skal leses og beregnes. `innhold` overføres til worker-en, så det er tomt i styringen etterpå. */
@@ -133,17 +142,28 @@ function utfallFor(svar: WorkerSvar, { valg, filnavn }: { valg: Valg; filnavn: s
       const ferdigprodukt = svar.inndata.stykkliste[0]
       if (!ferdigprodukt) return UVENTET
       try {
+        const tidspunkt = av.naa()
+        const navn = { varenummer: ferdigprodukt.varenummer, beskrivelse: ferdigprodukt.beskrivelse }
+        // En kjøring med bare produksjonskapasitet lagres ikke (FR-30).
+        let lagring: Lagringsstatus = 'IKKE_LAGRET_BARE_KAPASITET'
+        if (valg !== 'PRODUKSJONSKAPASITET') {
+          // Bestillingsplanen er valgt, så worker-en skal ha gitt et resultat. Mangler det, er svaret ikke til å stole på.
+          if (svar.resultat === null) return UVENTET
+          // Steg 3: forrige utdrag. Det brukes av sammenligningen i Story 4.3.
+          void av.lesForrige(navn.varenummer)
+          // Steg 6: utdraget lagres som siste steg før kjøringen vises, når alt annet har gått bra.
+          lagring = av.lagre(lagUtdrag({ ferdigprodukt: navn, tidspunkt, resultat: svar.resultat }))
+        }
         const kjoring: Kjoring = {
           valg,
           filnavn,
-          tidspunkt: av.naa(),
-          ferdigprodukt: { varenummer: ferdigprodukt.varenummer, beskrivelse: ferdigprodukt.beskrivelse },
+          tidspunkt,
+          ferdigprodukt: navn,
           horisont: svar.inndata.horisont,
           resultat: svar.resultat,
           kapasitet: svar.kapasitet,
           sammenligning: null,
-          // Midlertidig til lagring av kjøringer er bygd (Story 4.1): ingenting lagres ennå.
-          lagring: valg === 'PRODUKSJONSKAPASITET' ? 'IKKE_LAGRET_BARE_KAPASITET' : 'IKKE_LAGRET_BLOKKERT',
+          lagring,
         }
         av.send({ type: 'VIS_KJORING', kjoring })
         av.gaTil(RESULTAT_ADRESSE)
@@ -170,5 +190,7 @@ export function lagStandardKjorer(send: Dispatch<Handling>): Kjorer {
     gaTil: (adresse) => {
       window.location.hash = adresse
     },
+    lesForrige: (varenummer) => lesLagretKjoring(varenummer),
+    lagre: (utdrag) => lagreKjoring(utdrag),
   })
 }
