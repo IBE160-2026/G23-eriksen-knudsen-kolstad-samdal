@@ -84,7 +84,7 @@ test.describe('Forklaringspanelet med testeksempel 01 på 1366 × 768', () => {
     })
     expect(synlig).toEqual({ rullet: 0, inni: true, iVinduet: true })
     // Så de fire lagene fra Story 3.1.
-    await expect(panel(page)).toContainText('I uke 1 mangler det 50 Hjul for å holde sikkerhetslageret på 30.')
+    await expect(panel(page)).toContainText('I uke 1 mangler det 50 hjul for å holde sikkerhetslageret på 30.')
     await expect(panel(page).getByRole('heading', { level: 4 })).toHaveText(['Utregning', 'Tallene', 'Regelen'])
     await expect(panel(page).locator('.forklaring-resultat')).toContainText('50')
   })
