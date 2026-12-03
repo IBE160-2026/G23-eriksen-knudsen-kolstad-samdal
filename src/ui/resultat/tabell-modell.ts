@@ -81,8 +81,11 @@ export function synligeDeler(resultat: Resultat, bareKritiske: boolean): DelResu
 /** Valgt celle. Beholdes til en annen velges (UX-DR24, FR-18). */
 export type ValgtCelle = { varenummer: string; rad: RadId; uke: number }
 
-/** Er den valgte cellen i en del som fortsatt vises? Ellers nullstilles valget. */
-export function valgEtterFilter(valgt: ValgtCelle | null, synlige: readonly DelResultat[]): ValgtCelle | null {
+/**
+ * Er den valgte cellen (eller forklaringsmålet, Story 3.2) i en del som fortsatt vises? Ellers nullstilles det.
+ * Generisk over alt som peker på en del, med samme oppførsel som før for `ValgtCelle`.
+ */
+export function valgEtterFilter<T extends { varenummer: string }>(valgt: T | null, synlige: readonly DelResultat[]): T | null {
   if (valgt === null) return null
   return synlige.some((del) => del.del.varenummer === valgt.varenummer) ? valgt : null
 }
@@ -180,17 +183,27 @@ export function erLik(a: Rutenettplass | null, b: Rutenettplass | null): boolean
 }
 
 /**
- * Cellen et hopp fra kritiske deler lander i: cellen med delens tidligste eksepsjon (Story 2.10, UX-DR17). Eksepsjonene er
- * sortert på stykklisterekkefølge, uke (hele delen først) og type (arkitektur kap. 4), så den første for delen er den tidligste.
- * Ledetid overskrider horisont gjelder hele delen og lander i delens felt. Null når delen ikke har eksepsjoner.
+ * Cellen et hopp fra kritiske deler og «! forfalt» lander i (Story 2.10, UX-DR17, endret i Story 3.3, K2/V1): cellen med delens
+ * første eksepsjon **som har en celle**. Eksepsjonene er sortert på stykklisterekkefølge, uke (hele delen først) og type
+ * (arkitektur kap. 4), men «Ledetid overskrider horisont» gjelder hele delen og har ingen celle, og den står først i listen.
+ * Landet hoppet på den, ville Bestilling forsinket i Nettobehov, som Kari faktisk må gjøre noe med, verken fått fokus eller
+ * markering (300-022 i testeksempel 04). Har delen bare eksepsjoner som gjelder hele delen (Stolfot), lander hoppet i delens
+ * felt. Null når delen ikke har eksepsjoner.
  */
 export function hoppPlass(eksepsjoner: readonly Eksepsjon[], varenummer: string): Rutenettplass | null {
-  const eksepsjon = eksepsjoner.find((e) => e.varenummer === varenummer)
+  const eksepsjon = hoppEksepsjon(eksepsjoner.filter((e) => e.varenummer === varenummer))
   if (eksepsjon === undefined) return null
-  const plass = markorplass(eksepsjon)
-  return plass.type === 'DEL'
-    ? { varenummer, r: 0, k: KOLONNE_FELT }
-    : { varenummer, r: RADER.indexOf(plass.rad), k: plass.uke + 1 }
+  return eksepsjonsplass(eksepsjon)
+}
+
+/**
+ * Eksepsjonen et hopp lander på, blant en dels eksepsjoner i sortert rekkefølge: den første som har en celle, ellers den første
+ * (som da gjelder hele delen). Kantfargen på linjen i kritiske deler følger samme regel, så fargen er fargen til eksepsjonen
+ * Kari kommer til (Story 3.3, K2/V1). Ledetid overskrider horisont gjelder hele delen, står først i listen og ville ellers gitt
+ * linjen lilla kant (300-022 i testeksempel 04) mens hoppet lander på Bestilling forsinket.
+ */
+export function hoppEksepsjon(delens: readonly Eksepsjon[]): Eksepsjon | undefined {
+  return delens.find((e) => markorplass(e).type === 'CELLE') ?? delens[0]
 }
 
 // ---------------------------------------------------------------------------
@@ -342,4 +355,84 @@ export function ukeinnhold(
  */
 export function ukebredde({ tegn, markorer }: Ukeinnhold): string {
   return `max(56px, calc(${(tegn * 1.15).toFixed(2)}ch + ${markorer * MARKORBREDDE + 24}px))`
+}
+
+// ---------------------------------------------------------------------------
+// Forklaringspanelet (Story 3.2, FR-18, UX-DR26)
+// ---------------------------------------------------------------------------
+
+/**
+ * Det panelet forklarer: en celle, et radnavn (raden) eller delens felt (hele delen). Lokal tilstand i Resultattabell
+ * (AD-13), ved siden av `valgt`. `null` betyr at panelet er lukket.
+ */
+export type Forklaringsmal =
+  | { type: 'CELLE'; varenummer: string; rad: RadId; uke: number }
+  | { type: 'RAD'; varenummer: string; rad: RadId }
+  | { type: 'DEL'; varenummer: string }
+
+/** Målet for cellen med fokus: delens felt gir DEL, radnavnet RAD og en ukecelle CELLE. */
+export function malFraPlass(plass: Rutenettplass): Forklaringsmal | null {
+  const { varenummer } = plass
+  if (plass.k === KOLONNE_FELT) return { type: 'DEL', varenummer }
+  const rad = RADER[plass.r]
+  if (rad === undefined) return null
+  if (plass.k === KOLONNE_RADNAVN) return { type: 'RAD', varenummer, rad }
+  return { type: 'CELLE', varenummer, rad, uke: plass.k - 1 }
+}
+
+/**
+ * Cellen i rutenettet målet står på, så fokus kan settes tilbake dit når panelet lukkes. Delens felt husker raden
+ * Kari kom fra når fokus står i samme del (som `plassFra` i Resultattabell).
+ */
+export function plassFraMal(mal: Forklaringsmal, plass: Rutenettplass | null): Rutenettplass {
+  switch (mal.type) {
+    case 'CELLE':
+      return { varenummer: mal.varenummer, r: RADER.indexOf(mal.rad), k: mal.uke + 1 }
+    case 'RAD':
+      return { varenummer: mal.varenummer, r: RADER.indexOf(mal.rad), k: KOLONNE_RADNAVN }
+    case 'DEL':
+      return { varenummer: mal.varenummer, r: plass?.varenummer === mal.varenummer ? plass.r : 0, k: KOLONNE_FELT }
+  }
+}
+
+/** Cellen en henvisning i lag 3 peker på (Story 3.1: `{ varenummer, rad, uke }`, samme form som `ValgtCelle`). */
+export function henvisningsplass(henvisning: ValgtCelle): Rutenettplass {
+  return { varenummer: henvisning.varenummer, r: RADER.indexOf(henvisning.rad), k: henvisning.uke + 1 }
+}
+
+/**
+ * Eksepsjonene panelet viser øverst (FR-15), i den sorterte rekkefølgen: for en celle de som er markert i cellen
+ * (`markorplass`), for delens felt alle delens, og for et radnavn ingen.
+ */
+export function eksepsjonerFor(mal: Forklaringsmal, eksepsjoner: readonly Eksepsjon[]): Eksepsjon[] {
+  if (mal.type === 'RAD') return []
+  const delens = eksepsjoner.filter((e) => e.varenummer === mal.varenummer)
+  if (mal.type === 'DEL') return delens
+  return delens.filter((e) => {
+    const plass = markorplass(e)
+    return plass.type === 'CELLE' && plass.rad === mal.rad && plass.uke === mal.uke
+  })
+}
+
+/**
+ * De andre eksepsjonene i delen (Story 3.3, UX-DR26): for en celle alle delens eksepsjoner som ikke er markert i cellen selv.
+ * Panelet viser dem som linjen «Hjul har 1 eksepsjon: … → Vis» når cellen ikke har noen, og «har også 1 annen eksepsjon:» når
+ * den har (for eksempel Ledetid overskrider horisont når hoppet landet på Bestilling forsinket, K2/V1). Bare celler får linjen
+ * (Carmen, V3). Tom for delens felt, som alt viser alle delens eksepsjoner, for et radnavn og for en del uten andre eksepsjoner.
+ */
+export function andreEksepsjoner(mal: Forklaringsmal, eksepsjoner: readonly Eksepsjon[]): Eksepsjon[] {
+  if (mal.type !== 'CELLE') return []
+  const egne = new Set(eksepsjonerFor(mal, eksepsjoner))
+  return eksepsjoner.filter((e) => e.varenummer === mal.varenummer && !egne.has(e))
+}
+
+/**
+ * Cellen «Vis» flytter målet til for en eksepsjon: delens felt for en eksepsjon som gjelder hele delen (Ledetid overskrider
+ * horisont), ellers cellen eksepsjonen er markert i. Samme sted som et hopp fra kritiske deler lander (`hoppPlass`).
+ */
+export function eksepsjonsplass(e: Eksepsjon): Rutenettplass {
+  const plass = markorplass(e)
+  return plass.type === 'DEL'
+    ? { varenummer: e.varenummer, r: 0, k: KOLONNE_FELT }
+    : henvisningsplass({ varenummer: e.varenummer, rad: plass.rad, uke: plass.uke })
 }
