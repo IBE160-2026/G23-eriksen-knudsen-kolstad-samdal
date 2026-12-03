@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen, lappene og rubrikken er ikke godkjent av gruppen, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3. desember. Lappene og rubrikken er ikke godkjent av alle, og ingen test er gjort
 created: 2026-12-01
 updated: 2026-12-03
 ---
@@ -56,9 +56,17 @@ Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 6. Testlederen kan hjelpe med tekniske problemer (for eksempel at siden ikke laster), men aldri med hvordan oppgavene løses.
 
-## 4. Introduksjon (forslag, leses ordrett)
+## 4. Introduksjon (godkjent 3. desember, leses ordrett)
 
-> «Takk for at du vil hjelpe oss. Tenk deg at du er Kari. Hun er innkjøper i en liten møbelfabrikk, og hver morgen må hun finne ut hva som skal bestilles. Hun bruker COSI - MRP til dette: Hun laster opp en Excel-fil med stykklisten, lageret og behovene, og appen regner ut bestillingsplanen. Det er appen vi tester, ikke deg. Du kan klikke på det du vil vite mer om. Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Først laster du opp filen testeksempel 01, som ligger på skrivebordet. Deretter får du tre korte oppgaver, én om gangen.»
+**Godkjent 3.12** (Sebastian og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+
+> «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
+>
+> Tenk deg at du er Kari. Hun kjøper inn deler til en liten fabrikk som lager kontorstoler. Hun bruker appen COSI - MRP til å finne ut hva hun må bestille, og når. Hun laster opp en Excel-fil som viser hva stolene består av, hva som ligger på lager og hva som skal lages. Så regner appen ut resten.
+>
+> Først laster du opp filen «testeksempel 01», som ligger på skrivebordet, og trykker Beregn. Deretter får du tre korte oppgaver på hver sin lapp, én om gangen. Les lappen høyt, og si fra når du har svaret.
+>
+> Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Har du noen spørsmål før vi begynner?»
 
 ## 5. Oppgavelapper og svar
 

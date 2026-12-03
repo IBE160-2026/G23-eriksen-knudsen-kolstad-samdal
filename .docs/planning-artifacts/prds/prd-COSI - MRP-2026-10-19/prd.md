@@ -13,7 +13,7 @@ Denne PRD-en beskriver hva første versjon av COSI - MRP skal gjøre. Den er skr
 
 Begrepene i §3 Ordliste brukes likt i hele dokumentet og følger ordbanken (`.docs/ordbank.md`). Funksjonene står i §4, med funksjonskrav (FR-1 til FR-34) under hver funksjon. Kravene har faste nummer, så epics, stories og tester kan vise til dem. Begrunnelser, tekniske innspill, endringshistorikk og lukkede spørsmål står i `addendum.md` i denne mappen. Beslutningene fra 2026-11-05 står i `beslutninger-2026-11-05.md`, beslutningene fra gruppemøtet står i `beslutninger-2026-11-09.md`, og beslutningene etter faglærers tilbakemelding (`tilbakemelding-prd.md`) står i `beslutninger-2026-11-13.md`.
 
-**Status:** Ferdig. Gjennomgått av gruppen, og beslutningene fra gruppemøtet og etter faglærers tilbakemelding er ført inn. Åpent spørsmål: §9 nr. 4 (introduksjonen til brukertesten), som ikke hindrer UX, arkitektur eller epics.
+**Status:** Ferdig. Gjennomgått av gruppen, og beslutningene fra gruppemøtet og etter faglærers tilbakemelding er ført inn. §9 nr. 4 (introduksjonen til brukertesten) ble avgjort 3. desember.
 
 ## 1. Visjon
 
@@ -628,7 +628,7 @@ Oppgavene og grensen for når en oppgave er løst, står i SM-3. Testen bruker b
 
 Spørsmålene beholder nummeret sitt, så andre dokumenter kan vise til dem. De lukkede spørsmålene (1–3 og 5–12) står i addendum med samme nummer.
 
-4. Hva inneholder den korte introduksjonen til brukertesten (SM-3)? Testpersonene og prosedyren (§8.1), oppgavene (SM-3), tidspunktet og hvor resultatet dokumenteres (§8.1) er besluttet. **Ansvarlig:** gruppen. **Tas opp:** innen fredag 4. desember, før prøvetesten 5. desember (§8.1). Forslaget står i EXPERIENCE.md › Brukertest. Hindrer ikke arkitektur eller epics.
+4. **Avgjort 3. desember.** Introduksjonen står i EXPERIENCE.md › Brukertest og i `.docs/brukertest/brukertest-resultat.md`. Den er godkjent av Sebastian og Oda, og nevner ikke grensen på 3 minutter. Opprinnelig spørsmål: Hva inneholder den korte introduksjonen til brukertesten (SM-3)? Testpersonene og prosedyren (§8.1), oppgavene (SM-3), tidspunktet og hvor resultatet dokumenteres (§8.1) er besluttet. **Ansvarlig:** gruppen. **Tas opp:** innen fredag 4. desember, før prøvetesten 5. desember (§8.1). Forslaget står i EXPERIENCE.md › Brukertest. Hindrer ikke arkitektur eller epics.
 
 ## 10. Antagelser
 

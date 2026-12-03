@@ -68,7 +68,7 @@ Carmen har gjennomgått spec-en. Koden er bygget og testet lokalt, og pushes ett
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|
-| B1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset 22. november (avsnitt 4 i `brukertest-resultat.md`) | Carmen: ja (1. desember) |
+| B1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset 22. november. Strammet inn 3. desember (avsnitt 4 i `brukertest-resultat.md`) | Carmen: ja til Sebastians tekst (1. desember). **Avgjort 3. desember:** Sebastian og Oda har godkjent den strammede teksten. Grensen på 3 minutter nevnes ikke (meldt av Oda, 3. desember) |
 | B2 | Oppgavelappene og svarene | Som i avsnitt 5. Svarene er fra `testeksempel-01-fasit.xlsx` | Carmen: ja (1. desember) |
 | B3 | Rubrikken for oppgave 2 (hva som er galt, og hva Kari bør gjøre) | Som i avsnitt 6 | Carmen: ja (1. desember) |
 | B4 | Hvem gjør **prøvetesten** 5. desember? PRD §8.1 sier et gruppemedlem. Sebastian foreslår en person utenfor gruppen | Følg PRD-en (et gruppemedlem). Velger dere en utenfor gruppen, må PRD §8.1 rettes | **Avgjort 3. desember:** en person utenfor gruppen, slik Sebastian foreslo. PRD §8.1, EXPERIENCE.md og ordbanken er rettet (meldt av Oda, 3. desember) |

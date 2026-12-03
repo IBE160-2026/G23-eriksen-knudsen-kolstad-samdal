@@ -362,7 +362,7 @@ Med i v1, men kuttes først (PRD §7.1), og planlegges som et eget, senere epic 
 
 ## Brukertest (SM-3)
 
-Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen er åpen (PRD §9 nr. 4) og skal avgjøres av gruppen innen 4.12, før prøvetesten 5.12. Forslaget under er Sebastians, tilpasset avklaringene 22.11. `[ASSUMPTION]` til gruppen har godkjent det.
+Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen (PRD §9 nr. 4) ble godkjent 3.12 og står under. Den nevner ikke grensen på 3 minutter.
 
 **Før testuka.**
 
@@ -387,9 +387,17 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 4. **Testlederen** sier bare «Hva ser du etter nå?» og «Fortsett slik du ville gjort selv.» Alt annet regnes som hjelp og noteres.
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 
-**Introduksjon (forslag):**
+**Introduksjon (godkjent 3.12):**
 
-> «Takk for at du vil hjelpe oss. Tenk deg at du er Kari. Hun er innkjøper i en liten møbelfabrikk, og hver morgen må hun finne ut hva som skal bestilles. Hun bruker COSI - MRP til dette: Hun laster opp en Excel-fil med stykklisten, lageret og behovene, og appen regner ut bestillingsplanen. Det er appen vi tester, ikke deg. Du kan klikke på det du vil vite mer om. Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Først laster du opp filen testeksempel 01, som ligger på skrivebordet. Deretter får du tre korte oppgaver, én om gangen.»
+**Godkjent 3.12** (Sebastian og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+
+> «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
+>
+> Tenk deg at du er Kari. Hun kjøper inn deler til en liten fabrikk som lager kontorstoler. Hun bruker appen COSI - MRP til å finne ut hva hun må bestille, og når. Hun laster opp en Excel-fil som viser hva stolene består av, hva som ligger på lager og hva som skal lages. Så regner appen ut resten.
+>
+> Først laster du opp filen «testeksempel 01», som ligger på skrivebordet, og trykker Beregn. Deretter får du tre korte oppgaver på hver sin lapp, én om gangen. Les lappen høyt, og si fra når du har svaret.
+>
+> Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Har du noen spørsmål før vi begynner?»
 
 **Oppgavelapper og fasitsvar** (fra `testdata/testeksempel-01-fasit.xlsx`):
 
@@ -423,13 +431,13 @@ Utsatt fra v1. Gjenopptas bare ved behov.
 
 ## Åpne designbeslutninger
 
-Bare spørsmål 1 må avgjøres snart. Spørsmål 2 ble avgjort 3.12. Ingen av spørsmålene stopper arkitekturen eller epics (PRD §9).
+Spørsmål 1 og 2 ble avgjort 3.12. Ingen av spørsmålene stopper arkitekturen eller epics (PRD §9).
 
 Besluttet 22.11 og ikke lenger åpent: rekkefølgen (U14), én lang side (U1), ukefilteret starter på «Alle uker» (U4), ingen ukeplan (U5), introduksjonsside og startside (U6), lys og mørk (U7), ordene (U3, U8), Endringer etter bestillingsforslagene (U9), filteret for kritiske deler (U10), valg av beregning (U11), eksepsjonsmarkøren (U12), meldingene (U2, U13), tallboksene og seksjonsmenyen. Spørsmål 3 og 7 er avgjort i arkitekturen 22.11 (se tabellen).
 
 | # | Spørsmål | Forslag i dette utkastet | Frist | Ansvarlig | Kilde |
 |---|---|---|---|---|---|
-| 1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset (se Brukertest). Den er kort, som gruppen bestemte 9.11 | **Innen 4.12, før prøvetesten 5.12** | Gruppen | PRD §9 nr. 4 |
+| ~~1~~ | ~~Introduksjonen til brukertesten (PRD §9 nr. 4)~~ | **Avgjort 3.12:** en strammet versjon av Sebastians tekst (se Brukertest), godkjent av Sebastian og Oda. Grensen på 3 minutter nevnes ikke | Lukket | Gruppen | PRD §9 nr. 4 |
 | ~~2~~ | ~~Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen?~~ | **Avgjort 3.12:** en person utenfor gruppen, slik Sebastian foreslo. PRD §8.1 er endret | Lukket | Gruppen | Sebastian mot PRD §8.1 |
 | ~~3~~ | ~~Skriften: selvhostet (NFR-4) eller fra Google Fonts som i prototypen?~~ | **Avgjort i arkitekturen 22.11 (AD-1):** IBM Plex Sans, IBM Plex Sans Condensed og IBM Plex Mono selvhostes i appen via `@fontsource`. Prototypen kan beholde Google Fonts | Lukket | Arkitekturen | DESIGN.md, Sebastian |
 | 4 | Endelig ordlyd i meldingene (FR-13) | Tekstene over prøves i prøvetesten og språkvaskes etterpå | Etter prøvetesten | Gruppen | Sebastian, fasitene |
