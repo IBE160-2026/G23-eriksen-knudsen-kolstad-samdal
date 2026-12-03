@@ -997,7 +997,22 @@ export function formaterTidspunkt(iso: string): string {
 }
 
 // --- Lagring og eksport ---------------------------------------------------
-export const lagringOgEksport = {} as const
+export const lagringOgEksport = {
+  /** Siden Lagrede kjøringer (Story 4.4, UX-DR30, EXPERIENCE.md). */
+  lagredeKjoringer: {
+    ingen: 'Ingen lagrede kjøringer ennå.',
+    kjort: (tidspunkt: string) => `Kjørt ${tidspunkt}`,
+    slett: 'Slett',
+    /** Det tilgjengelige navnet på «Slett» i en linje, så knappene ikke heter det samme. */
+    slettNavn: (beskrivelse: string, varenummer: string) => `Slett lagret kjøring for ${beskrivelse} (${varenummer})`,
+    bekreft: (beskrivelse: string, varenummer: string) =>
+      `Slette lagret kjøring for ${beskrivelse} (${varenummer})? Neste opplasting vises uten sammenligning.`,
+    avbryt: 'Avbryt',
+    slettet: 'Lagret kjøring er slettet. Neste opplasting vises uten sammenligning.',
+    /** Når nettleseren ikke tillater sletting (L5 i spec-en for 4.4). */
+    kunneIkkeSlette: 'Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.',
+  },
+} as const
 
 // --- Kapasitet ------------------------------------------------------------
 export const kapasitet = {} as const

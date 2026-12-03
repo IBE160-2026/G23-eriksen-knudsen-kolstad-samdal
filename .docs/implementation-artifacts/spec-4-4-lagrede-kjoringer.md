@@ -1,0 +1,70 @@
+---
+title: 'Story 4.4: Lagrede kjøringer'
+type: 'feature'
+created: '2026-12-03'
+status: 'draft'
+baseline_commit: '21126c4'
+route: 'dispatch'
+review_loop_iteration: 0
+context:
+  - '{project-root}/.docs/planning-artifacts/epics.md'
+  - '{project-root}/.docs/implementation-artifacts/spec-4-1-husk-siste-kjoring.md'
+---
+
+<frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
+
+## Intent
+
+**Problem:** Med 4.1 husker appen siste kjøring per ferdigprodukt, men Kari kan ikke se hvilke ferdigprodukter appen husker, og hun kan ikke starte på nytt uten sammenligning for ett produkt (FR-21, UJ-3 unntak). Siden Lagrede kjøringer er en plassholder fra Story 1.3.
+
+**Approach:** Siden lister de lagrede kjøringene ved å gå gjennom nøklene med prefikset `cosi-mrp:kjoring:` (AD-10), med én linje per ferdigprodukt. «Slett» spør i linjen og fjerner bare nøkkelen for det ferdigproduktet. Lagringen får `lesAlleLagredeKjoringer` og `slettLagretKjoring`, og siden bruker dem gjennom `app/lagrede-kjoringer.ts`, siden `ui/` ikke kan bruke `lagring/` direkte.
+
+## Åpne valg som gruppen må ta før koden skrives
+
+| # | Valg | Forslag (brukt i koden) |
+|---|---|---|
+| L1 | Rekkefølgen på linjene. Ingen dokumenter sier noe | Nyeste kjøring øverst |
+| L2 | Hvor går fokus når kjøringen er slettet? Linjen med «Slett» er borte | Til meldingen «Lagret kjøring er slettet …», som står øverst på siden og kan få fokus. Den kunngjøres også i statusregionen |
+| L3 | Et utdrag appen ikke forstår (ukjent versjon, ødelagt JSON) | Står ikke i listen, siden det regnes som om det ikke finnes (AD-10). Det blir erstattet ved neste kjøring for ferdigproduktet |
+| L4 | Blokkert lagring | Siden viser «Ingen lagrede kjøringer ennå.», som er sant: appen kan ikke huske noe |
+| L5 | Sletting som feiler (lagringen blokkert mellom visning og sletting) | «Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.» Ny tekst, ikke i EXPERIENCE.md |
+| L6 | Esc i bekreftelsen | Gjør det samme som «Avbryt» |
+| L7 | Hva heter «Slett» for skjermleseren, når det står én per linje? | «Slett lagret kjøring for Kontorstol Basic (100-002)» |
+
+## Boundaries & Constraints
+
+**Always:**
+- **Siden (`#/lagrede-kjoringer`, UX-DR30):** én linje per ferdigprodukt på `surface-raised` med beskrivelse, varenummer i `code` (Mono), tidspunkt i `ink-secondary` og «Slett». Uten lagrede kjøringer: «Ingen lagrede kjøringer ennå.» i en informasjonsboks.
+- **Bekreftelsen** står i linjen: «Slette lagret kjøring for ‹beskrivelse› (‹varenummer›)? Neste opplasting vises uten sammenligning.» med «Slett» og «Avbryt». Fokus starter på «Avbryt». «Avbryt» lukker bekreftelsen og setter fokus tilbake på «Slett». Aldri `confirm()` eller en modal.
+- **Sletting:** fjerner nøkkelen `cosi-mrp:kjoring:<varenummer>` og ingenting annet. Meldingen «Lagret kjøring er slettet. Neste opplasting vises uten sammenligning.» står på siden og kunngjøres i statusregionen. Det finnes ingen data om ferdigproduktet igjen i nettleseren (NFR-10).
+- `lagring/lagrede-kjoringer.ts` er fortsatt den eneste fila som bruker `localStorage`. Hver lesing og sletting står i `try/catch`.
+- Tekstene står i `tekster/nb.ts` (`lagringOgEksport.lagredeKjoringer`).
+
+**Ask First:**
+- En egen indeks over lagrede kjøringer (AD-10 sier at det ikke skal finnes en).
+
+**Never:**
+- `confirm()`, modal eller toast.
+- Endringer på `brukertest`-branchen.
+
+## Rekkefølge og avhengigheter
+
+4.4 trenger 4.1 (#66) for lagringen. E2e-testen for «neste opplasting vises uten sammenligning» trenger 4.3 (#68), siden det er der informasjonsboksen «Første kjøring …» står. Branchen bygger derfor på `story/4.3-endringer`, og PR-en skal flettes etter #66, #67 og #68.
+
+## Tester (AD-16, AD-18: `test:e2e` kjøres, siden `ui/` endres)
+
+**Enhet:**
+- `tests/lagring/lagrede-kjoringer-liste.test.ts`: listen finner bare nøklene med prefikset, et utdrag appen ikke forstår er ikke med, tom og blokkert lagring gir tom liste, sletting fjerner bare nøkkelen for ferdigproduktet, og blokkert lagring gir `false`.
+- `tests/ui/lagrede-kjoringer.test.ts`: «Ingen lagrede kjøringer ennå.», og en linje med beskrivelse, varenummer i `code`, tidspunkt og «Slett» med eget navn.
+
+**Playwright** (`e2e/lagrede-kjoringer.spec.ts`):
+- Uten lagrede kjøringer: meldingen.
+- Testeksempel 01 og 02: to linjer. «Slett» viser bekreftelsen med fokus på «Avbryt». «Avbryt» og Esc lukker den med fokus tilbake på «Slett». «Slett» i bekreftelsen fjerner bare 100-002, meldingen står og har fokus, statusregionen sier den, og ingen verdi i `localStorage` inneholder 100-002. Testeksempel 01 på nytt viser «Første kjøring for Kontorstol Basic» og ingen Endringer. Ingen nettleserdialog dukker opp.
+
+## Spec Change Log
+
+| Dato | Endring | Av |
+|---|---|---|
+| 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
+
+</frozen-after-approval>

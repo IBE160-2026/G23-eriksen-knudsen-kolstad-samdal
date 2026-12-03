@@ -1631,3 +1631,55 @@ h2[tabindex='-1']:focus {
 .forste-kjoring {
   margin-top: var(--spacing-4);
 }
+
+/* Lagrede kjøringer (Story 4.4, DESIGN.md › Lagrede kjøringer): én linje per ferdigprodukt på surface-raised, og
+   bekreftelsen i linjen. */
+.lagrede-kjoringer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  max-width: 60rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.lagret-kjoring {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-md);
+}
+
+.lagret-kjoring-beskrivelse {
+  font-weight: 600;
+}
+
+.lagret-kjoring-varenummer {
+  font-family: var(--font-mono);
+}
+
+.lagret-kjoring-tidspunkt {
+  margin-right: auto;
+  color: var(--ink-secondary);
+}
+
+.lagret-kjoring-sporsmal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.lagret-kjoring-knapper {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.lagrede-melding {
+  max-width: 60rem;
+  margin-bottom: var(--spacing-3);
+}
