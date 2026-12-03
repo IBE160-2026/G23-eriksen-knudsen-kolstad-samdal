@@ -16,4 +16,4 @@
 - [x] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — slå sammen eller forkaste den lokale brukertest-resultat.md mot versjonen på main (#59) (løst 2026-12-03, #64)
 - [ ] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — navn på testleder/notatfører (B6), forhåndsprøve (B11) og brukertest-branchen (B8)
 - [x] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — fr-2 (3.4) er krysset av i lista, men del A (tastatur) er ikke gjort (avkrysningen fjernet 2026-12-03)
-- [ ] 2026-12-03 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — forkast de ucommittede endringene i prd.md, EXPERIENCE.md og ordbank.md på 3.4-grenen (dekket av #64)
+- [x] 2026-12-03 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — forkast de ucommittede endringene i prd.md, EXPERIENCE.md og ordbank.md på 3.4-grenen (dekket av #64) (løst 2026-12-03)

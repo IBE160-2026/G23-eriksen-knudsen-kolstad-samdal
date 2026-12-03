@@ -16,4 +16,4 @@ Oda ba om en PR fra main med det som bare fantes lokalt på 3.4-grenen, og om å
 - Introduksjonen og nullstillingen er ikke tatt med, fordi de ikke er avgjort.
 
 ### Åpne punkter
-- De ucommittede endringene i `prd.md`, EXPERIENCE.md og `ordbank.md` på `story/3.4-tilgjengelighetstest` dekker nå det samme som #64, og vil gi konflikt. De bør forkastes på 3.4-grenen.
+- Ingen. De ucommittede endringene i `prd.md`, EXPERIENCE.md og `ordbank.md` på 3.4-grenen er forkastet etter ønske fra Oda (dekket av #64, patch tatt vare på i scratchpad som `forkastet-3.4.patch`).
