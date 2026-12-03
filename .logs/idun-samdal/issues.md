@@ -160,3 +160,4 @@
 - [ ] 2026-12-03 [logo-og-favicon](918-2026-12-03-23-58-00-logo-og-favicon.md) — logoen i appmenyen og som favicon, #71 flettet til main. Ikke på brukertest (Idun avgjør)
 - [ ] 2026-12-04 [logo-pa-brukertest](917-2026-12-04-00-00-00-logo-pa-brukertest.md) — brukertest spolt fram til 9662c54 (med logoen), Oda informert i #63. Logoen på begge nettsidene
 - [ ] 2026-12-04 [provetest-p0-og-samtykke](916-2026-12-04-00-31-00-provetest-p0-og-samtykke.md) — #64 godkjent og flettet (B1, B4), P0 ikke med i brukertesten (#72), ingen opptak og samtykketekst (#73, Carmen bedt om å godkjenne i etterkant)
+- [ ] 2026-12-04 [rydding-for-testbygget](915-2026-12-04-00-40-00-rydding-for-testbygget.md) — #48 og favicon var gjort, småpunktene fra #53 rettet i #74 og brukertest oppdatert til 45ce2c1
