@@ -724,6 +724,9 @@ export const resultat = {
       tittel: 'Kritiske deler',
       forklaring: 'Deler der planen ikke går opp.',
       forklaringNull: 'Planen går opp for alle delene.',
+      /** Med én kritisk del leses tallet og tittelen som én frase: «1 Kritisk del», ikke «1 Kritiske deler». */
+      tittelEn: 'Kritisk del',
+      forklaringEn: 'Delen der planen ikke går opp.',
     },
     forslagUke1: {
       tittel: 'Bestillingsforslag i uke 1',

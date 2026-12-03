@@ -35,7 +35,8 @@ export function Appmeny({ aktiv }: { aktiv: RuteId }) {
   return (
     <nav className="appmeny" aria-label={felles.appmeny}>
       <a className="appmeny-logo" href={ruteFor('introduksjon').adresse}>
-        <span className="appmeny-logo-merke" aria-hidden="true" />
+        {/* Logoen til COSI - MRP. Navnet står rett etter, så bildet er pynt for skjermleseren (alt=""). */}
+        <img className="appmeny-logo-merke" src="/logo.png" alt="" width={28} height={28} />
         {felles.appnavn}
       </a>
       <ul className="appmeny-lenker">

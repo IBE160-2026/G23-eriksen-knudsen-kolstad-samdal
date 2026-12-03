@@ -1152,6 +1152,21 @@ h2[tabindex='-1']:focus {
   border-bottom: 1px solid var(--line);
 }
 
+/* Målerade (Bestillingsforslag.tsx): innholdet ligger i en usynlig blokk med høyde 0. Raden synes ikke og har ingen høyde,
+   men innholdet teller med i kolonnebreddene i alle nettlesere (avvik A17). */
+.forslagtabell .forslag-maal td {
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border: 0;
+}
+
+.forslag-maal-innhold {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 /* De to tomme radene i en virtualisert liste: bare høyde, ingen linjer. Høyden settes i Bestillingsforslag.tsx. */
 .forslagtabell .forslag-avstand td {
   padding: 0;

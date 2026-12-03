@@ -440,7 +440,8 @@ test.describe('Alle kritiske deler og alle forfalte bestillinger i testeksempel 
         await page.keyboard.press('Escape')
         await expect(panel(page)).toHaveCount(0)
       }
-      const forfalt = page.locator('.forfalt-knapp')
+      // Bare knappene i listen, ikke de usynlige i målerade (tfoot, aria-hidden), som bare er der for kolonnebreddene (#62).
+      const forfalt = page.locator('.forslagtabell tbody .forfalt-knapp')
       const antallForfalt = await forfalt.count()
       for (let i = 0; i < antallForfalt; i++) {
         const knapp = forfalt.nth(i)
