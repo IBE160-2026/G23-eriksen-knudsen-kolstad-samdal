@@ -165,6 +165,26 @@ describe('Tallboksene (UX-DR15)', () => {
     expect(bokser2[3]).toBe('0 Forslag med forfalt mengde Ingenting skulle vært bestilt før uke 1.')
   })
 
+  it('med én kritisk del står tittelen og forklaringen i entall (avvik B4 i kontrolltesten av Epic 2)', () => {
+    const en: ResultatData = { ...RESULTAT_01, kritiskeDeler: RESULTAT_01.kritiskeDeler.slice(0, 1) }
+    const html1 = tegn({ ...MED_RESULTAT, resultat: en })
+    const forste = [...html1.matchAll(/<a class="tallboks"[\s\S]*?<\/a>/g)].map((m) => tekst(m[0]))[0]
+    expect(forste).toBe('● 1 Kritisk del Delen der planen ikke går opp.')
+    // Seksjonsmenyen og overskriften er navn på seksjonen og står fortsatt i flertall.
+    expect(tekst(html1)).toContain('Kritiske deler 1')
+    expect(html1).toMatch(/<h2[^>]*>Kritiske deler<\/h2>/)
+  })
+
+  it('med ett forslag med forfalt mengde er teksten uendret, for bare kritiske deler har egen tekst i entall', () => {
+    const ett: ResultatData = { ...RESULTAT_01, bestillingsforslag: [forslag(1, 20)] }
+    const bokser1 = [...tegn({ ...MED_RESULTAT, resultat: ett }).matchAll(/<a class="tallboks"[\s\S]*?<\/a>/g)].map((m) => tekst(m[0]))
+    expect(bokser1.slice(1)).toEqual([
+      '1 Bestillingsforslag i uke 1 Skal bestilles eller settes i produksjon denne uka.',
+      '1 Bestillingsforslag i alt Alle forslagene i horisonten.',
+      '! 1 Forslag med forfalt mengde Noe av mengden skulle vært bestilt før uke 1.',
+    ])
+  })
+
   it('er fire bokser i rekkefølgen kritiske deler, uke 1, i alt og forfalt', () => {
     expect(bokser.map(tekst)).toEqual([
       '● 4 Kritiske deler Deler der planen ikke går opp.',

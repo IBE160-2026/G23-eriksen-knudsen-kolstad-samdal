@@ -34,3 +34,42 @@ export function synligeRader(antall: number, rullTopp: number, omraadehoyde: num
   const siste = Math.ceil((Math.max(rullTopp, 0) + Math.max(omraadehoyde, 0)) / radhoyde)
   return { fra: Math.max(0, forste - BUFFER_RADER), til: Math.min(antall, siste + BUFFER_RADER) }
 }
+
+/** Tekstene som avgjør hvor bred en rad er. Hentes fra `tekster/nb.ts` i komponenten, så modellen er uten tekst (AD-9). */
+export type Forslagstekster = {
+  /** Teksten på knappen i kolonnen Forfalt, uten «! ». */
+  forfalt: (mengde: number) => string
+  tall: (verdi: number) => string
+}
+
+/** Så mange kandidater tas med der skriften ikke har like brede tegn (beskrivelse og forfalt). */
+export const KANDIDATER = 5
+/** Anslått bredde på et tegn og på en markør med mellomrom, i px. Brukes bare til å rangere beskrivelsene. */
+const TEGN_PX = 7.5
+const MARKOR_PX = 26
+
+/**
+ * Forslagene som er bredest i hver kolonne, til de skjulte målerade under listen (avvik A17 i kontrolltesten av Epic 2).
+ * Nettleseren regner kolonnebreddene ut fra radene i tabellen. Med målerade for de bredeste forslagene blant *alle*
+ * forslagene er breddene de samme uansett hvilken uke filteret viser og hvilke rader som er tegnet.
+ * Tall, varenummer (fast tegnbredde) og art er nøyaktige med én kandidat. Beskrivelse (med markører) og forfalt rangeres
+ * på antall tegn, så de fem bredeste tas med. Rekkefølgen er den i `forslag`, uten doble.
+ */
+export function maalerader(
+  forslag: readonly Bestillingsforslag[],
+  markorer: ReadonlyMap<string, number>,
+  t: Forslagstekster,
+): Bestillingsforslag[] {
+  const valgt = new Set<number>()
+  const storst = (verdi: (f: Bestillingsforslag) => number, antall = 1) => {
+    const rangert = forslag.map((f, i) => ({ i, v: verdi(f) })).sort((a, b) => b.v - a.v || a.i - b.i)
+    for (const { i, v } of rangert.slice(0, antall)) if (v >= 0) valgt.add(i)
+  }
+  storst((f) => String(f.frigivelsesuke).length)
+  storst((f) => f.varenummer.length)
+  storst((f) => t.tall(f.mengde).length)
+  for (const art of new Set(forslag.map((f) => f.art))) storst((f) => (f.art === art ? 1 : -1))
+  storst((f) => (f.forfaltMengde > 0 ? t.forfalt(f.forfaltMengde).length : -1), KANDIDATER)
+  storst((f) => f.beskrivelse.length * TEGN_PX + (markorer.get(f.varenummer) ?? 0) * MARKOR_PX, KANDIDATER)
+  return [...valgt].sort((a, b) => a - b).map((i) => forslag[i]!)
+}

@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 
 # Ordbank: COSI - MRP
@@ -153,6 +153,7 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Resultattabell | MRP-tabellen per del og uke, med eksepsjonene markert. | MRP-tabell, resultatside, oversikt |
 | Virtualisering | At en lang tabell eller liste bare tegner radene som synes i rulleområdet, pluss en buffer, så siden holder seg rask. Resten er fyllrader som holder høyden, og skjermleseren får antall og plass med `aria-rowcount` og `aria-rowindex`. Brukes i resultattabellen over 100 deler og i bestillingsforslagene over 200 forslag (NFR-5, UX-DR35, arkitektur kap. 12). Lagt inn 30.11 (GitHub #51). | windowing |
 | Fyllrad | En tom rad uten innhold i en virtualisert tabell eller liste, som tar plassen til radene som ikke er tegnet, så rullefeltet er like langt som før. Skjult for skjermleseren. Lagt inn 30.11 (GitHub #51). | avstandsrad, plassholder |
+| Målerad | En usynlig rad uten høyde under listen over bestillingsforslag, med de bredeste forslagene blant alle. Nettleseren tar den med når kolonnebreddene regnes ut, så kolonnene står stille når ukefilteret byttes eller listen rulles. Skjult for skjermleseren. Lagt inn 1.12 (avvik A17 i kontrolltesten av Epic 2). | størrelsesrad, sizer-rad |
 | Før/etter-sammenligning | Forskjellen i bestillingsforslag og eksepsjoner mellom forrige og ny kjøring for samme ferdigprodukt. Appen husker siste kjøring per ferdigprodukt (PRD FR-19, besluttet 2026-11-05). | – |
 | Testeksempel | Et utfylt datasett med fasit, i `testdata/` (01–05). | øvingseksempel (slettet, se merknad 4) |
 | Fasit | Manuelt kontrollert forventet resultattabell og eksepsjonsliste for et testeksempel. | – |
