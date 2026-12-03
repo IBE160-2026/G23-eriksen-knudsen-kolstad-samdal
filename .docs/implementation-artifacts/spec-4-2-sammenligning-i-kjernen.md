@@ -30,6 +30,7 @@ Ingen skjerm og ingen tekst. Kjøringen bruker ikke funksjonen før 4.3 (Endring
 | S2 | Hvor står linjene for en del som bare fantes i den **forrige** kjøringen (fjernet fra stykklisten)? Fasiten har ikke et slikt tilfelle | Etter delene i den nye stykklisten, i den gamle rekkefølgen. Da står de sist i hver gruppe, og «Fjernet»-linjen for delen står i gruppen Deler |
 | S3 | Står samme varenummer og uke to ganger i ett utdrag (skal ikke skje, FR-17) | Den siste gjelder. Ingen feil |
 | S4 | Rekkefølgen i gruppen Deler | Samme regel som S1 og S2: nye deler der de står i den nye stykklisten, fjernede deler sist |
+| S5 | **Tidspunktet for forrige kjøring.** Endringer (4.3) skal si «13.11 kl. 07:31 → 08:04», men `Sammenligning` har bare linjene | **Typeendring:** `Sammenligning` får `forrigeTidspunkt: string`, og `sammenlign` fyller det ut fra det forrige utdraget. Det er en endring i `typer.ts` (AD-3), så koordinatoren (Idun) og en som bruker typen (Carmen) må godkjenne den. Den hører hjemme her, ikke i 4.3, siden det er `sammenlign` som lager typen |
 
 ## Boundaries & Constraints
 
@@ -42,7 +43,7 @@ Ingen skjerm og ingen tekst. Kjøringen bruker ikke funksjonen før 4.3 (Endring
 - Like utdrag gir ingen linjer, også når tidspunktet er ulikt.
 
 **Ask First:**
-- Endringer i `Sammenligning`, `Sammenligningslinje` eller `LagretKjoring` i `typer.ts` (AD-3). Planen trenger ingen.
+- Endringer i `Sammenligning`, `Sammenligningslinje` eller `LagretKjoring` i `typer.ts` (AD-3). Planen trenger én: `forrigeTidspunkt` i `Sammenligning` (S5).
 
 **Never:**
 - Tekst eller meldinger i linjene.
@@ -66,5 +67,6 @@ Ingen skjerm og ingen tekst. Kjøringen bruker ikke funksjonen før 4.3 (Endring
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
+| 2026-12-03 | S5: `forrigeTidspunkt` i `Sammenligning` (flyttet hit fra 4.3, der overskriften trenger det). Eksemplene i `typer-eksempler.ts` har fått tidspunktet | Claude (for Idun) |
 
 </frozen-after-approval>
