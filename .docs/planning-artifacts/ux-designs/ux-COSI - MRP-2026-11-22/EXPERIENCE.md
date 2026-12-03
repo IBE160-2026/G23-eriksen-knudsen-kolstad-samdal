@@ -6,7 +6,7 @@ authors:
   - Sebastian (resultattabell, tekster, tilgjengelighet og brukertest, 13.11)
   - Oda (prototypene v1–v4 og avklaringene 22.11)
 created: 2026-11-12
-updated: 2026-11-30
+updated: 2026-12-03
 sources:
   - ../../prds/prd-COSI - MRP-2026-10-19/prd.md
   - ../../prds/prd-COSI - MRP-2026-10-19/addendum.md
@@ -367,7 +367,7 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 **Før testuka.**
 
 1. **Testbygg:** én fast adresse for 7.–10.12 (flyttet på kuttmøtet 30.11), som ikke endres i testuka. Radiogruppen er skjult, så Beregn gir bestillingsplanen (§8.1: bare trinn 1–2). Før første test bekreftes SM-1 og SM-2 for testeksempel 01 på akkurat den adressen.
-2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. PRD §8.1 sier at et gruppemedlem løser oppgavene. Sebastian foreslår en person utenfor gruppen (se Åpne designbeslutninger). Introduksjonen og oppgavelappene låses etterpå.
+2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. En person utenfor gruppen løser oppgavene (besluttet 3.12, PRD §8.1). Introduksjonen og oppgavelappene låses etterpå.
 3. **Samtykke og notater:** ingen opptak. Testpersonen gir samtykke til å delta (muntlig holder) og til at notatene brukes anonymisert. Notatføreren skriver svaret ordrett og veien. Forslag (B7 i #60, `gruppens-avklaringer-2026-12-01.md`: Carmen ja, ikke avgjort ennå). Rettes til «besluttet» når B7 er avgjort.
 
 **Oppsett per testperson.**
@@ -423,14 +423,14 @@ Utsatt fra v1. Gjenopptas bare ved behov.
 
 ## Åpne designbeslutninger
 
-Bare spørsmål 1 og 2 må avgjøres snart. Ingen av spørsmålene stopper arkitekturen eller epics (PRD §9).
+Bare spørsmål 1 må avgjøres snart. Spørsmål 2 ble avgjort 3.12. Ingen av spørsmålene stopper arkitekturen eller epics (PRD §9).
 
 Besluttet 22.11 og ikke lenger åpent: rekkefølgen (U14), én lang side (U1), ukefilteret starter på «Alle uker» (U4), ingen ukeplan (U5), introduksjonsside og startside (U6), lys og mørk (U7), ordene (U3, U8), Endringer etter bestillingsforslagene (U9), filteret for kritiske deler (U10), valg av beregning (U11), eksepsjonsmarkøren (U12), meldingene (U2, U13), tallboksene og seksjonsmenyen. Spørsmål 3 og 7 er avgjort i arkitekturen 22.11 (se tabellen).
 
 | # | Spørsmål | Forslag i dette utkastet | Frist | Ansvarlig | Kilde |
 |---|---|---|---|---|---|
 | 1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset (se Brukertest). Den er kort, som gruppen bestemte 9.11 | **Innen 4.12, før prøvetesten 5.12** | Gruppen | PRD §9 nr. 4 |
-| 2 | Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen? | Følg PRD-en, eller endre §8.1 hvis gruppen vil ha en utenfor gruppen | **Innen 4.12, før prøvetesten 5.12** | Gruppen | Sebastian mot PRD §8.1 |
+| ~~2~~ | ~~Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen?~~ | **Avgjort 3.12:** en person utenfor gruppen, slik Sebastian foreslo. PRD §8.1 er endret | Lukket | Gruppen | Sebastian mot PRD §8.1 |
 | ~~3~~ | ~~Skriften: selvhostet (NFR-4) eller fra Google Fonts som i prototypen?~~ | **Avgjort i arkitekturen 22.11 (AD-1):** IBM Plex Sans, IBM Plex Sans Condensed og IBM Plex Mono selvhostes i appen via `@fontsource`. Prototypen kan beholde Google Fonts | Lukket | Arkitekturen | DESIGN.md, Sebastian |
 | 4 | Endelig ordlyd i meldingene (FR-13) | Tekstene over prøves i prøvetesten og språkvaskes etterpå | Etter prøvetesten | Gruppen | Sebastian, fasitene |
 | 5 | Diskret tegn i cellen for fremskyndet mottak og mottak med forfalt frigivelse | Prøves mot SM-C3 i prøvetesten | Etter prøvetesten eller brukertesten | Gruppen | Sebastian |

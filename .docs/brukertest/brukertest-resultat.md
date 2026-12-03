@@ -2,6 +2,7 @@
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
 status: utkast. Introduksjonen, lappene og rubrikken er ikke godkjent av gruppen, og ingen test er gjort
 created: 2026-12-01
+updated: 2026-12-03
 ---
 
 # Brukertest (SM-3, Story 3.5)
@@ -14,7 +15,7 @@ Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD �
 
 ## 1. Beslutninger
 
-Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. Navn til B4, B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
+Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. B4 er avgjort 3. desember (en person utenfor gruppen). Navn til B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
 
 ## 2. Testbygget (Story 3.5, AD-17, UX-DR36)
 
@@ -92,7 +93,7 @@ Er svaret blandet (noe riktig og noe feil), regnes det som ikke godkjent for den
 
 | | |
 |---|---|
-| Testperson-ID (ikke navn) | T__ |
+| Testperson-ID (ikke navn) | T__ (P0 for prøvetesten) |
 | Dato og tid | |
 | Testleder og notatfører | |
 | Bakgrunn (innkjøp og planlegging, Excel, fag. Uten navn) | |
@@ -164,12 +165,12 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
-Prøvetesten gjøres med full prosedyre og tidtaking av en person gruppen har valgt (B4 i #60). Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
+Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
 | | |
 |---|---|
 | Dato | |
-| Hvem løste oppgavene | |
+| Hvem løste oppgavene | P0 (person utenfor gruppen, grov bakgrunn uten navn) |
 | Testleder | |
 | Bygg (commit og adresse) | |
 

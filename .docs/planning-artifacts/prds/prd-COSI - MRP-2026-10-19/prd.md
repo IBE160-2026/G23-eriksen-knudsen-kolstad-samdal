@@ -2,7 +2,7 @@
 title: COSI - MRP PRD
 status: final
 created: 2026-10-19
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # PRD: COSI - MRP
@@ -621,7 +621,7 @@ Testene gjennomføres hver for seg og etter samme prosedyre, så resultatene kan
 Oppgavene og grensen for når en oppgave er løst, står i SM-3. Testen bruker bare trinn 1 og 2 i §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
 - **Tid:** Brukertesten gjennomføres 7.–10. desember 2026. Datoen ble flyttet fra 2.–7. desember på kuttmøtet 30. november (§7.1), fordi forklaringene (trinn 2) ikke var bygd. Etter siste test er det fire dager igjen til fristen for rettelser og dokumentasjon (11.–14. desember).
-- **Prøvetest:** Lørdag 5. desember løser et gruppemedlem oppgavene som en prøve, for å se at introduksjonen og oppgavene fungerer. Prøvetesten teller ikke med i resultatet.
+- **Prøvetest:** Lørdag 5. desember løser en person utenfor gruppen oppgavene som en prøve, for å se at introduksjonen og oppgavene fungerer. Prøvetesten teller ikke med i resultatet. Gruppen bestemte 3. desember at prøvetesten gjøres av en person utenfor gruppen, slik Sebastian foreslo, og ikke av et gruppemedlem.
 - **Dokumentasjon:** Introduksjonen, oppgavene og resultatet per testperson (anonymisert) dokumenteres i `.docs/brukertest/brukertest-resultat.md`, sammen med endringene testen førte til.
 
 ## 9. Åpne spørsmål
