@@ -173,7 +173,7 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
-Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
+Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **P0 er ikke med som testperson i brukertesten 7.–10. desember**, siden P0 har sett oppgavene og hva som er riktig svar (avgjort 4. desember, Idun). Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
 | | |
 |---|---|
@@ -202,7 +202,7 @@ Kjente punkter å se etter i prøvetesten (fra tidligere stories):
 
 ## 11. Resultat fra brukertesten 7.–10. desember
 
-Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs.
+Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs. Personen fra prøvetesten (P0) er ikke med.
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|
