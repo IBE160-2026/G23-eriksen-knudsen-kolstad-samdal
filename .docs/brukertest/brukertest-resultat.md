@@ -128,14 +128,26 @@ Er svaret blandet (noe riktig og noe feil), regnes det som ikke godkjent for den
 
 Fritt notat (hva testpersonen sa høyt, hva hun lette etter, hva som forvirret):
 
-## 8. Samtykke og personvern (forslag)
+## 8. Samtykke og personvern (avgjort 4. desember)
 
-**B7 i #60: forslag om ingen opptak** (Carmen: ja. Ikke avgjort ennå). Det som velges, står likt her og i EXPERIENCE.md › Brukertest.
+**B7 i #60: ingen opptak** (Carmen: ja 1. desember, Idun: avgjort 4. desember). Det står likt her og i EXPERIENCE.md › Brukertest.
 
-- **Alternativ 1, uten opptak (Carmens forslag, ja 1. desember):** ingen opptak. Notatføreren skriver svaret ordrett og veien (tallbokser, seksjonsmeny, rulling, tabell, panel), og vurderingen gjøres fra notatene. Testpersonen gir **samtykke til å delta** (muntlig holder) og til at **notatene brukes anonymisert**. Enklere for personvernet. EXPERIENCE.md › Brukertest (oppsett, punkt 3) er rettet tilsvarende i samme PR.
-- **Alternativ 2, med opptak (EXPERIENCE.md og det første utkastet):** skriftlig samtykke fra hver testperson til opptak av skjerm og lyd, før testen. Samtykket sier hva opptaket brukes til (å vurdere appen), at bare gruppen ser det, at resultatet anonymiseres, og at opptaket **slettes etter vurderingen**.
-- I `brukertest-resultat.md` står testpersonene bare med ID og bakgrunn, aldri navn.
-- Ingen persondata ligger i repoet. Samtykkene oppbevares utenfor repoet.
+- **Ingen opptak** av skjerm eller lyd. Notatføreren skriver svaret ordrett og veien (tallbokser, seksjonsmeny, rulling, tabell, panel), og vurderingen gjøres fra notatene.
+- Testpersonen gir **samtykke til å delta** og til at **notatene brukes anonymisert**. Muntlig samtykke holder. Testlederen leser teksten under ordrett, **før** introduksjonen (avsnitt 4), og notatføreren krysser av i notatskjemaet (avsnitt 7). Sier personen nei, gjøres ingen test, og ingenting noteres.
+- I dette dokumentet står testpersonene bare med kode (P0, T1–T8) og en grov bakgrunn, aldri med navn.
+- Ingen persondata ligger i repoet. Hvem som har vært testperson, skrives ikke ned noe sted.
+
+### Samtykketekst (leses ordrett av testlederen)
+
+> «Før vi begynner: Vi er en studentgruppe i emnet IBE160 som har laget en app, og vi vil se om den er lett å bruke. Det tar cirka 15 minutter.
+>
+> Det er frivillig å være med, og du kan stoppe når som helst uten å si hvorfor.
+>
+> Vi tar ikke opptak av skjermen eller av lyd. En av oss skriver ned hva du svarer og hvordan du finner fram i appen. Notatene har ikke navnet ditt, bare en kode, og vi skriver bare kort om bakgrunnen din, for eksempel om du har jobbet med innkjøp eller Excel. Notatene brukes til å forbedre appen og i rapporten vår, og ingen skal kunne kjenne deg igjen i dem.
+>
+> Er det greit for deg?»
+
+Svarer personen ja, krysser notatføreren av «ja» i notatskjemaet, og testlederen går videre til introduksjonen.
 
 ## 9. Forhåndsprøve av forklaringspanelet (AK 2 i Story 3.5)
 
