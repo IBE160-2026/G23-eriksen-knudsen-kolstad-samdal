@@ -11,3 +11,5 @@
 - [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — bekrefte at den som gjør prøvetesten ikke også er testperson i brukertesten 7.–10.12
 - [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — gruppen bør godkjenne eksemplene i rubrikken for oppgave 2 i brukertest-resultat.md
 - [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — avgjøre om panelet lukkes med Esc eller Lukk ved nullstilling (EXPERIENCE.md og epics.md mot tilgjengelighetstest A20)
+- [ ] 2026-12-03 [retro-epic-2-review-rettelser](997-2026-12-03-19-27-10-retro-epic-2-review-rettelser.md) — Sebastian har ikke svart på #60 (K2/V1, V2, V10)
+- [ ] 2026-12-03 [retro-epic-2-review-rettelser](997-2026-12-03-19-27-10-retro-epic-2-review-rettelser.md) — vent på Iduns kommentar om T1–T8 på #61
