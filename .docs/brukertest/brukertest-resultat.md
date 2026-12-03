@@ -1,7 +1,8 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen, lappene og rubrikken er ikke godkjent av gruppen, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3. desember. Lappene og rubrikken er ikke godkjent av alle, og ingen test er gjort
 created: 2026-12-01
+updated: 2026-12-03
 ---
 
 # Brukertest (SM-3, Story 3.5)
@@ -14,7 +15,7 @@ Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD �
 
 ## 1. Beslutninger
 
-Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. Navn til B4, B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
+Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. B4 er avgjort 3. desember (en person utenfor gruppen). Navn til B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
 
 ## 2. Testbygget (Story 3.5, AD-17, UX-DR36)
 
@@ -55,9 +56,17 @@ Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 6. Testlederen kan hjelpe med tekniske problemer (for eksempel at siden ikke laster), men aldri med hvordan oppgavene løses.
 
-## 4. Introduksjon (forslag, leses ordrett)
+## 4. Introduksjon (godkjent 3. desember, leses ordrett)
 
-> «Takk for at du vil hjelpe oss. Tenk deg at du er Kari. Hun er innkjøper i en liten møbelfabrikk, og hver morgen må hun finne ut hva som skal bestilles. Hun bruker COSI - MRP til dette: Hun laster opp en Excel-fil med stykklisten, lageret og behovene, og appen regner ut bestillingsplanen. Det er appen vi tester, ikke deg. Du kan klikke på det du vil vite mer om. Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Først laster du opp filen testeksempel 01, som ligger på skrivebordet. Deretter får du tre korte oppgaver, én om gangen.»
+**Godkjent 3.12** (Sebastian og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+
+> «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
+>
+> Tenk deg at du er Kari. Hun kjøper inn deler til en liten fabrikk som lager kontorstoler. Hun bruker appen COSI - MRP til å finne ut hva hun må bestille, og når. Hun laster opp en Excel-fil som viser hva stolene består av, hva som ligger på lager og hva som skal lages. Så regner appen ut resten.
+>
+> Først laster du opp filen «testeksempel 01», som ligger på skrivebordet, og trykker Beregn. Deretter får du tre korte oppgaver på hver sin lapp, én om gangen. Les lappen høyt, og si fra når du har svaret.
+>
+> Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Har du noen spørsmål før vi begynner?»
 
 ## 5. Oppgavelapper og svar
 
@@ -92,7 +101,7 @@ Er svaret blandet (noe riktig og noe feil), regnes det som ikke godkjent for den
 
 | | |
 |---|---|
-| Testperson-ID (ikke navn) | T__ |
+| Testperson-ID (ikke navn) | T__ (P0 for prøvetesten) |
 | Dato og tid | |
 | Testleder og notatfører | |
 | Bakgrunn (innkjøp og planlegging, Excel, fag. Uten navn) | |
@@ -164,12 +173,12 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
-Prøvetesten gjøres med full prosedyre og tidtaking av en person gruppen har valgt (B4 i #60). Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
+Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
 | | |
 |---|---|
 | Dato | |
-| Hvem løste oppgavene | |
+| Hvem løste oppgavene | P0 (person utenfor gruppen, grov bakgrunn uten navn) |
 | Testleder | |
 | Bygg (commit og adresse) | |
 

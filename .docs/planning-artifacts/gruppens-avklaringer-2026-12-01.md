@@ -2,7 +2,7 @@
 title: Det gruppen må avklare (Epic 3, 1. desember 2026)
 status: D1, D5, G1, K2/V1, V2, V7 og V10 er avgjort, navnene mangler
 created: 2026-12-01
-updated: 2026-12-01 (kveld)
+updated: 2026-12-03
 ---
 
 # Det gruppen må avklare
@@ -24,7 +24,7 @@ Samlet liste over det som venter på en avgjørelse fra gruppen, med et forslag 
 | Hva | Frist |
 |---|---|
 | ~~D1, D5, G1 (del 1) og K2/V1, V2, V7 og V10 (del 2)~~ avgjort 1. desember | ~~2. desember~~ |
-| Navn på testere, testleder og forhåndsprøve (T1–T3, B4, B6, B11) | **3. desember** |
+| Navn på testere, testleder og forhåndsprøve (T1–T3, ~~B4~~, B6, B11) | **3. desember** |
 | Resten av del 4 (brukertesten, PRD §9 nr. 4) | **4. desember** |
 
 ## Del 1. Story 3.2, forklaringspanelet (PR #56). Blokkerer flettingen
@@ -68,10 +68,10 @@ Carmen har gjennomgått spec-en. Koden er bygget og testet lokalt, og pushes ett
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|
-| B1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset 22. november (avsnitt 4 i `brukertest-resultat.md`) | Carmen: ja (1. desember) |
+| B1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset 22. november. Strammet inn 3. desember (avsnitt 4 i `brukertest-resultat.md`) | Carmen: ja til Sebastians tekst (1. desember). **Avgjort 3. desember:** Sebastian og Oda har godkjent den strammede teksten. Grensen på 3 minutter nevnes ikke (meldt av Oda, 3. desember) |
 | B2 | Oppgavelappene og svarene | Som i avsnitt 5. Svarene er fra `testeksempel-01-fasit.xlsx` | Carmen: ja (1. desember) |
 | B3 | Rubrikken for oppgave 2 (hva som er galt, og hva Kari bør gjøre) | Som i avsnitt 6 | Carmen: ja (1. desember) |
-| B4 | Hvem gjør **prøvetesten** 5. desember? PRD §8.1 sier et gruppemedlem. Sebastian foreslår en person utenfor gruppen | Følg PRD-en (et gruppemedlem). Velger dere en utenfor gruppen, må PRD §8.1 rettes | **Trenger navn innen 3. desember** |
+| B4 | Hvem gjør **prøvetesten** 5. desember? PRD §8.1 sier et gruppemedlem. Sebastian foreslår en person utenfor gruppen | Følg PRD-en (et gruppemedlem). Velger dere en utenfor gruppen, må PRD §8.1 rettes | **Avgjort 3. desember:** en person utenfor gruppen, slik Sebastian foreslo. PRD §8.1, EXPERIENCE.md og ordbanken er rettet (meldt av Oda, 3. desember) |
 | B5 | Hvem vurderer oppgave 2 (to gruppemedlemmer, hver for seg)? | To som ikke var testleder | Carmen: ja (1. desember) |
 | B6 | Hvem er testleder, og hvem tar tiden og skriver notater? | | **Trenger navn innen 3. desember** |
 | B7 | **Opptak eller ikke?** | Ingen opptak (Carmen). Samtykke til å delta (muntlig holder) og til anonymiserte notater. Notatføreren skriver svaret ordrett og veien. `brukertest-resultat.md` avsnitt 8 og EXPERIENCE.md › Brukertest (linje 371) er rettet likt i #59 | Carmen: ja (1. desember) |
