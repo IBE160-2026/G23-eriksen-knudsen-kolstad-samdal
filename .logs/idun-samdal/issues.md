@@ -157,3 +157,4 @@
 - [ ] 2026-12-03 [story-4-1-kode-og-story-4-2](921-2026-12-03-22-54-00-story-4-1-kode-og-story-4-2.md) — 4.1 kode pushet til #66 (Carmen kontroll). 4.2 spec og kode pushet til #67 (Carmen kontroll). 4.3 trenger 4.1 og 4.2
 - [ ] 2026-12-03 [story-4-3-og-4-4](920-2026-12-03-23-16-00-story-4-3-og-4-4.md) — 4.3 i #68 (Carmen), 4.4 i #69 (Carmen). S5 (forrigeTidspunkt) lagt i 4.2. Flettes i rekkefølgen #66, #67, #68, #69. Gjenstår 4.5
 - [ ] 2026-12-03 [story-4-5-eksport](919-2026-12-03-23-34-00-story-4-5-eksport.md) — 4.5 eksport i #70 (Carmen, bygger på 4.3). Gruppen må åpne eksporten i Excel Windows og macOS og lagre 01 og 02 på nytt (NFR-11)
+- [ ] 2026-12-03 [logo-og-favicon](918-2026-12-03-23-58-00-logo-og-favicon.md) — logoen i appmenyen og som favicon, #71 flettet til main. Ikke på brukertest (Idun avgjør)
