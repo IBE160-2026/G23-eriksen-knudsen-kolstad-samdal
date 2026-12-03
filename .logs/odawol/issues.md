@@ -13,3 +13,6 @@
 - [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — avgjøre om panelet lukkes med Esc eller Lukk ved nullstilling (EXPERIENCE.md og epics.md mot tilgjengelighetstest A20)
 - [ ] 2026-12-03 [retro-epic-2-review-rettelser](997-2026-12-03-19-27-10-retro-epic-2-review-rettelser.md) — Sebastian har ikke svart på #60 (K2/V1, V2, V10)
 - [ ] 2026-12-03 [retro-epic-2-review-rettelser](997-2026-12-03-19-27-10-retro-epic-2-review-rettelser.md) — vent på Iduns kommentar om T1–T8 på #61
+- [ ] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — slå sammen eller forkaste den lokale brukertest-resultat.md mot versjonen på main (#59)
+- [ ] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — navn på testleder/notatfører (B6), forhåndsprøve (B11) og brukertest-branchen (B8)
+- [ ] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — fr-2 (3.4) er krysset av i lista, men del A (tastatur) er ikke gjort
