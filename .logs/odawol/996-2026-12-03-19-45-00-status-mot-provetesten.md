@@ -9,7 +9,7 @@ Gå gjennom dokumentene og GitHub, si hva i avkrysningslista «Mot prøvetesten 
 - Sammenligne punktene i artefaktet (https://claude.ai/artifact/HEx2x1UvyhFLxFGyYFWvtf) med PR #54–#62, `gruppens-avklaringer-2026-12-01.md` (main), `brukertest-resultat.md`, `tilgjengelighetstest.md` og loggene fra i dag.
 
 ### Resultat
-- Satt som ferdig: on-5 (utkast til brukertest-resultat.md, Idun, #59) og to-5 (introduksjon, lapper og rubrikk sendt til gruppen, Idun, #59/#60).
+- Satt som ferdig, men fjernet igjen etter ønske fra Oda: on-5 (utkast til brukertest-resultat.md, Idun, #59) og to-5 (introduksjon, lapper og rubrikk sendt til gruppen, Idun, #59/#60).
 - Ansvarlig satt: to-4 = Oda (#62), lo-7 = Oda (§8.1 er rettet lokalt).
 - fr-2 (3.4) står som ferdig i lista, men del A (bare tastatur, Carmen) er ikke gjort, og #58 er ikke flettet. Ikke endret.
 
