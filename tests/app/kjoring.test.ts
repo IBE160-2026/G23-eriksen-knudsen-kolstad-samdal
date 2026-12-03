@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { lagKjorer, RESULTAT_ADRESSE, TIDSGRENSE_MS, type WorkerGrensesnitt } from '../../src/app/kjoring.ts'
 import type { Handling } from '../../src/app/tilstand-handlinger.ts'
 import type { Inndata, LagretKjoring, Lagringsstatus, Valg, Valideringsresultat } from '../../src/domene/typer.ts'
-import { RESULTAT_01 } from '../domene/typer-eksempler.ts'
+import { LAGRET_KJORING_01, RESULTAT_01 } from '../domene/typer-eksempler.ts'
 import type { WorkerInn } from '../../src/worker/meldinger.ts'
 
 class FalskWorker implements WorkerGrensesnitt {
@@ -33,7 +33,7 @@ class FalskWorker implements WorkerGrensesnitt {
 
 const NAA = '2026-11-24T12:00:00.000Z'
 
-function oppsett(alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean; lagreSvar?: Lagringsstatus } = {}) {
+function oppsett(alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean; lagreSvar?: Lagringsstatus; forrige?: LagretKjoring } = {}) {
   const workere: FalskWorker[] = []
   const tidtakere: { kall: () => void; millisekunder: number; fjernet: boolean }[] = []
   const handlinger: Handling[] = []
@@ -65,7 +65,7 @@ function oppsett(alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean
     gaTil: (adresse) => void adresser.push(adresse),
     lesForrige: (varenummer) => {
       logg.push(`les ${varenummer}`)
-      return null
+      return alternativer.forrige ?? null
     },
     lagre: (utdrag) => {
       logg.push('lagre')
@@ -447,5 +447,26 @@ describe('lagringen av kjøringen (Story 4.1, AD-12 steg 3 og 6)', () => {
     expect(await utfall).toEqual({ type: 'UVENTET_FEIL' })
     expect(lagret).toEqual([])
     expect(handlinger).toEqual([])
+  })
+})
+
+describe('sammenligningen med forrige kjøring (Story 4.3, AD-12 steg 4)', () => {
+  it('uten forrige kjøring er sammenligningen null', async () => {
+    const { kjorer, workere } = oppsett()
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    const ferdig = await utfall
+    expect(ferdig.type === 'FERDIG' && ferdig.kjoring.sammenligning).toBeNull()
+  })
+
+  it('med forrige kjøring sammenlignes den med det nye utdraget, og tidspunktet for forrige kjøring er med', async () => {
+    const { kjorer, workere } = oppsett({ forrige: LAGRET_KJORING_01 })
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    const ferdig = await utfall
+    if (ferdig.type !== 'FERDIG') throw new Error('forventet en kjøring')
+    expect(ferdig.kjoring.sammenligning?.forrigeTidspunkt).toBe(LAGRET_KJORING_01.tidspunkt)
+    // Forrige kjøring hadde ni deler, den nye bare Hjul (RESULTAT_01): åtte deler er fjernet.
+    expect(ferdig.kjoring.sammenligning?.linjer.filter((l) => l.gruppe === 'DEL')).toHaveLength(8)
   })
 })

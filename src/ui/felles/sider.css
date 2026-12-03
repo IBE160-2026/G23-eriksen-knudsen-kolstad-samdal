@@ -1542,3 +1542,92 @@ h2[tabindex='-1']:focus {
 .andre-setning {
   color: var(--ink-secondary);
 }
+
+/* Endringslisten (Story 4.3, UX-DR20, DESIGN.md › Endringsmerke). Nytt og Ny i change-new, Endret mengde i exc-info,
+   Fjernet og Borte nøytrale og gjennomstreket. Rødt og grønt brukes aldri som motpar. */
+.endringsliste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.endringsliste-periode {
+  color: var(--ink-secondary);
+}
+
+.endringsgruppe h3 {
+  margin: 0 0 var(--spacing-2);
+  font-size: var(--typography-label-size);
+  font-weight: 600;
+}
+
+.endringsgruppe-antall,
+.endringsgruppe-ingen {
+  color: var(--ink-secondary);
+}
+
+.endringsgruppe ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.endringslinje-knapp {
+  padding: 2px var(--spacing-1);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--rounded-sm);
+}
+
+.endringslinje-knapp:hover .endringslinje-tekst {
+  text-decoration: underline;
+}
+
+.endringslinje-knapp:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.endringsmerke {
+  display: inline-block;
+  padding: 0 var(--spacing-1);
+  font-size: var(--typography-label-size);
+  font-weight: 600;
+  border-radius: var(--rounded-sm);
+}
+
+.endringsmerke-ny {
+  color: var(--change-new);
+  background: var(--change-new-soft);
+}
+
+.endringsmerke-endret {
+  color: var(--exc-info);
+  background: var(--exc-info-soft);
+}
+
+.endringsmerke-fjernet {
+  color: var(--ink-secondary);
+  text-decoration: line-through;
+  background: var(--surface-sunken);
+}
+
+.endringslinje-borte {
+  color: var(--ink-secondary);
+  text-decoration: line-through;
+}
+
+.endringslinje-mengde {
+  font-variant-numeric: tabular-nums;
+}
+
+.forste-kjoring {
+  margin-top: var(--spacing-4);
+}

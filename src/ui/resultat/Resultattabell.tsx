@@ -94,6 +94,11 @@ function Tegnforklaring() {
 export type Tabellstyring = {
   /** Ruller til delen, flytter fokus til cellen med delens tidligste eksepsjon og markerer delen kort. */
   hoppTilDel: (varenummer: string) => void
+  /**
+   * Hopper til en bestemt celle eller til delens felt, og åpner panelet der (Story 4.3: endringslisten). Skjuler filteret
+   * «Vis bare kritiske deler» delen, slås filteret av, så cellen finnes.
+   */
+  hoppTil: (plass: Rutenettplass) => void
 }
 
 /** Rulleposisjonen i tabellkroppen (under bildeteksten og ukeoverskriften) og høyden på rulleområdet, i px. */
@@ -274,10 +279,10 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
 
   useImperativeHandle(
     ref,
-    () => ({
-      hoppTilDel(varenummer) {
-        const mal = hoppPlass(resultat.eksepsjoner, varenummer)
-        if (mal === null) return
+    () => {
+      const hoppTil = (mal: Rutenettplass) => {
+        const varenummer = mal.varenummer
+        if (!varenumre.includes(varenummer)) setBareKritiske(false)
         skalFokusere.current = true
         skalRulleTilDel.current = true
         setAktiv(mal)
@@ -289,9 +294,16 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         // Lander hoppet i delens felt (bare Ledetid overskrider horisont), fjernes en gammel valgt celle i samme del, så det ikke
         // står to markeringer samtidig (Story 3.3, B, Odas observasjon). Valgt celle i en annen del står uendret.
         if (mal.k === KOLONNE_FELT) setValgt((forrige) => (forrige?.varenummer === varenummer ? null : forrige))
-      },
-    }),
-    [resultat.eksepsjoner, folgMal],
+      }
+      return {
+        hoppTil,
+        hoppTilDel(varenummer) {
+          const mal = hoppPlass(resultat.eksepsjoner, varenummer)
+          if (mal !== null) hoppTil(mal)
+        },
+      }
+    },
+    [resultat.eksepsjoner, folgMal, varenumre],
   )
 
   /** Cellen et element står i. Delens felt husker raden Kari kom fra. */

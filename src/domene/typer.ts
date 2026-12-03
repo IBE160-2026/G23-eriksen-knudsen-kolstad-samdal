@@ -581,8 +581,11 @@ export type Sammenligningslinje =
     }
   | { gruppe: 'DEL'; endring: 'NY' | 'FJERNET'; varenummer: string; beskrivelse: string }
 
-/** Endringslinjene i fast rekkefølge (AD-11). Ingen linjer betyr «ingen endringer» (FR-20). */
-export type Sammenligning = { linjer: Sammenligningslinje[] }
+/**
+ * Endringslinjene i fast rekkefølge (AD-11). Ingen linjer betyr «ingen endringer» (FR-20). `forrigeTidspunkt` er tidspunktet
+ * for kjøringen det sammenlignes med, til overskriften «13.11 kl. 07:31 → 08:04» (UX-DR20, Story 4.3).
+ */
+export type Sammenligning = { forrigeTidspunkt: string; linjer: Sammenligningslinje[] }
 
 // ===========================================================================
 // Kjøringen (AD-3, AD-12)

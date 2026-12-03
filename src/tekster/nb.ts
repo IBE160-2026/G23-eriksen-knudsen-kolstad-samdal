@@ -727,6 +727,7 @@ export const resultat = {
   seksjoner: {
     kritiskeDeler: 'Kritiske deler',
     bestillingsforslag: 'Bestillingsforslag',
+    endringer: 'Endringer',
     resultattabell: 'Resultattabell',
   },
   seksjonsmenyNavn: 'Seksjoner i resultatet',
@@ -755,12 +756,53 @@ export const resultat = {
       forklaring: 'Noe av mengden skulle vært bestilt før uke 1.',
       forklaringNull: 'Ingenting skulle vært bestilt før uke 1.',
     },
+    /** Den femte boksen, bare når Endringer vises (Story 4.3, UX-DR15). */
+    endringer: {
+      tittel: 'Endringer',
+      forklaring: 'Siden forrige kjøring for samme ferdigprodukt.',
+      forklaringNull: 'Ingenting er endret i forslag, eksepsjoner eller deler.',
+    },
   },
   slikLeserDu: {
     overskrift: 'Slik leser du resultatet',
     kritiskeDeler: 'Kritiske deler er delene der planen ikke går opp. Start her.',
     bestillingsforslag: 'Bestillingsforslag viser hva du må bestille eller sette i produksjon, og i hvilken uke.',
+    endringer: 'Endringer viser hva som er nytt, endret eller borte siden forrige kjøring for samme ferdigprodukt.',
     resultattabell: 'Resultattabellen viser hele planen per del og uke, med eksepsjonene markert der planen ikke går opp.',
+  },
+
+  // Endringslisten (Story 4.3, FR-20, UX-DR20, UX-DR27). Etikettene er de samme som i arket Sammenligning i fasit 03.
+  endringer: {
+    /** «13.11 kl. 07:31 → 08:04», eller med begge datoene når kjøringene er fra hver sin dag. */
+    overskrift: (forrige: string, ny: string) => {
+      const [fd, ft] = datoOgKlokke(forrige)
+      const [nd, nt] = datoOgKlokke(ny)
+      return fd === nd ? `${fd} kl. ${ft} → ${nt}` : `${fd} kl. ${ft} → ${nd} kl. ${nt}`
+    },
+    grupper: { BESTILLINGSFORSLAG: 'Bestillingsforslag', EKSEPSJON: 'Eksepsjoner', DEL: 'Deler' },
+    ingenIGruppe: 'ingen endringer',
+    etikett: {
+      BESTILLINGSFORSLAG: { NY: 'Nytt', ENDRET_MENGDE: 'Endret mengde', FJERNET: 'Fjernet' },
+      EKSEPSJON: { NY: 'Ny', BORTE: 'Borte' },
+      DEL: { NY: 'Ny', FJERNET: 'Fjernet' },
+    },
+    /** «130 → 205 (+75)». */
+    endretMengde: (for_: number, etter: number) => {
+      const forskjell = etter - for_
+      return `${formaterTall(for_)} → ${formaterTall(etter)} (${forskjell > 0 ? '+' : '−'}${formaterTall(Math.abs(forskjell))})`
+    },
+    /** «300-004 Hjul, uke 1». Beskrivelsen mangler for en del som ikke er i den nye kjøringen. */
+    forslag: (varenummer: string, beskrivelse: string | null, uke: number) =>
+      `${beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`}, uke ${uke}`,
+    /** «300-004 Hjul – Bruk av sikkerhetslager, uke 1» eller «… hele delen». */
+    eksepsjon: (varenummer: string, beskrivelse: string | null, kode: Eksepsjonskode, uke: number | null) =>
+      `${beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`} – ${TYPENAVN[kode]}, ${uke === null ? 'hele delen' : `uke ${uke}`}`,
+    del: (varenummer: string, beskrivelse: string) => `${varenummer} ${beskrivelse}`,
+    /** Det tilgjengelige navnet på en linje som kan velges: etiketten, linjen og hva den gjør. */
+    velg: (etikett: string, linje: string) => `${etikett}: ${linje}. Se forklaring`,
+    ingen: (tidspunkt: string) =>
+      `Ingen endringer i bestillingsforslag, eksepsjoner eller deler siden forrige kjøring (${kortTidspunkt(tidspunkt)}). Andre tall kan ha endret seg.`,
+    forsteKjoring: (beskrivelse: string) => `Første kjøring for ${beskrivelse}. Det finnes ingen tidligere kjøring å sammenligne med.`,
   },
 
   // Resultattabellen (Story 2.7, UX-DR21–UX-DR24, FR-14–FR-16).
@@ -935,6 +977,19 @@ export function formaterTall(verdi: number): string {
 }
 
 /** Tidspunktet som «13.11.2026 kl. 08:04» i nettleserens tidssone (UX-DR2). Tar ISO 8601-tekst. */
+/** «13.11» og «07:31» i lokal tid (Story 4.3). */
+function datoOgKlokke(iso: string): [string, string] {
+  const d = new Date(iso)
+  const to = (n: number) => String(n).padStart(2, '0')
+  return [`${to(d.getDate())}.${to(d.getMonth() + 1)}`, `${to(d.getHours())}:${to(d.getMinutes())}`]
+}
+
+/** «13.11 kl. 07:31» (EXPERIENCE.md › Ingen endringer). */
+function kortTidspunkt(iso: string): string {
+  const [dato, klokke] = datoOgKlokke(iso)
+  return `${dato} kl. ${klokke}`
+}
+
 export function formaterTidspunkt(iso: string): string {
   const d = new Date(iso)
   const to = (n: number) => String(n).padStart(2, '0')

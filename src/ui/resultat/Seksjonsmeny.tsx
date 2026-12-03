@@ -3,7 +3,7 @@
 // `#`-adresse, fordi appen bruker hash-adresser og et klikk ikke skal endre adressen eller legge inn historikk (AD-13).
 
 import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
-import { antallForSeksjon, SEKSJONER, type SeksjonId, type Tallene } from './seksjoner.ts'
+import { antallForSeksjon, synligeSeksjoner, type SeksjonId, type Tallene } from './seksjoner.ts'
 
 type Props = {
   tall: Tallene
@@ -14,7 +14,7 @@ type Props = {
 export function Seksjonsmeny({ tall, aktiv, onVelg }: Props) {
   return (
     <nav className="seksjonsmeny" aria-label={tekster.seksjonsmenyNavn}>
-      {SEKSJONER.map((seksjon) => {
+      {synligeSeksjoner(tall).map((seksjon) => {
         const antall = antallForSeksjon(seksjon, tall)
         const kritisk = seksjon === 'kritiskeDeler'
         return (
