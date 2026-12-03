@@ -7,3 +7,5 @@
 - [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — føre NVDA-versjon og Chrome-versjon inn i oppsettet i testskjemaet
 - [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — si fra til Carmen at B18 er gjort, så punktet om NVDA-test av feiloppsummeringen kan lukkes
 - [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — del A (bare tastatur) i tilgjengelighetstesten er ikke gjort
+- [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — gruppen må avgjøre introduksjonen til brukertesten (PRD §9 nr. 4) innen 4.12
+- [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — bekrefte at den som gjør prøvetesten ikke også er testperson i brukertesten 7.–10.12
