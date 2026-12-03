@@ -9,3 +9,5 @@
 - [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — del A (bare tastatur) i tilgjengelighetstesten er ikke gjort
 - [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — gruppen må avgjøre introduksjonen til brukertesten (PRD §9 nr. 4) innen 4.12 (forslag sendt som doc)
 - [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — bekrefte at den som gjør prøvetesten ikke også er testperson i brukertesten 7.–10.12
+- [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — gruppen bør godkjenne eksemplene i rubrikken for oppgave 2 i brukertest-resultat.md
+- [ ] 2026-12-03 [provetest-utenfor-gruppen](998-2026-12-03-19-00-30-provetest-utenfor-gruppen.md) — avgjøre om panelet lukkes med Esc eller Lukk ved nullstilling (EXPERIENCE.md og epics.md mot tilgjengelighetstest A20)
