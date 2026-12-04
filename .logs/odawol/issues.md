@@ -14,7 +14,7 @@
 - [ ] 2026-12-03 [retro-epic-2-review-rettelser](997-2026-12-03-19-27-10-retro-epic-2-review-rettelser.md) — Sebastian har ikke svart på #60 (K2/V1, V2, V10)
 - [ ] 2026-12-03 [retro-epic-2-review-rettelser](997-2026-12-03-19-27-10-retro-epic-2-review-rettelser.md) — vent på Iduns kommentar om T1–T8 på #61
 - [x] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — slå sammen eller forkaste den lokale brukertest-resultat.md mot versjonen på main (#59) (løst 2026-12-03, #64)
-- [ ] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — navn på testleder/notatfører (B6), forhåndsprøve (B11) og brukertest-branchen (B8)
+- [x] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — navn på testleder/notatfører (B6), forhåndsprøve (B11) og brukertest-branchen (B8) (løst 2026-12-04: B6 testleder Sebastian #84, B11 gjort av Oda #85, B8 brukertest står på 37d2d7e; tidtaker/notatfører gjenstår, se egen linje)
 - [x] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — fr-2 (3.4) er krysset av i lista, men del A (tastatur) er ikke gjort (avkrysningen fjernet 2026-12-03)
 - [x] 2026-12-03 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — forkast de ucommittede endringene i prd.md, EXPERIENCE.md og ordbank.md på 3.4-grenen (dekket av #64) (løst 2026-12-03)
 - [x] 2026-12-03 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — Carmen og Idun har ikke sagt ja til den strammede introduksjonsteksten (løst 2026-12-04 for Idun, Carmen står igjen, se under)
@@ -43,3 +43,5 @@
 - [ ] 2026-12-04 [b6-sebastian-testleder](990-2026-12-04-21-34-04-b6-sebastian-testleder.md) — hvem tar tiden og skriver notater i prøvetesten (resten av B6)
 - [ ] 2026-12-04 [vercel-byggrense](989-2026-12-04-22-08-26-vercel-byggrense.md) — Ikke push til `brukertest` før byggrensen hos Vercel er nullstilt, med mindre det er nødvendig før prøvetesten 5.12
 - [ ] 2026-12-04 [vercel-byggrense](989-2026-12-04-22-08-26-vercel-byggrense.md) — Etter prøvetesten: `ignoreCommand` i `vercel.json` for endringer som bare gjelder `.docs/` og `.logs/`, og vurdere om begge Vercel-prosjektene trengs
+- [ ] 2026-12-04 [forhandsprove-panelet](989-2026-12-04-22-56-42-forhandsprove-panelet.md) — PR #85 (forhåndsprøven, avsnitt 9 og B11) må godkjennes og slås sammen
+- [ ] 2026-12-04 [forhandsprove-panelet](989-2026-12-04-22-56-42-forhandsprove-panelet.md) — funn 1 i forhåndsprøven: cirka 2 linjer av meldingen for Hjul må rulles fram i panelet; rettes i oppdateringen av brukertest etter prøvetesten (før 7.12); ansvarlig Sebastian (satt av Oda)
