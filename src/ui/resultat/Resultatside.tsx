@@ -7,6 +7,7 @@
 // og ingen endring av adressen. Seksjonen som er i bildet, får `aria-current="location"` mens Kari ruller.
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useKunngjoring } from '../../app/kunngjoring.ts'
 import type { Eksepsjon, Kjoring, Resultat } from '../../domene/typer.ts'
 import { resultat as tekster } from '../../tekster/nb.ts'
 import { Bestillingsforslag } from './Bestillingsforslag.tsx'
@@ -93,12 +94,17 @@ export function Resultatside({ kjoring, resultat }: { kjoring: Kjoring; resultat
 
   const hoppTilDel = useCallback((varenummer: string) => tabellRef.current?.hoppTilDel(varenummer), [])
   // Endringslisten (Story 4.3): et forslag går til planlagte ordrefrigivelser i frigivelsesuka, en eksepsjon til cellen sin.
+  // Slår hoppet av filteret «Vis bare kritiske deler» (E5), sier statusregionen det (Carmens kontroll av #68).
+  const { kunngjor } = useKunngjoring()
+  const meldFilter = useCallback((slattAv: boolean | undefined) => {
+    if (slattAv === true) kunngjor(tekster.tabell.filter.slattAvVedHopp)
+  }, [kunngjor])
   const hoppTilForslag = useCallback(
     (varenummer: string, uke: number) =>
-      tabellRef.current?.hoppTil(henvisningsplass({ varenummer, rad: 'planlagteOrdrefrigivelser', uke })),
-    [],
+      meldFilter(tabellRef.current?.hoppTil(henvisningsplass({ varenummer, rad: 'planlagteOrdrefrigivelser', uke }))),
+    [meldFilter],
   )
-  const hoppTilEksepsjon = useCallback((e: Eksepsjon) => tabellRef.current?.hoppTil(eksepsjonsplass(e)), [])
+  const hoppTilEksepsjon = useCallback((e: Eksepsjon) => meldFilter(tabellRef.current?.hoppTil(eksepsjonsplass(e))), [meldFilter])
   // Første kjøring for ferdigproduktet: ingen sammenligning, men lagringen virker (UX-DR27). Ved blokkert lagring vet
   // appen ikke om det er første kjøring, og ingenting vises.
   const forsteKjoring = kjoring.sammenligning === null && (kjoring.lagring === 'LAGRET' || kjoring.lagring === 'IKKE_LAGRET_FULL')

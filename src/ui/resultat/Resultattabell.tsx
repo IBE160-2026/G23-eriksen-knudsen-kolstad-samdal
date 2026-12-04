@@ -96,9 +96,9 @@ export type Tabellstyring = {
   hoppTilDel: (varenummer: string) => void
   /**
    * Hopper til en bestemt celle eller til delens felt, og åpner panelet der (Story 4.3: endringslisten). Skjuler filteret
-   * «Vis bare kritiske deler» delen, slås filteret av, så cellen finnes.
+   * «Vis bare kritiske deler» delen, slås filteret av, så cellen finnes. Gir true når filteret ble slått av.
    */
-  hoppTil: (plass: Rutenettplass) => void
+  hoppTil: (plass: Rutenettplass) => boolean
 }
 
 /** Rulleposisjonen i tabellkroppen (under bildeteksten og ukeoverskriften) og høyden på rulleområdet, i px. */
@@ -282,7 +282,9 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
     () => {
       const hoppTil = (mal: Rutenettplass) => {
         const varenummer = mal.varenummer
-        if (!varenumre.includes(varenummer)) setBareKritiske(false)
+        // Uten filteret er alle delene synlige, så en skjult del betyr at filteret er på.
+        const slattAv = !varenumre.includes(varenummer)
+        if (slattAv) setBareKritiske(false)
         skalFokusere.current = true
         skalRulleTilDel.current = true
         setAktiv(mal)
@@ -294,6 +296,7 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         // Lander hoppet i delens felt (bare Ledetid overskrider horisont), fjernes en gammel valgt celle i samme del, så det ikke
         // står to markeringer samtidig (Story 3.3, B, Odas observasjon). Valgt celle i en annen del står uendret.
         if (mal.k === KOLONNE_FELT) setValgt((forrige) => (forrige?.varenummer === varenummer ? null : forrige))
+        return slattAv
       }
       return {
         hoppTil,

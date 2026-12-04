@@ -75,6 +75,8 @@ test.describe('testeksempel 02 og så 03 (UJ-3)', () => {
     await expect(page.locator('tbody[data-del="300-001"]')).toHaveCount(0)
     await endringer(page).getByRole('button', { name: /^Endret mengde: 300-001 / }).click()
     await expect(filter).not.toBeChecked()
+    // Statusregionen sier at filteret er slått av (E5, Carmens kontroll).
+    await expect(page.locator('[role="status"]').first()).toHaveText('Vis bare kritiske deler er slått av, så delen kan vises.')
     await expect(panel(page)).toBeVisible()
     await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText(/^300-001 .* – Planlagte ordrefrigivelser, uke 1$/)
   })
@@ -142,3 +144,29 @@ test('en ny eksepsjon lander i akkurat den eksepsjonens celle, også når den ik
   await expect(fokus.locator('.markor')).not.toHaveCount(0)
   await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText(new RegExp(`^${valgt.varenummer} .*, uke ${valgt.uke}$`))
 })
+
+// 300-022 i testeksempel 04 har to eksepsjoner med ulike mål: Ledetid overskrider horisont i delens felt, og Bestilling
+// forsinket i nettobehov i uke 7. Hver av dem fjernes fra den lagrede kjøringen etter tur, og hoppet fra «Ny» må lande i
+// akkurat den eksepsjonens mål, ikke i den andres (Carmens kontroll av #68).
+for (const { kode, navn, mal } of [
+  { kode: 'LEDETID_OVERSKRIDER_HORISONT', navn: 'Ledetid overskrider horisont · hele delen', mal: 'th.delfelt' },
+  { kode: 'BESTILLING_FORSINKET', navn: 'Bestilling forsinket · uke 7', mal: 'td[data-rad="nettobehov"][data-uke="7"]' },
+]) {
+  test(`300-022: «Ny» for ${navn} går til eksepsjonens eget mål`, async ({ page }) => {
+    await beregn(page, 'testeksempel-04.xlsx')
+    await page.evaluate((kode) => {
+      const nokkel = Object.keys(localStorage).find((n) => n.startsWith('cosi-mrp:kjoring:'))!
+      const utdrag = JSON.parse(localStorage.getItem(nokkel)!) as { eksepsjoner: { varenummer: string; kode: string }[] }
+      const for_ = utdrag.eksepsjoner.length
+      utdrag.eksepsjoner = utdrag.eksepsjoner.filter((e) => !(e.varenummer === '300-022' && e.kode === kode))
+      if (utdrag.eksepsjoner.length !== for_ - 1) throw new Error('fant ikke eksepsjonen')
+      localStorage.setItem(nokkel, JSON.stringify(utdrag))
+    }, kode)
+    await beregn(page, 'testeksempel-04.xlsx')
+    const knapp = endringer(page).getByRole('button', { name: new RegExp(`^Ny: 300-022 .* – ${navn}\\. Se forklaring$`) })
+    await expect(knapp).toHaveCount(1)
+    await knapp.click()
+    await expect(page.locator(`tbody[data-del="300-022"] ${mal}`)).toBeFocused()
+    await expect(panel(page)).toBeVisible()
+  })
+}

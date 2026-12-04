@@ -3,6 +3,7 @@
 
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Kjorer } from '../../src/app/kjoring.ts'
 import { startTilstand, Tilstandskontekst } from '../../src/app/tilstand-handlinger.ts'
@@ -10,7 +11,11 @@ import type { Kjoring, Sammenligning } from '../../src/domene/typer.ts'
 import { resultat as tekster } from '../../src/tekster/nb.ts'
 import { Resultat } from '../../src/ui/resultat/Resultat.tsx'
 import { antallForSeksjon, synligeSeksjoner, tell } from '../../src/ui/resultat/seksjoner.ts'
+import { valider } from '../../src/domene/valider.ts'
+import { les } from '../../src/excel/les.ts'
+import { lagBestillingsplan } from '../../src/worker/kjor.ts'
 import { KJORING_01, RESULTAT_01, SAMMENLIGNING_NY_DEL } from '../domene/typer-eksempler.ts'
+import { lesFasitSammenligning, testeksempelSti } from '../hjelpere/fasit-leser.ts'
 
 const KJORER: Kjorer = { kjor: () => Promise.resolve({ type: 'OPPTATT' }), pagar: () => false }
 
@@ -182,4 +187,34 @@ describe('rettelsene etter Sebastians gjennomgang av #68', () => {
     expect(tekster.endringer.eksepsjonsmerke('LEDETID_OVERSKRIDER_HORISONT', null)).toBe('Ledetid overskrider horisont · hele delen')
     expect(tekster.endringer.del('300-099', null)).toBe('300-099')
   })
+})
+
+describe('rekkefølgen på linjene er den samme som i arket Sammenligning i fasit 03 (AD-11, Carmens kontroll av #68)', () => {
+  function resultatFor(nr: string) {
+    const lest = les(readFileSync(testeksempelSti(nr)), `testeksempel-${nr}.xlsx`)
+    if (!lest.ok) throw new Error(lest.feil.kode)
+    const validert = valider(lest.verdi)
+    if (!validert.ok) throw new Error('valideringsfeil')
+    return lagBestillingsplan(validert.verdi)
+  }
+
+  for (const [retning, ny] of [
+    ['02→03', '03'],
+    ['03→02', '02'],
+  ] as const) {
+    it(`${retning}: én linje per linje i fasiten, i samme rekkefølge`, () => {
+      const linjer = lesFasitSammenligning('03').get(retning)!
+      expect(linjer.length).toBeGreaterThan(0)
+      const html = tegn({ ...KJORING_01, resultat: resultatFor(ny), sammenligning: { forrigeTidspunkt: FORRIGE, linjer } })
+      const vist = [...html.matchAll(/<li class="endringslinje">([\s\S]*?)<\/li>/g)].map((m) => tekst(m[1]!))
+      expect(vist).toHaveLength(linjer.length)
+      const e = tekster.endringer.etikett
+      linjer.forEach((linje, i) => {
+        const etikett =
+          linje.gruppe === 'BESTILLINGSFORSLAG' ? e.BESTILLINGSFORSLAG[linje.endring] : linje.gruppe === 'EKSEPSJON' ? e.EKSEPSJON[linje.endring] : e.DEL[linje.endring]
+        expect(vist[i]!.startsWith(`${etikett} ${linje.varenummer}`), `linje ${i + 1}: ${vist[i]}`).toBe(true)
+        if (linje.gruppe !== 'DEL') expect(vist[i]).toContain(linje.uke === null ? 'hele delen' : `uke ${linje.uke}`)
+      })
+    })
+  }
 })

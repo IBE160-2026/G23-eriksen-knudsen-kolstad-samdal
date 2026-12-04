@@ -880,6 +880,8 @@ export const resultat = {
       bareKritiske: 'Vis bare kritiske deler',
       viser: (synlige: number, totalt: number) => `Viser ${formaterTall(synlige)} av ${formaterTall(totalt)} deler`,
       visAlle: 'Vis alle deler',
+      /** Kunngjøres når et hopp fra Endringer slår av filteret, fordi delen var skjult (Story 4.3, E5). */
+      slattAvVedHopp: 'Vis bare kritiske deler er slått av, så delen kan vises.',
     },
   },
 
