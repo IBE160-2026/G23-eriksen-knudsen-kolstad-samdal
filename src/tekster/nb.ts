@@ -781,10 +781,14 @@ export const resultat = {
 
   // Endringslisten (Story 4.3, FR-20, UX-DR20, UX-DR27). Etikettene er de samme som i arket Sammenligning i fasit 03.
   endringer: {
-    /** «13.11 kl. 07:31 → 08:04», eller med begge datoene når kjøringene er fra hver sin dag. */
+    /**
+     * «13.11 kl. 07:31 → 08:04». Fra hver sin dag: «12.11 kl. 15:00 → 13.11 kl. 08:04». Fra hvert sitt år står året med:
+     * «13.11.2025 kl. 07:31 → 13.11.2026 kl. 08:04» (E2, D1 i gjennomgangen av #68).
+     */
     overskrift: (forrige: string, ny: string) => {
-      const [fd, ft] = datoOgKlokke(forrige)
-      const [nd, nt] = datoOgKlokke(ny)
+      const [fd, ft, fa] = datoOgKlokke(forrige)
+      const [nd, nt, na] = datoOgKlokke(ny)
+      if (fa !== na) return `${fd}.${fa} kl. ${ft} → ${nd}.${na} kl. ${nt}`
       return fd === nd ? `${fd} kl. ${ft} → ${nt}` : `${fd} kl. ${ft} → ${nd} kl. ${nt}`
     },
     grupper: { BESTILLINGSFORSLAG: 'Bestillingsforslag', EKSEPSJON: 'Eksepsjoner', DEL: 'Deler' },
@@ -794,18 +798,25 @@ export const resultat = {
       EKSEPSJON: { NY: 'Ny', BORTE: 'Borte' },
       DEL: { NY: 'Ny', FJERNET: 'Fjernet' },
     },
-    /** «130 → 205 (+75)». */
+    /** «130 → 205 (+75)», for skjermleseren. Skjermen viser delene for seg, så pilen kan stå i `ink-secondary` (DESIGN.md). */
     endretMengde: (for_: number, etter: number) => {
-      const forskjell = etter - for_
-      return `${formaterTall(for_)} → ${formaterTall(etter)} (${forskjell > 0 ? '+' : '−'}${formaterTall(Math.abs(forskjell))})`
+      const d = endretMengdeDeler(for_, etter)
+      return `${d.for} → ${d.etter} ${d.forskjell}`
     },
-    /** «300-004 Hjul, uke 1». Beskrivelsen mangler for en del som ikke er i den nye kjøringen. */
+    /** Delene i «130 → 205 (+75)»: tallene og forskjellen i parentes, med tusenskille (AD-9). */
+    endretMengdeDeler,
+    /** En mengde med tusenskille, som i resten av appen («1 500»). */
+    mengde: (n: number) => formaterTall(n),
+    /** «300-004 Hjul». En del som ikke er i den nye kjøringen, står med bare varenummeret (E3). */
+    del: (varenummer: string, beskrivelse: string | null) => (beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`),
+    /** «300-004 Hjul, uke 1». */
     forslag: (varenummer: string, beskrivelse: string | null, uke: number) =>
       `${beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`}, uke ${uke}`,
-    /** «300-004 Hjul – Bruk av sikkerhetslager, uke 1» eller «… hele delen». */
+    /** Eksepsjonsmerket, som i forklaringspanelet: «Bruk av sikkerhetslager · uke 1» eller «… · hele delen» (DESIGN.md). */
+    eksepsjonsmerke: (kode: Eksepsjonskode, uke: number | null) => `${TYPENAVN[kode]} · ${uke === null ? 'hele delen' : `uke ${uke}`}`,
+    /** «300-004 Hjul – Bruk av sikkerhetslager · uke 1», for skjermleseren. */
     eksepsjon: (varenummer: string, beskrivelse: string | null, kode: Eksepsjonskode, uke: number | null) =>
-      `${beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`} – ${TYPENAVN[kode]}, ${uke === null ? 'hele delen' : `uke ${uke}`}`,
-    del: (varenummer: string, beskrivelse: string) => `${varenummer} ${beskrivelse}`,
+      `${beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`} – ${TYPENAVN[kode]} · ${uke === null ? 'hele delen' : `uke ${uke}`}`,
     /** Det tilgjengelige navnet på en linje som kan velges: etiketten, linjen og hva den gjør. */
     velg: (etikett: string, linje: string) => `${etikett}: ${linje}. Se forklaring`,
     ingen: (tidspunkt: string) =>
@@ -984,12 +995,17 @@ export function formaterTall(verdi: number): string {
   return verdi < 0 && Number(tekst.replace(/ /g, '').replace(',', '.')) !== 0 ? `−${tekst}` : tekst
 }
 
-/** Tidspunktet som «13.11.2026 kl. 08:04» i nettleserens tidssone (UX-DR2). Tar ISO 8601-tekst. */
-/** «13.11» og «07:31» i lokal tid (Story 4.3). */
-function datoOgKlokke(iso: string): [string, string] {
+/** «13.11», «07:31» og «2026» i lokal tid (Story 4.3). */
+function datoOgKlokke(iso: string): [string, string, string] {
   const d = new Date(iso)
   const to = (n: number) => String(n).padStart(2, '0')
-  return [`${to(d.getDate())}.${to(d.getMonth() + 1)}`, `${to(d.getHours())}:${to(d.getMinutes())}`]
+  return [`${to(d.getDate())}.${to(d.getMonth() + 1)}`, `${to(d.getHours())}:${to(d.getMinutes())}`, String(d.getFullYear())]
+}
+
+/** «130», «205» og «(+75)» (Story 4.3, DESIGN.md › Endringsmerke). */
+function endretMengdeDeler(for_: number, etter: number): { for: string; etter: string; forskjell: string } {
+  const forskjell = etter - for_
+  return { for: formaterTall(for_), etter: formaterTall(etter), forskjell: `(${forskjell > 0 ? '+' : '−'}${formaterTall(Math.abs(forskjell))})` }
 }
 
 /** «13.11 kl. 07:31» (EXPERIENCE.md › Ingen endringer). */
@@ -998,6 +1014,7 @@ function kortTidspunkt(iso: string): string {
   return `${dato} kl. ${klokke}`
 }
 
+/** Tidspunktet som «13.11.2026 kl. 08:04» i nettleserens tidssone (UX-DR2). Tar ISO 8601-tekst. */
 export function formaterTidspunkt(iso: string): string {
   const d = new Date(iso)
   const to = (n: number) => String(n).padStart(2, '0')

@@ -40,6 +40,8 @@ context:
 - **Endringslisten (UX-DR20):** overskriften med de to tidspunktene (E2). Gruppene Bestillingsforslag, Eksepsjoner, Deler i den rekkefølgen, med antall i h3, og «ingen endringer» i en tom gruppe. Linjene i rekkefølgen fra `sammenlign`, uten ny sortering (AD-11). Etikettene Nytt / Endret mengde / Fjernet, Ny / Borte og Ny / Fjernet, med `change-tag-*` fra DESIGN.md: Nytt og Ny i `change-new`, Endret mengde i `exc-info`, Fjernet og Borte nøytrale og gjennomstreket. Rødt og grønt brukes aldri som motpar.
 - **Hopp:** Nytt og Endret mengde (forslag) går til cellen for planlagte ordrefrigivelser i frigivelsesuka, Ny (eksepsjon) til cellen eksepsjonen er markert i (`eksepsjonsplass`, som «Vis» i 3.3). Hoppet åpner panelet, setter fokus i cellen og markerer delen, som et hopp fra kritiske deler. `Resultattabell` får `hoppTil(plass)`, og `hoppTilDel` bruker den.
 - **Bare tekst:** Fjernet, Borte og alle linjene i gruppen Deler.
+- **Et forslag som har flyttet uke** står som Fjernet og Nytt rett under hverandre, når delen ikke har andre endrede forslag i ukene mellom (linjene står i delens rekkefølge og så uke, S1 i 4.2). Forbeholdet står også i AC-en i `epics.md` (D2 i gjennomgangen av #67).
+- **Linjene** (DESIGN.md › Endringsmerke og Eksepsjonsmerke): endringsmerket, delen og så mengden for et forslag eller eksepsjonsmerket (symbol, typenavn og uke) for en eksepsjon. Pilen i «130 → 205 (+75)» står i `ink-secondary`. Fjernet og Borte er gjennomstreket, også mengden og merket. Mengdene har tusenskille (AD-9).
 - **Ingen endringer:** «Ingen endringer i bestillingsforslag, eksepsjoner eller deler siden forrige kjøring (‹tidspunkt›). Andre tall kan ha endret seg.» i en informasjonsboks i seksjonen.
 - Alle tekstene står i `tekster/nb.ts` (AD-9).
 
@@ -74,5 +76,6 @@ context:
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
+| 2026-12-04 | Sebastians gjennomgang av #68: E1–E7 godkjent av Sebastian og Idun (4. desember), med to endringer. E2: året står med når kjøringene er fra hvert sitt år. E5 står i EXPERIENCE.md › Filter for kritiske deler. Den femte tallboksen står på samme rad. Linjene har eksepsjonsmerket og pilen for seg, Fjernet og Borte er gjennomstreket også for mengden, og mengdene har tusenskille. Nye tester for hopp til akkurat eksepsjonens celle, gruppen Deler, Første kjøring ved full lagring og den femte tallboksen. Endringsmerke og Første kjøring står i ordbanken | Claude (for Idun) |
 
 </frozen-after-approval>

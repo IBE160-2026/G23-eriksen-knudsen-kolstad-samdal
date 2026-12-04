@@ -10,7 +10,7 @@ import type { Kjoring, Sammenligning } from '../../src/domene/typer.ts'
 import { resultat as tekster } from '../../src/tekster/nb.ts'
 import { Resultat } from '../../src/ui/resultat/Resultat.tsx'
 import { antallForSeksjon, synligeSeksjoner, tell } from '../../src/ui/resultat/seksjoner.ts'
-import { KJORING_01, RESULTAT_01 } from '../domene/typer-eksempler.ts'
+import { KJORING_01, RESULTAT_01, SAMMENLIGNING_NY_DEL } from '../domene/typer-eksempler.ts'
 
 const KJORER: Kjorer = { kjor: () => Promise.resolve({ type: 'OPPTATT' }), pagar: () => false }
 
@@ -94,9 +94,11 @@ describe('Endringer med en sammenligning (UX-DR20)', () => {
   })
 
   it('Ny eksepsjon kan velges, mens Fjernet og Borte er gjennomstreket tekst uten knapp', () => {
-    expect(html).toContain('aria-label="Ny: 300-003 Hjul – Bestilling forsinket, uke 1. Se forklaring"')
+    expect(html).toContain('aria-label="Ny: 300-003 Hjul – Bestilling forsinket · uke 1. Se forklaring"')
     expect(html).toContain('<span class="endringsmerke endringsmerke-fjernet">Fjernet</span>')
-    expect(html).toContain('<span class="endringslinje-tekst endringslinje-borte">300-003 Hjul – Mottak forsinket, uke 3</span>')
+    // Borte: delen og eksepsjonsmerket (symbol, typenavn og uke) står gjennomstreket, uten knapp.
+    expect(tekst(html)).toContain('Borte 300-003 Hjul M Mottak forsinket · uke 3')
+    expect(html).toMatch(/<span class="endringslinje-innhold endringslinje-borte"><span class="endringslinje-tekst">300-003 Hjul<\/span> <span class="endringslinje-eksepsjonsmerke"><span class="markor eks-mottak" aria-hidden="true">M<\/span><span>Mottak forsinket · uke 3<\/span><\/span><\/span>/)
     expect(html.match(/class="endringslinje-knapp"/g)).toHaveLength(2)
   })
 
@@ -120,7 +122,64 @@ describe('tekstene i endringslisten', () => {
   })
 
   it('en eksepsjon for hele delen, og en del som ikke er i den nye kjøringen', () => {
-    expect(tekster.endringer.eksepsjon('300-006', 'Stolfot', 'LEDETID_OVERSKRIDER_HORISONT', null)).toBe('300-006 Stolfot – Ledetid overskrider horisont, hele delen')
+    expect(tekster.endringer.eksepsjon('300-006', 'Stolfot', 'LEDETID_OVERSKRIDER_HORISONT', null)).toBe('300-006 Stolfot – Ledetid overskrider horisont · hele delen')
     expect(tekster.endringer.forslag('300-009', null, 2)).toBe('300-009, uke 2')
+  })
+})
+
+describe('rettelsene etter Sebastians gjennomgang av #68', () => {
+  it('Endret mengde har pilen i et eget element (ink-secondary), og Fjernet har mengden innenfor det gjennomstrekede', () => {
+    const html = tegn(MED)
+    expect(html).toContain('<span class="endringslinje-mengde">130 <span class="endringslinje-pil">→</span> 205 (+75)</span>')
+    expect(html).toMatch(/<span class="endringslinje-innhold endringslinje-borte"><span class="endringslinje-tekst">300-003 Hjul, uke 2<\/span> <span class="endringslinje-mengde">40<\/span><\/span>/)
+  })
+
+  it('mengdene får tusenskille, også for Nytt og Fjernet (AD-9)', () => {
+    const stor: Sammenligning = {
+      forrigeTidspunkt: FORRIGE,
+      linjer: [
+        { gruppe: 'BESTILLINGSFORSLAG', endring: 'NY', varenummer: '300-003', uke: 1, mengdeEtter: 1500 },
+        { gruppe: 'BESTILLINGSFORSLAG', endring: 'FJERNET', varenummer: '300-003', uke: 2, mengdeFor: 2500 },
+      ],
+    }
+    // tekst() gjør alle mellomrom vanlige, også det harde mellomrommet i tusenskillet.
+    const t = tekst(tegn({ ...MED, sammenligning: stor }))
+    expect(t).toContain('Nytt 300-003 Hjul, uke 1 1 500')
+    expect(t).toContain('Fjernet 300-003 Hjul, uke 2 2 500')
+  })
+
+  it('gruppen Deler: Ny og Fjernet med etikett og navn, ikke knapper, og Fjernet gjennomstreket', () => {
+    const deler: Sammenligning = {
+      forrigeTidspunkt: FORRIGE,
+      linjer: [
+        { gruppe: 'BESTILLINGSFORSLAG', endring: 'FJERNET', varenummer: '300-099', uke: 1, mengdeFor: 5 },
+        ...SAMMENLIGNING_NY_DEL.linjer,
+        { gruppe: 'DEL', endring: 'FJERNET', varenummer: '300-099', beskrivelse: 'Gammel del' },
+      ],
+    }
+    const html = tegn({ ...MED, sammenligning: deler })
+    const t = tekst(html)
+    expect(t).toContain('Deler (2)')
+    expect(t).toContain('Ny 300-009 Nakkestøtte')
+    expect(t).toContain('Fjernet 300-099 Gammel del')
+    expect(html).toMatch(/<span class="endringslinje-innhold endringslinje-borte"><span class="endringslinje-tekst">300-099 Gammel del<\/span><\/span>/)
+    expect(html).not.toContain('class="endringslinje-knapp"')
+    // Et forslag for en del som ikke er i den nye kjøringen, står med bare varenummeret (E3).
+    expect(t).toContain('Fjernet 300-099, uke 1 5')
+  })
+
+  it('første kjøring ved full lagring viser også informasjonsboksen (E6)', () => {
+    expect(tegn({ ...FORSTE, lagring: 'IKKE_LAGRET_FULL' })).toContain('Første kjøring for Kontorstol Basic.')
+  })
+
+  it('overskriften har året med når kjøringene er fra hvert sitt år (E2)', () => {
+    expect(tekster.endringer.overskrift('2025-11-13T12:00:00.000Z', '2026-11-13T12:00:00.000Z')).toMatch(
+      /^\d\d\.\d\d\.2025 kl\. \d\d:\d\d → \d\d\.\d\d\.2026 kl\. \d\d:\d\d$/,
+    )
+  })
+
+  it('eksepsjonsmerket i teksten: «hele delen» uten uke', () => {
+    expect(tekster.endringer.eksepsjonsmerke('LEDETID_OVERSKRIDER_HORISONT', null)).toBe('Ledetid overskrider horisont · hele delen')
+    expect(tekster.endringer.del('300-099', null)).toBe('300-099')
   })
 })
