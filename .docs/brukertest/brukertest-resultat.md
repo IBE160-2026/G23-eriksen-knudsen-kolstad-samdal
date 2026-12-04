@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er ikke godkjent av alle, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember, og ingen test er gjort
 created: 2026-12-01
 updated: 2026-12-04
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-04
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
@@ -23,15 +23,15 @@ Mål: én fast versjon som alle testpersonene bruker, så testen måler appen og
 
 | # | Krav | Gjort (dato, av hvem) | Merknad |
 |---|---|---|---|
-| 1 | Branchen `brukertest` er laget fra `main` når **Story 3.2, 3.3 og eventuelle rettelser fra 3.4** er flettet (Carmen, 1. desember). 3.4 er et testdokument og stopper ikke bygget. Forklaringspanelet og hoppene er med | | commit: |
-| 2 | Branchen har en fast adresse på Vercel som ikke endres 7.–10. desember. **Adressen er åpen uten innlogging.** Vercel krever innlogging for forhåndsvisninger av brancher, men ikke for produksjonsadressen, så testbygget trenger et eget Vercel-prosjekt med `brukertest` som produksjonsbranch, eller at beskyttelsen for forhåndsvisninger er slått av. Den som lager bygget, gjør dette sammen med Sebastian | | adresse: |
-| 2b | **Adressen er åpnet i et privat vindu uten innlogging og viser appen** (ingen innloggingsside fra Vercel). Gjøres på akkurat den adressen testpersonene får | | |
+| 1 | Branchen `brukertest` er laget fra `main` når **Story 3.2, 3.3 og eventuelle rettelser fra 3.4** er flettet (Carmen, 1. desember). 3.4 er et testdokument og stopper ikke bygget. Forklaringspanelet og hoppene er med | 3.–4. desember, Idun | commit: `37d2d7e` (lik `main` 4. desember). Har 3.1–3.3, rettelsene for NVDA-funnene B11 og B20 fra 3.4 (#65) og logoen (#71). Ikke Epic 4. 3.4-testen (#58) er gjennomført (del A–D), og tilleggskontrollen av del A, den nye NVDA-testen av B11 og B20, og del C og D er gjort på `37d2d7e` |
+| 2 | Branchen har en fast adresse på Vercel som ikke endres 7.–10. desember. **Adressen er åpen uten innlogging.** Vercel krever innlogging for forhåndsvisninger av brancher, men ikke for produksjonsadressen, så testbygget trenger et eget Vercel-prosjekt med `brukertest` som produksjonsbranch, eller at beskyttelsen for forhåndsvisninger er slått av. Den som lager bygget, gjør dette sammen med Sebastian | 2. og 4. desember, Oda (for Sebastian) | adresse: https://cosi-mrp-brukertest.vercel.app (eget Vercel-prosjekt `cosi-mrp-brukertest`, produksjonsbranch `brukertest` fra 4. desember, #63) |
+| 2b | **Adressen er åpnet i et privat vindu uten innlogging og viser appen** (ingen innloggingsside fra Vercel). Gjøres på akkurat den adressen testpersonene får | 4. desember, Oda og Idun | Oda åpnet adressen i et privat vindu uten innlogging, og appen vises (#63). Idun: adressen svarer 200 uten omdirigering til `vercel.com/sso-api`, og den laster `index-BFPdMJ1r.js` og `index-Cg6MAElD.css`, de samme filene som et lokalt bygg av `37d2d7e` gir. Vite gir filene navn etter innholdet, så adressen viser `37d2d7e` |
 | 3 | Prøvetesten 5. desember kjøres på brukertest-adressen. **Én oppdatering er tillatt etter prøvetesten** (rettelser fra den). Fra **7. desember** er branchen **frosset** til 10. desember: ingen flettinger og ingen rettelser, heller ikke «bare en liten tekst». Adressen endres ikke | | |
-| 4 | Bygget viser bare bestillingsplanen (§8.1: trinn 1–2). Produksjonskapasiteten er ikke bygd (Epic 5 er kuttet), og flagget `VITE_KAPASITET` er ikke innført, så vilkåret «er den flettet inn, skjules den» slår aldri til. Radiogruppen «Hva vil du beregne?» **finnes ikke** i bygget (den kommer i Epic 5): kontroller at Ny kjøring ikke viser noe valg | | |
-| 5 | **SM-1 og SM-2 for testeksempel 01 er bekreftet på akkurat den adressen** før første test: Beregn gir 59 bestillingsforslag og 4 kritiske deler (300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær og 300-006 Stolfot). Fasittestene (`tests/fasit/`) er grønne på akkurat den commiten | | |
-| 6 | `testeksempel-01.xlsx` som appen deler ut, er **samme fil** som den som ligger på testmaskinen (sammenlignet med sjekksum) | | sjekksum: |
+| 4 | Bygget viser bare bestillingsplanen (§8.1: trinn 1–2). Produksjonskapasiteten er ikke bygd (Epic 5 er kuttet), og flagget `VITE_KAPASITET` er ikke innført, så vilkåret «er den flettet inn, skjules den» slår aldri til. Radiogruppen «Hva vil du beregne?» **finnes ikke** i bygget (den kommer i Epic 5): kontroller at Ny kjøring ikke viser noe valg | 4. desember, Idun | Ingen radiogruppe på Ny kjøring på adressen |
+| 5 | **SM-1 og SM-2 for testeksempel 01 er bekreftet på akkurat den adressen** før første test: Beregn gir 59 bestillingsforslag og 4 kritiske deler (300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær og 300-006 Stolfot). Fasittestene (`tests/fasit/`) er grønne på akkurat den commiten | 4. desember, Idun | På adressen: testeksempel 01 gir 59 bestillingsforslag i alt og 4 kritiske deler (300-003, 300-004, 300-005 og 300-006). `tests/fasit/` på `37d2d7e`: 46/46 grønne. Sjekkes på nytt før første test 7. desember |
+| 6 | `testeksempel-01.xlsx` som appen deler ut, er **samme fil** som den som ligger på testmaskinen (sammenlignet med sjekksum) | | sjekksum (SHA-256): `1ac6e8db71e54352305acdd5209693efe6ecb6f6932dee7a632379530ba6540a`. Fila adressen deler ut, `public/` og `testdata/` på `37d2d7e` har denne (Idun, 4. desember). Gjenstår: sammenligne med fila på testmaskinen |
 | 7 | Fasiten ligger ikke på testmaskinen | | |
-| 8 | Ingen tredjeparts analyse eller måling er slått på (NFR-4) | | |
+| 8 | Ingen tredjeparts analyse eller måling er slått på (NFR-4) | 4. desember, Idun | `index.html` på adressen har bare `/visning.js` og `/assets/index-BFPdMJ1r.js`, og CSP-en sier `default-src 'self'` og `connect-src 'self'` |
 | 9 | Prøvd i samme nettleser og på samme PC som skal brukes i testen (Chrome eller Edge, maksimert vindu, 100 % zoom) | | |
 
 Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være gjort før prøvetesten, og funnene rettet eller ført i `issues.md`.
@@ -82,12 +82,12 @@ En oppgave er løst når svaret er riktig **innen 3 minutter**. Målet er at all
 
 ## 6. Rubrikk for oppgave 2
 
-- **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1. **A er dekket når testpersonen sier minst én av de to** (at bestillingen er for sen, eller at det mangler hjul i uke 1) **og ikke sier noe feil.** Begge delene trenger ikke med, siden de henger sammen, og kravet skal ikke være strengere enn at en som ikke er fagperson kan klare det. Gruppen kan velge «begge må med» i stedet (beslutning 3).
+- **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1. **A er dekket når testpersonen sier minst én av de to** (at bestillingen er for sen, eller at det mangler hjul i uke 1) **og ikke sier noe feil.** Begge delene trenger ikke med, siden de henger sammen, og kravet skal ikke være strengere enn at en som ikke er fagperson kan klare det. Gruppen har valgt at én er nok (B9 i #60, 4. desember).
 - **B, hva hun bør gjøre:** bestille nå, be om raskere levering eller si fra at leveransen blir forsinket. Én av de tre er nok.
 - **Oppgave 2 er løst når både A og B er dekket** innen 3 minutter (SM-3).
 - **Ikke godkjent:** «leverandøren er sen», «hjulene er ødelagt», og en forklaring av bruttobehovet alene.
 
-**Eksempler for de to vurdererne** (forslag, til gruppen er enig):
+**Eksempler for de to vurdererne** (godkjent av gruppen 4. desember):
 
 | | Godkjent | Ikke godkjent |
 |---|---|---|
@@ -185,7 +185,7 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
-Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **Inntil videre er det åpnet for at P0 også kan gjøre brukertesten 7.–10. desember** (Oda, 4. desember). Det betyr ikke at det blir slik, bare at det er mulig. Gruppen er uenig om hvordan prøvetesten skal gjøres, og har lite tid og få folk tilgjengelig, så dette kan bli endret. Gjør P0 brukertesten, er ulempen at P0 har sett oppgavene og kan ha fått vite hva som er riktig svar når brukertesten gjøres. Forslag: testlederen sier ikke til P0 om svarene var riktige etter prøvetesten, og P0 merkes i resultatet (avsnitt 11). Idun ville 4. desember at P0 ikke skulle være med i brukertesten. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
+Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **Inntil videre er det åpnet for at P0 også kan gjøre brukertesten 7.–10. desember** (Oda, 4. desember). Det betyr ikke at det blir slik, bare at det er mulig. Gruppen er uenig om hvordan prøvetesten skal gjøres, og har lite tid og få folk tilgjengelig, så dette kan bli endret. Gjør P0 brukertesten, er ulempen at P0 har sett oppgavene og kan ha fått vite hva som er riktig svar når brukertesten gjøres. **Godtatt av Idun og Sebastian (4. desember):** testlederen sier ikke til P0 om svarene var riktige etter prøvetesten, og P0 merkes i resultatet (avsnitt 11). Idun godkjente i #77, og Sebastian ga godkjenningen til Oda på Teams. Carmen har ikke svart. Idun ville 4. desember at P0 ikke skulle være med i brukertesten. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
 | | |
 |---|---|
