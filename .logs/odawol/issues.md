@@ -48,5 +48,5 @@
 - [ ] 2026-12-04 [flett-82-kontroll-2b](988-2026-12-04-22-20-00-flett-82-kontroll-2b.md) — Krav 6 i avsnitt 2: sammenligne sjekksummen for testeksempel 01 på testmaskinen med `1ac6e8db…6540a`
 - [ ] 2026-12-04 [flett-82-kontroll-2b](988-2026-12-04-22-20-00-flett-82-kontroll-2b.md) — Krav 3, 7 og 9 i avsnitt 2 fylles ut ved prøvetesten 5.12 og på testdagen
 - [ ] 2026-12-04 [ansvar-provetesten](987-2026-12-04-23-06-17-ansvar-provetesten.md) — Carmen eller Idun: godkjenne og flette #84 og #85 (#86)
-- [ ] 2026-12-04 [ansvar-provetesten](987-2026-12-04-23-06-17-ansvar-provetesten.md) — Sebastian: bestemme hvem som tar tiden og skriver notater i prøvetesten (#86)
-- [ ] 2026-12-04 [ansvar-provetesten](987-2026-12-04-23-06-17-ansvar-provetesten.md) — Sebastian: skrive ut lappene fra avsnitt 5 (#86)
+- [x] 2026-12-04 [ansvar-provetesten](987-2026-12-04-23-06-17-ansvar-provetesten.md) — Sebastian: bestemme hvem som tar tiden og skriver notater i prøvetesten (#86) (løst 2026-12-04: Oda bestemte at Sebastian tar tiden og skriver notater, `d3dac76` på #84)
+- [ ] 2026-12-04 [ansvar-provetesten](987-2026-12-04-23-06-17-ansvar-provetesten.md) — Sebastian: skrive ut lappene fra avsnitt 5 (#86, avgjort av Oda)
