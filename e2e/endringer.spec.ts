@@ -45,10 +45,10 @@ test.describe('testeksempel 02 og så 03 (UJ-3)', () => {
     await expect(liste).toContainText('Deler (0)')
     await expect(liste.getByRole('button', { name: /^Endret mengde: 300-004 .*, uke 1, 130 → 205 \(\+75\)\. Se forklaring$/ })).toBeVisible()
     await expect(liste.getByRole('button', { name: /^Nytt: 300-002 .*, uke 1, 30\. Se forklaring$/ })).toBeVisible()
-    await expect(liste.getByRole('button', { name: /^Ny: 300-004 .* – Bruk av sikkerhetslager, uke 1\. Se forklaring$/ })).toBeVisible()
-    await expect(liste.getByRole('button', { name: /^Ny: 200-002 .* – Mottak forsinket, uke 2\. Se forklaring$/ })).toBeVisible()
+    await expect(liste.getByRole('button', { name: /^Ny: 300-004 .* – Bruk av sikkerhetslager · uke 1\. Se forklaring$/ })).toBeVisible()
+    await expect(liste.getByRole('button', { name: /^Ny: 200-002 .* – Mottak forsinket · uke 2\. Se forklaring$/ })).toBeVisible()
     // Borte er bare tekst, gjennomstreket.
-    const borte = liste.locator('.endringslinje-borte', { hasText: /^200-002 .* – Mottak forsinket, uke 3$/ })
+    const borte = liste.locator('.endringslinje-borte', { hasText: /^200-002 .*Mottak forsinket · uke 3$/ })
     await expect(borte).toBeVisible()
     await expect(borte).toHaveCSS('text-decoration-line', 'line-through')
     await expect(liste.getByRole('button', { name: /Borte/ })).toHaveCount(0)
@@ -82,6 +82,16 @@ test.describe('testeksempel 02 og så 03 (UJ-3)', () => {
   test('knappen i seksjonsmenyen og tallboksen går til Endringer', async ({ page }) => {
     await meny(page).getByRole('button', { name: /^Endringer/ }).click()
     await expect(page.locator('#seksjon-endringer')).toBeFocused()
+    // Den femte tallboksen går også dit.
+    await page.locator('h1').focus()
+    await page.locator('.tallboks', { hasText: 'Endringer' }).click()
+    await expect(page.locator('#seksjon-endringer')).toBeFocused()
+  })
+
+  test('de fem tallboksene står på én rad (DESIGN.md › Tallbokser)', async ({ page }) => {
+    const topper = await page.locator('.tallboks').evaluateAll((bokser) => bokser.map((b) => Math.round(b.getBoundingClientRect().top)))
+    expect(topper).toHaveLength(5)
+    expect(new Set(topper).size).toBe(1)
   })
 })
 
@@ -101,4 +111,34 @@ test('X, så Y, så X: den tredje kjøringen sammenlignes med den første, og Y 
   await expect(page.getByText(/^Første kjøring for Kontorstol Basic/)).toBeVisible()
   await beregn(page, 'testeksempel-02.xlsx')
   await expect(endringer(page)).toContainText('Ingen endringer i bestillingsforslag, eksepsjoner eller deler')
+})
+
+test('en ny eksepsjon lander i akkurat den eksepsjonens celle, også når den ikke er delens første', async ({ page }) => {
+  // Første kjøring av 04 lagres. Så fjernes én eksepsjon fra det lagrede utdraget, i en del med flere eksepsjoner i celler, og
+  // den er ikke delens første. Neste kjøring av 04 viser den som «Ny», og et hopp må lande i akkurat dens celle.
+  await beregn(page, 'testeksempel-04.xlsx')
+  const valgt = await page.evaluate(() => {
+    const nokkel = Object.keys(localStorage).find((n) => n.startsWith('cosi-mrp:kjoring:'))!
+    const utdrag = JSON.parse(localStorage.getItem(nokkel)!) as { eksepsjoner: { varenummer: string; uke: number | null; kode: string }[] }
+    const medUke = utdrag.eksepsjoner.filter((e) => e.uke !== null)
+    // Helst en del med eksepsjoner i flere uker, ellers en med flere eksepsjoner i samme uke.
+    const deler = [...new Set(medUke.map((e) => e.varenummer))]
+    const antallUker = (v: string) => new Set(medUke.filter((e) => e.varenummer === v).map((e) => e.uke)).size
+    const delen = deler.find((v) => antallUker(v) > 1) ?? deler.find((v) => medUke.filter((e) => e.varenummer === v).length > 1)!
+    const egne = medUke.filter((e) => e.varenummer === delen)
+    const fjernet = egne[egne.length - 1]!
+    utdrag.eksepsjoner = utdrag.eksepsjoner.filter((e) => e !== utdrag.eksepsjoner.find((x) => x.varenummer === fjernet.varenummer && x.uke === fjernet.uke && x.kode === fjernet.kode))
+    localStorage.setItem(nokkel, JSON.stringify(utdrag))
+    return fjernet
+  })
+  await beregn(page, 'testeksempel-04.xlsx')
+  const knapp = endringer(page).getByRole('button', { name: new RegExp(`^Ny: ${valgt.varenummer} .* · uke ${valgt.uke}\\. Se forklaring$`) })
+  await expect(knapp).toHaveCount(1)
+  await knapp.click()
+  await expect(panel(page)).toBeVisible()
+  // Fokus står i cellen i eksepsjonens uke, og cellen har markøren for akkurat den eksepsjonen.
+  const fokus = page.locator(`tbody[data-del="${valgt.varenummer}"] td[data-uke="${valgt.uke}"]:focus`)
+  await expect(fokus).toHaveCount(1)
+  await expect(fokus.locator('.markor')).not.toHaveCount(0)
+  await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText(new RegExp(`^${valgt.varenummer} .*, uke ${valgt.uke}$`))
 })
