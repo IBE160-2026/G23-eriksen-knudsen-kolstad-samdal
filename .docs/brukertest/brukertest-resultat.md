@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av Carmen og Oda, men ikke av alle, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember, og ingen test er gjort
 created: 2026-12-01
 updated: 2026-12-04
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-04
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Carmen (1. desember) og Oda (4. desember) har godkjent dem. Sebastian og Idun har ikke svart. Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
@@ -82,12 +82,12 @@ En oppgave er løst når svaret er riktig **innen 3 minutter**. Målet er at all
 
 ## 6. Rubrikk for oppgave 2
 
-- **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1. **A er dekket når testpersonen sier minst én av de to** (at bestillingen er for sen, eller at det mangler hjul i uke 1) **og ikke sier noe feil.** Begge delene trenger ikke med, siden de henger sammen, og kravet skal ikke være strengere enn at en som ikke er fagperson kan klare det. Gruppen kan velge «begge må med» i stedet (beslutning 3).
+- **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1. **A er dekket når testpersonen sier minst én av de to** (at bestillingen er for sen, eller at det mangler hjul i uke 1) **og ikke sier noe feil.** Begge delene trenger ikke med, siden de henger sammen, og kravet skal ikke være strengere enn at en som ikke er fagperson kan klare det. Gruppen har valgt at én er nok (B9 i #60, 4. desember).
 - **B, hva hun bør gjøre:** bestille nå, be om raskere levering eller si fra at leveransen blir forsinket. Én av de tre er nok.
 - **Oppgave 2 er løst når både A og B er dekket** innen 3 minutter (SM-3).
 - **Ikke godkjent:** «leverandøren er sen», «hjulene er ødelagt», og en forklaring av bruttobehovet alene.
 
-**Eksempler for de to vurdererne** (forslag, til gruppen er enig):
+**Eksempler for de to vurdererne** (godkjent av gruppen 4. desember):
 
 | | Godkjent | Ikke godkjent |
 |---|---|---|
