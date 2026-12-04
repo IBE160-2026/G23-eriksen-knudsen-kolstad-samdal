@@ -24,10 +24,11 @@
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — gruppen er uenig om utførelsen av prøvetesten; muligheten for samme person i prøvetest og brukertest er midlertidig og kan bli endret
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — gruppen godkjenner forslaget om at testlederen ikke sier til P0 om svarene var riktige, og merkingen av P0 i resultatet
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — Carmen har ikke sagt ja til den strammede introduksjonsteksten
-- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — flette #79 (main → brukertest, med rettelsene fra #65) før prøvetesten 5. desember, ikke squash
+- [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — flette #79 (main → brukertest, med rettelsene fra #65) før prøvetesten 5. desember, ikke squash (løst 2026-12-04, flettet av Idun)
 - [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — fylle inn byggreferansen for NVDA-testen 3. desember i raden «Bygg» i tilgjengelighetstesten (løst 2026-12-04, d90a2ad)
 - [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — føre inn den ordrette NVDA-teksten fra den nye testen av B11 og B20 (løst 2026-12-04)
 - [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — PR #81 (Sebastians godkjenning av avsnitt 10) må godkjennes og flettes
 - [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — Carmen har ikke svart på forslaget i avsnitt 10 (P0 og testlederen)
 - [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — ny NVDA-test mangler ordrett tekst for B11c (kritisk del), og for B20 er det ikke notert om cellen ble lest etter «Forklaringen er lukket.» (løst 2026-12-04)
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — «Forventet» i B20 sier at NVDA leser cellen, men etter #65 leses bare «Forklaringen er lukket.»: avgjøre om teksten under «Forventet» skal endres
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — kontroll 2b: åpne brukertest-bygget (37d2d7e) i privat vindu, og skriv commit og sjekksum for testeksempel 01 inn i brukertestdokumentet
