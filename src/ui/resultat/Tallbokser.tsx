@@ -1,5 +1,5 @@
 // Tallboksene under kjøringslinjen (Story 2.6, UX-DR15, DESIGN.md › Components › Tallbokser).
-// Fire bokser, hver én lenke til seksjonen tallet gjelder. Bare kritiske deler (●) og forfalt mengde (!) har farge,
+// Fire bokser, og en femte for Endringer når seksjonen vises (Story 4.3), hver én lenke til seksjonen tallet gjelder. Bare kritiske deler (●) og forfalt mengde (!) har farge,
 // og begge har symbol, så farge ikke står alene. Et tall som er 0, forklares i ord, og med én kritisk del står tittelen i entall.
 
 import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
@@ -29,6 +29,8 @@ const BOKSER: readonly Boks[] = [
     seksjon: 'bestillingsforslag',
     tegn: { symbol: '!', klasse: 'tallboks-forfalt' },
   },
+  // Den femte boksen vises bare når Endringer vises (Story 4.3, UX-DR15).
+  { nokkel: 'endringer', tekst: tekster.tallbokser.endringer, seksjon: 'endringer' },
 ]
 
 type Props = {
@@ -41,6 +43,7 @@ export function Tallbokser({ tall, onVelg }: Props) {
     <section className="tallbokser" aria-label={tekster.tallbokserNavn}>
       {BOKSER.map(({ nokkel, tekst, seksjon, tegn }) => {
         const verdi = tall[nokkel]
+        if (verdi === null) return null
         const harFarge = tegn !== undefined && verdi > 0
         // Bare kritiske deler har egen tekst i entall. «Bestillingsforslag» er lik i entall og flertall.
         const entall = verdi === 1 && 'tittelEn' in tekst

@@ -457,6 +457,27 @@ describe('lagringen av kjøringen (Story 4.1, AD-12 steg 3 og 6)', () => {
   })
 })
 
+describe('sammenligningen med forrige kjøring (Story 4.3, AD-12 steg 4)', () => {
+  it('uten forrige kjøring er sammenligningen null', async () => {
+    const { kjorer, workere } = oppsett()
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    const ferdig = await utfall
+    expect(ferdig.type === 'FERDIG' && ferdig.kjoring.sammenligning).toBeNull()
+  })
+
+  it('med forrige kjøring sammenlignes den med det nye utdraget, og tidspunktet for forrige kjøring er med', async () => {
+    const { kjorer, workere } = oppsett({ forrige: LAGRET_KJORING_01 })
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    const ferdig = await utfall
+    if (ferdig.type !== 'FERDIG') throw new Error('forventet en kjøring')
+    expect(ferdig.kjoring.sammenligning?.forrigeTidspunkt).toBe(LAGRET_KJORING_01.tidspunkt)
+    // Forrige kjøring hadde ni deler, den nye bare Hjul (RESULTAT_01): åtte deler er fjernet.
+    expect(ferdig.kjoring.sammenligning?.linjer.filter((l) => l.gruppe === 'DEL')).toHaveLength(8)
+  })
+})
+
 describe('en uventet feil etter lagringen setter lagringen tilbake (D1 i gjennomgangen av #66, FR-19, NFR-9)', () => {
   it('uten forrige kjøring slettes det nye utdraget, og svaret er uventet feil', async () => {
     const { kjorer, workere, logg } = oppsett({ sendKaster: true })

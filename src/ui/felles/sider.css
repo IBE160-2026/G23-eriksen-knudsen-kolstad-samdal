@@ -369,8 +369,10 @@
 
 .kjoringslinje-innhold {
   display: flex;
+  flex: 1 1 20rem;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .kjoringslinje-produkt {
@@ -403,7 +405,10 @@
   color: var(--ink-primary);
 }
 
-.kjoringslinje > .knapp {
+.kjoringslinje-knapper {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--spacing-2);
   margin-left: auto;
 }
 
@@ -465,9 +470,11 @@
 }
 
 /* Tallboksene: én rad på summary-bg med tynne lyse skillelinjer og 16 px hjørner rundt hele raden. */
+/* Én rad med bokser (DESIGN.md › Tallbokser): fire, og fem når Endringer vises (Story 4.3). */
 .tallbokser {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 1px;
   overflow: hidden;
   background: var(--summary-ink2);
@@ -1263,6 +1270,7 @@ h2[tabindex='-1']:focus {
   /* Tallboksene legger seg under hverandre, og seksjonsmenyen bryter over flere linjer (UX-DR14, UX-DR15). */
   .tallbokser {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
   }
 
   .intro-flate {
@@ -1539,4 +1547,112 @@ h2[tabindex='-1']:focus {
 
 .andre-setning {
   color: var(--ink-secondary);
+}
+
+/* Endringslisten (Story 4.3, UX-DR20, DESIGN.md › Endringsmerke). Nytt og Ny i change-new, Endret mengde i exc-info,
+   Fjernet og Borte nøytrale og gjennomstreket. Rødt og grønt brukes aldri som motpar. */
+.endringsliste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.endringsliste-periode {
+  color: var(--ink-secondary);
+}
+
+.endringsgruppe h3 {
+  margin: 0 0 var(--spacing-2);
+  font-size: var(--typography-label-size);
+  font-weight: 600;
+}
+
+.endringsgruppe-antall,
+.endringsgruppe-ingen {
+  color: var(--ink-secondary);
+}
+
+.endringsgruppe ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.endringslinje-knapp {
+  padding: 2px var(--spacing-1);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--rounded-sm);
+}
+
+.endringslinje-knapp:hover .endringslinje-tekst {
+  text-decoration: underline;
+}
+
+.endringslinje-knapp:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.endringsmerke {
+  display: inline-block;
+  padding: 0 var(--spacing-1);
+  font-size: var(--typography-label-size);
+  font-weight: 600;
+  border-radius: var(--rounded-sm);
+}
+
+.endringsmerke-ny {
+  color: var(--change-new);
+  background: var(--change-new-soft);
+}
+
+.endringsmerke-endret {
+  color: var(--exc-info);
+  background: var(--exc-info-soft);
+}
+
+.endringsmerke-fjernet {
+  color: var(--ink-secondary);
+  text-decoration: line-through;
+  background: var(--surface-sunken);
+}
+
+.endringslinje-borte {
+  color: var(--ink-secondary);
+  text-decoration: line-through;
+}
+
+.endringslinje-mengde {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pilen i «130 → 205 (+75)» står i ink-secondary (DESIGN.md › Endringsmerke). */
+.endringslinje-pil {
+  color: var(--ink-secondary);
+}
+
+/* Eksepsjonsmerket som i forklaringspanelet: symbolet i eksepsjonsfargen, så typenavnet og uken. */
+.endringslinje-eksepsjonsmerke {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+/* Gjennomstrekingen arves ikke inn i et atomisk inline-element (inline-flex), så merket på en Borte-linje får sin egen. Inne i
+   merket er symbolet og teksten flex-elementer, som får streken (Sebastians funn i #68). */
+.endringslinje-borte .endringslinje-eksepsjonsmerke {
+  text-decoration: line-through;
+}
+
+.forste-kjoring {
+  margin-top: var(--spacing-4);
 }
