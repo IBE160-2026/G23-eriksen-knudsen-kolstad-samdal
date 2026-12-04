@@ -142,7 +142,7 @@ describe('Panelet (Forklaringspanel.tsx) med testeksempel 01', () => {
       'Bestillingen skulle vært sendt før uke 1.',
       'Melding:',
       'Hvorfor:',
-      'I uke 1 mangler det 50 Hjul for å holde sikkerhetslageret på 30.',
+      'I uke 1 mangler det 50 hjul for å holde sikkerhetslageret på 30.',
       'Utregning',
       'Tallene',
       'Regelen',

@@ -568,8 +568,11 @@ export function tabellforklaring(uke: number, disponibel: number, forfalt: numbe
   const trekker = `de ${tall(ikkeKommet)} som er fremskyndet og ikke er kommet ennå`
   if (tabellverdi > disponibel) {
     return (
-      `Tabellen viser ${tall(tabellverdi)} i uke ${uke}, høyere enn ${tall(disponibel)}, fordi den regner med at de ${tall(forfalt)} kommer i tide.` +
-      (ikkeKommet > 0 ? ` Den trekker samtidig fra ${trekker}.` : '')
+      // Odas funn i #53: «høyere enn −20» sa ikke hva −20 er. Nå står det hva lageret blir uten det tabellen regner med.
+      `Tabellen viser ${tall(tabellverdi)} i uke ${uke}, fordi den regner med at de ${tall(forfalt)} kommer i tide.` +
+      (ikkeKommet > 0
+        ? ` Den trekker samtidig fra ${trekker}. Uten disse to justeringene blir lageret ${tall(disponibel)} i uke ${uke}.`
+        : ` Uten dem blir lageret ${tall(disponibel)} i uke ${uke}.`)
     )
   }
   if (tabellverdi < disponibel) {
