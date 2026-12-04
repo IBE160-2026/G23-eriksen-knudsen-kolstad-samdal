@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er ikke godkjent av alle, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av Carmen og Oda, men ikke av alle, og ingen test er gjort
 created: 2026-12-01
 updated: 2026-12-04
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-04
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Carmen (1. desember) og Oda (4. desember) har godkjent dem. Sebastian og Idun har ikke svart. Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
