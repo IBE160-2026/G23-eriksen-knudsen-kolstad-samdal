@@ -176,14 +176,14 @@ Hvert funn rettes i Story 3.4 eller føres i `issues.md` med ansvarlig (AK).
 |---|---|---|---|---|---|
 | 1 | B11 (B11b og B11c) | I fokusmodus leser delens felt bare varenummer, beskrivelse, type og «Kritisk del». Lager, SS og ledetid står synlig i feltet («Lager 80 · SS 30 · L 1»), men leses ikke. De leses når NVDA leser feltet som radoverskrift ved bytte til en ny del (B19) | Bør rettes | Rettet i 3.4 (#65), godkjent ved ny NVDA-test 4. desember | Idun (rettelse), Oda (ny test) |
 | 2 | B20 | Esc lukket panelet, men NVDA leste ingenting. Det er ikke notert om fokus kom tilbake til cellen | Bør rettes | Rettet i 3.4 (#65), godkjent ved ny NVDA-test 4. desember | Idun (rettelse), Oda (ny test) |
-| 3 | D, 1366 × 630 ved 200 % | Med forklaringspanelet åpent synes bare cirka 2,5 rader og 3 uker av tabellen, og panelet får cirka to linjer. Delens felt synes ikke når fokus står lenger ned i delen (for eksempel Planlagte ordrefrigivelser), så man ser ikke hvilken komponent man er på. Fordelingen mellom tabell og panel kan ikke endres. Henger sammen med kjent punkt 4. Ikke et WCAG-brudd (tabellen kan rulles i to retninger), men det gjør det tungt å bruke | _Gruppen avgjør_ (forslag: kan vente, prøvetesten og brukertesten bruker 100 %) | _Gruppen avgjør_ | _Gruppen avgjør_ |
+| 3 | D, 1366 × 630 ved 200 % | Med forklaringspanelet åpent synes bare cirka 2,5 rader og 3 uker av tabellen, og panelet får cirka to linjer. Delens felt synes ikke når fokus står lenger ned i delen (for eksempel Planlagte ordrefrigivelser), så man ser ikke hvilken komponent man er på. Fordelingen mellom tabell og panel kan ikke endres. Henger sammen med kjent punkt 4. Ikke et WCAG-brudd (tabellen kan rulles i to retninger), men det gjør det tungt å bruke | Kan vente (Sebastian, 4. desember, #58). Prøvetesten og brukertesten bruker 100 % | `issues.md`. Tas etter brukertesten (11.–14. desember), hvis vi rekker det | Avgjøres etter brukertesten |
 
 ## Konklusjon
 
-_Fylles ut etter at del A og B er gjort._
+Svarene om funn 3 og om «Klar for prøvetesten» er fra Sebastian (#58, 4. desember). Idun og Carmen har ikke svart.
 
 - Tastaturtesten: gjennomført 3.–4. desember (Chrome på macOS, `main` `21126c4`). 25 av 25 steg OK. Antall funn: 0. Tilleggskontroll på Windows 4. desember (Edge, `37d2d7e`): A12 med kjent punkt 1 (rullefeltet), A19 og A20 er OK. A24 er gjort med «Reduser bevegelse» i macOS i stedet for Windows-innstillingen
 - Skjermlesertesten (NVDA): gjennomført 3. desember, antall funn: 2 (B11 og B20). Begge er rettet i #65 og godkjent ved ny NVDA-test 4. desember
 - Kontrast: bekreftet i begge visninger (Oda, 4. desember, Edge på Windows). Ingen funn
-- 1366 × 630 og 200 % zoom: bekreftet ved 100 %, 150 %, 800 og 1024 px. Ved 200 % synes lite av tabellen og panelet samtidig, og delens felt forsvinner nedover i delen (funn 3, alvorlighet avgjøres av gruppen)
-- Klar for prøvetesten 5. desember: _ja / nei, fordi …_
+- 1366 × 630 og 200 % zoom: bekreftet ved 100 %, 150 %, 800 og 1024 px. Ved 200 % synes lite av tabellen og panelet samtidig, og delens felt forsvinner nedover i delen (funn 3, kan vente: tas etter brukertesten 11.–14. desember, hvis vi rekker det)
+- Klar for prøvetesten 5. desember: **ja**. Del A er OK på macOS (25 av 25) og på Windows. De to funnene fra NVDA-testen (B11 og B20) er rettet i #65 og godkjent ved ny test. Kontrasten er OK i begge visninger, og del D er OK ved 100 % og 150 % zoom, 1024 px og 800 px. Alt er testet på `37d2d7e`, som er bygget prøvetesten bruker (https://cosi-mrp-brukertest.vercel.app). Funn 3 gjelder bare 200 % zoom med panelet åpent, og stopper ikke prøvetesten
