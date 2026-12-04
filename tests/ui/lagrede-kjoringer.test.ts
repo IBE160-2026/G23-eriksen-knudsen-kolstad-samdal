@@ -31,5 +31,8 @@ describe('Lagrede kjøringer (UX-DR30)', () => {
     expect(html).toContain(`Kjørt ${formaterTidspunkt(LAGRET_KJORING_01.tidspunkt)}`)
     expect(html).toContain('aria-label="Slett lagret kjøring for Kontorstol Basic (100-002)"')
     expect(html).not.toContain('Ingen lagrede kjøringer ennå.')
+    // Ingen melding før noe er slettet, og ingen primærknapp på siden.
+    expect(html).not.toContain('lagrede-melding')
+    expect(html).not.toContain('knapp-primaer')
   })
 })

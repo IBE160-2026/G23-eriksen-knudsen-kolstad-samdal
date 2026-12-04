@@ -24,19 +24,19 @@ context:
 | # | Valg | Forslag (brukt i koden) |
 |---|---|---|
 | L1 | Rekkefølgen på linjene. Ingen dokumenter sier noe | Nyeste kjøring øverst |
-| L2 | Hvor går fokus når kjøringen er slettet? Linjen med «Slett» er borte | Til meldingen «Lagret kjøring er slettet …», som står øverst på siden og kan få fokus. Den kunngjøres også i statusregionen |
-| L3 | Et utdrag appen ikke forstår (ukjent versjon, ødelagt JSON) | Står ikke i listen, siden det regnes som om det ikke finnes (AD-10). Det blir erstattet ved neste kjøring for ferdigproduktet |
+| L2 | Hvor går fokus når kjøringen er slettet? Linjen med «Slett» er borte | Til «Slett» i linjen som nå står på samme plass (eller linjen over), og til h1 når listen er tom. Meldingen «Lagret kjøring er slettet …» står øverst på siden og kunngjøres én gang, gjennom statusregionen (endret 4. desember, D1) |
+| L3 | Et utdrag appen ikke forstår (ukjent versjon, ødelagt JSON) | Står ikke i listen, siden det regnes som om det ikke finnes (AD-10). Det blir erstattet ved neste kjøring for ferdigproduktet. Godtatt for v1, der bare versjon 1 finnes (D1) |
 | L4 | Blokkert lagring | Siden viser «Ingen lagrede kjøringer ennå.», som er sant: appen kan ikke huske noe |
-| L5 | Sletting som feiler (lagringen blokkert mellom visning og sletting) | «Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.» Ny tekst, ikke i EXPERIENCE.md |
+| L5 | Sletting som feiler (lagringen blokkert mellom visning og sletting) | «Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.» Listen er uendret, og fokus går tilbake til «Slett». Står i EXPERIENCE.md › Tilstander (D1) |
 | L6 | Esc i bekreftelsen | Gjør det samme som «Avbryt» |
-| L7 | Hva heter «Slett» for skjermleseren, når det står én per linje? | «Slett lagret kjøring for Kontorstol Basic (100-002)» |
+| L7 | Hva heter «Slett» for skjermleseren, når det står én per linje? | «Slett lagret kjøring for Kontorstol Basic (100-002)», både i linjen og i bekreftelsen |
 
 ## Boundaries & Constraints
 
 **Always:**
 - **Siden (`#/lagrede-kjoringer`, UX-DR30):** én linje per ferdigprodukt på `surface-raised` med beskrivelse, varenummer i `code` (Mono), tidspunkt i `ink-secondary` og «Slett». Uten lagrede kjøringer: «Ingen lagrede kjøringer ennå.» i en informasjonsboks.
-- **Bekreftelsen** står i linjen: «Slette lagret kjøring for ‹beskrivelse› (‹varenummer›)? Neste opplasting vises uten sammenligning.» med «Slett» og «Avbryt». Fokus starter på «Avbryt». «Avbryt» lukker bekreftelsen og setter fokus tilbake på «Slett». Aldri `confirm()` eller en modal.
-- **Sletting:** fjerner nøkkelen `cosi-mrp:kjoring:<varenummer>` og ingenting annet. Meldingen «Lagret kjøring er slettet. Neste opplasting vises uten sammenligning.» står på siden og kunngjøres i statusregionen. Det finnes ingen data om ferdigproduktet igjen i nettleseren (NFR-10).
+- **Bekreftelsen** står i linjen: «Slette lagret kjøring for ‹beskrivelse› (‹varenummer›)? Neste opplasting vises uten sammenligning.» med «Slett» og «Avbryt», begge sekundærknapper (DESIGN.md › Sekundærknapp). Bekreftelsen er en gruppe (`role="group"`) med spørsmålet som navn, så skjermleseren leser det sammen med «Avbryt». Fokus starter på «Avbryt». «Avbryt» lukker bekreftelsen og setter fokus tilbake på «Slett». Aldri `confirm()` eller en modal.
+- **Sletting:** fjerner nøkkelen `cosi-mrp:kjoring:<varenummer>` og ingenting annet. Meldingen «Lagret kjøring er slettet. Neste opplasting vises uten sammenligning.» står på siden og kunngjøres én gang i statusregionen, med den felles hjelperen `app/kunngjoring.ts`, så også en andre sletting i samme besøk blir lest opp. Det finnes ingen data om ferdigproduktet igjen i nettleseren (NFR-10). Vises den slettede kjøringen på Resultat, fjernes den derfra med handlingen `SLETTET_LAGRET_KJORING` (D2), og Resultat viser meldingen om at det ikke finnes noen kjøring. Listen hentes på nytt bare når slettingen lykkes.
 - `lagring/lagrede-kjoringer.ts` er fortsatt den eneste fila som bruker `localStorage`. Hver lesing og sletting står i `try/catch`.
 - Tekstene står i `tekster/nb.ts` (`lagringOgEksport.lagredeKjoringer`).
 
@@ -66,5 +66,6 @@ context:
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
+| 2026-12-04 | Sebastians gjennomgang av #69: L1–L7 godkjent av Sebastian og Idun (4. desember, D1 A) med endringer. L2: meldingen kunngjøres én gang, gjennom statusregionen, og fokus går til neste «Slett» eller h1. L5 står i EXPERIENCE.md. L3 godtas for v1. D2 A: en slettet kjøring som vises på Resultat, fjernes derfra (ny handling `SLETTET_LAGRET_KJORING`). Felles hjelper for kunngjøring (`app/kunngjoring.ts`), bekreftelsen er en gruppe med spørsmålet som navn, «Slett» i bekreftelsen er sekundærknapp med eget navn, og listen hentes på nytt bare ved vellykket sletting. Nye tester for nyeste øverst, sletting som feiler og sletting av kjøringen som vises | Claude (for Idun) |
 
 </frozen-after-approval>

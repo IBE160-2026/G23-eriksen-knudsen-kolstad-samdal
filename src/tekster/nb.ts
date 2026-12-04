@@ -1028,7 +1028,7 @@ export const lagringOgEksport = {
     ingen: 'Ingen lagrede kjøringer ennå.',
     kjort: (tidspunkt: string) => `Kjørt ${tidspunkt}`,
     slett: 'Slett',
-    /** Det tilgjengelige navnet på «Slett» i en linje, så knappene ikke heter det samme. */
+    /** Det tilgjengelige navnet på «Slett» i en linje og i bekreftelsen, så knappene ikke bare heter «Slett». */
     slettNavn: (beskrivelse: string, varenummer: string) => `Slett lagret kjøring for ${beskrivelse} (${varenummer})`,
     bekreft: (beskrivelse: string, varenummer: string) =>
       `Slette lagret kjøring for ${beskrivelse} (${varenummer})? Neste opplasting vises uten sammenligning.`,

@@ -18,6 +18,9 @@ async function beregn(page: Page, navn: string) {
 
 const tilLagrede = (page: Page) => page.getByRole('navigation', { name: 'Appmeny' }).getByRole('link', { name: 'Lagrede kjøringer' }).click()
 const linjer = (page: Page) => page.locator('.lagret-kjoring')
+const statusregion = (page: Page) => page.locator('[role="status"]').first()
+const SLETTET = 'Lagret kjøring er slettet. Neste opplasting vises uten sammenligning.'
+const KUNNE_IKKE = 'Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.'
 const kjoringsnokler = (page: Page) =>
   page.evaluate(() => Object.keys(localStorage).filter((n) => n.startsWith('cosi-mrp:kjoring:')).sort())
 
@@ -38,6 +41,9 @@ test('én linje per ferdigprodukt, sletting med bekreftelse i linjen, og neste o
   await beregn(page, 'testeksempel-02.xlsx')
   await tilLagrede(page)
   await expect(linjer(page)).toHaveCount(2)
+  // Nyeste øverst (L1): 02 (100-001) ble kjørt sist.
+  await expect(linjer(page).nth(0).locator('code')).toHaveText('100-001')
+  await expect(linjer(page).nth(1).locator('code')).toHaveText('100-002')
   const basic = linjer(page).filter({ hasText: '100-002' })
   await expect(basic).toContainText('Kontorstol Basic')
   await expect(basic.locator('code')).toHaveText('100-002')
@@ -46,7 +52,10 @@ test('én linje per ferdigprodukt, sletting med bekreftelse i linjen, og neste o
   // «Slett» spør i linjen, og fokus starter på «Avbryt».
   const slett = page.getByRole('button', { name: 'Slett lagret kjøring for Kontorstol Basic (100-002)' })
   await slett.click()
-  await expect(basic).toContainText('Slette lagret kjøring for Kontorstol Basic (100-002)? Neste opplasting vises uten sammenligning.')
+  // Spørsmålet er navnet på gruppen, så skjermleseren leser det sammen med «Avbryt».
+  await expect(basic.getByRole('group', { name: 'Slette lagret kjøring for Kontorstol Basic (100-002)? Neste opplasting vises uten sammenligning.' })).toBeVisible()
+  // «Slett» i bekreftelsen er en sekundærknapp (DESIGN.md › Sekundærknapp) med eget navn.
+  await expect(basic.getByRole('button', { name: 'Slett lagret kjøring for Kontorstol Basic (100-002)' })).not.toHaveClass(/knapp-primaer/)
   await expect(basic.getByRole('button', { name: 'Avbryt' })).toBeFocused()
 
   // «Avbryt» lukker spørsmålet og setter fokus tilbake på «Slett». Esc gjør det samme.
@@ -60,11 +69,12 @@ test('én linje per ferdigprodukt, sletting med bekreftelse i linjen, og neste o
 
   // «Slett» i bekreftelsen fjerner bare kjøringen for 100-002.
   await slett.click()
-  await basic.getByRole('button', { name: 'Slett', exact: true }).click()
-  const melding = page.getByText('Lagret kjøring er slettet. Neste opplasting vises uten sammenligning.', { exact: true }).first()
-  await expect(melding).toBeVisible()
-  await expect(page.locator('.lagrede-melding')).toBeFocused()
-  await expect(page.locator('[role="status"]').first()).toHaveText('Lagret kjøring er slettet. Neste opplasting vises uten sammenligning.')
+  await slett.click()
+  await expect(page.locator('.lagrede-melding')).toHaveText(SLETTET)
+  // Kunngjøres én gang, gjennom statusregionen (L2). Fokus går til «Slett» i linjen som nå står øverst.
+  await expect(statusregion(page)).toHaveText(SLETTET)
+  await expect(page.locator('.lagrede-melding')).not.toHaveAttribute('tabindex')
+  await expect(page.getByRole('button', { name: /^Slett lagret kjøring for .* \(100-001\)$/ })).toBeFocused()
   await expect(linjer(page)).toHaveCount(1)
   await expect(linjer(page)).toContainText('100-001')
   expect(await kjoringsnokler(page)).toEqual(['cosi-mrp:kjoring:100-001'])
@@ -75,4 +85,50 @@ test('én linje per ferdigprodukt, sletting med bekreftelse i linjen, og neste o
   await beregn(page, 'testeksempel-01.xlsx')
   await expect(page.getByText(/^Første kjøring for Kontorstol Basic/)).toBeVisible()
   await expect(page.locator('section[aria-labelledby="seksjon-endringer"]')).toHaveCount(0)
+})
+
+test('den siste slettingen gir fokus til overskriften, og en ny sletting blir også kunngjort', async ({ page }) => {
+  await beregn(page, 'testeksempel-01.xlsx')
+  await beregn(page, 'testeksempel-02.xlsx')
+  await tilLagrede(page)
+  for (const varenummer of ['100-001', '100-002']) {
+    const navn = new RegExp(`^Slett lagret kjøring for .* \\(${varenummer}\\)$`)
+    await page.getByRole('button', { name: navn }).click()
+    await page.getByRole('button', { name: navn }).click()
+    await expect(statusregion(page)).toHaveText(SLETTET)
+  }
+  await expect(page.getByRole('heading', { level: 1, name: 'Lagrede kjøringer' })).toBeFocused()
+  await expect(page.getByText('Ingen lagrede kjøringer ennå.')).toBeVisible()
+  expect(await kjoringsnokler(page)).toEqual([])
+})
+
+test('sletter Kari kjøringen som vises på Resultat, fjernes den derfra også (D2)', async ({ page }) => {
+  await beregn(page, 'testeksempel-01.xlsx')
+  await tilLagrede(page)
+  const slett = page.getByRole('button', { name: 'Slett lagret kjøring for Kontorstol Basic (100-002)' })
+  await slett.click()
+  await slett.click()
+  await expect(statusregion(page)).toHaveText(SLETTET)
+  await page.getByRole('navigation', { name: 'Appmeny' }).getByRole('link', { name: 'Resultat' }).click()
+  await expect(page.getByText('Det er ingen kjøring å vise.', { exact: false })).toBeVisible()
+  await expect(page.getByText('Lagret i nettleseren')).toHaveCount(0)
+})
+
+test('en sletting som feiler, sier det, og listen og «Slett» står der fortsatt (L5)', async ({ page }) => {
+  await beregn(page, 'testeksempel-01.xlsx')
+  await tilLagrede(page)
+  await page.evaluate(() => {
+    Storage.prototype.removeItem = () => {
+      throw new DOMException('blokkert', 'SecurityError')
+    }
+  })
+  const slett = page.getByRole('button', { name: 'Slett lagret kjøring for Kontorstol Basic (100-002)' })
+  await slett.click()
+  await slett.click()
+  await expect(page.locator('.lagrede-melding')).toHaveText(KUNNE_IKKE)
+  await expect(statusregion(page)).toHaveText(KUNNE_IKKE)
+  await expect(linjer(page)).toHaveCount(1)
+  await expect(page.getByText('Ingen lagrede kjøringer ennå.')).toHaveCount(0)
+  await expect(slett).toBeFocused()
+  expect(await kjoringsnokler(page)).toEqual(['cosi-mrp:kjoring:100-002'])
 })
