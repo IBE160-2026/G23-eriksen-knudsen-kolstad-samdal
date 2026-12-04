@@ -470,9 +470,11 @@
 }
 
 /* Tallboksene: én rad på summary-bg med tynne lyse skillelinjer og 16 px hjørner rundt hele raden. */
+/* Én rad med bokser (DESIGN.md › Tallbokser): fire, og fem når Endringer vises (Story 4.3). */
 .tallbokser {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 1px;
   overflow: hidden;
   background: var(--summary-ink2);
@@ -1268,6 +1270,7 @@ h2[tabindex='-1']:focus {
   /* Tallboksene legger seg under hverandre, og seksjonsmenyen bryter over flere linjer (UX-DR14, UX-DR15). */
   .tallbokser {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
   }
 
   .intro-flate {
@@ -1629,6 +1632,19 @@ h2[tabindex='-1']:focus {
 
 .endringslinje-mengde {
   font-variant-numeric: tabular-nums;
+}
+
+/* Pilen i «130 → 205 (+75)» står i ink-secondary (DESIGN.md › Endringsmerke). */
+.endringslinje-pil {
+  color: var(--ink-secondary);
+}
+
+/* Eksepsjonsmerket som i forklaringspanelet: symbolet i eksepsjonsfargen, så typenavnet og uken. */
+.endringslinje-eksepsjonsmerke {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
 }
 
 .forste-kjoring {
