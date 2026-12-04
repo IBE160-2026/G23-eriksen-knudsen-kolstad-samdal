@@ -70,8 +70,8 @@ Bytte til `Sebastian/Branch`, hente det nyeste fra GitHub og flette `main` inn, 
 - Fletting av `origin/main` (`41f8223`): konflikter i `.docs/ordbank.md`, `EXPERIENCE.md` og `.docs/brukertest/brukertest-resultat.md`, alle om brukertesten. Sebastian valgte mains versjon, som gruppen har vedtatt (Story 3.5 #59, prøvetest utenfor gruppen og introduksjonen godkjent 3.12 i #64, ingen opptak B7 i #73). Endringene på branchen i disse filene gjaldt bare brukertestpakken.
 - Brukertestpakken fra 30.11 (`5e1ca90`, se [brukertestpakken](956-2026-11-30-18-09-47-brukertestpakken.md)) er fjernet fordi `brukertest-resultat.md` på `main` erstatter den: `README.md`, `forberedelser.md`, `introduksjon.md`, `oppgavelapper.md` og `vurderingsskjema.md` i `.docs/brukertest/`. Filene ligger fortsatt i git-historikken.
 - Nå er `.docs/` lik `main`. Det eneste som skiller branchen fra `main`, er `.logs/`. Flettingen er ikke pushet.
-- Oda har pushet `357fb89` («faste ukekolonner i den virtualiserte resultattabellen») til `story/gh-51-ytelse-nfr5` (PR #54).
-- Lukket i `issues.md`: godkjenning og PR for brukertestpakken (erstattet av Story 3.5), og introduksjonen til brukertesten (godkjent 3.12 på `main`).
+- PR #54 (GitHub #51) ble flettet av Oda 1.12 som squash `9b3ce78`. Den tok med Odas siste commit `357fb89` («faste ukekolonner i den virtualiserte resultattabellen»). Det at `story/gh-51-ytelse-nfr5` flyttet seg ved pull, var bare den gamle branchen, og det er ingenting å følge opp.
+- Lukket i `issues.md`: godkjenning og PR for brukertestpakken (erstattet av Story 3.5), introduksjonen til brukertesten (godkjent 3.12 på `main`) og PR #54 (flettet 1.12).
 
 ### Åpne punkter
 Ingen nye.
