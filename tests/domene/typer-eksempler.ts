@@ -300,6 +300,7 @@ export const KJORING_01 = {
 // ---------------------------------------------------------------------------
 
 export const SAMMENLIGNING_02_TIL_03 = {
+  // 02 ble lastet opp først (forrige kjøring), så 03.
   forrigeTidspunkt: '2026-11-13T06:31:00.000Z',
   linjer: [
     { gruppe: 'BESTILLINGSFORSLAG', endring: 'ENDRET_MENGDE', varenummer: '100-001', uke: 1, mengdeFor: 45, mengdeEtter: 60 },
@@ -317,7 +318,8 @@ export const SAMMENLIGNING_02_TIL_03 = {
 } satisfies Sammenligning
 
 export const SAMMENLIGNING_03_TIL_02 = {
-  forrigeTidspunkt: '2026-11-13T06:31:00.000Z',
+  // 03 ble lastet opp først (forrige kjøring), så 02.
+  forrigeTidspunkt: '2026-11-13T07:04:00.000Z',
   linjer: [
     { gruppe: 'BESTILLINGSFORSLAG', endring: 'ENDRET_MENGDE', varenummer: '100-001', uke: 1, mengdeFor: 60, mengdeEtter: 45 },
     { gruppe: 'BESTILLINGSFORSLAG', endring: 'ENDRET_MENGDE', varenummer: '200-001', uke: 1, mengdeFor: 70, mengdeEtter: 55 },
