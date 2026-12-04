@@ -102,6 +102,11 @@ export const felles = {
         `${tall(kritiskeDeler)} ${kritiskeDeler === 1 ? 'kritisk del' : 'kritiske deler'}.`,
       /** Når bestillingsplanen ikke er beregnet (bare produksjonskapasitet er valgt, Epic 5). */
       ferdigUtenPlan: 'Kjøringen er ferdig. Filen er lest og har ingen feil.',
+      /**
+       * Kunngjøringen når kjøringen ikke kan lagres: ferdig-meldingen og så meldingen om lagringen, i én tekst (Story 4.1, V3),
+       * så den ene ikke erstatter den andre i statusregionen.
+       */
+      ferdigIkkeLagret: (ferdig: string) => `${ferdig} ${resultat.ikkeLagret}`,
     },
   },
   // Veiledning (Story 1.4, UX-DR31): hvordan nettsiden brukes. Utfyllingen av malen står i malens ark Veiledning.
@@ -568,8 +573,11 @@ export function tabellforklaring(uke: number, disponibel: number, forfalt: numbe
   const trekker = `de ${tall(ikkeKommet)} som er fremskyndet og ikke er kommet ennå`
   if (tabellverdi > disponibel) {
     return (
-      `Tabellen viser ${tall(tabellverdi)} i uke ${uke}, høyere enn ${tall(disponibel)}, fordi den regner med at de ${tall(forfalt)} kommer i tide.` +
-      (ikkeKommet > 0 ? ` Den trekker samtidig fra ${trekker}.` : '')
+      // Odas funn i #53: «høyere enn −20» sa ikke hva −20 er. Nå står det hva lageret blir uten det tabellen regner med.
+      `Tabellen viser ${tall(tabellverdi)} i uke ${uke}, fordi den regner med at de ${tall(forfalt)} kommer i tide.` +
+      (ikkeKommet > 0
+        ? ` Den trekker samtidig fra ${trekker}. Uten disse to justeringene blir lageret ${tall(disponibel)} i uke ${uke}.`
+        : ` Uten dem blir lageret ${tall(disponibel)} i uke ${uke}.`)
     )
   }
   if (tabellverdi < disponibel) {

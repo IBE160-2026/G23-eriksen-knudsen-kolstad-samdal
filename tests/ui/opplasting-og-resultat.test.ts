@@ -91,7 +91,8 @@ describe('Resultat med en kjøring (UX-DR4, UX-DR13)', () => {
   it('sier at bestillingsplanen ikke er beregnet, og med blokkert lagring står «Ikke lagret» og statusmeldingen i kjøringslinjen (Story 4.1)', () => {
     expect(html).toContain('Bestillingsplanen beregnes ikke ennå.')
     expect(html).toContain('<span class="kjoringslinje-lagring">Ikke lagret</span>')
-    expect(html).toContain('<p class="kjoringslinje-statusmelding">Kjøringen blir ikke lagret, fordi nettleseren ikke tillater lagring.')
+    // Som tekst med «ⓘ» (DESIGN.md › Kjøringslinje), og tegnet er skjult for skjermleseren.
+    expect(html).toContain('<p class="kjoringslinje-statusmelding"><span aria-hidden="true">ⓘ </span>Kjøringen blir ikke lagret, fordi nettleseren ikke tillater lagring.')
   })
 
   it('en lagret kjøring viser «Lagret i nettleseren» og ingen statusmelding (Story 4.1, UX-DR13)', () => {

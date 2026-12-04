@@ -23,7 +23,7 @@ Sammenligningen (4.2), seksjonen Endringer (4.3), siden Lagrede kjøringer (4.4)
 
 ## Åpne valg som gruppen må ta før koden skrives
 
-Dette er forslag fra meg. Ordlyden er mitt forslag, bortsett fra statusmeldingen, som står i EXPERIENCE.md og epics.md.
+**V1–V7 er godkjent som de står av Sebastian og Idun (4. desember, D3 i gjennomgangen av #66).** Ordlyden er Iduns forslag, bortsett fra statusmeldingen, som står i EXPERIENCE.md og epics.md.
 
 | # | Valg | Forslag |
 |---|---|---|
@@ -43,6 +43,8 @@ Dette er forslag fra meg. Ordlyden er mitt forslag, bortsett fra statusmeldingen
   - `lagreKjoring(utdrag, lager?)` skriver JSON under `cosi-mrp:kjoring:<varenummer på nivå 0>` og gir `'LAGRET'`, `'IKKE_LAGRET_FULL'` eller `'IKKE_LAGRET_BLOKKERT'` (V5). Et nytt utdrag erstatter det gamle for samme ferdigprodukt, og nøklene for andre ferdigprodukter røres ikke (FR-19).
   - `lesLagretKjoring(varenummer, lager?)` gir `LagretKjoring | null`. Ukjent `schemaVersjon`, ødelagt JSON og feil form gir `null` (V6).
   - Prefikset `cosi-mrp:kjoring:` er en eksportert konstant, så 4.4 kan gå gjennom nøklene (AD-10).
+- **Hvis noe feiler etter lagringen (D1):** kaster `send` eller `gaTil` etter at det nye utdraget er lagret, settes lagringen tilbake: forrige utdrag skrives tilbake, eller nøkkelen slettes hvis det ikke fantes et (`angreLagring`). Da stemmer «Ingenting er vist eller lagret».
+- **Hvis skrivingen feiler (D2):** `lagreKjoring` sletter det forrige utdraget for ferdigproduktet, så neste opplasting ikke sammenlignes med en eldre kjøring enn den Kari så.
 - **Kjøringen (`app/kjoring.ts`, AD-12):** `KjoringAvhengigheter` får `lesForrige(varenummer)` og `lagre(utdrag)`, så testene kan gi en falsk lagring. Ved `GYLDIG` og bestillingsplan valgt (`BESTILLINGSPLAN` eller `BEGGE`): les forrige utdrag (steg 3), lag utdraget, lagre det som **siste steg før** `VIS_KJORING` (steg 6), og sett `Kjoring.lagring` til svaret fra `lagre`. Med bare produksjonskapasitet lagres ingenting (`IKKE_LAGRET_BARE_KAPASITET`, FR-30). Valideringsfeil, filfeil, uventet feil, tidsgrense og en feil mens utdraget lages, gir ingen lagring (FR-4, NFR-9).
 - **Kjøringslinjen (UX-DR13):** lagringsstatusen står som tekst sammen med horisont, fil og tidspunkt (V1). Er `lagring` `IKKE_LAGRET_BLOKKERT` eller `IKKE_LAGRET_FULL`, står statusmeldingen fast i kjøringslinjen så lenge resultatet vises, uten lukkeknapp, popup eller toast (UX-DR29, V2).
 - **Kunngjøringen:** meldingen om at kjøringen ikke lagres, kunngjøres én gang gjennom statusregionen, sammen med ferdig-meldingen (V3).
@@ -82,5 +84,6 @@ Dette er forslag fra meg. Ordlyden er mitt forslag, bortsett fra statusmeldingen
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-12-03 | Første utkast | Claude (for Idun) |
+| 2026-12-04 | Sebastians gjennomgang av #66: D1 og D2 (alternativ A) er inn under Always, V1–V7 godkjent av Sebastian og Idun (D3). Statusmeldingen er tekst med «ⓘ» (DESIGN.md). Den samlede kunngjøringen står i `nb.ts` (`ferdigIkkeLagret`), og vilkåret «blokkert eller full» i `ui/felles/lagringsstatus.ts`. Formsjekken kontrollerer eksepsjonskoden | Claude (for Idun) |
 
 </frozen-after-approval>

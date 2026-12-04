@@ -54,6 +54,12 @@ describe('lagUtdrag for testeksempel 01 (AD-10)', () => {
     expect(utdrag.eksepsjoner).toContainEqual({ varenummer: '300-006', uke: null, kode: 'LEDETID_OVERSKRIDER_HORISONT' })
   })
 
+  it('har bare nøklene fra AD-10, og ikke noe annet (NFR-10)', () => {
+    expect(Object.keys(utdrag).sort()).toEqual(['bestillingsforslag', 'deler', 'eksepsjoner', 'ferdigprodukt', 'schemaVersjon', 'tidspunkt'])
+    expect(Object.keys(utdrag.ferdigprodukt).sort()).toEqual(['beskrivelse', 'varenummer'])
+    for (const d of utdrag.deler) expect(Object.keys(d).sort()).toEqual(['beskrivelse', 'varenummer'])
+  })
+
   it('har ikke filnavnet, meldingstekst eller tall fra resultattabellen (NFR-10)', () => {
     const json = JSON.stringify(utdrag)
     expect(json).not.toContain('xlsx')

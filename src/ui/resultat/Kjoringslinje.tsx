@@ -11,6 +11,7 @@ import { eksporterTilExcel } from '../../app/eksport.ts'
 import { Tilstandskontekst } from '../../app/tilstand-handlinger.ts'
 import type { Kjoring } from '../../domene/typer.ts'
 import { eksport, formaterTidspunkt, resultat } from '../../tekster/nb.ts'
+import { lagringFeilet } from '../felles/lagringsstatus.ts'
 import { ruteFor } from '../ruter.ts'
 
 type Props = {
@@ -66,12 +67,20 @@ export function Kjoringslinje({ kjoring, meny, ref, eksporter = eksporterTilExce
           <span>{resultat.kjort(formaterTidspunkt(kjoring.tidspunkt))}</span>
           <span className="kjoringslinje-lagring">{resultat.lagringsstatus[kjoring.lagring]}</span>
         </p>
-        {(kjoring.lagring === 'IKKE_LAGRET_BLOKKERT' || kjoring.lagring === 'IKKE_LAGRET_FULL') && (
+        {lagringFeilet(kjoring.lagring) && (
           // Ingen egen statusregion: meldingen kunngjøres én gang sammen med ferdig-meldingen (NyKjoring).
-          <p className="kjoringslinje-statusmelding">{resultat.ikkeLagret}</p>
+          // Som tekst med «ⓘ» (DESIGN.md › Kjøringslinje). Tegnet er pynt for skjermleseren.
+          <p className="kjoringslinje-statusmelding">
+            <span aria-hidden="true">ⓘ </span>
+            {resultat.ikkeLagret}
+          </p>
         )}
         {status !== null && (
-          <p className="kjoringslinje-statusmelding kjoringslinje-eksport">{status === 'LASTET_NED' ? eksport.lastetNed : eksport.feilet}</p>
+          // Også eksportmeldingen står som tekst med «ⓘ» (DESIGN.md › Kjøringslinje).
+          <p className="kjoringslinje-statusmelding">
+            <span aria-hidden="true">ⓘ </span>
+            <span className="kjoringslinje-eksport">{status === 'LASTET_NED' ? eksport.lastetNed : eksport.feilet}</span>
+          </p>
         )}
       </div>
       {/* De to knappene står sammen til høyre. Blir linjen smal (panelet åpent), brytes teksten til venstre i stedet for
