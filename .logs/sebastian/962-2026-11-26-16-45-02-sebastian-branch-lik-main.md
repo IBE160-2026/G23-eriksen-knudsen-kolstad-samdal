@@ -32,6 +32,7 @@ Hente siste versjon fra GitHub og flette `main` inn i `Sebastian/Branch`, så gr
 - `Sebastian/Branch` var 14 commits bak og 7 foran `main`. De 7 var loggcommits fra reviewen av PR #33.
 - Nytt på `main`: PR #33 og #36 (Story 1.8 med småtingene fra godkjenningen), Story 1.11 (#35), 1.12 (#37), 2.1 (#43), 2.2 (#47), 2.3 (#45), 2.4 (#46) og 2.6 (#38).
 - `git merge origin/main` gikk uten konflikter (merge-commit `ecc237d`, 58 filer, +8739/−140). Pushet til `origin/Sebastian/Branch` sammen med loggcommiten (`3de02df..c49666b`).
+- PR #23 («Sebastians logger 13.–23.11 og Impeccable 4.9.0», `Sebastian/logger-og-impeccable`) er lukket uten fletting, etter ønske fra Sebastian: loggene og Impeccable-oppdateringen trengs ikke på `main`. Branchen er ikke slettet.
 - Lukket i `issues.md`: Story 1.8 er nå flettet før 1.11 (PR #33), og PR #25 ble flettet tidligere (24.11).
 
 ### Åpne punkter
@@ -71,6 +72,7 @@ Bytte til `Sebastian/Branch`, hente det nyeste fra GitHub og flette `main` inn, 
 - Brukertestpakken fra 30.11 (`5e1ca90`, se [brukertestpakken](956-2026-11-30-18-09-47-brukertestpakken.md)) er fjernet fordi `brukertest-resultat.md` på `main` erstatter den: `README.md`, `forberedelser.md`, `introduksjon.md`, `oppgavelapper.md` og `vurderingsskjema.md` i `.docs/brukertest/`. Filene ligger fortsatt i git-historikken.
 - Nå er `.docs/` lik `main`. Det eneste som skiller branchen fra `main`, er `.logs/`. Flettingen er ikke pushet.
 - PR #54 (GitHub #51) ble flettet av Oda 1.12 som squash `9b3ce78`. Den tok med Odas siste commit `357fb89` («faste ukekolonner i den virtualiserte resultattabellen»). Det at `story/gh-51-ytelse-nfr5` flyttet seg ved pull, var bare den gamle branchen, og det er ingenting å følge opp.
+- PR #23 («Sebastians logger 13.–23.11 og Impeccable 4.9.0», `Sebastian/logger-og-impeccable`) er lukket uten fletting, etter ønske fra Sebastian: loggene og Impeccable-oppdateringen trengs ikke på `main`. Branchen er ikke slettet.
 - Lukket i `issues.md`: godkjenning og PR for brukertestpakken (erstattet av Story 3.5), introduksjonen til brukertesten (godkjent 3.12 på `main`) og PR #54 (flettet 1.12).
 
 ### Åpne punkter
