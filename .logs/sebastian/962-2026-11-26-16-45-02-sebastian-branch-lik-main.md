@@ -54,3 +54,24 @@ Gjøre `Sebastian/Branch` lik `main` igjen etter at PR #49 og #50 ble squash-fle
 
 ### Åpne punkter
 Ingen.
+
+
+## 2026-12-04 kl. 07:15 — Sebastian
+
+### Oppgave
+Bytte til `Sebastian/Branch`, hente det nyeste fra GitHub og flette `main` inn, fordi branchen manglet 18 commits fra `main`.
+
+### Plan
+- `git switch Sebastian/Branch` og `git pull`.
+- `git merge origin/main`. Konflikter løses etter Sebastians valg.
+
+### Resultat
+- `git pull`: `Sebastian/Branch` var allerede lik `origin/Sebastian/Branch`. `main` gikk fra `67d1c42` til `5391826`, og mange nye brancher kom inn (Story 3.2–3.5 og 4.1–4.5, `brukertest`, `logo` og flere).
+- Fletting av `origin/main` (`41f8223`): konflikter i `.docs/ordbank.md`, `EXPERIENCE.md` og `.docs/brukertest/brukertest-resultat.md`, alle om brukertesten. Sebastian valgte mains versjon, som gruppen har vedtatt (Story 3.5 #59, prøvetest utenfor gruppen og introduksjonen godkjent 3.12 i #64, ingen opptak B7 i #73). Endringene på branchen i disse filene gjaldt bare brukertestpakken.
+- Brukertestpakken fra 30.11 (`5e1ca90`, se [brukertestpakken](956-2026-11-30-18-09-47-brukertestpakken.md)) er fjernet fordi `brukertest-resultat.md` på `main` erstatter den: `README.md`, `forberedelser.md`, `introduksjon.md`, `oppgavelapper.md` og `vurderingsskjema.md` i `.docs/brukertest/`. Filene ligger fortsatt i git-historikken.
+- Nå er `.docs/` lik `main`. Det eneste som skiller branchen fra `main`, er `.logs/`. Flettingen er ikke pushet.
+- Oda har pushet `357fb89` («faste ukekolonner i den virtualiserte resultattabellen») til `story/gh-51-ytelse-nfr5` (PR #54).
+- Lukket i `issues.md`: godkjenning og PR for brukertestpakken (erstattet av Story 3.5), og introduksjonen til brukertesten (godkjent 3.12 på `main`).
+
+### Åpne punkter
+Ingen nye.
