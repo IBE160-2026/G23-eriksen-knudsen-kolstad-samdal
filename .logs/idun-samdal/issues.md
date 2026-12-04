@@ -170,3 +170,4 @@
 - [ ] 2026-12-04 [kontroll-2b-78-og-81](908-2026-12-04-19-20-00-kontroll-2b-78-og-81.md) — kontroll 2b gjort (#82), #78 flettet, #67 klar (venter på Sebastian), Idun godkjente oppgavelappene og rubrikken i #81
 - [ ] 2026-12-04 [4-2-flettet-4-3-til-4-5-klare](907-2026-12-04-21-00-00-4-2-flettet-4-3-til-4-5-klare.md) — #67 flettet (d9da787). 4.3 med main og Sebastians funn rettet (09b5ca3), 4.4 (36e697c) og 4.5 (bb4880a) med ny 4.3. Alle tre hos Carmen
 - [ ] 2026-12-04 [3-4-82-og-vercel-grense](906-2026-12-04-22-30-00-3-4-82-og-vercel-grense.md) — Iduns svar i 3.4 (#58) og Carmen til kontroll, #82 oppdatert, Vercel har nådd byggegrensen (melding i #63). Ikke pushet
+- [ ] 2026-12-04 [4-3-og-4-4-flettet-84-85](905-2026-12-04-23-30-00-4-3-og-4-4-flettet-84-85.md) — #68 og #69 flettet (508bb78, 752d29f), #70 hos Carmen, #84 flettet, #85 venter på Carmen etter at funn 1 er registrert i #87
