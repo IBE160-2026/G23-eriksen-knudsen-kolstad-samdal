@@ -29,4 +29,5 @@
 - [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — føre inn den ordrette NVDA-teksten fra den nye testen av B11 og B20 (løst 2026-12-04)
 - [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — PR #81 (Sebastians godkjenning av avsnitt 10) må godkjennes og flettes
 - [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — Carmen har ikke svart på forslaget i avsnitt 10 (P0 og testlederen)
-- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — ny NVDA-test mangler ordrett tekst for B11c (kritisk del), og for B20 er det ikke notert om cellen ble lest etter «Forklaringen er lukket.»
+- [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — ny NVDA-test mangler ordrett tekst for B11c (kritisk del), og for B20 er det ikke notert om cellen ble lest etter «Forklaringen er lukket.» (løst 2026-12-04)
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — «Forventet» i B20 sier at NVDA leser cellen, men etter #65 leses bare «Forklaringen er lukket.»: avgjøre om teksten under «Forventet» skal endres
