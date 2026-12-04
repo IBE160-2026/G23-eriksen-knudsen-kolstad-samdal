@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Tilgjengelighetstest (Story 3.4)
-status: utkast, del B (NVDA) er gjort 3. desember, del A (tastatur) er gjort 3.–4. desember
+status: testen er ferdig (del A–D, 3.–4. desember). Funn 1 og 2 er rettet i #65, og funn 3 kan vente. Venter på at Idun og Carmen godkjenner konklusjonen
 created: 2026-12-01
 ---
 
@@ -10,7 +10,7 @@ Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermleser
 
 **Regel (AK i Story 3.4):** appen testes **manuelt** med bare tastatur og med **NVDA**. Automatiske verktøy erstatter ikke de to testene. Målingene i del C og D er forhåndskontroller som sparer tid, og de teller ikke som test.
 
-**Status:** del B (NVDA) er **gjort 3. desember**. Svarene i del B er det testeren limte inn fra NVDAs talevisning, ført inn uendret. Del A (bare tastatur) er **gjort 3.–4. desember** av Carmen i Chrome på macOS: alle 25 steg er OK, og ingen feil er funnet. Resultatene i del A er det testeren rapporterte, ført inn uendret. Der et delpunkt i et steg ikke er rapportert, står det «Ikke notert».
+**Status:** testen er **ferdig**, og begge testene er gjort manuelt. Del B (NVDA) er **gjort 3. desember**, og funn 1 og 2 er testet på nytt 4. desember etter #65. Del C og D er kontrollert manuelt 4. desember. Funn 1 og 2 er rettet, og funn 3 kan vente (ansvarlig: Oda). Konklusjonen står nederst. Sebastian har godkjent den, og Idun og Carmen har ikke svart. Svarene i del B er det testeren limte inn fra NVDAs talevisning, ført inn uendret. Del A (bare tastatur) er **gjort 3.–4. desember** av Carmen i Chrome på macOS: alle 25 steg er OK, og ingen feil er funnet. Resultatene i del A er det testeren rapporterte, ført inn uendret. Der et delpunkt i et steg ikke er rapportert, står det «Ikke notert».
 
 ## Oppsett
 
@@ -21,7 +21,7 @@ Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» 
 | Dato og tid | Del B (NVDA): 3. desember 2026. Del A: 3.–4. desember 2026 |
 | Tester (tastatur) | Carmen. Tilleggskontroll på Windows 4. desember (A12/kjent punkt 1, A19, A20): Oda |
 | Tester (NVDA) | Oda |
-| Bygg | **Tilleggskontroll del A (4. desember):** https://cosi-mrp-brukertest.vercel.app, `brukertest` `37d2d7e` (med #65). **Del A (tastatur, 3.–4. desember):** `main` `21126c4` (#62 flettet 3. desember), bygget lokalt og vist med `npm run preview` på `http://localhost:4180`. **Del B (NVDA, 3. desember):** produksjonsadressen, `main` `d90a2ad`. **Ny test av B11 og B20 (4. desember):** Vercel-forhåndsvisningen for #65 (`story/3.4-nvda-funn`). Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
+| Bygg | **Tilleggskontroll del A (4. desember):** https://cosi-mrp-brukertest.vercel.app, `brukertest` `37d2d7e` (med #65). **Del A (tastatur, 3.–4. desember):** `main` `21126c4` (#62 flettet 3. desember), bygget lokalt og vist med `npm run preview` på `http://localhost:4180`. **Del B (NVDA, 3. desember):** produksjonsadressen, `main` `d90a2ad`. **Ny test av B11 og B20 (4. desember):** både Vercel-forhåndsvisningen for #65 (`story/3.4-nvda-funn`) og https://cosi-mrp-brukertest.vercel.app (`brukertest` `37d2d7e`, med #65). Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
 | Nettleser og versjon | Del A: Chrome 158.0.8127.108 på macOS. Tilleggskontroll del A: Microsoft Edge 158.0.4370.45 (64-biters) på Windows 11 Home. Del B (3. og 4. desember): Microsoft Edge, versjon 158.0.4370.45 (lest av på testmaskinen 4. desember) |
 | NVDA-versjon | NVDA 2026.3.2. Bærbart tastaturoppsett med Caps Lock som NVDA-tast |
 | Operativsystem | Del A: macOS 26.6.2 (MacBook-tastatur: Home/End = Fn+←/→, PgUp/PgDn = Fn+↑/↓, Ctrl+Home/End = Ctrl+Fn+←/→). Del B: Windows 11 Home |
@@ -147,6 +147,8 @@ Målingen sjekker bare bredde. Den sier ikke om noe er **skjult** bak et fast la
 
 ## Gruppen må avgjøre
 
+**Alt er avgjort:** Oda testet med NVDA (Edge på Windows), og Carmen testet med bare tastatur. Story 3.3 var flettet før testen, og Oda førte funnloggen og konklusjonen. Spørsmålene står under for sporbarhet.
+
 1. **Hvem tester med NVDA, på Windows, og i hvilken nettleser?** Helst den samme som i brukertesten (Chrome eller Edge), og NVDA fungerer i Chrome, Firefox og Edge. Navn trengs innen 3. desember (T1–T3 i #60).
 2. **Hvem tester med bare tastatur?**
 3. **Hva gjør vi hvis 3.3 ikke er klar 4. desember?** Avklart: 3.3 er flettet til `main` (`3996828`) 1. desember, så alle stegene kan testes. Skulle bygget likevel ikke ha 3.3, testes 3.2 og stegene merket «Krever 3.3» føres som «ikke testet» og tas før prøvetesten 5. desember (Carmen).
@@ -176,14 +178,15 @@ Hvert funn rettes i Story 3.4 eller føres i `issues.md` med ansvarlig (AK).
 |---|---|---|---|---|---|
 | 1 | B11 (B11b og B11c) | I fokusmodus leser delens felt bare varenummer, beskrivelse, type og «Kritisk del». Lager, SS og ledetid står synlig i feltet («Lager 80 · SS 30 · L 1»), men leses ikke. De leses når NVDA leser feltet som radoverskrift ved bytte til en ny del (B19) | Bør rettes | Rettet i 3.4 (#65), godkjent ved ny NVDA-test 4. desember | Idun (rettelse), Oda (ny test) |
 | 2 | B20 | Esc lukket panelet, men NVDA leste ingenting. Det er ikke notert om fokus kom tilbake til cellen | Bør rettes | Rettet i 3.4 (#65), godkjent ved ny NVDA-test 4. desember | Idun (rettelse), Oda (ny test) |
-| 3 | D, 1366 × 630 ved 200 % | Med forklaringspanelet åpent synes bare cirka 2,5 rader og 3 uker av tabellen, og panelet får cirka to linjer. Delens felt synes ikke når fokus står lenger ned i delen (for eksempel Planlagte ordrefrigivelser), så man ser ikke hvilken komponent man er på. Fordelingen mellom tabell og panel kan ikke endres. Henger sammen med kjent punkt 4. Ikke et WCAG-brudd (tabellen kan rulles i to retninger), men det gjør det tungt å bruke | Kan vente (Sebastian, 4. desember, #58). Prøvetesten og brukertesten bruker 100 % | `issues.md`. Tas etter brukertesten (11.–14. desember), hvis vi rekker det | Avgjøres etter brukertesten |
+| 3 | D, 1366 × 630 ved 200 % | Med forklaringspanelet åpent synes bare cirka 2,5 rader og 3 uker av tabellen, og panelet får cirka to linjer. Delens felt synes ikke når fokus står lenger ned i delen (for eksempel Planlagte ordrefrigivelser), så man ser ikke hvilken komponent man er på. Fordelingen mellom tabell og panel kan ikke endres. Henger sammen med kjent punkt 4. Ikke et WCAG-brudd (tabellen kan rulles i to retninger), men det gjør det tungt å bruke | Kan vente (Sebastian, 4. desember, #58). Prøvetesten og brukertesten bruker 100 % | `.logs/odawol/issues.md`. Tas etter brukertesten (11.–14. desember), hvis vi rekker det | Oda (4. desember) |
 
 ## Konklusjon
 
 Svarene om funn 3 og om «Klar for prøvetesten» er fra Sebastian (#58, 4. desember). Idun og Carmen har ikke svart.
 
 - Tastaturtesten: gjennomført 3.–4. desember (Chrome på macOS, `main` `21126c4`). 25 av 25 steg OK. Antall funn: 0. Tilleggskontroll på Windows 4. desember (Edge, `37d2d7e`): A12 med kjent punkt 1 (rullefeltet), A19 og A20 er OK. A24 er gjort med «Reduser bevegelse» i macOS i stedet for Windows-innstillingen
-- Skjermlesertesten (NVDA): gjennomført 3. desember, antall funn: 2 (B11 og B20). Begge er rettet i #65 og godkjent ved ny NVDA-test 4. desember
+- Skjermlesertesten (NVDA): gjennomført 3. desember, antall funn: 2 (B11 og B20). Begge er rettet i #65 og godkjent ved ny NVDA-test 4. desember, både på forhåndsvisningen for #65 og på https://cosi-mrp-brukertest.vercel.app (`37d2d7e`)
 - Kontrast: bekreftet i begge visninger (Oda, 4. desember, Edge på Windows). Ingen funn
-- 1366 × 630 og 200 % zoom: bekreftet ved 100 %, 150 %, 800 og 1024 px. Ved 200 % synes lite av tabellen og panelet samtidig, og delens felt forsvinner nedover i delen (funn 3, kan vente: tas etter brukertesten 11.–14. desember, hvis vi rekker det)
+- 1366 × 630 og 200 % zoom: bekreftet ved 100 %, 150 %, 800 og 1024 px. Ved 200 % synes lite av tabellen og panelet samtidig, og delens felt forsvinner nedover i delen (funn 3, kan vente: tas etter brukertesten 11.–14. desember, hvis vi rekker det. Ansvarlig: Oda)
+- **Testene er gjort manuelt:** tastaturtesten (del A) og skjermlesertesten med NVDA (del B) er gjort av personer, med bare tastatur og med NVDA. Del C og D er også kontrollert manuelt (Oda, 4. desember). Playwright-målingene i del C og D var bare forhåndskontroller og er ikke brukt i stedet for testene
 - Klar for prøvetesten 5. desember: **ja**. Del A er OK på macOS (25 av 25) og på Windows. De to funnene fra NVDA-testen (B11 og B20) er rettet i #65 og godkjent ved ny test. Kontrasten er OK i begge visninger, og del D er OK ved 100 % og 150 % zoom, 1024 px og 800 px. Alt er testet på `37d2d7e`, som er bygget prøvetesten bruker (https://cosi-mrp-brukertest.vercel.app). Funn 3 gjelder bare 200 % zoom med panelet åpent, og stopper ikke prøvetesten
