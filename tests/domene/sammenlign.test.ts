@@ -162,3 +162,26 @@ describe('rekkefølgen følger den nye stykklisten, og fjernede deler står sist
     expect(linjer.filter((l) => l.gruppe === 'DEL').map((l) => `${l.endring} ${l.varenummer}`)).toEqual(['NY D', 'FJERNET B'])
   })
 })
+
+describe('samme nøkkel to ganger i ett utdrag: den siste gjelder, uten feil (S3)', () => {
+  const HJUL = (mengde: number) => ({ varenummer: '300-003', frigivelsesuke: 1, mengde })
+  const ARMLENE = { varenummer: '300-004', frigivelsesuke: 2, mengde: 60 }
+
+  it('to forslag for samme del og uke i det nye utdraget: én linje, med mengden fra det siste', () => {
+    const ny = utdrag({ bestillingsforslag: [HJUL(100), ARMLENE, HJUL(205)] })
+    expect(sammenlign(utdrag(), ny).linjer).toEqual([
+      { gruppe: 'BESTILLINGSFORSLAG', endring: 'ENDRET_MENGDE', varenummer: '300-003', uke: 1, mengdeFor: 130, mengdeEtter: 205 },
+    ])
+  })
+
+  it('to forslag for samme del og uke i det forrige utdraget: det siste sammenlignes', () => {
+    const forrige = utdrag({ bestillingsforslag: [HJUL(999), ARMLENE, HJUL(130)] })
+    expect(sammenlign(forrige, utdrag()).linjer).toEqual([])
+  })
+
+  it('samme eksepsjon to ganger gir én linje', () => {
+    const e = { varenummer: '300-004', uke: 2, kode: 'BRUK_AV_SIKKERHETSLAGER' } as const
+    const ny = utdrag({ eksepsjoner: [...utdrag().eksepsjoner, e, e] })
+    expect(sammenlign(utdrag(), ny).linjer).toEqual([{ gruppe: 'EKSEPSJON', endring: 'NY', varenummer: '300-004', uke: 2, kode: 'BRUK_AV_SIKKERHETSLAGER' }])
+  })
+})

@@ -19,7 +19,7 @@ import type { Dispatch } from 'react'
 import type { Filfeil, Kjoring, LagretKjoring, Lagringsstatus, Sammenligning, Valg, Valideringsresultat } from '../domene/typer.ts'
 import { sammenlign } from '../domene/sammenlign.ts'
 import { lagUtdrag } from '../domene/utdrag.ts'
-import { lagreKjoring, lesLagretKjoring, slettLagretKjoring, type Lagringssvar } from '../lagring/lagrede-kjoringer.ts'
+import { gjenopprettForrige, lagreKjoring, lesLagretKjoring, type Lagringssvar } from '../lagring/lagrede-kjoringer.ts'
 import { erWorkerSvar, type WorkerInn, type WorkerSvar } from '../worker/meldinger.ts'
 import type { Handling } from './tilstand-handlinger.ts'
 
@@ -212,9 +212,6 @@ export function lagStandardKjorer(send: Dispatch<Handling>): Kjorer {
     },
     lesForrige: (varenummer) => lesLagretKjoring(varenummer),
     lagre: (utdrag) => lagreKjoring(utdrag),
-    angreLagring: (varenummer, forrige) => {
-      if (forrige === null) slettLagretKjoring(varenummer)
-      else lagreKjoring(forrige)
-    },
+    angreLagring: (varenummer, forrige) => gjenopprettForrige(varenummer, forrige),
   })
 }

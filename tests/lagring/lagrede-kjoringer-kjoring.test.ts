@@ -3,6 +3,7 @@
 import { describe, expect, it } from 'vitest'
 import type { LagretKjoring } from '../../src/domene/typer.ts'
 import {
+  gjenopprettForrige,
   lagreKjoring,
   lesLagretKjoring,
   nokkelForKjoring,
@@ -150,5 +151,34 @@ describe('formsjekken av et lagret utdrag (AD-10)', () => {
     const medHeleDelen = { ...UTDRAG, eksepsjoner: [{ varenummer: '300-006', uke: null, kode: 'LEDETID_OVERSKRIDER_HORISONT' }] }
     lager.data.set(nokkel, JSON.stringify(medHeleDelen))
     expect(lesLagretKjoring('100-002', lager)).toEqual(medHeleDelen)
+  })
+})
+
+describe('gjenopprettForrige: tilbakerullingen når noe feiler etter lagringen (D1 i gjennomgangen av #66)', () => {
+  const NYTT: LagretKjoring = { ...UTDRAG, tidspunkt: '2026-12-04T09:00:00.000Z' }
+
+  it('fantes et forrige utdrag, skrives det tilbake, og andre ferdigprodukter er urørt', () => {
+    const lager = minneLager()
+    lagreKjoring(UTDRAG, lager)
+    lagreKjoring(ANNET, lager)
+    const annetFor = lager.data.get(nokkelForKjoring('100-001'))
+    lagreKjoring(NYTT, lager)
+    gjenopprettForrige('100-002', UTDRAG, lager)
+    expect(lesLagretKjoring('100-002', lager)).toEqual(UTDRAG)
+    expect(lager.data.get(nokkelForKjoring('100-001'))).toBe(annetFor)
+  })
+
+  it('fantes det ikke noe forrige utdrag, slettes nøkkelen, og andre ferdigprodukter er urørt', () => {
+    const lager = minneLager()
+    lagreKjoring(ANNET, lager)
+    lagreKjoring(NYTT, lager)
+    gjenopprettForrige('100-002', null, lager)
+    expect([...lager.data.keys()]).toEqual([nokkelForKjoring('100-001')])
+  })
+
+  it('kaster ikke når lagringen er blokkert', () => {
+    expect(() => gjenopprettForrige('100-002', UTDRAG, kaster('SecurityError'))).not.toThrow()
+    expect(() => gjenopprettForrige('100-002', null, kaster('SecurityError'))).not.toThrow()
+    expect(() => gjenopprettForrige('100-002', null, null)).not.toThrow()
   })
 })
