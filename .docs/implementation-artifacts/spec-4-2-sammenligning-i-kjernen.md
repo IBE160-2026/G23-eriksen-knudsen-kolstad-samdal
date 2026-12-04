@@ -67,6 +67,7 @@ Ingen skjerm og ingen tekst. Kjøringen bruker ikke funksjonen før 4.3 (Endring
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
+| 2026-12-04 | Sebastians gjennomgang av #67: S1–S5 godkjent av Sebastian og Idun (4. desember). Typeendringen (S5) er skilt ut i en egen PR (#78), slik AD-3 sier (D1). Forbeholdet om flyttede forslag står i AC-en for 4.3 i `epics.md` (D2). Testene for `forrigeTidspunkt`, rekkefølgen med fjernede og flyttede deler, og «hele delen» før uke 1 er lagt inn, og fasittesten bruker `lagBestillingsplan` fra worker-en | Claude (for Idun) |
 | 2026-12-03 | S5: `forrigeTidspunkt` i `Sammenligning` (flyttet hit fra 4.3, der overskriften trenger det). Eksemplene i `typer-eksempler.ts` har fått tidspunktet | Claude (for Idun) |
 
 </frozen-after-approval>

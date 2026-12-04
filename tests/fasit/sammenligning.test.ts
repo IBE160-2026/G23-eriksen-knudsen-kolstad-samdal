@@ -1,16 +1,14 @@
 // Fasittesten for før/etter-sammenligningen (Story 4.2, FR-20, SM-5, AD-11): testeksempel 02 og 03 kjøres samme vei som
-// appen (les → valider → byggStruktur → beregnBestillingsplan → leggTilEksepsjoner), gjøres om til utdrag og sammenlignes
+// appen (les → valider → lagBestillingsplan fra worker-en), gjøres om til utdrag og sammenlignes
 // begge veier. Linjene og rekkefølgen må være de samme som i arket Sammenligning i testeksempel-03-fasit.xlsx.
 
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { beregnBestillingsplan } from '../../src/domene/beregn.ts'
-import { leggTilEksepsjoner } from '../../src/domene/eksepsjoner.ts'
 import { sammenlign } from '../../src/domene/sammenlign.ts'
-import { byggStruktur } from '../../src/domene/struktur.ts'
 import type { LagretKjoring, Resultat } from '../../src/domene/typer.ts'
 import { valider } from '../../src/domene/valider.ts'
 import { les } from '../../src/excel/les.ts'
+import { lagBestillingsplan } from '../../src/worker/kjor.ts'
 import { SAMMENLIGNING_02_TIL_03, SAMMENLIGNING_03_TIL_02 } from '../domene/typer-eksempler.ts'
 import { lesFasitSammenligning, testeksempelSti, tolkFasitSammenligning } from '../hjelpere/fasit-leser.ts'
 
@@ -21,7 +19,8 @@ function beregn(nr: string): Resultat {
   const validert = valider(lest.verdi)
   if (!validert.ok) throw new Error(`${filnavn}: valideringsfeil`)
   const inndata = validert.verdi
-  return leggTilEksepsjoner(beregnBestillingsplan(inndata, byggStruktur(inndata.stykkliste)), inndata.planlagteMottak, inndata.horisont)
+  // Samme sammensetning som worker-en bruker, så de to ikke kan gli fra hverandre (punkt 5 i gjennomgangen av #67).
+  return lagBestillingsplan(inndata)
 }
 
 /**
@@ -54,6 +53,7 @@ describe('arket Sammenligning i fasit 03', () => {
 describe('sammenlign mot fasiten (FR-20, SM-5)', () => {
   it('02 → 03 gir linjene og rekkefølgen i fasiten', () => {
     expect(sammenlign(U02, U03).linjer).toEqual(FASIT.get('02→03'))
+    expect(sammenlign(U02, U03).forrigeTidspunkt).toBe(U02.tidspunkt)
   })
 
   it('03 → 02 gir linjene og rekkefølgen i fasiten', () => {

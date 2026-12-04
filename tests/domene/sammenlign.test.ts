@@ -27,8 +27,12 @@ function utdrag(endring: Partial<LagretKjoring> = {}): LagretKjoring {
 }
 
 describe('sammenlign (AD-11)', () => {
-  it('like utdrag gir ingen linjer, også med et annet tidspunkt', () => {
-    expect(sammenlign(utdrag(), utdrag({ tidspunkt: '2026-12-03T08:04:00.000Z' })).linjer).toEqual([])
+  it('like utdrag gir ingen linjer, også med et annet tidspunkt, og forrigeTidspunkt er tidspunktet for den forrige', () => {
+    const forrige = utdrag()
+    const svar = sammenlign(forrige, utdrag({ tidspunkt: '2026-12-03T08:04:00.000Z' }))
+    expect(svar.linjer).toEqual([])
+    expect(svar.forrigeTidspunkt).toBe(forrige.tidspunkt)
+    expect(svar.forrigeTidspunkt).not.toBe('2026-12-03T08:04:00.000Z')
   })
 
   it('samme varenummer og uke med ny mengde er ENDRET_MENGDE', () => {
@@ -56,6 +60,7 @@ describe('sammenlign (AD-11)', () => {
   })
 
   it('«hele delen» (uke null) kommer før uke 1 i samme del', () => {
+    // Forrige kjøring har ingen eksepsjoner, så alle tre er nye, også den i uke 1.
     const ny = utdrag({
       eksepsjoner: [
         { varenummer: '300-003', uke: 1, kode: 'BESTILLING_FORSINKET' },
@@ -63,7 +68,8 @@ describe('sammenlign (AD-11)', () => {
         { varenummer: '300-003', uke: null, kode: 'LEDETID_OVERSKRIDER_HORISONT' },
       ],
     })
-    expect(sammenlign(utdrag(), ny).linjer.map((l) => (l.gruppe === 'EKSEPSJON' ? l.uke : 'x'))).toEqual([null, 2])
+    const linjer = sammenlign(utdrag({ eksepsjoner: [] }), ny).linjer
+    expect(linjer.map((l) => (l.gruppe === 'EKSEPSJON' ? l.uke : 'x'))).toEqual([null, 1, 2])
   })
 
   it('en del som er lagt til i stykklisten, gir en egen linje (som eksemplet i typer-eksempler)', () => {
@@ -95,5 +101,64 @@ describe('sammenlign (AD-11)', () => {
       eksepsjoner: [],
     })
     expect(sammenlign(utdrag(), ny).linjer.map((l) => l.gruppe)).toEqual(['BESTILLINGSFORSLAG', 'EKSEPSJON', 'DEL'])
+  })
+})
+
+describe('rekkefølgen følger den nye stykklisten, og fjernede deler står sist (S1, S2, S4)', () => {
+  // Forrige: A, B (fjernes), C. Ny: C, A, D (ny). Plassene blir C, A, D, B.
+  const forrige = utdrag({
+    deler: [
+      { varenummer: 'A', beskrivelse: 'Del A' },
+      { varenummer: 'B', beskrivelse: 'Del B' },
+      { varenummer: 'C', beskrivelse: 'Del C' },
+    ],
+    bestillingsforslag: [
+      { varenummer: 'A', frigivelsesuke: 1, mengde: 10 },
+      { varenummer: 'B', frigivelsesuke: 1, mengde: 5 },
+      { varenummer: 'C', frigivelsesuke: 1, mengde: 7 },
+    ],
+    eksepsjoner: [
+      { varenummer: 'B', uke: 1, kode: 'BESTILLING_FORSINKET' },
+      { varenummer: 'A', uke: 2, kode: 'MOTTAK_FORSINKET' },
+    ],
+  })
+  const ny = utdrag({
+    deler: [
+      { varenummer: 'C', beskrivelse: 'Del C' },
+      { varenummer: 'A', beskrivelse: 'Del A' },
+      { varenummer: 'D', beskrivelse: 'Del D' },
+    ],
+    bestillingsforslag: [
+      { varenummer: 'A', frigivelsesuke: 1, mengde: 11 },
+      { varenummer: 'C', frigivelsesuke: 1, mengde: 8 },
+      { varenummer: 'D', frigivelsesuke: 2, mengde: 3 },
+    ],
+    eksepsjoner: [
+      { varenummer: 'D', uke: 2, kode: 'BESTILLING_FORSINKET' },
+      { varenummer: 'C', uke: 1, kode: 'MOTTAK_FORSINKET' },
+    ],
+  })
+  const linjer = sammenlign(forrige, ny).linjer
+
+  it('forslagene: C og A i den nye rekkefølgen, så den nye delen D, og den fjernede delen B sist', () => {
+    expect(linjer.filter((l) => l.gruppe === 'BESTILLINGSFORSLAG').map((l) => `${l.endring} ${l.varenummer}`)).toEqual([
+      'ENDRET_MENGDE C',
+      'ENDRET_MENGDE A',
+      'NY D',
+      'FJERNET B',
+    ])
+  })
+
+  it('eksepsjonene: en eksepsjon på den fjernede delen står sist i gruppen', () => {
+    expect(linjer.filter((l) => l.gruppe === 'EKSEPSJON').map((l) => `${l.endring} ${l.varenummer}`)).toEqual([
+      'NY C',
+      'BORTE A',
+      'NY D',
+      'BORTE B',
+    ])
+  })
+
+  it('delene: den nye delen D, så den fjernede delen B', () => {
+    expect(linjer.filter((l) => l.gruppe === 'DEL').map((l) => `${l.endring} ${l.varenummer}`)).toEqual(['NY D', 'FJERNET B'])
   })
 })
