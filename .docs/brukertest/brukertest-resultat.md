@@ -183,7 +183,7 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 | Nr | Funn | Tekst eller layout | Rettet eller `issues.md` | Ansvarlig |
 |---|---|---|---|---|
-| 1 | Hele meldingen for 300-003 Hjul synes ikke uten å rulle i panelet. Cirka 2 linjer nederst i det røde eksepsjonskortet er skjult, fordi overskriften tar mye plass (EXPERIENCE.md, linje 187) | Layout | `issues.md`. `brukertest` kan ikke endres før prøvetesten, så funnet rettes i den ene oppdateringen etter prøvetesten (før 7. desember, avsnitt 2). Testlederen noterer i prøvetesten om P0 må rulle i panelet, og om det påvirker svaret på oppgave 2 | Sebastian (satt av Oda 4. desember, siden han er testleder og trolig ser det samme i prøvetesten) |
+| 1 | Hele meldingen for 300-003 Hjul synes ikke uten å rulle i panelet. Cirka 2 linjer nederst i det røde eksepsjonskortet er skjult, fordi overskriften tar mye plass (EXPERIENCE.md, linje 187) | Layout | Registrert i GitHub-issue #87 som **bør rettes** (Carmens forslag i #85): «Melding:» synes, men slutten av «Hvorfor:»-teksten krever rulling, og mer må rulles på 1366 × 768. `brukertest` kan ikke endres før prøvetesten, så funnet rettes i den ene oppdateringen etter prøvetesten (før 7. desember, avsnitt 2). Testlederen noterer i prøvetesten om P0 må rulle i panelet, og om det påvirker svaret på oppgave 2 | Sebastian (satt av Oda 4. desember, siden han er testleder og trolig ser det samme i prøvetesten). Bekreftes i #87 |
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
