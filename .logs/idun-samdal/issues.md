@@ -171,3 +171,4 @@
 - [ ] 2026-12-04 [4-2-flettet-4-3-til-4-5-klare](907-2026-12-04-21-00-00-4-2-flettet-4-3-til-4-5-klare.md) — #67 flettet (d9da787). 4.3 med main og Sebastians funn rettet (09b5ca3), 4.4 (36e697c) og 4.5 (bb4880a) med ny 4.3. Alle tre hos Carmen
 - [ ] 2026-12-04 [3-4-82-og-vercel-grense](906-2026-12-04-22-30-00-3-4-82-og-vercel-grense.md) — Iduns svar i 3.4 (#58) og Carmen til kontroll, #82 oppdatert, Vercel har nådd byggegrensen (melding i #63). Ikke pushet
 - [ ] 2026-12-04 [4-3-og-4-4-flettet-84-85](905-2026-12-04-23-30-00-4-3-og-4-4-flettet-84-85.md) — #68 og #69 flettet (508bb78, 752d29f), #70 hos Carmen, #84 flettet, #85 venter på Carmen etter at funn 1 er registrert i #87
+- [ ] 2026-12-04 [85-flettet](904-2026-12-04-23-50-00-85-flettet.md) — #85 godkjent av Carmen og flettet (72a727d), B11 viser til #87. Sebastian bekrefter #87
