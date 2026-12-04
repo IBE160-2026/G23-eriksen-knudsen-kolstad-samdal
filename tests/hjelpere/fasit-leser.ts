@@ -9,6 +9,9 @@
 //   og en tom rad mellom delene.
 // - Bestillingsforslag: Varenummer, Beskrivelse, Frigivelsesuke, Mengde, Art, Forfalt mengde.
 //   Tom forfalt mengde betyr 0. Art er teksten «Innkjøp» eller «Produksjonsordre».
+// - Eksepsjoner: Varenummer, Uke («–» for hele delen), Eksepsjonstype, Melding.
+// - Sammenligning (bare fasit 03): noen linjer med regler, og så én seksjon per retning med en tittel
+//   («Fra testeksempel 02 til 03 …»), overskriften Hva, Endring, Varenummer, Uke, Før, Etter, Melding, og linjene.
 //
 // Leseren er streng, så en feil i fasitfilen aldri gir en falsk grønn test: ukekolonnene må være
 // Uke 1 … Uke H rett etter Rad, og en rad kan ikke stå to ganger for samme del.
