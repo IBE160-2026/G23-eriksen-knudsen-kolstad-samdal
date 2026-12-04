@@ -41,3 +41,5 @@
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — avgjøre om konklusjonen i 3.4 skal si at synlig fokus ikke er notert for A2, A3, A10, A18, A22, A24 og A25
 - [ ] 2026-12-04 [b6-sebastian-testleder](990-2026-12-04-21-34-04-b6-sebastian-testleder.md) — PR #84 (Sebastian er testleder, B6) må godkjennes og slås sammen
 - [ ] 2026-12-04 [b6-sebastian-testleder](990-2026-12-04-21-34-04-b6-sebastian-testleder.md) — hvem tar tiden og skriver notater i prøvetesten (resten av B6)
+- [ ] 2026-12-04 [vercel-byggrense](989-2026-12-04-22-08-26-vercel-byggrense.md) — Ikke push til `brukertest` før byggrensen hos Vercel er nullstilt, med mindre det er nødvendig før prøvetesten 5.12
+- [ ] 2026-12-04 [vercel-byggrense](989-2026-12-04-22-08-26-vercel-byggrense.md) — Etter prøvetesten: `ignoreCommand` i `vercel.json` for endringer som bare gjelder `.docs/` og `.logs/`, og vurdere om begge Vercel-prosjektene trengs
