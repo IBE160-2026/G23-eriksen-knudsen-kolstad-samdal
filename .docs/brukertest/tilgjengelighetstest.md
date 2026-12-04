@@ -111,14 +111,16 @@ Tokenparene i DESIGN.md › Colors › Kontrast er i tillegg testet i `tests/ui/
 
 | Flate | Lys | Mørk | Merknad |
 |---|---|---|---|
-| Introduksjon | | | |
-| Ny kjøring, med feiloppsummering | | | |
-| Resultat: kjøringslinje, tallbokser, seksjonsmeny | | | |
-| Kritiske deler, bestillingsforslag | | | |
-| Resultattabell med eksepsjonsmarkører og valgt celle | | | |
-| Forklaringspanel og eksepsjonskort | | | |
-| Fokusringen på alle typer element (knapp, celle, lenke, tallboks) | | | |
-| Lagrede kjøringer, Veiledning | | | |
+| Introduksjon | OK | OK | |
+| Ny kjøring, med feiloppsummering | OK | OK | |
+| Resultat: kjøringslinje, tallbokser, seksjonsmeny | OK | OK | |
+| Kritiske deler, bestillingsforslag | OK | OK | |
+| Resultattabell med eksepsjonsmarkører og valgt celle | OK | OK | |
+| Forklaringspanel og eksepsjonskort | OK | OK | |
+| Fokusringen på alle typer element (knapp, celle, lenke, tallboks) | OK | OK | |
+| Lagrede kjøringer, Veiledning | OK | OK | |
+
+**Kontrollert 4. desember av Oda** i Microsoft Edge 158.0.4370.45 på Windows 11, mot https://cosi-mrp-brukertest.vercel.app (`37d2d7e`). Alle flatene er OK i både lys og mørk visning. Testeren opplever mørk visning som tydeligere i farge og tekst.
 
 ## Del D. 1366 × 630 og zoom opp til 200 %
 
@@ -136,10 +138,12 @@ Målingen sjekker bare bredde. Den sier ikke om noe er **skjult** bak et fast la
 
 | Størrelse | Resultat | Merknad |
 |---|---|---|
-| 1366 × 630, 100 % | | |
-| 1366 × 768, 150 % | | |
-| 1366 × 630, 200 % (ukeoverskriften, cellen med fokus og delens felt synes. Se også kjent punkt 4 under) | | |
-| 800 og 1024 px (arket nederst) | | |
+| 1366 × 630, 100 % | OK | |
+| 1366 × 768, 150 % | OK | |
+| 1366 × 630, 200 % (ukeoverskriften, cellen med fokus og delens felt synes. Se også kjent punkt 4 under) | OK, med funn 3 | Med forklaringspanelet åpent synes lite av tabellen: cirka 2,5 rader i høyden og 3 uker i bredden. Delens felt følger med sideveis, men ikke nedover. Står fokus på for eksempel Planlagte ordrefrigivelser, synes ikke delens felt lenger, så man ser ikke hvilken komponent man er på. Panelet får også bare cirka to linjer. Det kan rulles, men man kan ikke gjøre tabellen mindre for å gi panelet mer plass |
+| 800 og 1024 px (arket nederst) | OK | |
+
+**Kontrollert 4. desember av Oda** i Microsoft Edge 158.0.4370.45 på Windows 11, mot https://cosi-mrp-brukertest.vercel.app (`37d2d7e`).
 
 ## Gruppen må avgjøre
 
@@ -172,6 +176,7 @@ Hvert funn rettes i Story 3.4 eller føres i `issues.md` med ansvarlig (AK).
 |---|---|---|---|---|---|
 | 1 | B11 (B11b og B11c) | I fokusmodus leser delens felt bare varenummer, beskrivelse, type og «Kritisk del». Lager, SS og ledetid står synlig i feltet («Lager 80 · SS 30 · L 1»), men leses ikke. De leses når NVDA leser feltet som radoverskrift ved bytte til en ny del (B19) | Bør rettes | Rettet i 3.4 (#65), godkjent ved ny NVDA-test 4. desember | Idun (rettelse), Oda (ny test) |
 | 2 | B20 | Esc lukket panelet, men NVDA leste ingenting. Det er ikke notert om fokus kom tilbake til cellen | Bør rettes | Rettet i 3.4 (#65), godkjent ved ny NVDA-test 4. desember | Idun (rettelse), Oda (ny test) |
+| 3 | D, 1366 × 630 ved 200 % | Med forklaringspanelet åpent synes bare cirka 2,5 rader og 3 uker av tabellen, og panelet får cirka to linjer. Delens felt synes ikke når fokus står lenger ned i delen (for eksempel Planlagte ordrefrigivelser), så man ser ikke hvilken komponent man er på. Fordelingen mellom tabell og panel kan ikke endres. Henger sammen med kjent punkt 4. Ikke et WCAG-brudd (tabellen kan rulles i to retninger), men det gjør det tungt å bruke | _Gruppen avgjør_ (forslag: kan vente, prøvetesten og brukertesten bruker 100 %) | _Gruppen avgjør_ | _Gruppen avgjør_ |
 
 ## Konklusjon
 
@@ -179,6 +184,6 @@ _Fylles ut etter at del A og B er gjort._
 
 - Tastaturtesten: gjennomført 3.–4. desember (Chrome på macOS, `main` `21126c4`). 25 av 25 steg OK. Antall funn: 0. Tilleggskontroll på Windows 4. desember (Edge, `37d2d7e`): A12 med kjent punkt 1 (rullefeltet), A19 og A20 er OK. A24 er gjort med «Reduser bevegelse» i macOS i stedet for Windows-innstillingen
 - Skjermlesertesten (NVDA): gjennomført 3. desember, antall funn: 2 (B11 og B20). Begge er rettet i #65 og godkjent ved ny NVDA-test 4. desember
-- Kontrast: _bekreftet i begge visninger, med unntak av …_
-- 1366 × 630 og 200 % zoom: _bekreftet, med unntak av …_
+- Kontrast: bekreftet i begge visninger (Oda, 4. desember, Edge på Windows). Ingen funn
+- 1366 × 630 og 200 % zoom: bekreftet ved 100 %, 150 %, 800 og 1024 px. Ved 200 % synes lite av tabellen og panelet samtidig, og delens felt forsvinner nedover i delen (funn 3, alvorlighet avgjøres av gruppen)
 - Klar for prøvetesten 5. desember: _ja / nei, fordi …_
