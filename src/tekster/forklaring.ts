@@ -31,6 +31,16 @@ export type Forklaring = {
 }
 
 const tall = (verdi: number): string => formaterTall(verdi)
+
+/**
+ * Delnavnet midt i en setning: første bokstav liten, som «50 hjul» og «100 kontorstol Basic» (EXPERIENCE.md, Odas funn i #53).
+ * Et navn som starter med en forkortelse (to store bokstaver, som «USB-kabel»), står uendret.
+ */
+export function iSetning(navn: string): string {
+  const [forste, andre] = navn
+  if (forste === undefined || (andre !== undefined && andre !== andre.toLowerCase())) return navn
+  return forste.toLowerCase() + navn.slice(1)
+}
 /** Et tall i et regnestykke: negative tall står i parentes, som i «30 − (−20)». */
 const par = (verdi: number): string => (verdi < 0 ? `(${tall(verdi)})` : tall(verdi))
 const celle = (varenummer: string, rad: Forklaringsrad, uke: number): Henvisning => ({ varenummer, rad, uke })
@@ -124,7 +134,7 @@ type Kontekst = {
   u: Utregning
   /** Uken, fra 1. */
   t: number
-  /** Beskrivelsen slik den står i Excel. Bøyes ikke. */
+  /** Beskrivelsen slik den står i Excel, med liten forbokstav, siden den står midt i setningen (`iSetning`). Bøyes ikke. */
   navn: string
   varenummer: string
   ledetid: number
@@ -348,7 +358,7 @@ export function forklarCelle(del: DelResultat, rad: Forklaringsrad, uke: number,
     deler,
     u,
     t: uke,
-    navn: del.del.beskrivelse,
+    navn: iSetning(del.del.beskrivelse),
     varenummer: del.del.varenummer,
     ledetid: del.del.ledetid,
     horisont: del.utregning.length,

@@ -43,8 +43,12 @@ test('testeksempel 01 to ganger og en omlasting: bare siste kjøring for 100-002
   await page.reload()
   const lagret = await lagredeKjoringer(page)
   expect(Object.keys(lagret)).toEqual(['cosi-mrp:kjoring:100-002'])
+  // Ingen andre nøkler med produktdata: bare introduksjonen og visningen kan stå der i tillegg (AD-10, NFR-10).
+  const alle = await page.evaluate(() => Object.keys(localStorage).sort())
+  expect(alle.filter((n) => n !== 'cosi-mrp:intro-sett' && n !== 'cosi-mrp:visning')).toEqual(['cosi-mrp:kjoring:100-002'])
   const tekst = lagret['cosi-mrp:kjoring:100-002']!
   const utdrag = JSON.parse(tekst) as { schemaVersjon: number; tidspunkt: string; bestillingsforslag: unknown[] }
+  expect(Object.keys(utdrag).sort()).toEqual(['bestillingsforslag', 'deler', 'eksepsjoner', 'ferdigprodukt', 'schemaVersjon', 'tidspunkt'])
   expect(utdrag.schemaVersjon).toBe(1)
   expect(utdrag.bestillingsforslag).toHaveLength(59)
   // Den andre kjøringen har erstattet den første.
@@ -76,7 +80,7 @@ test.describe('blokkert lagring (NFR-10, UX-DR29)', () => {
 
   test('testeksempel 01 gir riktig resultat, «Ikke lagret» og statusmeldingen, som kunngjøres sammen med ferdig-meldingen', async ({ page }) => {
     await beregn(page, 'testeksempel-01.xlsx')
-    await expect(page.locator('.tallboks').first()).toContainText('4')
+    await expect(page.locator('.tallboks').first().locator('.tallboks-tall')).toHaveText('●4')
     await expect(kjoringslinje(page).locator('.kjoringslinje-lagring')).toHaveText('Ikke lagret')
     await expect(kjoringslinje(page).locator('.kjoringslinje-statusmelding')).toContainText(IKKE_LAGRET)
     await expect(page.locator('[role="status"]').first()).toHaveText(
@@ -96,9 +100,12 @@ test.describe('full lagring', () => {
     })
   })
 
-  test('samme melding som blokkert lagring (V2), og ingen kjøring er lagret', async ({ page }) => {
+  test('samme melding som blokkert lagring (V2), kunngjort med ferdig-meldingen, og ingen kjøring er lagret', async ({ page }) => {
     await beregn(page, 'testeksempel-01.xlsx')
     await expect(kjoringslinje(page).locator('.kjoringslinje-statusmelding')).toContainText(IKKE_LAGRET)
+    await expect(page.locator('[role="status"]').first()).toHaveText(
+      `Kjøringen er ferdig: 59 bestillingsforslag, 4 kritiske deler. ${IKKE_LAGRET} Neste opplasting kan ikke sammenlignes. Eksporter til Excel for å ta vare på den.`,
+    )
     expect(await lagredeKjoringer(page)).toEqual({})
   })
 })
