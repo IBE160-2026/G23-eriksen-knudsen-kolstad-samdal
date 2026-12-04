@@ -16,6 +16,8 @@ Oda spurte om 3.4 og Epic 3 kan markeres som ferdige, og hva som gjenstår med #
 - PR #81 (`docs/sebastian-godkjenner-avsnitt-10`): avsnitt 10 i `.docs/brukertest/brukertest-resultat.md` sier nå «Godtatt av Idun og Sebastian (4. desember)», og B4 i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` er oppdatert. Kilden er Teams (Sebastian til Oda).
 - Kontroll 2b: det er Idun som har ansvaret (avtalt i #63). Oda har i tillegg åpnet https://cosi-mrp-brukertest.vercel.app i et privat vindu uten innlogging 4.12, og er en ekstra kilde. Idun er varslet i en kommentar i #63. Punktet i `issues.md` er oppdatert, men står fortsatt åpent til Idun har ført inn commit og sjekksum.
 
+- #68 (Story 4.3): Oda svarte ja til E5 i en kommentar 4.12 (et hopp fra Endringer slår av «Vis bare kritiske deler» når delen er skjult, og statusregionen sier fra; resten av G1 står). #68 venter fortsatt på #78 og #67, på at flettekonfliktene løses, og på Carmens godkjenning.
+
 ### Åpne punkter
 - PR #81 må godkjennes og flettes.
 - Carmen har ikke svart på forslaget i avsnitt 10 (P0 og testlederen).
