@@ -1490,7 +1490,7 @@ slik at jeg ser konsekvensen av en ny kundeordre uten å sammenligne tabellene s
 **Og** gruppene Bestillingsforslag, Eksepsjoner og Deler har antall i overskriften, og en gruppe uten endringer viser «ingen endringer»
 **Og** etikettene er Nytt, Endret mengde og Fjernet for bestillingsforslag, Ny og Borte for eksepsjoner, og Ny og Fjernet for deler, som i arket Sammenligning i fasit 03
 **Og** Endret mengde skrives «130 → 205 (+75)», Fjernet og Borte er nøytrale og gjennomstreket, og rødt og grønt brukes aldri som motpar
-**Og** et forslag som har flyttet uke, står som Fjernet og Nytt rett under hverandre, når delen ikke har andre endrede forslag i ukene mellom (linjene står i delens rekkefølge og så uke, som arket Sammenligning i fasit 03, S1 i Story 4.2)
+**Og** et forslag som har flyttet uke, står som Fjernet og Nytt rett under hverandre, når delen ikke har andre endrede forslag i ukene mellom (linjene står i delens rekkefølge og så uke, som arket Sammenligning i fasit 03, S1 i Story 4.2. Forbeholdet er lagt til 4.12.2026 etter D2 i Sebastians gjennomgang av #67, og godkjent av Idun som koordinator)
 
 **Gitt** en linje med Nytt eller Endret mengde for et forslag, eller Ny for en eksepsjon
 **Når** Kari velger den
