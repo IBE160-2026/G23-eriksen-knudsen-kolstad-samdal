@@ -30,7 +30,7 @@ Gruppen har bestemt at det ikke blir opptak (B7, 4. desember, `c1a8680` på `mai
 ### Resultat
 - Siden «Mot prøvetesten 5.12» (https://claude.ai/artifact/HEx2x1UvyhFLxFGyYFWvtf, offentlig), versjon `1796381441-429a`: to-3 «Lag samtykkeskjema for opptak av skjerm og lyd …» er fjernet. fr-4 er endret til «Skriv ut introduksjonen, samtykketeksten som testlederen leser opp (avsnitt 8 i brukertest-resultat.md, ingen opptak), tre oppgavelapper og notatskjema …». Avkryssingen som eventuelt var lagret for to-3, ligger igjen i sidens database, men vises ikke.
 - `.docs/prosjektstyring/plan-mot-provetesten-5-12.docx` (ikke committet): samme to endringer. Raden for to-3 er slettet (32 → 31 rader i tabellene). Filen er validert mot skjemaet.
-- `.docs/brukertest/samtykkeskjema-opptak.docx` gjelder ikke lenger. Den er ikke slettet og ikke committet.
+- `.docs/brukertest/samtykkeskjema-opptak.docx` gjelder ikke lenger, og er slettet etter ønske fra Oda. Den var aldri committet. Mappen `.docs/brukertest/` på `Oda/Branch` ble tom og er også fjernet.
 - De tre punktene fra i går (feltene i skjemaet, Sikt og sletting av opptak) er lukket i `issues.md`, fordi det ikke blir opptak.
 
 ### Åpne punkter
