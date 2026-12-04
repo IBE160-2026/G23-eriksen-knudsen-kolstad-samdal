@@ -47,6 +47,14 @@ test.describe('de fem visningene', () => {
     const lenker = appmeny(page).getByRole('link')
     await expect(lenker).toHaveText(['COSI - MRP', ...VISNINGER.map((v) => v.navn)])
   })
+
+  test('logoen lastes fra appen selv, og er pynt for skjermleseren', async ({ page }) => {
+    await page.goto('/#/ny-kjoring')
+    const logo = appmeny(page).locator('img.appmeny-logo-merke')
+    await expect(logo).toHaveAttribute('src', '/logo.png')
+    await expect(logo).toHaveAttribute('alt', '')
+    expect(await logo.evaluate((b: HTMLImageElement) => b.complete && b.naturalWidth > 0)).toBe(true)
+  })
 })
 
 test.describe('første og senere besøk', () => {

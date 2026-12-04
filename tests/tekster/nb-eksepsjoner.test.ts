@@ -185,7 +185,12 @@ describe('Bestilling forsinket og Bruk av sikkerhetslager: tabellen viser et ann
       // Regnestykket i testen er det samme som i fasiten: tabellverdi = disponibel + forfalt − fremskyndet ikke kommet.
       expect(disponibel + forfalt - fremskyndetIkkeKommet).toBe(tabellverdi)
       expect(m.hvorfor).toContain(`Tabellen viser ${tallTekst(tabellverdi)} i uke ${(e as { uke: number }).uke}`)
-      expect(m.hvorfor).toContain(tabellverdi > disponibel ? `høyere enn ${tallTekst(disponibel)}` : `lavere enn ${tallTekst(disponibel)}`)
+      const u = (e as { uke: number }).uke
+      // Høyere: hva lageret blir uten det tabellen regner med (Odas funn i #53). Lavere: «lavere enn» som før.
+      if (tabellverdi > disponibel) {
+        expect(m.hvorfor).toContain(`blir lageret ${tallTekst(disponibel)} i uke ${u}.`)
+        expect(m.hvorfor).not.toContain(`høyere enn`)
+      } else expect(m.hvorfor).toContain(`lavere enn ${tallTekst(disponibel)}`)
       expect(m.hvorfor).toContain(`de ${tallTekst(forfalt)} kommer i tide`)
       if (fremskyndetIkkeKommet > 0) expect(m.hvorfor).toContain(`de ${tallTekst(fremskyndetIkkeKommet)} som er fremskyndet og ikke er kommet ennå`)
       else expect(m.hvorfor).not.toContain('fremskyndet og ikke er kommet')
@@ -211,8 +216,13 @@ describe('Bestilling forsinket og Bruk av sikkerhetslager: tabellen viser et ann
   it('høyere enn disponibel beholdning, men lavere enn med alle forfalte mengder: begge deler forklares', () => {
     // Disponibel −20, 50 forfalt og 20 fremskyndet som ikke er kommet gir 10 i tabellen: høyere enn −20, lavere enn 30.
     const h = eksepsjoner.melding(HJUL, 10).hvorfor
-    expect(h).toContain('Tabellen viser 10 i uke 1, høyere enn −20, fordi den regner med at de 50 kommer i tide.')
-    expect(h).toContain('Den trekker samtidig fra de 20 som er fremskyndet og ikke er kommet ennå.')
+    expect(h).toContain('Tabellen viser 10 i uke 1, fordi den regner med at de 50 kommer i tide.')
+    expect(h).toContain('Den trekker samtidig fra de 20 som er fremskyndet og ikke er kommet ennå. Uten disse to justeringene blir lageret −20 i uke 1.')
+  })
+
+  it('høyere enn disponibel beholdning uten fremskyndet mottak: «Uten dem blir lageret −20 i uke 1.» (Odas funn i #53)', () => {
+    const h = eksepsjoner.melding(HJUL, 30).hvorfor
+    expect(h).toContain('Tabellen viser 30 i uke 1, fordi den regner med at de 50 kommer i tide. Uten dem blir lageret −20 i uke 1.')
   })
 
   it('samme tall i tabellen og som disponibel beholdning forklares også (de forfalte mengdene veies opp av fremskyndede mottak)', () => {

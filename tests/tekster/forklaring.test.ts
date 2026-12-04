@@ -12,7 +12,7 @@ import { byggStruktur } from '../../src/domene/struktur.ts'
 import type { DelResultat, Resultat } from '../../src/domene/typer.ts'
 import { valider } from '../../src/domene/valider.ts'
 import { les } from '../../src/excel/les.ts'
-import { forklarCelle, forklarRad, type Forklaring, type Forklaringsrad } from '../../src/tekster/forklaring.ts'
+import { forklarCelle, forklarRad, iSetning, type Forklaring, type Forklaringsrad } from '../../src/tekster/forklaring.ts'
 import { formaterTall } from '../../src/tekster/nb.ts'
 import { testeksempelSti } from '../hjelpere/fasit-leser.ts'
 
@@ -55,7 +55,7 @@ const verdi = (d: DelResultat, rad: Forklaringsrad, uke: number): number => (d[r
 describe('Hjul uke 1 i testeksempel 01 (FR-18, EXPERIENCE.md › Forklaringspanel)', () => {
   it('nettobehovet: lagerbeholdning 80, mottak 0, bruttobehov 100, disponibel −20, SS 30 og nettobehov 50', () => {
     const f = forklar('01', '300-003', 'nettobehov', 1)
-    expect(f.svar).toBe('I uke 1 mangler det 50 Hjul for å holde sikkerhetslageret på 30.')
+    expect(f.svar).toBe('I uke 1 mangler det 50 hjul for å holde sikkerhetslageret på 30.')
     expect(f.steg).toEqual(['Disponibel beholdning = 80 + 0 − 100 = −20', `Nettobehov = maks(0, 30 − (−20)) = 50`.replace('−20', t(-20)).replace('(−20)', `(${t(-20)})`)])
     expect(f.tall.map((x) => x.tekst)).toEqual([
       'Lagerbeholdningen fra malen: 80',
@@ -69,7 +69,7 @@ describe('Hjul uke 1 i testeksempel 01 (FR-18, EXPERIENCE.md › Forklaringspane
 
   it('bruttobehovet viser den overordnede delen med frigivelse × antall', () => {
     const f = forklar('01', '300-003', 'bruttobehov', 1)
-    expect(f.svar).toBe('I uke 1 trengs det 100 Hjul.')
+    expect(f.svar).toBe('I uke 1 trengs det 100 hjul.')
     expect(f.steg).toHaveLength(1)
     expect(f.steg[0]).toMatch(/: 20 × 5 = 100$/)
     expect(f.tall[0]?.henvisning).toEqual({ varenummer: '100-002', rad: 'planlagteOrdrefrigivelser', uke: 1 })
@@ -86,13 +86,13 @@ describe('Hjul uke 1 i testeksempel 01 (FR-18, EXPERIENCE.md › Forklaringspane
 
   it('planlagt ordremottak med forfalt frigivelse: «kommer tidligst i uke 2. Se eksepsjonen.»', () => {
     const f = forklar('01', '300-003', 'planlagteOrdremottak', 1)
-    expect(f.svar).toBe('I uke 1 må 50 Hjul komme. De 50 er regnet med i uke 1, men kommer tidligst i uke 2. Se eksepsjonen.')
+    expect(f.svar).toBe('I uke 1 må 50 hjul komme. De 50 er regnet med i uke 1, men kommer tidligst i uke 2. Se eksepsjonen.')
   })
 
   it('planlagt ordrefrigivelse i uke 1: 175 = 50 forfalt (ordremottak i uke 1) + 125 (ordremottak i uke 2)', () => {
     const f = forklar('01', '300-003', 'planlagteOrdrefrigivelser', 1)
     expect(f.steg).toEqual(['Frigivelse i uke 1 = 50 forfalt (ordremottak i uke 1) + 125 (ordremottak i uke 2) = 175'])
-    expect(f.svar).toContain('Bestill 175 Hjul i uke 1')
+    expect(f.svar).toContain('Bestill 175 hjul i uke 1')
     expect(f.svar).toContain('50 av dem skulle vært bestilt før uke 1')
     expect(f.svar).toContain('så de kommer tidligst i uke 2')
     expect(f.tall.map((x) => x.henvisning?.uke)).toEqual([1, 2])
@@ -366,5 +366,15 @@ describe('forklarCelle: feil og kanter', () => {
   it('tusenskille og ekte minus i tallene', () => {
     expect(t(1200)).toBe('1 200')
     expect(t(-20)).toBe('−20')
+  })
+})
+
+describe('delnavnet midt i setningen (Odas funn i #53)', () => {
+  it('første bokstav blir liten, og en forkortelse står uendret', () => {
+    expect(iSetning('Hjul')).toBe('hjul')
+    expect(iSetning('Kontorstol Basic')).toBe('kontorstol Basic')
+    expect(iSetning('Skruesett M8')).toBe('skruesett M8')
+    expect(iSetning('USB-kabel')).toBe('USB-kabel')
+    expect(iSetning('')).toBe('')
   })
 })
