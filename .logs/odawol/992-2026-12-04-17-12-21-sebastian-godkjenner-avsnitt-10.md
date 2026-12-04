@@ -1,0 +1,20 @@
+# Sebastian godkjenner avsnitt 10
+
+## 2026-12-04 kl. 17:12 — Odawol
+
+### Oppgave
+Oda spurte om 3.4 og Epic 3 kan markeres som ferdige, og hva som gjenstår med #77. Sebastian har på Teams godtatt forslaget i avsnitt 10 i brukertestdokumentet (testlederen sier ikke til P0 om svarene var riktige, og P0 merkes «gjorde prøvetesten 5.12»). Det skulle føres inn.
+
+### Plan
+- Sjekket status for #58, #64, #65, #77 og testskjemaet for 3.4 på GitHub.
+- Skrev et innlegg til gruppen om det som mangler i #77 (nå bare Carmen).
+- Førte inn Sebastians godkjenning i et eget worktree fra `main`, og laget en liten PR.
+
+### Resultat
+- Epic 3 er ikke ferdig: 3.4 del A (tastatur), den manuelle kontrollen i del C og D, funnloggen og konklusjonen er ikke gjort, og brukertesten 7.–10.12 gjenstår.
+- #77 er flettet (Idun godkjente på GitHub).
+- PR #81 (`docs/sebastian-godkjenner-avsnitt-10`): avsnitt 10 i `.docs/brukertest/brukertest-resultat.md` sier nå «Godtatt av Idun og Sebastian (4. desember)», og B4 i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` er oppdatert. Kilden er Teams (Sebastian til Oda).
+
+### Åpne punkter
+- PR #81 må godkjennes og flettes.
+- Carmen har ikke svart på forslaget i avsnitt 10 (P0 og testlederen).

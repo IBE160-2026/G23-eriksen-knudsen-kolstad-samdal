@@ -27,3 +27,5 @@
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — flette #79 (main → brukertest, med rettelsene fra #65) før prøvetesten 5. desember, ikke squash
 - [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — fylle inn byggreferansen for NVDA-testen 3. desember i raden «Bygg» i tilgjengelighetstesten (løst 2026-12-04, d90a2ad)
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — føre inn den ordrette NVDA-teksten fra den nye testen av B11 og B20
+- [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — PR #81 (Sebastians godkjenning av avsnitt 10) må godkjennes og flettes
+- [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — Carmen har ikke svart på forslaget i avsnitt 10 (P0 og testlederen)
