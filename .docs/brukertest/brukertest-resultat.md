@@ -1,21 +1,21 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3. desember. Lappene og rubrikken er ikke godkjent av alle, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er ikke godkjent av alle, og ingen test er gjort
 created: 2026-12-01
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # Brukertest (SM-3, Story 3.5)
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen, oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
 ## 1. Beslutninger
 
-Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. B4 er avgjort 3. desember (en person utenfor gruppen). Navn til B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
+Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. B4 er avgjort 3. desember (en person utenfor gruppen). Inntil videre er det åpnet for at samme person også kan gjøre brukertesten (4. desember, se avsnitt 10). Navn til B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
 
 ## 2. Testbygget (Story 3.5, AD-17, UX-DR36)
 
@@ -56,9 +56,9 @@ Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 6. Testlederen kan hjelpe med tekniske problemer (for eksempel at siden ikke laster), men aldri med hvordan oppgavene løses.
 
-## 4. Introduksjon (godkjent 3. desember, leses ordrett)
+## 4. Introduksjon (godkjent, leses ordrett)
 
-**Godkjent 3.12** (Sebastian og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+**Godkjent 3.–4.12** (Sebastian, Idun og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
 
 > «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
 >
@@ -185,7 +185,7 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
-Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **P0 er ikke med som testperson i brukertesten 7.–10. desember**, siden P0 har sett oppgavene og hva som er riktig svar (avgjort 4. desember, Idun). Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
+Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **Inntil videre er det åpnet for at P0 også kan gjøre brukertesten 7.–10. desember** (Oda, 4. desember). Det betyr ikke at det blir slik, bare at det er mulig. Gruppen er uenig om hvordan prøvetesten skal gjøres, og har lite tid og få folk tilgjengelig, så dette kan bli endret. Gjør P0 brukertesten, er ulempen at P0 har sett oppgavene og kan ha fått vite hva som er riktig svar når brukertesten gjøres. Forslag: testlederen sier ikke til P0 om svarene var riktige etter prøvetesten, og P0 merkes i resultatet (avsnitt 11). Idun ville 4. desember at P0 ikke skulle være med i brukertesten. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
 | | |
 |---|---|
@@ -214,7 +214,7 @@ Kjente punkter å se etter i prøvetesten (fra tidligere stories):
 
 ## 11. Resultat fra brukertesten 7.–10. desember
 
-Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs. Personen fra prøvetesten (P0) er ikke med.
+Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs. Gjør personen fra prøvetesten (P0) også brukertesten, skrives «gjorde prøvetesten 5.12» i merknaden, så resultatet kan leses med og uten P0.
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|

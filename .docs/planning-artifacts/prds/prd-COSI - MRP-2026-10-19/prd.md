@@ -2,7 +2,7 @@
 title: COSI - MRP PRD
 status: final
 created: 2026-10-19
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 
 # PRD: COSI - MRP
@@ -621,14 +621,14 @@ Testene gjennomføres hver for seg og etter samme prosedyre, så resultatene kan
 Oppgavene og grensen for når en oppgave er løst, står i SM-3. Testen bruker bare trinn 1 og 2 i §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
 - **Tid:** Brukertesten gjennomføres 7.–10. desember 2026. Datoen ble flyttet fra 2.–7. desember på kuttmøtet 30. november (§7.1), fordi forklaringene (trinn 2) ikke var bygd. Etter siste test er det fire dager igjen til fristen for rettelser og dokumentasjon (11.–14. desember).
-- **Prøvetest:** Lørdag 5. desember løser en person utenfor gruppen oppgavene som en prøve, for å se at introduksjonen og oppgavene fungerer. Prøvetesten teller ikke med i resultatet. Gruppen bestemte 3. desember at prøvetesten gjøres av en person utenfor gruppen, slik Sebastian foreslo, og ikke av et gruppemedlem.
+- **Prøvetest:** Lørdag 5. desember løser en person utenfor gruppen oppgavene som en prøve, for å se at introduksjonen og oppgavene fungerer. Prøvetesten teller ikke med i resultatet. Gruppen bestemte 3. desember at prøvetesten gjøres av en person utenfor gruppen, slik Sebastian foreslo, og ikke av et gruppemedlem. Inntil videre er det åpnet for at samme person også kan gjøre brukertesten (4. desember). Det betyr ikke at det blir slik, bare at det er mulig. Det kan bli endret, fordi gruppen er presset på tid og hvem som er tilgjengelig.
 - **Dokumentasjon:** Introduksjonen, oppgavene og resultatet per testperson (anonymisert) dokumenteres i `.docs/brukertest/brukertest-resultat.md`, sammen med endringene testen førte til.
 
 ## 9. Åpne spørsmål
 
 Spørsmålene beholder nummeret sitt, så andre dokumenter kan vise til dem. De lukkede spørsmålene (1–3 og 5–12) står i addendum med samme nummer.
 
-4. **Avgjort 3. desember.** Introduksjonen står i EXPERIENCE.md › Brukertest og i `.docs/brukertest/brukertest-resultat.md`. Den er godkjent av Sebastian og Oda, og nevner ikke grensen på 3 minutter. Opprinnelig spørsmål: Hva inneholder den korte introduksjonen til brukertesten (SM-3)? Testpersonene og prosedyren (§8.1), oppgavene (SM-3), tidspunktet og hvor resultatet dokumenteres (§8.1) er besluttet. **Ansvarlig:** gruppen. **Tas opp:** innen fredag 4. desember, før prøvetesten 5. desember (§8.1). Forslaget står i EXPERIENCE.md › Brukertest. Hindrer ikke arkitektur eller epics.
+4. **Avgjort 3. desember.** Introduksjonen står i EXPERIENCE.md › Brukertest og i `.docs/brukertest/brukertest-resultat.md`. Den er godkjent av Sebastian, Idun og Oda (4. desember), og nevner ikke grensen på 3 minutter. Opprinnelig spørsmål: Hva inneholder den korte introduksjonen til brukertesten (SM-3)? Testpersonene og prosedyren (§8.1), oppgavene (SM-3), tidspunktet og hvor resultatet dokumenteres (§8.1) er besluttet. **Ansvarlig:** gruppen. **Tas opp:** innen fredag 4. desember, før prøvetesten 5. desember (§8.1). Forslaget står i EXPERIENCE.md › Brukertest. Hindrer ikke arkitektur eller epics.
 
 ## 10. Antagelser
 

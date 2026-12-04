@@ -6,7 +6,7 @@ authors:
   - Sebastian (resultattabell, tekster, tilgjengelighet og brukertest, 13.11)
   - Oda (prototypene v1–v4 og avklaringene 22.11)
 created: 2026-11-12
-updated: 2026-12-03
+updated: 2026-12-04
 sources:
   - ../../prds/prd-COSI - MRP-2026-10-19/prd.md
   - ../../prds/prd-COSI - MRP-2026-10-19/addendum.md
@@ -362,12 +362,12 @@ Med i v1, men kuttes først (PRD §7.1), og planlegges som et eget, senere epic 
 
 ## Brukertest (SM-3)
 
-Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen (PRD §9 nr. 4) ble godkjent 3.12 og står under. Den nevner ikke grensen på 3 minutter.
+Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen (PRD §9 nr. 4) ble godkjent 3.–4.12 og står under. Den nevner ikke grensen på 3 minutter.
 
 **Før testuka.**
 
 1. **Testbygg:** én fast adresse for 7.–10.12 (flyttet på kuttmøtet 30.11), som ikke endres i testuka. Radiogruppen er skjult, så Beregn gir bestillingsplanen (§8.1: bare trinn 1–2). Før første test bekreftes SM-1 og SM-2 for testeksempel 01 på akkurat den adressen.
-2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. En person utenfor gruppen løser oppgavene (besluttet 3.12, PRD §8.1). Introduksjonen og oppgavelappene låses etterpå.
+2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. En person utenfor gruppen løser oppgavene (besluttet 3.12, PRD §8.1). Inntil videre er det åpnet for at samme person også kan gjøre brukertesten (4.12). Det betyr ikke at det blir slik, bare at det er mulig. Det kan bli endret, fordi gruppen er presset på tid og hvem som er tilgjengelig. Introduksjonen og oppgavelappene låses etterpå.
 3. **Samtykke og notater:** ingen opptak. Testpersonen gir samtykke til å delta (muntlig holder) og til at notatene brukes anonymisert. Notatføreren skriver svaret ordrett og veien. Besluttet 4. desember (B7 i #60, `gruppens-avklaringer-2026-12-01.md`). Samtykketeksten testlederen leser, står i avsnitt 8 i `.docs/brukertest/brukertest-resultat.md`.
 
 **Oppsett per testperson.**
@@ -387,9 +387,9 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 4. **Testlederen** sier bare «Hva ser du etter nå?» og «Fortsett slik du ville gjort selv.» Alt annet regnes som hjelp og noteres.
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 
-**Introduksjon (godkjent 3.12):**
+**Introduksjon (godkjent 3.–4.12):**
 
-**Godkjent 3.12** (Sebastian og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+**Godkjent 3.–4.12** (Sebastian, Idun og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
 
 > «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
 >
@@ -437,7 +437,7 @@ Besluttet 22.11 og ikke lenger åpent: rekkefølgen (U14), én lang side (U1), u
 
 | # | Spørsmål | Forslag i dette utkastet | Frist | Ansvarlig | Kilde |
 |---|---|---|---|---|---|
-| ~~1~~ | ~~Introduksjonen til brukertesten (PRD §9 nr. 4)~~ | **Avgjort 3.12:** en strammet versjon av Sebastians tekst (se Brukertest), godkjent av Sebastian og Oda. Grensen på 3 minutter nevnes ikke | Lukket | Gruppen | PRD §9 nr. 4 |
+| ~~1~~ | ~~Introduksjonen til brukertesten (PRD §9 nr. 4)~~ | **Avgjort 3.12:** en strammet versjon av Sebastians tekst (se Brukertest), godkjent av Sebastian, Idun og Oda (4.12). Grensen på 3 minutter nevnes ikke | Lukket | Gruppen | PRD §9 nr. 4 |
 | ~~2~~ | ~~Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen?~~ | **Avgjort 3.12:** en person utenfor gruppen, slik Sebastian foreslo. PRD §8.1 er endret | Lukket | Gruppen | Sebastian mot PRD §8.1 |
 | ~~3~~ | ~~Skriften: selvhostet (NFR-4) eller fra Google Fonts som i prototypen?~~ | **Avgjort i arkitekturen 22.11 (AD-1):** IBM Plex Sans, IBM Plex Sans Condensed og IBM Plex Mono selvhostes i appen via `@fontsource`. Prototypen kan beholde Google Fonts | Lukket | Arkitekturen | DESIGN.md, Sebastian |
 | 4 | Endelig ordlyd i meldingene (FR-13) | Tekstene over prøves i prøvetesten og språkvaskes etterpå | Etter prøvetesten | Gruppen | Sebastian, fasitene |
