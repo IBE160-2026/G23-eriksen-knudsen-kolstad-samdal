@@ -32,3 +32,22 @@ Oda meldte at Sebastian har godkjent introduksjonsteksten, og at grensen på 3 m
 
 ### Åpne punkter
 - Avgjørelsen er registrert som godkjent av Sebastian og Oda. Carmen sa ja til Sebastians eldre tekst 1.12, og Idun har ikke svart på den strammede teksten.
+
+## 2026-12-04 kl. 11:37 — Odawol
+
+### Oppgave
+Oda meldte at Sebastian og Idun godkjenner introduksjonsteksten, uten setningen om grensen på 3 minutter. Gruppen er uenig om hvordan prøvetesten skal gjøres, og inntil videre gjør en person utenfor gruppen både prøvetesten og brukertesten. Det kan endres fordi gruppen er presset på tid og hvem som er tilgjengelig. Dokumentene skulle oppdateres, og forslaget vises til Oda.
+
+### Plan
+- #64 var flettet, så ny gren `docs/provetest-og-introduksjon-4-12` fra `origin/main` i worktree i scratchpad.
+- Oppdatere B1 og B4 i `gruppens-avklaringer-2026-12-01.md`, `brukertest-resultat.md` (status, avsnitt 1, 4, 10 og 11), EXPERIENCE.md › Brukertest og Åpne designbeslutninger 1, og PRD §8.1 og §9 nr. 4.
+
+### Resultat
+- Commit `7e85b53` på `docs/provetest-og-introduksjon-4-12` (ikke pushet): introduksjonen står som godkjent av Sebastian, Idun og Oda (3.–4.12). B4 har et tillegg «Inntil videre (Oda, 4. desember)»: samme person gjør prøvetesten og brukertesten, og det erstatter Iduns forslag 4.12 om at P0 ikke er med i brukertesten.
+- `brukertest-resultat.md` avsnitt 10 nevner ulempen (P0 har sett oppgavene) og har et forslag om at testlederen ikke sier til P0 om svarene var riktige. Avsnitt 11 sier at P0 merkes «gjorde prøvetesten 5.12» i merknaden, så resultatet kan leses med og uten P0.
+- Tolkningen «samme person som testperson i begge» er Claudes lesning av meldingen, ikke bekreftet av Oda.
+
+### Åpne punkter
+- Gruppen er uenig om hvordan prøvetesten gjøres. Ordningen med samme person i prøvetest og brukertest er midlertidig og kan bli endret.
+- Forslaget om at testlederen ikke sier til P0 om svarene var riktige, og merkingen av P0 i resultatet, er ikke godkjent av gruppen.
+- Carmen har bare sagt ja til Sebastians eldre tekst (1.12), ikke den strammede introduksjonen.
