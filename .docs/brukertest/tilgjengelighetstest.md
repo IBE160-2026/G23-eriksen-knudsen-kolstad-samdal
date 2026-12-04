@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Tilgjengelighetstest (Story 3.4)
-status: utkast, del B (NVDA) er gjort 3. desember, del A er ikke gjort
+status: utkast, del B (NVDA) er gjort 3. desember, del A (tastatur) er gjort 3.–4. desember
 created: 2026-12-01
 ---
 
@@ -10,7 +10,7 @@ Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermleser
 
 **Regel (AK i Story 3.4):** appen testes **manuelt** med bare tastatur og med **NVDA**. Automatiske verktøy erstatter ikke de to testene. Målingene i del C og D er forhåndskontroller som sparer tid, og de teller ikke som test.
 
-**Status:** del B (NVDA) er **gjort 3. desember**. Svarene i del B er det testeren limte inn fra NVDAs talevisning, ført inn uendret. Del A (bare tastatur) er **ikke gjort**, og resultatfeltene der er tomme med vilje.
+**Status:** del B (NVDA) er **gjort 3. desember**. Svarene i del B er det testeren limte inn fra NVDAs talevisning, ført inn uendret. Del A (bare tastatur) er **gjort 3.–4. desember** av Carmen i Chrome på macOS: alle 25 steg er OK, og ingen feil er funnet. Resultatene i del A er det testeren rapporterte, ført inn uendret. Der et delpunkt i et steg ikke er rapportert, står det «Ikke notert».
 
 ## Oppsett
 
@@ -18,13 +18,13 @@ Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» 
 
 | | |
 |---|---|
-| Dato og tid | Del B (NVDA): 3. desember 2026. Del A: _fylles ut_ |
-| Tester (tastatur) | _navn_ |
+| Dato og tid | Del B (NVDA): 3. desember 2026. Del A: 3.–4. desember 2026 |
+| Tester (tastatur) | Carmen |
 | Tester (NVDA) | Oda |
-| Bygg | **Del B (NVDA, 3. desember):** produksjonsadressen, `main` `d90a2ad`. **Ny test av B11 og B20 (4. desember):** Vercel-forhåndsvisningen for #65 (`story/3.4-nvda-funn`). _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Skriv inn adressen eller commiten her før testen. Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
-| Nettleser og versjon | Del B (3. og 4. desember): Microsoft Edge, versjon 158.0.4370.45 (lest av på testmaskinen 4. desember) |
+| Bygg | **Del A (tastatur, 3.–4. desember):** `main` `21126c4` (#62 flettet 3. desember), bygget lokalt og vist med `npm run preview` på `http://localhost:4180`. **Del B (NVDA, 3. desember):** produksjonsadressen, `main` `d90a2ad`. **Ny test av B11 og B20 (4. desember):** Vercel-forhåndsvisningen for #65 (`story/3.4-nvda-funn`). Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
+| Nettleser og versjon | Del A: Chrome 158.0.8127.108 på macOS. Del B (3. og 4. desember): Microsoft Edge, versjon 158.0.4370.45 (lest av på testmaskinen 4. desember) |
 | NVDA-versjon | NVDA 2026.3.2. Bærbart tastaturoppsett med Caps Lock som NVDA-tast |
-| Operativsystem | Windows 11 Home |
+| Operativsystem | Del A: macOS 26.6.2 (MacBook-tastatur: Home/End = Fn+←/→, PgUp/PgDn = Fn+↑/↓, Ctrl+Home/End = Ctrl+Fn+←/→). Del B: Windows 11 Home |
 | Testdata | `testdata/testeksempel-01.xlsx` (Kontorstol Basic). For Kanseller mottak: `testeksempel-02.xlsx`. For feiloppsummeringen: en fil med tre feil, som i UJ-4 |
 | Vindu og zoom | 1366 × 768 ved 100 %, så 1366 × 630 og zoom opp til 200 % (del D) |
 | Visning | lys, så mørk (del C) |
@@ -37,31 +37,31 @@ Fyll ut: **OK**, eller **Funn** med nummer i funnloggen nederst.
 
 | # | Steg | Forventet | Resultat | Fokus synlig og ikke skjult | Merknad |
 |---|---|---|---|---|---|
-| A1 | Tab fra adresselinjen | Appmenyen først, så innholdet | | | |
-| A2 | Introduksjon: «Kom i gang» med Enter | Kommer til startsiden (UJ-1 punkt 1) | | | |
-| A3 | Last ned testeksempel 01 og velg filen med tastaturet («Velg fil» med Enter eller mellomrom) | Fildialogen åpnes, filen velges | | | |
-| A4 | Beregn med Enter | Kjøringen går til Resultat. Fokus er på overskriften | | | |
-| A5 | Tab over Resultat | Appmeny, kjøringslinje, seksjonsmeny, tallbokser, «Slik leser du resultatet», kritiske deler, bestillingsforslag, tabell, «Gå til forklaringen» (bare når panelet er åpent), panel | | | |
-| A6 | Seksjonsmenyen: velg «Kritiske deler» | Siden ruller til seksjonen, overskriften får fokus | | | |
-| A7 | **Krever 3.3.** Kritiske deler: Enter på 300-003 Hjul | Tabellen ruller til delen, fokus på Nettobehov uke 1, panelet åpnes med «Bestilling forsinket» øverst (UJ-2 punkt 2) | | | |
-| A8 | **Krever 3.3.** Tab til «Gå til forklaringen», Enter | Fokus flyttes til panelets overskrift | | | |
-| A9 | Esc | Panelet lukkes, fokus tilbake på cellen | | | |
-| A10 | Bestillingsforslag («! 50 forfalt» åpner panelet, Story 3.3): «Uke 1» med Enter, så «! 50 forfalt» | Filteret viser uke 1, og «! 50 forfalt» hopper til Hjul og åpner panelet (UJ-2 punkt 4) | | | |
-| A11 | «Vis alle uker» | Fokus går til «Alle uker» | | | |
-| A12 | Tabellen: piltaster, Home, End, Ctrl+Home, Ctrl+End, PgUp, PgDn | Fokus flytter én celle om gangen, stopper ved kanten, og cellen er alltid synlig | | | |
-| A13 | Enter på en celle med panelet lukket | Panelet åpnes. Piltast flytter målet, og panelet følger | | | |
-| A14 | Henvisning i «Tallene» med Tab og Enter | Valgt celle og fokus flyttes til cellen tallet kommer fra | | | |
-| A15 | **Krever 3.3.** En celle uten eksepsjon i en kritisk del (for eksempel Hjul, Bruttobehov, uke 3): «Vis» | Målet flyttes til eksepsjonens celle | | | |
-| A16 | «Vis bare kritiske deler» | Valgt celle og panel nullstilles hvis delen skjules | | | |
-| A17 | «Last opp ny fil» med en fil med tre feil (UJ-4) | Feiloppsummeringen får fokus og er leselig. Feilene står per ark med radnummer | | | |
-| A18 | Rett filen og last opp igjen (UJ-4 punkt 4) | Går gjennom. Filvalget var nullstilt | | | |
-| A19 | Bytt til mørk visning med tastaturet, og tilbake | Knappen nederst i appmenyen virker, fokus blir på knappen | | | |
-| A20 | **Nullstill** mellom oppgavene, slik Story 3.5 beskriver det: lukk panelet med **Lukk** (ikke Esc), velg «Alle uker», slå «Vis bare kritiske deler» av, og rull til toppen. **Tillegg:** prøv også Esc, og merk om Esc virker uansett hvor fokus står (med 3.3) eller bare med fokus i tabellen eller panelet (før 3.3, kjent punkt 5) | Panelet lukkes med Lukk, og filtrene står som ved åpning. Esc er en tilleggstest og ikke det prøvetesten bruker | | | |
-| A21 | Shift+Tab bakover fra panelet til toppen av siden | Rekkefølgen er motsatt, ingen tastaturfelle, og ingen stopp i skjulte elementer | | | |
-| A22 | Mellomrom (i stedet for Enter) på en celle, et radnavn, delens felt og en knapp | Det samme som Enter, og siden ruller ikke | | | |
-| A23 | `ytelse-1000.xlsx` (651 deler): Ctrl+End, PgUp i siste uke, og hopp til siste kritiske del (hopp: **krever 3.3** for panelet) | Cellen med fokus er alltid synlig og ikke bak faste lag. Tabellen henger ikke (virtualisert). Hoppet gir fokus og markering | | | |
-| A24 | Redusert bevegelse: slå av animasjonseffekter i Windows (Innstillinger › Tilgjengelighet › Visuelle effekter), åpne panelet og hopp (D1 i Story 3.2) | Panelet glir ikke inn, og det blir ikke et ark. Markeringen av delen etter hopp er kort og uten bevegelse | | | |
-| A25 | **Valgfritt, krever 3.3 (V1):** `testeksempel-04.xlsx`. Hopp til 300-022 fra kritiske deler og fra «! forfalt», og kontroller navigasjonen | Hoppet lander på cellen med Bestilling forsinket (Nettobehov, uke 7), ikke på delens felt. Det står bare én markering. Panelet viser «har også 1 annen eksepsjon: Ledetid overskrider horisont» med en «Vis»-knapp som er nåbar med Tab. Hele delen lyses opp kort | | | |
+| A1 | Tab fra adresselinjen | Appmenyen først, så innholdet | OK | Ja | Appmenyen, så «Kom i gang». Ingen problemer |
+| A2 | Introduksjon: «Kom i gang» med Enter | Kommer til startsiden (UJ-1 punkt 1) | OK | Ikke notert | Enter på «Kom i gang» åpner «Ny kjøring» med nedlasting av mal og opplasting |
+| A3 | Last ned testeksempel 01 og velg filen med tastaturet («Velg fil» med Enter eller mellomrom) | Fildialogen åpnes, filen velges | OK | Ikke notert | Nedlasting av testeksempel 01, fildialogen åpnet med tastaturet og filen valgt. Ikke notert om både Enter og mellomrom ble prøvd |
+| A4 | Beregn med Enter | Kjøringen går til Resultat. Fokus er på overskriften | OK | Ja | Beregn med Enter åpner Resultat, fokus på resultatoverskriften |
+| A5 | Tab over Resultat | Appmeny, kjøringslinje, seksjonsmeny, tallbokser, «Slik leser du resultatet», kritiske deler, bestillingsforslag, tabell, «Gå til forklaringen» (bare når panelet er åpent), panel | OK | Ja | Tab gjennom hele resultatsiden i logisk rekkefølge, ingen problemer funnet |
+| A6 | Seksjonsmenyen: velg «Kritiske deler» | Siden ruller til seksjonen, overskriften får fokus | OK | Ja | Seksjonsmenyen › Kritiske deler ruller til seksjonen, fokus tydelig synlig |
+| A7 | **Krever 3.3.** Kritiske deler: Enter på 300-003 Hjul | Tabellen ruller til delen, fokus på Nettobehov uke 1, panelet åpnes med «Bestilling forsinket» øverst (UJ-2 punkt 2) | OK | Ja | Enter på 300-003 Hjul: fokus på Nettobehov uke 1 (50), panelet åpnes med «Bestilling forsinket · uke 1» |
+| A8 | **Krever 3.3.** Tab til «Gå til forklaringen», Enter | Fokus flyttes til panelets overskrift | OK | Ja | «Gå til forklaringen» flytter fokus til panelets overskrift «300-003 Hjul – Nettobehov, uke 1», tydelig fokusring |
+| A9 | Esc | Panelet lukkes, fokus tilbake på cellen | OK | Ja | Esc fra panelets overskrift lukker panelet, fokus tilbake på Hjul, Nettobehov uke 1 (50) |
+| A10 | Bestillingsforslag («! 50 forfalt» åpner panelet, Story 3.3): «Uke 1» med Enter, så «! 50 forfalt» | Filteret viser uke 1, og «! 50 forfalt» hopper til Hjul og åpner panelet (UJ-2 punkt 4) | OK | Ikke notert | «Uke 1» og «! 50 forfalt» med tastaturet: fokus til 300-003 Nettobehov uke 1 (50), panelet med «Bestilling forsinket · uke 1» |
+| A11 | «Vis alle uker» | Fokus går til «Alle uker» | OK | Ja | «Vis alle uker» med tastaturet: «Alle uker 59» aktivert, fokus på «Alle uker» |
+| A12 | Tabellen: piltaster, Home, End, Ctrl+Home, Ctrl+End, PgUp, PgDn | Fokus flytter én celle om gangen, stopper ved kanten, og cellen er alltid synlig | OK | Ja | Piltaster, Home/End (Fn+←/→), Ctrl+Home/End (Ctrl+Fn+←/→) og PgUp/PgDn (Fn+↑/↓) på Mac virker som forventet. **Kjent punkt 1 (rullefeltet i vanlig Chrome på Windows) er ikke dekket:** macOS viser rullefeltene bare under rulling |
+| A13 | Enter på en celle med panelet lukket | Panelet åpnes. Piltast flytter målet, og panelet følger | OK | Ja | Enter åpner panelet. Piltastene flytter målet, og panelet blir åpent og følger med |
+| A14 | Henvisning i «Tallene» med Tab og Enter | Valgt celle og fokus flyttes til cellen tallet kommer fra | OK | Ja | Henvisningen «Bruttobehov: 100» under «Tallene», aktivert med tastaturet: fokus og valgt celle til Hjul (300-003), Bruttobehov uke 4 (100), panelet oppdatert |
+| A15 | **Krever 3.3.** En celle uten eksepsjon i en kritisk del (for eksempel Hjul, Bruttobehov, uke 3): «Vis» | Målet flyttes til eksepsjonens celle | OK | Ja | «Vis» i panelet fra Hjul, Bruttobehov uke 3, aktivert med tastaturet: hopper til Hjul (300-003), Nettobehov uke 1 (50), panelet viser «Bestilling forsinket · uke 1» |
+| A16 | «Vis bare kritiske deler» | Valgt celle og panel nullstilles hvis delen skjules | OK | Ja | Gjentatt med testeksempel 01. Hjul (300-003), kritisk: panelet blir stående når «Vis bare kritiske deler» slås på. Rygg (300-002), ikke kritisk: panelet lukkes når filteret slås på. Filteret viser 4 av 9 deler. Synlig fokusring ble observert i første gjennomføring. Fokus ble ikke kontrollert særskilt på nytt i gjentakelsen |
+| A17 | «Last opp ny fil» med en fil med tre feil (UJ-4) | Feiloppsummeringen får fokus og er leselig. Feilene står per ark med radnummer | OK | Ja | V-F05.xlsx med Beregn fra tastaturet: tre feil på Stykkliste, Prognostiserte behov (MPS) og Planlagte mottak. Leselige, og oppsummeringen har tydelig fokusramme |
+| A18 | Rett filen og last opp igjen (UJ-4 punkt 4) | Går gjennom. Filvalget var nullstilt | OK | Ikke notert | testeksempel-02.xlsx lastet opp og beregnet med tastaturet etter V-F05: feilene borte, Resultat for Kontorstol Pro med 5 kritiske deler og 49 bestillingsforslag |
+| A19 | Bytt til mørk visning med tastaturet, og tilbake | Knappen nederst i appmenyen virker, fokus blir på knappen | OK | Ikke notert | Bytte til mørk og tilbake til lys visning med tastaturet virker begge veier. Ikke notert om fokus ble på knappen |
+| A20 | **Nullstill** mellom oppgavene, slik Story 3.5 beskriver det: lukk panelet med **Lukk** (ikke Esc), velg «Alle uker», slå «Vis bare kritiske deler» av, og rull til toppen. **Tillegg:** prøv også Esc, og merk om Esc virker uansett hvor fokus står (med 3.3) eller bare med fokus i tabellen eller panelet (før 3.3, kjent punkt 5) | Panelet lukkes med Lukk, og filtrene står som ved åpning. Esc er en tilleggstest og ikke det prøvetesten bruker | OK | Ikke notert | Panelet lukkes med «Lukk», med Esc i panelet og med Esc fra et annet område på resultatsiden (V7). Ikke notert: resten av nullstillingen («Alle uker», filteret av, til toppen), hvor fokus ble stående etter Esc utenfor, og Esc fra «Gå til forklaringen» |
+| A21 | Shift+Tab bakover fra panelet til toppen av siden | Rekkefølgen er motsatt, ingen tastaturfelle, og ingen stopp i skjulte elementer | OK | Ja | Shift+Tab fra panelet bakover til «Introduksjon» i appmenyen: logisk rekkefølge, synlig fokus, ingen tastaturfelle og ingen skjulte stopp |
+| A22 | Mellomrom (i stedet for Enter) på en celle, et radnavn, delens felt og en knapp | Det samme som Enter, og siden ruller ikke | OK | Ikke notert | Mellomrom på en tallcelle, et radnavn, delens felt og «Lukk» gjør det samme som Enter. Siden ruller ikke |
+| A23 | `ytelse-1000.xlsx` (651 deler): Ctrl+End, PgUp i siste uke, og hopp til siste kritiske del (hopp: **krever 3.3** for panelet) | Cellen med fokus er alltid synlig og ikke bak faste lag. Tabellen henger ikke (virtualisert). Hoppet gir fokus og markering | OK | Ja | ytelse-1000.xlsx (463 kritiske deler, 5 406 bestillingsforslag) på main 21126c4: Ctrl+End, PgUp og piltastene virker, fokus synlig, kolonnebreddene stabile (kjent punkt 2), tabellen fryser ikke. Ikke notert: hoppet til siste kritiske del (krever 3.3) og hopp i innholdet ved lange beskrivelser (kjent punkt 3) |
+| A24 | Redusert bevegelse: slå av animasjonseffekter i Windows (Innstillinger › Tilgjengelighet › Visuelle effekter), åpne panelet og hopp (D1 i Story 3.2) | Panelet glir ikke inn, og det blir ikke et ark. Markeringen av delen etter hopp er kort og uten bevegelse | OK | Ikke notert | Testet med «Reduser bevegelse» i macOS (i stedet for Windows): panelet åpnes og lukkes uten glideanimasjon (D1). Ikke notert: at panelet ikke ble et ark, og markeringen etter hopp |
+| A25 | **Valgfritt, krever 3.3 (V1):** `testeksempel-04.xlsx`. Hopp til 300-022 fra kritiske deler og fra «! forfalt», og kontroller navigasjonen | Hoppet lander på cellen med Bestilling forsinket (Nettobehov, uke 7), ikke på delens felt. Det står bare én markering. Panelet viser «har også 1 annen eksepsjon: Ledetid overskrider horisont» med en «Vis»-knapp som er nåbar med Tab. Hele delen lyses opp kort | OK | Ikke notert | testeksempel-04.xlsx, 300-022 Skruesett M8, Nettobehov uke 7: panelet viser «Bestilling forsinket · uke 7» først, så «Skruesett M8 har også 1 annen eksepsjon» med «Ledetid overskrider horisont, hele delen → Vis». Ikke notert: hvilken vei hoppet kom fra (kritiske deler eller «! forfalt»), om begge veier er prøvd, og om «Vis» er nådd med Tab |
 
 ## Del B. Skjermleser med NVDA (cirka 15 minutter)
 
@@ -177,7 +177,7 @@ Hvert funn rettes i Story 3.4 eller føres i `issues.md` med ansvarlig (AK).
 
 _Fylles ut etter at del A og B er gjort._
 
-- Tastaturtesten: _gjennomført / ikke gjennomført_, antall funn: _n_
+- Tastaturtesten: gjennomført 3.–4. desember (Chrome på macOS, `main` `21126c4`). 25 av 25 steg OK. Antall funn: 0. Kjent punkt 1 (rullefeltet i vanlig Chrome på Windows) er ikke dekket, og A24 er gjort med «Reduser bevegelse» i macOS i stedet for Windows-innstillingen
 - Skjermlesertesten (NVDA): gjennomført 3. desember, antall funn: 2 (B11 og B20). Begge er rettet i #65 og godkjent ved ny NVDA-test 4. desember
 - Kontrast: _bekreftet i begge visninger, med unntak av …_
 - 1366 × 630 og 200 % zoom: _bekreftet, med unntak av …_
