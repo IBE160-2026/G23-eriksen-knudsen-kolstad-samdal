@@ -260,8 +260,8 @@ export function lesFasitSammenligning(nr: string): FasitSammenligning {
 // Eksportfila (Story 4.5, FR-22, FR-23): arkene leses tilbake med de samme tolkerne som fasitene
 // ---------------------------------------------------------------------------
 
-/** Radene i hvert ark i en arbeidsbok, i arkenes rekkefølge. Tomme rader er med som tomme lister, som i fasitene. */
-export function lesArbeidsbokRader(innhold: Uint8Array): Map<string, unknown[][]> {
+/** Radene i hvert ark i en arbeidsbok, i arkenes rekkefølge. Tomme rader er ikke med (`blankrows: false`). */
+export function lesArbeidsbokRader(innhold: ArrayBuffer | Uint8Array): Map<string, unknown[][]> {
   const bok = read(innhold, { type: 'array' })
   return new Map(
     bok.SheetNames.map((navn) => [navn, utils.sheet_to_json<unknown[]>(bok.Sheets[navn]!, { header: 1, blankrows: false, defval: null })]),

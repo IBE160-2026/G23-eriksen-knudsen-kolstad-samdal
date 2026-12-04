@@ -24,8 +24,8 @@ context:
 | # | Valg | Forslag (brukt i koden) |
 |---|---|---|
 | X1 | **Arkene og kolonnene.** epics.md sier hva fila skal ha, men ikke hvordan | Samme oppbygging som fasitfilene: «Resultattabell» som arket Fasittabell (Varenummer, Rad, Uke 1 … Uke H, seks rader per del, tom rad mellom delene), «Bestillingsforslag» og «Eksepsjoner» som i fasitene, og «Sammenligning» som i fasit 03. Først et ark «Om kjøringen» med ferdigprodukt, varenummer, horisont, tidspunkt og filnavn. Da kan eksporten testes mot fasitene uten egen leser |
-| X2 | Hvilken meldingstekst står i arket Eksepsjoner? Panelet har «Melding:» og «Hvorfor:» | «Melding:»-teksten, med tallet fra tabellen der det finnes (som i panelet). Det er den samme kolonnen som i fasitene |
-| X3 | Tittelen på arket Sammenligning. Fasit 03 sier «Fra testeksempel 02 til 03 …» | «Før/etter-sammenligning (FR-20): ‹forrige tidspunkt› → ‹nytt tidspunkt›». Er det ingen endringer, står «Ingen endringer …» under tittelen, og overskriften står likevel |
+| X2 | Hvilken meldingstekst står i arket Eksepsjoner? Panelet har «Melding:» og «Hvorfor:» | «Melding:»-teksten, som i panelet. Det er den samme kolonnen som i fasitene |
+| X3 | Tittelen på arket Sammenligning. Fasit 03 sier «Fra testeksempel 02 til 03 …» | «Før/etter-sammenligning: ‹forrige tidspunkt› → ‹nytt tidspunkt›». Er det ingen endringer, står «Ingen endringer …» under tittelen, og overskriften står likevel |
 | X4 | Melding for en eksepsjon som er borte, og linjer for deler | Borte: typenavnet (utdraget har ingen melding, slik `typer.ts` sier). Del: beskrivelsen i Etter (Ny) eller Før (Fjernet) |
 | X5 | Når forsvinner «Excel-filen er lastet ned.»? UX-DR29 sier «til neste handling» | Ved neste klikk eller tastetrykk på siden |
 | X6 | Last SheetJS først ved klikk | Ja. Eksporten er en egen fil i bygget (cirka 330 kB), så hovedsiden ikke blir tyngre (NFR-5) |
@@ -66,5 +66,6 @@ context:
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
+| 2026-12-04 | Sebastians gjennomgang av #70: X1–X6 godkjent av Sebastian og Idun (4. desember, D1 B) med to endringer. X3: «(FR-20)» er fjernet fra tittelen på arket Sammenligning. X2: «med tallet fra tabellen der det finnes» er strøket, siden «Melding:» aldri bruker det. Rettet direkte: meldingene kunngjøres med den felles hjelperen `app/kunngjoring.ts`, og statusregionen tømmes når «lastet ned» fjernes. Adressen til fila frigis etter 40 s. «Eksporter til Excel» er primærknapp. Propen `eksporter` er fjernet. Nye tester for Del-radene, Melding og tittelen i Sammenligning, eksakt filnavn, tastetrykk og kunngjøring av feil | Claude (for Idun) |
 
 </frozen-after-approval>

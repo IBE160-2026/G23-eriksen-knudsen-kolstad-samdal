@@ -46,10 +46,11 @@ export function lagArk(kjoring: Kjoring): [navn: string, rader: Rader][] {
 }
 
 /** Arbeidsboka som `.xlsx`. Kaster hvis SheetJS feiler, og app/eksport.ts gjør det om til meldingen om at eksporten feilet. */
-export function lagEksport(kjoring: Kjoring): Uint8Array {
+export function lagEksport(kjoring: Kjoring): ArrayBuffer {
   const bok = utils.book_new()
   for (const [navn, rader] of lagArk(kjoring)) utils.book_append_sheet(bok, utils.aoa_to_sheet(rader), navn)
-  return write(bok, { type: 'array', bookType: 'xlsx' }) as Uint8Array
+  // Med `type: 'array'` gir SheetJS en ArrayBuffer.
+  return write(bok, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer
 }
 
 function omKjoringen(kjoring: Kjoring): Rader {
@@ -90,10 +91,8 @@ function bestillingsforslag(resultat: Resultat): Rader {
 }
 
 /** Meldingen («Melding:»-teksten) for en eksepsjon, med tallet fra tabellen der det finnes (som i panelet). */
-function meldingFor(resultat: Resultat, e: Resultat['eksepsjoner'][number]): string {
-  const del = resultat.deler.find((d) => d.del.varenummer === e.varenummer)
-  const tabellverdi = e.uke === null ? undefined : del?.forventetLagerbeholdning[e.uke - 1]
-  return eksepsjonstekster.melding(e, tabellverdi).melding
+function meldingFor(e: Resultat['eksepsjoner'][number]): string {
+  return eksepsjonstekster.melding(e).melding
 }
 
 /** Som arket Eksepsjoner i fasitene: Varenummer, Uke («–» for hele delen), Eksepsjonstype og Melding. */
@@ -104,7 +103,7 @@ function eksepsjoner(resultat: Resultat): Rader {
       e.varenummer,
       e.uke ?? t.heleDelen,
       eksepsjonstekster.typenavn[e.kode],
-      meldingFor(resultat, e),
+      meldingFor(e),
     ]),
   ]
 }
@@ -135,7 +134,7 @@ function sammenligningsrad(linje: Sammenligningslinje, resultat: Resultat): Cell
     const uke = linje.uke ?? t.heleDelen
     if (linje.endring === 'NY') {
       const e = resultat.eksepsjoner.find((x) => x.varenummer === linje.varenummer && x.uke === linje.uke && x.kode === linje.kode)
-      return [t.hva.EKSEPSJON, etiketter.EKSEPSJON.NY, linje.varenummer, uke, null, typenavn, e === undefined ? typenavn : meldingFor(resultat, e)]
+      return [t.hva.EKSEPSJON, etiketter.EKSEPSJON.NY, linje.varenummer, uke, null, typenavn, e === undefined ? typenavn : meldingFor(e)]
     }
     // Utdraget har ingen melding for en eksepsjon som er borte, så Melding er typenavnet (typer.ts › Sammenligningslinje).
     return [t.hva.EKSEPSJON, etiketter.EKSEPSJON.BORTE, linje.varenummer, uke, typenavn, null, typenavn]

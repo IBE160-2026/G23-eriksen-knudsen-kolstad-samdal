@@ -8,20 +8,23 @@ import type { Kjoring } from '../domene/typer.ts'
 
 const XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 
+/** Safari kan avbryte nedlastingen hvis adressen frigis før fila er lest, så den står i 40 s, som i FileSaver.js. */
+export const FRIGI_ADRESSE_ETTER_MS = 40_000
+
 /** Lager Excel-fila for kjøringen og laster den ned. Gir true når nedlastingen er startet. */
 export async function eksporterTilExcel(kjoring: Kjoring): Promise<boolean> {
   try {
     const { filnavnFor, lagEksport } = await import('../excel/eksport.ts')
     const innhold = lagEksport(kjoring)
-    const adresse = URL.createObjectURL(new Blob([innhold as BlobPart], { type: XLSX_TYPE }))
+    const adresse = URL.createObjectURL(new Blob([innhold], { type: XLSX_TYPE }))
     const lenke = document.createElement('a')
     lenke.href = adresse
     lenke.download = filnavnFor(kjoring)
     document.body.append(lenke)
     lenke.click()
     lenke.remove()
-    // Nettleseren har startet nedlastingen. Adressen frigis etterpå, så den ikke ligger igjen i minnet.
-    setTimeout(() => URL.revokeObjectURL(adresse), 0)
+    // Adressen frigis etterpå, så den ikke ligger igjen i minnet.
+    setTimeout(() => URL.revokeObjectURL(adresse), FRIGI_ADRESSE_ETTER_MS)
     return true
   } catch {
     return false

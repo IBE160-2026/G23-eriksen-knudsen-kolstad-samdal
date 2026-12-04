@@ -8,10 +8,11 @@ import { beregnBestillingsplan } from '../../src/domene/beregn.ts'
 import { leggTilEksepsjoner } from '../../src/domene/eksepsjoner.ts'
 import { sammenlign } from '../../src/domene/sammenlign.ts'
 import { byggStruktur } from '../../src/domene/struktur.ts'
-import type { Kjoring, Resultat } from '../../src/domene/typer.ts'
+import type { Kjoring, Resultat, Sammenligning } from '../../src/domene/typer.ts'
 import { lagUtdrag } from '../../src/domene/utdrag.ts'
 import { valider } from '../../src/domene/valider.ts'
-import { filnavnFor, lagEksport } from '../../src/excel/eksport.ts'
+import { filnavnFor, lagArk, lagEksport } from '../../src/excel/eksport.ts'
+import { eksepsjoner as eksepsjonstekster, formaterTidspunkt } from '../../src/tekster/nb.ts'
 import { les } from '../../src/excel/les.ts'
 import {
   lesArbeidsbokRader,
@@ -93,8 +94,10 @@ describe('eksporten for testeksempel 01 (FR-22)', () => {
     expect(om.some((r) => r[0] === 'Kjørt')).toBe(true)
   })
 
-  it('filnavnet er «COSI-MRP ‹beskrivelse› ‹ÅÅÅÅ-MM-DD›.xlsx»', () => {
-    expect(filnavnFor(K01)).toMatch(/^COSI-MRP Kontorstol Basic \d{4}-\d{2}-\d{2}\.xlsx$/)
+  it('filnavnet er «COSI-MRP ‹beskrivelse› ‹ÅÅÅÅ-MM-DD›.xlsx», og / og : i beskrivelsen blir bindestrek', () => {
+    expect(filnavnFor(K01)).toBe('COSI-MRP Kontorstol Basic 2026-12-03.xlsx')
+    const rar = { ...K01, ferdigprodukt: { varenummer: '100-009', beskrivelse: 'Stol 1/2: Pro' } }
+    expect(filnavnFor(rar)).toBe('COSI-MRP Stol 1-2- Pro 2026-12-03.xlsx')
   })
 })
 
@@ -111,5 +114,53 @@ describe('arket Sammenligning (FR-23)', () => {
     const rader = ark(lesArbeidsbokRader(lagEksport(k)), 'Sammenligning')
     expect(tolkSammenligningslinjer('eksport', rader)).toEqual([])
     expect(String(rader[1]![0])).toMatch(/^Ingen endringer i bestillingsforslag/)
+  })
+})
+
+/** Radene i arket Sammenligning, rett fra `lagArk`, så også Del-radene og kolonnen Melding kan sjekkes. */
+function sammenligningsrader(k: Kjoring): unknown[][] {
+  const funnet = lagArk(k).find(([navn]) => navn === 'Sammenligning')
+  if (funnet === undefined) throw new Error('arket Sammenligning mangler')
+  return funnet[1]
+}
+
+describe('arket Sammenligning, rad for rad (FR-23)', () => {
+  const FORRIGE = '2026-12-03T06:31:00.000Z'
+  const K02_03 = medSammenligning(kjoring('02', FORRIGE), kjoring('03'))
+
+  it('tittelen er «Før/etter-sammenligning: ‹forrige› → ‹ny›», uten krav-ID, og overskriften står under', () => {
+    const rader = sammenligningsrader(K02_03)
+    expect(rader[0]).toEqual([`Før/etter-sammenligning: ${formaterTidspunkt(FORRIGE)} → ${formaterTidspunkt(K02_03.tidspunkt)}`])
+    expect(rader[2]).toEqual(['Hva', 'Endring', 'Varenummer', 'Uke', 'Før', 'Etter', 'Melding'])
+  })
+
+  it('Melding: «Melding:»-teksten for en ny eksepsjon, typenavnet for en som er borte, og tom for et forslag', () => {
+    const rader = sammenligningsrader(K02_03).slice(3)
+    const nye = rader.filter((r) => r[0] === 'Eksepsjon' && r[1] === 'Ny')
+    expect(nye.length).toBeGreaterThan(0)
+    for (const r of nye) {
+      const e = K02_03.resultat!.eksepsjoner.find(
+        (x) => x.varenummer === r[2] && (x.uke ?? '–') === r[3] && eksepsjonstekster.typenavn[x.kode] === r[5],
+      )!
+      expect(r[6]).toBe(eksepsjonstekster.melding(e).melding)
+      expect(r[6]).not.toBe('')
+    }
+    for (const r of rader.filter((r) => r[0] === 'Eksepsjon' && r[1] === 'Borte')) expect(r[6]).toBe(r[4])
+    for (const r of rader.filter((r) => r[0] === 'Bestillingsforslag')) expect(r[6]).toBe('')
+  })
+
+  it('Del: beskrivelsen står i Etter for Ny og i Før for Fjernet, uten uke og melding', () => {
+    const s: Sammenligning = {
+      forrigeTidspunkt: FORRIGE,
+      linjer: [
+        { gruppe: 'DEL', endring: 'NY', varenummer: '300-009', beskrivelse: 'Nakkestøtte' },
+        { gruppe: 'DEL', endring: 'FJERNET', varenummer: '300-099', beskrivelse: 'Gammel del' },
+      ],
+    }
+    const rader = sammenligningsrader({ ...K01, sammenligning: s })
+    expect(rader.slice(3)).toEqual([
+      ['Del', 'Ny', '300-009', null, null, 'Nakkestøtte', ''],
+      ['Del', 'Fjernet', '300-099', null, 'Gammel del', null, ''],
+    ])
   })
 })

@@ -1056,6 +1056,6 @@ export const eksport = {
   /** «–» i ukekolonnen for en eksepsjon som gjelder hele delen, som i fasitene. */
   heleDelen: '–',
   sammenligningKolonner: ['Hva', 'Endring', 'Varenummer', 'Uke', 'Før', 'Etter', 'Melding'],
-  sammenligningTittel: (forrige: string, ny: string) => `Før/etter-sammenligning (FR-20): ${forrige} → ${ny}`,
+  sammenligningTittel: (forrige: string, ny: string) => `Før/etter-sammenligning: ${forrige} → ${ny}`,
   hva: { BESTILLINGSFORSLAG: 'Bestillingsforslag', EKSEPSJON: 'Eksepsjon', DEL: 'Del' },
 } as const

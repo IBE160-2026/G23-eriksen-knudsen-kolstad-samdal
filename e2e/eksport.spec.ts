@@ -20,6 +20,7 @@ async function beregn(page: Page, navn: string) {
 
 const knapp = (page: Page) => page.locator('.kjoringslinje').getByRole('button', { name: 'Eksporter til Excel' })
 const melding = (page: Page) => page.locator('.kjoringslinje-eksport')
+const statusregion = (page: Page) => page.locator('[role="status"]').first()
 
 test('«Eksporter til Excel» laster ned en .xlsx med riktig filnavn, og meldingen står til neste handling', async ({ page }) => {
   await beregn(page, 'testeksempel-01.xlsx')
@@ -36,9 +37,26 @@ test('«Eksporter til Excel» laster ned en .xlsx med riktig filnavn, og melding
 
   await expect(melding(page)).toHaveText('Excel-filen er lastet ned.')
   await expect(page.locator('[role="status"]').first()).toHaveText('Excel-filen er lastet ned.')
-  // Neste handling fjerner meldingen.
+  // «Eksporter til Excel» er primærknapp (DESIGN.md › Primærknapp).
+  await expect(knapp(page)).toHaveClass(/knapp-primaer/)
+  // Neste handling fjerner meldingen, og statusregionen tømmes.
   await page.locator('.tallbokser').click()
   await expect(melding(page)).toHaveCount(0)
+  await expect(statusregion(page)).toHaveText('')
+})
+
+test('et tastetrykk fjerner «lastet ned», og en eksport nummer to blir kunngjort på nytt (X5)', async ({ page }) => {
+  await beregn(page, 'testeksempel-01.xlsx')
+  for (let gang = 0; gang < 2; gang++) {
+    const nedlasting = page.waitForEvent('download')
+    await knapp(page).click()
+    await nedlasting
+    await expect(melding(page)).toHaveText('Excel-filen er lastet ned.')
+    await expect(statusregion(page)).toHaveText('Excel-filen er lastet ned.')
+    await page.keyboard.press('Shift')
+    await expect(melding(page)).toHaveCount(0)
+    await expect(statusregion(page)).toHaveText('')
+  }
 })
 
 test('en eksport som feiler, gir meldingen, endrer ikke resultatet, og meldingen står til neste eksport lykkes (NFR-9)', async ({ page }) => {
@@ -58,6 +76,7 @@ test('en eksport som feiler, gir meldingen, endrer ikke resultatet, og meldingen
   const lagret = await page.evaluate(() => localStorage.getItem('cosi-mrp:kjoring:100-002'))
   await knapp(page).click()
   await expect(melding(page)).toHaveText('Excel-filen kunne ikke lages. Prøv Eksporter til Excel en gang til.')
+  await expect(statusregion(page)).toHaveText('Excel-filen kunne ikke lages. Prøv Eksporter til Excel en gang til.')
   // Meldingen står til neste eksport lykkes, også etter andre handlinger.
   await page.locator('.tallbokser').click()
   await expect(melding(page)).toHaveText('Excel-filen kunne ikke lages. Prøv Eksporter til Excel en gang til.')

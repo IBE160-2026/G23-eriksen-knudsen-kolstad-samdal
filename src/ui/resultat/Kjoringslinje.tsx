@@ -4,11 +4,13 @@
 // (Story 4.1), og er lagringen blokkert eller full, står statusmeldingen fast i linjen så lenge resultatet vises (UX-DR29).
 //
 // Eksporten (UX-DR28, UX-DR29): «Excel-filen er lastet ned.» står til neste handling (neste klikk eller tastetrykk), og
-// «Excel-filen kunne ikke lages …» står til neste eksport lykkes. Meldingene kunngjøres én gang i statusregionen.
+// «Excel-filen kunne ikke lages …» står til neste eksport lykkes. Meldingene kunngjøres én gang i statusregionen, med den
+// felles hjelperen (app/kunngjoring.ts), så også en eksport eller feil nummer to blir lest opp. Når «lastet ned» fjernes fra
+// linjen, tømmes statusregionen også.
 
-import { useContext, useEffect, useState, type ReactNode, type Ref } from 'react'
+import { useEffect, useState, type ReactNode, type Ref } from 'react'
 import { eksporterTilExcel } from '../../app/eksport.ts'
-import { Tilstandskontekst } from '../../app/tilstand-handlinger.ts'
+import { useKunngjoring } from '../../app/kunngjoring.ts'
 import type { Kjoring } from '../../domene/typer.ts'
 import { eksport, formaterTidspunkt, resultat } from '../../tekster/nb.ts'
 import { lagringFeilet } from '../felles/lagringsstatus.ts'
@@ -19,22 +21,23 @@ type Props = {
   /** Seksjonsmenyen, nederst i linjen. Mangler før beregningen er gjort. */
   meny?: ReactNode
   ref?: Ref<HTMLDivElement>
-  /** Eksporten. Testene gir sin egen. */
-  eksporter?: (kjoring: Kjoring) => Promise<boolean>
 }
 
 type Eksportstatus = 'LASTET_NED' | 'FEILET' | null
 
-export function Kjoringslinje({ kjoring, meny, ref, eksporter = eksporterTilExcel }: Props) {
+export function Kjoringslinje({ kjoring, meny, ref }: Props) {
   const { beskrivelse, varenummer } = kjoring.ferdigprodukt
-  const send = useContext(Tilstandskontekst)?.send
+  const { kunngjor, fjern: fjernKunngjoring } = useKunngjoring()
   const [status, setStatus] = useState<Eksportstatus>(null)
   const [pagar, setPagar] = useState(false)
 
   // «Excel-filen er lastet ned.» står til neste handling. Lytterne settes etter klikket som startet eksporten.
   useEffect(() => {
     if (status !== 'LASTET_NED') return
-    const fjern = () => setStatus(null)
+    const fjern = () => {
+      setStatus(null)
+      fjernKunngjoring()
+    }
     const tidtaker = setTimeout(() => {
       document.addEventListener('pointerdown', fjern, { once: true })
       document.addEventListener('keydown', fjern, { once: true })
@@ -44,15 +47,15 @@ export function Kjoringslinje({ kjoring, meny, ref, eksporter = eksporterTilExce
       document.removeEventListener('pointerdown', fjern)
       document.removeEventListener('keydown', fjern)
     }
-  }, [status])
+  }, [status, fjernKunngjoring])
 
   async function eksporterNa() {
     if (pagar) return
     setPagar(true)
-    const ok = await eksporter(kjoring)
+    const ok = await eksporterTilExcel(kjoring)
     setPagar(false)
     setStatus(ok ? 'LASTET_NED' : 'FEILET')
-    send?.({ type: 'VIS_STATUSMELDING', melding: ok ? eksport.lastetNed : eksport.feilet })
+    kunngjor(ok ? eksport.lastetNed : eksport.feilet)
   }
 
   return (
@@ -90,7 +93,7 @@ export function Kjoringslinje({ kjoring, meny, ref, eksporter = eksporterTilExce
         <a className="knapp" href={ruteFor('ny-kjoring').adresse}>
           {resultat.lastOppNyFil}
         </a>
-        <button type="button" className="knapp" onClick={() => void eksporterNa()} aria-busy={pagar || undefined}>
+        <button type="button" className="knapp knapp-primaer" onClick={() => void eksporterNa()} aria-busy={pagar || undefined}>
           {eksport.knapp}
         </button>
       </div>
