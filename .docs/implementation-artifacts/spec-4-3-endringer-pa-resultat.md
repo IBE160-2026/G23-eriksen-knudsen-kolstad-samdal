@@ -2,7 +2,7 @@
 title: 'Story 4.3: Endringer på Resultat'
 type: 'feature'
 created: '2026-12-03'
-status: 'draft'
+status: 'ready-for-dev'
 baseline_commit: '21126c4'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -28,7 +28,7 @@ context:
 | E2 | Hvordan står overskriften når kjøringene er fra hver sin dag? EXPERIENCE.md har bare eksemplet for samme dag | Samme dag: «13.11 kl. 07:31 → 08:04». Ulike dager: «12.11 kl. 15:00 → 13.11 kl. 08:04» |
 | E3 | Hva står på en linje? EXPERIENCE.md sier etiketten og «130 → 205 (+75)», men ikke resten | Forslag: «Endret mengde 300-004 Hjul, uke 1 130 → 205 (+75)», og «Nytt …, uke 1 30» / «Fjernet …, uke 2 40». Eksepsjon: «Ny 300-004 Hjul – Bruk av sikkerhetslager, uke 1», og «hele delen» uten uke. Del: «Ny 300-009 Nakkestøtte». En del som ikke er med i den nye kjøringen, står med bare varenummeret |
 | E4 | Hva heter en linje som kan velges, for skjermleseren? | «Endret mengde: 300-004 Hjul, uke 1, 130 → 205 (+75). Se forklaring», som «Se forklaring» i kritiske deler |
-| E5 | **Filteret «Vis bare kritiske deler»** er på, og linjen gjelder en del som filteret skjuler | Filteret slås av, og hoppet går til cellen. Kari har valgt linjen selv, og uten å slå av filteret kan ikke hoppet lande. Det er ulikt G1 (henvisninger i panelet er ren tekst), fordi endringslisten er en egen seksjon som Kari bruker for å finne delen |
+| E5 | **Filteret «Vis bare kritiske deler»** er på, og linjen gjelder en del som filteret skjuler | Filteret slås av, og hoppet går til cellen. Kari har valgt linjen selv, og uten å slå av filteret kan ikke hoppet lande. Statusregionen sier «Vis bare kritiske deler er slått av, så delen kan vises.» (Carmens kontroll). Avviker fra G1, som Carmen, Idun og Oda avgjorde 1. desember, så Oda er bedt om å godkjenne i #68. Det er ulikt G1 (henvisninger i panelet er ren tekst), fordi endringslisten er en egen seksjon som Kari bruker for å finne delen |
 | E6 | Når står informasjonsboksen «Første kjøring for …»? | Når det ikke finnes en sammenligning og lagringen virker (`LAGRET`) eller er full (`IKKE_LAGRET_FULL`). Ved blokkert lagring vet appen ikke om det er første kjøring, og ingenting står (EXPERIENCE.md: «Endringer vises aldri»). Boksen står der seksjonen ellers ville stått, etter Bestillingsforslag |
 | E7 | Teksten i den femte tallboksen og i «Slik leser du resultatet» | Tallboks: «Endringer», «Siden forrige kjøring for samme ferdigprodukt.», og ved 0: «Ingenting er endret i forslag, eksepsjoner eller deler.». «Slik leser du»: «Endringer viser hva som er nytt, endret eller borte siden forrige kjøring for samme ferdigprodukt.» |
 
@@ -77,5 +77,7 @@ context:
 |---|---|---|
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
 | 2026-12-04 | Sebastians gjennomgang av #68: E1–E7 godkjent av Sebastian og Idun (4. desember), med to endringer. E2: året står med når kjøringene er fra hvert sitt år. E5 står i EXPERIENCE.md › Filter for kritiske deler. Den femte tallboksen står på samme rad. Linjene har eksepsjonsmerket og pilen for seg, Fjernet og Borte er gjennomstreket også for mengden, og mengdene har tusenskille. Nye tester for hopp til akkurat eksepsjonens celle, gruppen Deler, Første kjøring ved full lagring og den femte tallboksen. Endringsmerke og Første kjøring står i ordbanken | Claude (for Idun) |
+| 2026-12-04 | Carmens kontroll av #68: status `ready-for-dev`. E1–E7 er godkjent av Sebastian og Idun. E5 får en kunngjøring når filteret slås av, og Oda er bedt om å godkjenne E5, siden den avviker fra G1 (Carmen, Idun og Oda). Nye tester: hopp til hver av de to eksepsjonene i 300-022 (testeksempel 04), som har ulike mål, og den nøyaktige rekkefølgen på linjene mot arket Sammenligning i fasit 03, begge veier. Forbeholdet i AC-en i `epics.md` er godkjent av Idun i #67 | Claude (for Idun) |
+| 2026-12-04 | Sebastians nye kontroll: eksepsjonsmerket på en Borte-linje var ikke gjennomstreket, fordi gjennomstreking ikke arves inn i et inline-flex-element. Merket har nå sin egen `text-decoration: line-through`, og e2e-testen sjekker merket. Oda har godkjent E5 (4. desember). `main` med 4.1, #78 og 4.2 er hentet inn | Claude (for Idun) |
 
 </frozen-after-approval>

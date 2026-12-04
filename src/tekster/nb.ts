@@ -874,12 +874,24 @@ export const resultat = {
     celleNavn: (varenummer: string, beskrivelse: string, rad: string, uke: number, verdi: number, eksepsjoner: string[]) =>
       [`${varenummer} ${beskrivelse}`, rad, `Uke ${uke}`, formaterTall(verdi), ...eksepsjoner].join(', '),
     radnavnNavn: (varenummer: string, beskrivelse: string, rad: string) => `${varenummer} ${beskrivelse}, ${rad}`,
-    feltNavn: (varenummer: string, beskrivelse: string, type: string, kritisk: boolean, eksepsjoner: string[]) =>
-      [`${varenummer} ${beskrivelse}`, type, ...(kritisk ? ['Kritisk del'] : []), ...eksepsjoner].join(', '),
+    /**
+     * Navnet på delens felt når det har fokus. Lager, sikkerhetslager og ledetid er med, siden de står synlig i feltet og NVDA i
+     * fokusmodus bare leser navnet (funn 1 i tastatur- og NVDA-testen, Story 3.4).
+     */
+    feltNavn: (
+      varenummer: string,
+      beskrivelse: string,
+      type: string,
+      lagerOgLedetid: string[],
+      kritisk: boolean,
+      eksepsjoner: string[],
+    ) => [`${varenummer} ${beskrivelse}`, type, ...lagerOgLedetid, ...(kritisk ? ['Kritisk del'] : []), ...eksepsjoner].join(', '),
     filter: {
       bareKritiske: 'Vis bare kritiske deler',
       viser: (synlige: number, totalt: number) => `Viser ${formaterTall(synlige)} av ${formaterTall(totalt)} deler`,
       visAlle: 'Vis alle deler',
+      /** Kunngjøres når et hopp fra Endringer slår av filteret, fordi delen var skjult (Story 4.3, E5). */
+      slattAvVedHopp: 'Vis bare kritiske deler er slått av, så delen kan vises.',
     },
   },
 
@@ -939,6 +951,8 @@ export const resultat = {
     /** Navnet på `<aside>` (EXPERIENCE.md › Forklaringspanel). */
     navn: 'Forklaring',
     lukk: 'Lukk',
+    /** Kunngjøres i statusregionen når panelet lukkes. Ellers sier skjermleseren ingenting når fokus allerede står på cellen (funn 2, Story 3.4). */
+    lukket: 'Forklaringen er lukket.',
     /** «300-003 Hjul – Nettobehov, uke 1», «300-003 Hjul – Nettobehov» eller «300-003 Hjul». */
     overskrift: {
       celle: (varenummer: string, beskrivelse: string, rad: string, uke: number) => `${varenummer} ${beskrivelse} – ${rad}, uke ${uke}`,

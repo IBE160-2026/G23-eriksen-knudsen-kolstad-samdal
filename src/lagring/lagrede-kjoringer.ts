@@ -108,6 +108,20 @@ export function lagreKjoring(utdrag: LagretKjoring, lager: Kjoringslager | null 
   }
 }
 
+/**
+ * Setter lagringen tilbake til slik den var før en kjøring (D1 i gjennomgangen av #66): det forrige utdraget skrives
+ * tilbake, eller nøkkelen slettes hvis det ikke fantes et. Kaster ikke. Brukes når noe feiler etter at det nye utdraget er
+ * lagret (AD-12).
+ */
+export function gjenopprettForrige(
+  varenummer: string,
+  forrige: LagretKjoring | null,
+  lager: Kjoringslager | null = nettleserensKjoringslager(),
+): void {
+  if (forrige === null) slettLagretKjoring(varenummer, lager)
+  else lagreKjoring(forrige, lager)
+}
+
 /** Sletter den lagrede kjøringen for ett ferdigprodukt (FR-21). Andre ferdigprodukter røres ikke. Gir false hvis det feilet. */
 export function slettLagretKjoring(varenummer: string, lager: Pick<Storage, 'removeItem'> | null = nettleserensKjoringslager()): boolean {
   if (!lager) return false

@@ -1647,6 +1647,12 @@ h2[tabindex='-1']:focus {
   vertical-align: middle;
 }
 
+/* Gjennomstrekingen arves ikke inn i et atomisk inline-element (inline-flex), så merket på en Borte-linje får sin egen. Inne i
+   merket er symbolet og teksten flex-elementer, som får streken (Sebastians funn i #68). */
+.endringslinje-borte .endringslinje-eksepsjonsmerke {
+  text-decoration: line-through;
+}
+
 .forste-kjoring {
   margin-top: var(--spacing-4);
 }
