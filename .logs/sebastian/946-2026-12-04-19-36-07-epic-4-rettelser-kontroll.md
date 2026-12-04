@@ -22,7 +22,9 @@
 - `app/kunngjoring.ts` er samme blob (2a16c34) i #68, #69 og #70.
 - Vercel-sjekkene er grønne på alle fire. #68–#70 har flettekonflikter mot `main` etter #66: spec 4.1, `ordbank.md`, `app/kjoring.ts` og, for 4.5, også `Kjoringslinje.tsx` og `sider.css`. Flettingen skjer i rekkefølgen #67, #68, #69, #70.
 - Etter at Sebastian sa ja, ble det lagt inn kommentarer på #67 («ja» til forbeholdet i AC-en), #68 (funnet med gjennomstrekingen), #69 (ingen nye merknader) og #70 (bagatellen med `meldingFor`). Sebastian/Branch er pushet.
+- **#81 (brukertesten):** `[ASSUMPTION]` på oppgavelappene (avsnitt 5, B2) og rubrikken for oppgave 2 (avsnitt 6, B3 og B9) i `brukertest-resultat.md` gjaldt til hele gruppen hadde godkjent. Carmen (1.12), Oda (4.12) og Idun (4.12) hadde sagt ja. Svarene ble sjekket mot `testeksempel-01-fasit.xlsx`: Hjul har bare «Bestilling forsinket» i uke 1 og L = 1. Etter at Sebastian sa ja, ble «ja» fra ham lagt inn på #81, så hele gruppen har godkjent.
 
 ### Åpne punkter
 - #68: eksepsjonsmerket på Borte-linjer blir ikke gjennomstreket (`inline-flex`). Idun fikser CSS-en og lar testen sjekke selve merket (meldt på #68).
 - #70: Idun retter JSDoc-kommentaren over `meldingFor` (den sier fortsatt «med tallet fra tabellen»; meldt på #70).
+- Etter #81: fjern `[ASSUMPTION]` i `brukertest-resultat.md`, og stryk «Gruppen kan velge «begge må med» i stedet» og «(forslag, til gruppen er enig)» i avsnitt 6.

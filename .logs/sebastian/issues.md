@@ -148,3 +148,4 @@
 - [x] 2026-12-04 [epic-4-rettelser-kontroll](946-2026-12-04-19-36-07-epic-4-rettelser-kontroll.md) — bekreft ordlyden i forbeholdet i AC-en for Story 4.3 i `epics.md` på #67 («ja») (løst 2026-12-04: «ja» lagt inn på #67)
 - [ ] 2026-12-04 [epic-4-rettelser-kontroll](946-2026-12-04-19-36-07-epic-4-rettelser-kontroll.md) — #68: eksepsjonsmerket på Borte-linjer blir ikke gjennomstreket (`inline-flex`); fiks CSS-en og la testen sjekke selve merket
 - [ ] 2026-12-04 [epic-4-rettelser-kontroll](946-2026-12-04-19-36-07-epic-4-rettelser-kontroll.md) — #70: rett JSDoc-kommentaren over `meldingFor` i `src/excel/eksport.ts` (sier fortsatt «med tallet fra tabellen»)
+- [ ] 2026-12-04 [epic-4-rettelser-kontroll](946-2026-12-04-19-36-07-epic-4-rettelser-kontroll.md) — etter #81: fjern `[ASSUMPTION]` i `brukertest-resultat.md`, og stryk «Gruppen kan velge «begge må med» i stedet» og «(forslag, til gruppen er enig)» i avsnitt 6
