@@ -212,6 +212,7 @@ describe('DelTbody: roving tabindex og navn for skjermleseren (UX-DR22)', () => 
     expect(tegnDel(4, 1)).toContain('aria-label="300-003 Hjul, Planlagte ordremottak"')
     const felt = tegnDel(0, 0)
     expect(felt).toMatch(/<th scope="rowgroup"[^>]*tabindex="0"/)
-    expect(felt).toContain('aria-label="300-003 Hjul, Komponent (Kjøpes inn), Kritisk del"')
+    // Lager, sikkerhetslager og ledetid er med i navnet, siden NVDA i fokusmodus bare leser navnet (funn 1, Story 3.4).
+    expect(felt).toMatch(/aria-label="300-003 Hjul, Komponent \(Kjøpes inn\), lagerbeholdning \d+, sikkerhetslager \d+, ledetid \d+ uker?, Kritisk del"/)
   })
 })

@@ -2,7 +2,7 @@
 title: 'Story 4.2: Sammenligning i kjernen'
 type: 'feature'
 created: '2026-12-03'
-status: 'draft'
+status: 'ready-for-dev'
 baseline_commit: '21126c4'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -68,6 +68,8 @@ Ingen skjerm og ingen tekst. Kjøringen bruker ikke funksjonen før 4.3 (Endring
 |---|---|---|
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
 | 2026-12-04 | Sebastians gjennomgang av #67: S1–S5 godkjent av Sebastian og Idun (4. desember). Typeendringen (S5) er skilt ut i en egen PR (#78), slik AD-3 sier (D1). Forbeholdet om flyttede forslag står i AC-en for 4.3 i `epics.md` (D2). Testene for `forrigeTidspunkt`, rekkefølgen med fjernede og flyttede deler, og «hele delen» før uke 1 er lagt inn, og fasittesten bruker `lagBestillingsplan` fra worker-en | Claude (for Idun) |
+| 2026-12-04 | Carmens kontroll av #67: status `ready-for-dev`, siden S1–S5 er godkjent. Egen regresjonstest for S3 (samme nøkkel to ganger: den siste gjelder) i `tests/domene/sammenlign.test.ts`. Forbeholdet i AC-en for 4.3 i `epics.md` er godkjent av Idun (koordinator) 4. desember. Sebastian, som foreslo det (D2), er bedt om å bekrefte i #67. #78 flettes før #67 (AD-3) | Claude (for Idun) |
+| 2026-12-04 | Carmen godkjente #67 og forbeholdet i AC-en for 4.3. Forbeholdet ble lagt til i `epics.md` 4.12.2026 etter D2 i Sebastians gjennomgang av #67, og er godkjent av Idun som koordinator og av Carmen. Opplysningen om dato og godkjenning er flyttet fra selve AC-en hit, etter Carmens forslag. #78 er flettet (`0bf7061`), og `main` med 4.1 er hentet inn: ordbanken har både «Utdrag» og den nye «Før/etter-sammenligning» | Claude (for Idun) |
 | 2026-12-03 | S5: `forrigeTidspunkt` i `Sammenligning` (flyttet hit fra 4.3, der overskriften trenger det). Eksemplene i `typer-eksempler.ts` har fått tidspunktet | Claude (for Idun) |
 
 </frozen-after-approval>

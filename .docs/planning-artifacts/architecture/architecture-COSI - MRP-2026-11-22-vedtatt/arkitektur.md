@@ -215,6 +215,8 @@ De viktigste typene:
     - `cosi-mrp:visning` er `lys` eller `mork` (AD-1). Mangler den, er visningen lys.
   - Er lagringen blokkert eller full, vises kjøringen som vanlig med en melding om at den ikke er lagret. Introduksjonssiden vises ved hvert besøk, og valget av lys eller mørk visning gjelder til siden lukkes. Et utdrag med ukjent `schemaVersjon` regnes som om det ikke finnes.
   - Sletting (FR-21) fjerner nøkkelen. En kjøring med bare produksjonskapasitet lagres ikke (FR-30).
+  - Feiler skrivingen av et nytt utdrag, slettes det forrige utdraget for ferdigproduktet, så neste opplasting ikke sammenlignes med en eldre kjøring enn den Kari så (Story 4.1, D2).
+  - Feiler noe etter at det nye utdraget er lagret (steg 5 og 7 i AD-12), settes lagringen tilbake: det forrige utdraget skrives tilbake, eller nøkkelen slettes hvis det ikke fantes et (`gjenopprettForrige`, Story 4.1, D1). En feil når Resultat tegnes etterpå, ruller ikke tilbake.
 
 ### AD-11: Sammenligning i kjernen
 
@@ -239,11 +241,11 @@ De viktigste typene:
 - **Regel for kjøringen:** Bare `app/kjoring.ts` kjører en kjøring, i denne rekkefølgen:
   1. Start worker-en med filen og valget, og start tidsgrensen på 30 sekunder (AD-5). Statuslinja viser at appen leser og beregner. Et nytt klikk på Beregn starter ikke en ny kjøring.
   2. Vent på svar. Ved valideringsfeil, filfeil, uventet feil eller tidsgrense: vis feilen og stopp. Ingenting lagres.
-  3. Les forrige utdrag for ferdigproduktet fra `lagring/`.
+  3. Les forrige utdrag for ferdigproduktet fra `lagring/` (bare når bestillingsplanen er valgt).
   4. Lag utdraget av den nye kjøringen og sammenlign med det forrige (bare når bestillingsplanen er valgt).
-  5. Lag én `Kjoring` med alt skjermen trenger.
-  6. Lagre det nye utdraget (bare når bestillingsplanen er valgt og alt over gikk bra).
-  7. Gi `Kjoring` til tilstanden og gå til `#/resultat`.
+  5. Lag én `Kjoring` med alt skjermen trenger. Den har lagringsstatusen fra steg 6, så steg 6 gjøres rett før `Kjoring` lages.
+  6. Lagre det nye utdraget (bare når bestillingsplanen er valgt og alt over gikk bra). Feiler skrivingen, slettes det forrige utdraget (AD-10).
+  7. Gi `Kjoring` til tilstanden og gå til `#/resultat`. Feiler steg 5 eller 7 etter lagringen, settes lagringen tilbake (AD-10), og Kari får meldingen om uventet feil.
 
 ### AD-13: Visninger, ruting og tilstand
 
@@ -465,3 +467,4 @@ Alle ble oppdatert 22.11, etter gruppens ja.
 | 30.11.2026 | Brukertesten er flyttet fra 2.–7. til 7.–10. desember etter kuttmøtet 30.11 (PRD §7.1, §8.1, `sprint-change-proposal-2026-11-30.md`). Bare datoen er endret. | AD-17 |
 | 30.11.2026 | Node 24 eller 26 LTS, ikke bare 24. Vercel-prosjektet står på Node 26.x, og alle testene og bygget er grønne på Node 26.7.0 (kontrollen av Epic 1, 30.11). `engines` er uendret. Godkjent av gruppen i Teams 30.11.2026. | Kapittel 5 |
 | 30.11.2026 | Virtualisering i Resultat (NFR-5, tiltak 2 i UX-DR35). Målt med `ytelse-1000.xlsx` (651 deler, 12 uker) på `main` (`6197040`) tok det 2,7–3,9 s i Chromium og 3,5–5,3 s i Firefox fra Beregn til synlig resultattabell, over budsjettet på 3 s. Worker-en brukte 0,2–0,3 s, og siden hadde 168 000 DOM-noder, nesten alt i tabellen. Tiltak 1 (`content-visibility: auto` per `<tbody>`) ga ingen sikker gevinst (Chromium 2,1–2,4 s, Firefox 3,2–5,2 s), fordi CSS-containment ikke virker på tabellradgrupper. Nå tegner resultattabellen over 100 synlige deler bare delene i rulleområdet, tre deler buffer over og under og delen med tabulatorstoppet, med fyllrader som holder høyden og `aria-rowcount`/`aria-rowindex` (GitHub #51). Listen over bestillingsforslag gjør det samme over 200 forslag, med ti rader buffer (Story 2.11, PR #44). Etter tiltaket: 0,46–0,72 s i Chromium og 0,77–1,15 s i Firefox (tre målinger hver, bygget med `vite preview`, 1366 × 768) og 10 400 DOM-noder. Ytelsestesten i `e2e/ytelse.spec.ts` er på igjen, uten `fixme`. Under grensene er tabellen og listen som før. Over grensen får ukekolonnene i tabellen en fast minstebredde, regnet ut fra alle delene, så de ikke endrer bredde når andre deler tegnes, og cellen med fokus ikke havner utenfor høyre kant (Carmens funn i PR #54). Ulempen er at nettleserens søk (Ctrl+F), utskrift og skjermleserens lesemodus bare når det som er tegnet: delene i tabellen over 100 deler, og forslagene i listen over bestillingsforslag over 200 forslag. Det følges opp i tastatur- og NVDA-testen (Story 3.4). Grensen 100 holder testeksemplene og brukertestfilene, som har langt færre deler, uendret, og tre deler buffer (omtrent 600 px) dekker en rask rulling. Godkjent av gruppen (Oda, Idun, Carmen og Sebastian) i PR #54 30.11.2026. | Kapittel 10 |
+| 04.12.2026 | Lagringen i Story 4.1 (PR #66): steg 3 i AD-12 gjelder bare når bestillingsplanen er valgt, og steg 6 gjøres rett før steg 5, siden `Kjoring` har lagringsstatusen. Feiler skrivingen, slettes forrige utdrag (D2). Feiler noe etter lagringen, settes lagringen tilbake (D1). En feil når Resultat tegnes etterpå, ruller ikke tilbake. D1 og D2 er avgjort av Sebastian og Idun i gjennomgangen av #66, og oppdateringen her er godkjent av Idun (koordinator) 04.12.2026 etter Carmens kontroll. | AD-10, AD-12 |
