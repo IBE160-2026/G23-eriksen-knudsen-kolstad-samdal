@@ -25,6 +25,14 @@ describe('endreTilstand', () => {
     expect(endreTilstand(melding, { type: 'FJERN_STATUSMELDING' })).toEqual({ kjoring, statusmelding: '' })
   })
 
+  it('en slettet lagret kjøring fjernes fra Resultat bare når det er den som vises (Story 4.4, D2)', () => {
+    const vist = { ferdigprodukt: { varenummer: '100-002', beskrivelse: 'Kontorstol Basic' } } as Kjoring
+    const med: Tilstand = { kjoring: vist, statusmelding: 'x' }
+    expect(endreTilstand(med, { type: 'SLETTET_LAGRET_KJORING', varenummer: '100-002' })).toEqual({ kjoring: null, statusmelding: 'x' })
+    expect(endreTilstand(med, { type: 'SLETTET_LAGRET_KJORING', varenummer: '100-001' })).toBe(med)
+    expect(endreTilstand(startTilstand, { type: 'SLETTET_LAGRET_KJORING', varenummer: '100-002' })).toBe(startTilstand)
+  })
+
   it('endrer ikke tilstanden den får', () => {
     const for_ = { ...startTilstand }
     endreTilstand(for_, { type: 'VIS_STATUSMELDING', melding: 'x' })

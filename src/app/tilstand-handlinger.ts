@@ -16,6 +16,8 @@ export type Tilstand = {
 export type Handling =
   | { type: 'VIS_KJORING'; kjoring: Kjoring }
   | { type: 'FJERN_KJORING' }
+  /** Den lagrede kjøringen for ferdigproduktet er slettet (Story 4.4). Vises den på Resultat, fjernes den derfra også. */
+  | { type: 'SLETTET_LAGRET_KJORING'; varenummer: string }
   | { type: 'VIS_STATUSMELDING'; melding: string }
   | { type: 'FJERN_STATUSMELDING' }
 
@@ -27,6 +29,8 @@ export function endreTilstand(tilstand: Tilstand, handling: Handling): Tilstand 
       return { ...tilstand, kjoring: handling.kjoring }
     case 'FJERN_KJORING':
       return { ...tilstand, kjoring: null }
+    case 'SLETTET_LAGRET_KJORING':
+      return tilstand.kjoring?.ferdigprodukt.varenummer === handling.varenummer ? { ...tilstand, kjoring: null } : tilstand
     case 'VIS_STATUSMELDING':
       return { ...tilstand, statusmelding: handling.melding }
     case 'FJERN_STATUSMELDING':

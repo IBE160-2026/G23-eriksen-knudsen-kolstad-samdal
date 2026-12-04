@@ -137,7 +137,7 @@ export function slettLagretKjoring(varenummer: string, lager: Pick<Storage, 'rem
  * Siste lagrede kjøring for et ferdigprodukt, eller null. Et utdrag med ukjent `schemaVersjon`, ødelagt JSON eller
  * feil form regnes som om det ikke finnes, og blir erstattet ved neste vellykkede kjøring (AD-10).
  */
-export function lesLagretKjoring(varenummer: string, lager: Lager | null = nettleserensLager()): LagretKjoring | null {
+export function lesLagretKjoring(varenummer: string, lager: Pick<Storage, 'getItem'> | null = nettleserensLager()): LagretKjoring | null {
   if (!lager) return null
   let tekst: string | null
   try {
@@ -186,4 +186,39 @@ function erLagretKjoring(data: unknown): data is LagretKjoring {
     Array.isArray(eksepsjoner) &&
     eksepsjoner.every((e) => erObjekt(e) && erTekst(e.varenummer) && (e.uke === null || erTall(e.uke)) && erEksepsjonskode(e.kode))
   )
+}
+
+/** Den delen av `Storage` siden Lagrede kjøringer bruker: gå gjennom nøklene, lese og slette (Story 4.4). */
+export type Listelager = Pick<Storage, 'getItem' | 'removeItem' | 'key' | 'length'>
+
+function nettleserensListelager(): Listelager | null {
+  try {
+    return globalThis.localStorage ?? null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Alle lagrede kjøringer, én per ferdigprodukt, funnet ved å gå gjennom nøklene med prefikset (AD-10). Et utdrag appen ikke
+ * forstår, er ikke med (det regnes som om det ikke finnes). Rekkefølgen er nøklenes.
+ *
+ * Blokkert lagring gir `null`, så siden kan si at nettleseren ikke tillater lagring, i stedet for at det ikke finnes noen
+ * lagrede kjøringer (L4 i Story 4.4, Carmens kontroll). Lagringen regnes som blokkert når den ikke finnes, eller når lesing
+ * eller gjennomgang av nøklene kaster.
+ */
+export function lesAlleLagredeKjoringer(lager: Listelager | null = nettleserensListelager()): LagretKjoring[] | null {
+  if (!lager) return null
+  try {
+    // Prøvelesing: noen nettlesere lar nøklene gås gjennom, men kaster ved lesing.
+    lager.getItem(PREFIKS_KJORING)
+    const varenumre: string[] = []
+    for (let i = 0; i < lager.length; i++) {
+      const nokkel = lager.key(i)
+      if (nokkel !== null && nokkel.startsWith(PREFIKS_KJORING)) varenumre.push(nokkel.slice(PREFIKS_KJORING.length))
+    }
+    return varenumre.map((v) => lesLagretKjoring(v, lager)).filter((k): k is LagretKjoring => k !== null)
+  } catch {
+    return null
+  }
 }
