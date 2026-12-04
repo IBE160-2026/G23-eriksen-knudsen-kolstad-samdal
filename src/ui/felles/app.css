@@ -132,31 +132,12 @@ h1[tabindex='-1']:focus {
 }
 
 /* Petrolfirkant med to streker */
+/* Logoen (public/logo.png) står på hvit bunn, med runde hjørner, så den ser lik ut i lys og mørk visning. */
 .appmeny-logo-merke {
-  position: relative;
   flex: none;
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
   border-radius: var(--rounded-md);
-  background: var(--accent);
-}
-
-.appmeny-logo-merke::before,
-.appmeny-logo-merke::after {
-  content: '';
-  position: absolute;
-  left: 5px;
-  right: 5px;
-  height: 2px;
-  background: var(--accent-ink);
-}
-
-.appmeny-logo-merke::before {
-  top: 7px;
-}
-
-.appmeny-logo-merke::after {
-  top: 13px;
 }
 
 .appmeny-lenker {

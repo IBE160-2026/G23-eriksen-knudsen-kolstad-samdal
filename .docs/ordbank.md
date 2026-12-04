@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # Ordbank: COSI - MRP
@@ -94,6 +94,8 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Fremskyndet mottak | Et planlagt mottak som beregningen regner med fra en tidligere uke enn det er lagt inn i, fordi det trengs da. Regnes med én gang, fra uken det er fremskyndet til (PRD FR-6). | – |
 | Forventet lagerbeholdning (*projected on-hand*) | Disponibel beholdning + planlagt ordremottak − fremskyndede mottak som ennå ikke er kommet. Det er lagerbeholdningen resultattabellen viser (PRD FR-7). | forventet lager, forventet beholdning, beregnet lager |
 | Forfalt frigivelse | En planlagt ordrefrigivelse der t − L < 1. Den legges i uke 1 og blir bruttobehov i uke 1 for underkomponentene. | bestilling før planstart, uke 0 |
+| Innkjøp og produksjonsordre | Arten til et bestillingsforslag. Innkjøp er en del som kjøpes inn (bestilles hos leverandøren), produksjonsordre er en del som produseres selv. Vises i kolonnen «Innkjøp eller produksjonsordre» i listen over bestillingsforslag (Story 2.11). | bestilling, produksjonsstart |
+| Forfalt mengde | Den delen av et bestillingsforslags mengde som skulle vært bestilt før uke 1 (forfalt frigivelse). Vises som «! 50 forfalt» i listen, og knappen hopper til delens eksepsjon i resultattabellen (Story 2.11). | forsinket mengde |
 | Bestillingsforslag | Det brukeren handler på: del, frigivelsesuke og mengde. | – |
 | Frigivelsesuke | Uken et bestillingsforslag må sendes til leverandøren eller settes i produksjon, altså uken med planlagt ordrefrigivelse (t − L). Varene kommer ledetiden senere. En forfalt frigivelse har frigivelsesuke 1 (PRD FR-17). Lagt inn 22.11. | bestillingsuke, ordreuke, startuke |
 | Bestillingsregel (*lot sizing rule*) | Regelen som gjør nettobehov om til planlagt ordremottak. | – |
@@ -149,6 +151,9 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Følgefeil | En valideringsfeil som bare kommer av en annen feil, for eksempel at ukene i Planlagte mottak er utenfor en horisont som selv er ugyldig. Appen gir ikke følgefeil: kontroller som avhenger av noe som mangler eller er ugyldig, hoppes over (PRD FR-2, Story 1.6 og 1.9). Lagt inn 24.11. | etterfølgende feil, avledet feil, konsekvensfeil |
 | Filfeil | En feil i hele filen, så appen ikke kan lese den: ikke .xlsx, tom fil, skadet fil, ikke en Excel-fil eller passordbeskyttet (PRD FR-1, NFR-9, arkitektur AD-5). Gir én melding i opplastingssonen, ikke en liste over valideringsfeil. Koden står i `Filfeil` i `src/domene/typer.ts`. Lagt inn 24.11. | lesefeil, filvalideringsfeil |
 | Resultattabell | MRP-tabellen per del og uke, med eksepsjonene markert. | MRP-tabell, resultatside, oversikt |
+| Virtualisering | At en lang tabell eller liste bare tegner radene som synes i rulleområdet, pluss en buffer, så siden holder seg rask. Resten er fyllrader som holder høyden, og skjermleseren får antall og plass med `aria-rowcount` og `aria-rowindex`. Brukes i resultattabellen over 100 deler og i bestillingsforslagene over 200 forslag (NFR-5, UX-DR35, arkitektur kap. 12). Lagt inn 30.11 (GitHub #51). | windowing |
+| Fyllrad | En tom rad uten innhold i en virtualisert tabell eller liste, som tar plassen til radene som ikke er tegnet, så rullefeltet er like langt som før. Skjult for skjermleseren. Lagt inn 30.11 (GitHub #51). | avstandsrad, plassholder |
+| Målerad | En usynlig rad uten høyde under listen over bestillingsforslag, med de bredeste forslagene blant alle. Nettleseren tar den med når kolonnebreddene regnes ut, så kolonnene står stille når ukefilteret byttes eller listen rulles. Skjult for skjermleseren. Lagt inn 1.12 (avvik A17 i kontrolltesten av Epic 2). | størrelsesrad, sizer-rad |
 | Før/etter-sammenligning | Forskjellen i bestillingsforslag og eksepsjoner mellom forrige og ny kjøring for samme ferdigprodukt. Appen husker siste kjøring per ferdigprodukt (PRD FR-19, besluttet 2026-11-05). | – |
 | Testeksempel | Et utfylt datasett med fasit, i `testdata/` (01–05). | øvingseksempel (slettet, se merknad 4) |
 | Fasit | Manuelt kontrollert forventet resultattabell og eksepsjonsliste for et testeksempel. | – |
@@ -169,18 +174,23 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Delens felt | Feltet til venstre i resultattabellen som spenner over de seks radene for en del, med nivå, varenummer, beskrivelse og type, og merket «Kritisk del». Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | rygg, delens hode |
 | Eksepsjonsmerke | Symbolet i eksepsjonsfargen med typenavnet og uken ved siden av, for eksempel «Bestilling forsinket · uke 1». Brukes i kritiske deler, endringslisten og forklaringspanelet. I tabellen står bare symbolet (eksepsjonsmarkøren). Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | – |
 | Forklaringspanel | Panelet ved siden av resultattabellen som forklarer hvordan et tall er regnet ut, og hvorfor en eksepsjon slo til (PRD FR-18). Åpnes ved klikk eller Enter og står til brukeren lukker det. Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | popup, verktøytips, sidepanel |
+| Forklaringslag | De fire delene av en forklaring av et tall: (1) svaret i én setning, (2) utregningen som steg med tallene satt inn, (3) tallene som ga resultatet, hver med en henvisning til cellen sin, og (4) regelen i én setning (UX-DR26, Story 3.1). | trinn (om lagene) |
+| Forklaringsmål | Det forklaringspanelet forklarer: en celle (tallet), et radnavn (hvordan raden beregnes) eller delens felt (delens eksepsjoner). Settes ved klikk, Enter eller mellomrom og følger fokus mens panelet er åpent. Valgt celle er det samme som målet når målet er en celle (Story 3.2). | – |
+| Ark | Forklaringspanelet når vinduet er smalere enn 1200 px: et panel nederst på skjermen på inntil 60 % av høyden, med skygge, som ikke skjuler cellen med fokus (UX-DR34, DESIGN.md › Layout, Story 3.2). Grensen 1200 px avviker fra 900 px i DESIGN.md og tas opp med gruppen. | bottom sheet, skuff |
+| Kunngjøring | Det skjermleseren leser uten at fokus flyttes, fra statusregionen eller fra det lille elementet i forklaringspanelet (`aria-live="polite"`), som leser overskriften og første kort cirka 300 ms etter at målet har stoppet (EXPERIENCE.md › Accessibility Floor, Story 3.2). | varsel, toast |
+| Henvisning | Pekeren fra et tall i en forklaring til cellen tallet kommer fra (del, rad og uke). Er tallet ikke fra en celle, for eksempel lagerbeholdningen fra malen, er henvisningen tom, og tallet vises uten lenke (Story 3.1). | lenke (om selve pekeren) |
 | Ukefilter | Knappene over bestillingsforslagene der brukeren velger «Alle uker» eller én uke (PRD FR-17). Starter på «Alle uker». Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | ukevelger, ukeplan |
 | Statusmelding | En melding i kjøringslinjen som blir stående, for eksempel at kjøringen ikke er lagret (PRD NFR-10). Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | toast, varsel |
 | Statusregion | Det ene stedet på siden (`role="status"`) der skjermleseren får lest opp lasting, at kjøringen er ferdig, og statusmeldinger. Det finnes fra siden lastes og byttes aldri ut (arkitektur AD-13, UX-DR4). Lagt inn 24.11 (Story 1.3). | live-region, varslingsområde |
 | Feilgrense | Den delen av appen som fanger en uventet feil mens en side tegnes, og viser en norsk melding med lenke til Ny kjøring i stedet for en tom side. Appmenyen står, og brukeren kan fortsette uten å laste siden på nytt (arkitektur AD-5). Lagt inn 24.11 (Story 1.3). | error boundary, krasjside |
 | Lokal lagring | Nettleserens lagring på brukerens maskin, der appen husker siste kjøring per ferdigprodukt. Den opplastede Excel-filen lagres ikke (PRD FR-19, NFR-10). Hvilken lagring i nettleseren som brukes, velges i arkitekturen. | – |
 | Brukertest | Test der testpersoner løser de samme tre oppgavene i appen etter en kort introduksjon, hver for seg og uten veiledning. En oppgave er løst ved riktig svar innen 3 minutter. Holdes 7.–10. desember 2026 (PRD SM-3, §8.1). | brukstest, brukstesting, brukertesting |
-| Prøvetest | En prøve av brukertesten med et gruppemedlem, for å se at introduksjonen og oppgavene fungerer. Teller ikke med i resultatet (PRD §8.1). | pilottest |
+| Prøvetest | En prøve av brukertesten med en person utenfor gruppen, for å se at introduksjonen og oppgavene fungerer. Teller ikke med i resultatet (PRD §8.1). | pilottest |
 | Testperson | En person som deltar i brukertesten. Trenger ikke ha brukt appen før. 4–8 i alt, 1–2 per gruppemedlem (PRD §8.1). | testbruker |
 | Testleder | Gruppemedlemmet som gjennomfører brukertesten med en testperson. Kan hjelpe med tekniske problemer, men ikke med oppgavene (PRD §8.1). | – |
-| Oppgavelapp | Arket med én av de tre oppgavene i brukertesten, som testpersonen får én om gangen og har synlig hele oppgaven. Uten fasit (`.docs/brukertest/oppgavelapper.md`). Lagt inn 30.11. | oppgavekort, oppgaveark |
-| Vurderingsskjema | Testlederens skjema per testperson med svar ordrett, tid, vei, hjelp og løst eller feilet for hver oppgave (`.docs/brukertest/vurderingsskjema.md`). Lagt inn 30.11. | observasjonsskjema, notatark |
-| Rubrikk | Kriteriene for når svaret på oppgave 2 i brukertesten er løst: A, hva som er galt, og B, hva Kari bør gjøre. Vurderes av to gruppemedlemmer hver for seg (EXPERIENCE.md › Brukertest). Lagt inn 30.11. | vurderingsmatrise, rubric |
+| Oppgavelapp | Lappen med én av de tre oppgavene i brukertesten. Den skrives ut én per ark og ligger synlig hele oppgaven (`.docs/brukertest/brukertest-resultat.md`). Lagt inn 3.12. | oppgavekort |
+| Rubrikk | Kravene et svar på oppgave 2 i brukertesten må dekke for å være løst: A, hva som er galt, og B, hva Kari bør gjøre. Vurderes av to gruppemedlemmer hver for seg. Lagt inn 3.12. | fasitrubrikk, vurderingsskjema |
+| Notatskjema | Skjemaet som fylles ut per testperson: svar ordrett, vei, tid, hjelp og utfall per oppgave. Testpersonen har bare en kode (P0 for prøvetesten, T1–T8 i brukertesten). Lagt inn 3.12. | observasjonsskjema |
 | Sikkerhetshode | Et HTTP-hode som ber nettleseren beskytte siden, for eksempel CSP, `X-Content-Type-Options` og `Referrer-Policy` i `vercel.json` (arkitektur AD-17). Lagt inn 23.11. | sikkerhetsheader |
 | CSP-vakt | Den felles kontrollen i `e2e/csp-vakt.ts` som får hver e2e-test til å feile ved brudd på CSP-en, konsollfeil og unntak (arkitektur AD-17). Lagt inn 23.11. | – |
 | Grensetilfelle (*edge case*) | Testtilfelle i ytterkanten av det normale, f.eks. behov i uke 1, eller ledetid lik eller lengre enn horisonten. | – |

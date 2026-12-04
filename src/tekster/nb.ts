@@ -74,10 +74,10 @@ export const felles = {
         tekst: 'Du kan laste opp én Excel-fil (.xlsx). Filen blir i nettleseren din.',
       },
       beregn: {
-        // Tittelen er fra akseptkriteriene (Story 1.4). Teksten sier hva Beregn gjør nå: valget av beregning
-        // kommer i Epic 5 og selve beregningen i Epic 2 (deferred-work.md, Story 1.11).
+        // Tittelen er fra akseptkriteriene (Story 1.4). Teksten sier hva Beregn gjør nå (Story 2.5): valget av beregning
+        // (Bestillingsplan, Produksjonskapasitet eller Begge) kommer i Epic 5.
         tittel: 'Velg hva du vil beregne, og beregn',
-        tekst: 'Trykk Beregn når filen er valgt. Foreløpig leser og kontrollerer appen filen. Bestillingsplanen beregnes ikke ennå.',
+        tekst: 'Trykk Beregn når filen er valgt. Appen leser og kontrollerer filen og beregner bestillingsplanen.',
       },
     },
     // Opplastingssonen (Story 1.11, UX-DR8, EXPERIENCE.md › Component Patterns og Voice and Tone).
@@ -95,9 +95,12 @@ export const felles = {
       beregn: 'Beregn',
       leserFilen: 'Leser filen …',
       beregner: 'Beregner …',
-      // Antallene («59 bestillingsforslag, 4 kritiske deler») kommer når beregningen er bygd (Epic 2).
-      // Til da sier meldingen ærlig at bare lesingen og kontrollen er gjort.
-      ferdig: 'Kjøringen er ferdig. Filen er lest og har ingen feil. Bestillingsplanen beregnes ikke ennå.',
+      /** «Kjøringen er ferdig: 59 bestillingsforslag, 4 kritiske deler.» Kunngjøres etter Beregn (Story 2.5, UX-DR4). */
+      ferdig: (bestillingsforslag: number, kritiskeDeler: number) =>
+        `Kjøringen er ferdig: ${tall(bestillingsforslag)} bestillingsforslag, ` +
+        `${tall(kritiskeDeler)} ${kritiskeDeler === 1 ? 'kritisk del' : 'kritiske deler'}.`,
+      /** Når bestillingsplanen ikke er beregnet (bare produksjonskapasitet er valgt, Epic 5). */
+      ferdigUtenPlan: 'Kjøringen er ferdig. Filen er lest og har ingen feil.',
     },
   },
   // Veiledning (Story 1.4, UX-DR31): hvordan nettsiden brukes. Utfyllingen av malen står i malens ark Veiledning.
@@ -122,7 +125,7 @@ export const felles = {
         overskrift: '3. Les resultatet',
         avsnitt: [
           'Når filen ikke har feil, går appen til Resultat. Linjen øverst viser ferdigproduktet, horisonten, filen og når den ble lest. «Last opp ny fil» tar deg tilbake til Ny kjøring.',
-          'Selve bestillingsplanen beregnes ikke ennå. Disse seksjonene kommer i en senere versjon av appen:',
+          'Øverst står fire tallbokser og en meny som tar deg til seksjonene. Innholdet i seksjonene kommer i en senere versjon av appen:',
         ],
         punkter: [
           { navn: 'Kritiske deler', tekst: 'delene der planen ikke går opp, og hva du kan gjøre.' },
@@ -553,7 +556,7 @@ function ordFor(delstype: Delstype) {
  * Er tallet fra tabellen kjent (`tabellverdi`, forventet lagerbeholdning i uken), sier forklaringen om det er høyere eller
  * lavere og hvorfor, og R er disponibel + forfalt − tabellverdi. Ellers sier den bare at tallet kan avvike.
  */
-function tabellforklaring(uke: number, disponibel: number, forfalt: number, tabellverdi: number | undefined): string {
+export function tabellforklaring(uke: number, disponibel: number, forfalt: number, tabellverdi: number | undefined): string {
   if (tabellverdi === undefined) {
     return (
       `Tabellen viser forventet lagerbeholdning i uke ${uke}. Den regner med at de ${tall(forfalt)} kommer i tide, og trekker fra ` +
@@ -564,8 +567,11 @@ function tabellforklaring(uke: number, disponibel: number, forfalt: number, tabe
   const trekker = `de ${tall(ikkeKommet)} som er fremskyndet og ikke er kommet ennå`
   if (tabellverdi > disponibel) {
     return (
-      `Tabellen viser ${tall(tabellverdi)} i uke ${uke}, høyere enn ${tall(disponibel)}, fordi den regner med at de ${tall(forfalt)} kommer i tide.` +
-      (ikkeKommet > 0 ? ` Den trekker samtidig fra ${trekker}.` : '')
+      // Odas funn i #53: «høyere enn −20» sa ikke hva −20 er. Nå står det hva lageret blir uten det tabellen regner med.
+      `Tabellen viser ${tall(tabellverdi)} i uke ${uke}, fordi den regner med at de ${tall(forfalt)} kommer i tide.` +
+      (ikkeKommet > 0
+        ? ` Den trekker samtidig fra ${trekker}. Uten disse to justeringene blir lageret ${tall(disponibel)} i uke ${uke}.`
+        : ` Uten dem blir lageret ${tall(disponibel)} i uke ${uke}.`)
     )
   }
   if (tabellverdi < disponibel) {
@@ -689,9 +695,6 @@ export const eksepsjoner = {
   setning: (e: Eksepsjon): string => lagMelding(e, undefined).setning,
 } as const
 
-// --- Forklaringer ---------------------------------------------------------
-export const forklaringer = {} as const
-
 // --- Resultat -------------------------------------------------------------
 export const resultat = {
   utenKjoring: 'Det er ingen kjøring å vise. Resultatet finnes bare til siden lastes på nytt. Last opp filen på Ny kjøring.',
@@ -724,6 +727,9 @@ export const resultat = {
       tittel: 'Kritiske deler',
       forklaring: 'Deler der planen ikke går opp.',
       forklaringNull: 'Planen går opp for alle delene.',
+      /** Med én kritisk del leses tallet og tittelen som én frase: «1 Kritisk del», ikke «1 Kritiske deler». */
+      tittelEn: 'Kritisk del',
+      forklaringEn: 'Delen der planen ikke går opp.',
     },
     forslagUke1: {
       tittel: 'Bestillingsforslag i uke 1',
@@ -791,11 +797,119 @@ export const resultat = {
     /** Det tilgjengelige navnet på markøren: «Bestilling forsinket, uke 1» eller «…, hele delen» (FR-15). */
     markornavn: (navn: string, uke: number | null) => `${navn}, ${uke === null ? 'hele delen' : `uke ${uke}`}`,
     tegnforklaring: { navn: 'Tegnforklaring', kritiskDel: 'Kritisk del', valgtCelle: 'Valgt celle' },
+    /**
+     * Det skjermleseren leser når en celle får fokus (UX-DR22): del, rad, uke og verdi, for eksempel
+     * «300-003 Hjul, Nettobehov, Uke 1, 50», med eksepsjonene til slutt.
+     */
+    celleNavn: (varenummer: string, beskrivelse: string, rad: string, uke: number, verdi: number, eksepsjoner: string[]) =>
+      [`${varenummer} ${beskrivelse}`, rad, `Uke ${uke}`, formaterTall(verdi), ...eksepsjoner].join(', '),
+    radnavnNavn: (varenummer: string, beskrivelse: string, rad: string) => `${varenummer} ${beskrivelse}, ${rad}`,
+    feltNavn: (varenummer: string, beskrivelse: string, type: string, kritisk: boolean, eksepsjoner: string[]) =>
+      [`${varenummer} ${beskrivelse}`, type, ...(kritisk ? ['Kritisk del'] : []), ...eksepsjoner].join(', '),
     filter: {
       bareKritiske: 'Vis bare kritiske deler',
       viser: (synlige: number, totalt: number) => `Viser ${formaterTall(synlige)} av ${formaterTall(totalt)} deler`,
       visAlle: 'Vis alle deler',
     },
+  },
+
+  // Bestillingsforslag (Story 2.11, FR-17, UX-DR18, UX-DR19).
+  bestillingsforslag: {
+    hjelp:
+      'Frigivelsesuke er uka du må sende bestillingen eller starte produksjonen. Varene kommer ledetiden senere. Forfalt betyr at noe av mengden skulle vært bestilt før uke 1.',
+    ingen: 'Kjøringen gir ingen bestillingsforslag.',
+    listeNavn: 'Liste over bestillingsforslag',
+    filterNavn: 'Filter på frigivelsesuke',
+    kolonner: {
+      uke: 'Frigivelsesuke',
+      varenummer: 'Varenummer',
+      beskrivelse: 'Beskrivelse',
+      mengde: 'Mengde',
+      art: 'Innkjøp eller produksjonsordre',
+      forfalt: 'Forfalt',
+    },
+    art: { INNKJOP: 'Innkjøp', PRODUKSJONSORDRE: 'Produksjonsordre' },
+    alleUker: 'Alle uker',
+    uke: (uke: number) => `Uke ${uke}`,
+    /** Det tilgjengelige navnet på en ukeknapp: «Uke 1, 5 forslag». */
+    ukeknapp: (navn: string, antall: number) => `${navn}, ${formaterTall(antall)} forslag`,
+    viser: (synlige: number, totalt: number) => `Viser ${formaterTall(synlige)} av ${formaterTall(totalt)} forslag`,
+    visAlleUker: 'Vis alle uker',
+    /** Kunngjøres i statusregionen når uken byttes. Uken står først, så to uker med like mange forslag ikke gir samme tekst. */
+    kunngjoring: (uke: number | null, antall: number, totalt: number) =>
+      uke === null
+        ? `Alle uker: viser alle ${formaterTall(totalt)} forslag`
+        : antall === 0
+          ? `Uke ${uke}: ingen bestillingsforslag`
+          : `Uke ${uke}: viser ${formaterTall(antall)} av ${formaterTall(totalt)} forslag`,
+    ingenIUke: (uke: number) => `Ingen bestillingsforslag skal frigis i uke ${uke}.`,
+    /** Knappen i kolonnen Forfalt: «! 50 forfalt». Symbolet er skjult for skjermleseren. */
+    forfalt: (mengde: number) => `${formaterTall(mengde)} forfalt`,
+    /** Det tilgjengelige navnet på knappen: «50 forfalt: se eksepsjonen for 300-003 Hjul». */
+    forfaltNavn: (mengde: number, varenummer: string, beskrivelse: string) =>
+      `${formaterTall(mengde)} forfalt: se eksepsjonen for ${varenummer} ${beskrivelse}`,
+  },
+
+  // Kritiske deler (Story 2.10, FR-16, UX-DR17).
+  kritiskeDeler: {
+    ingen: 'Ingen kritiske deler. Planen går opp for alle delene.',
+    typeOgNivaa: (type: string, nivaa: string) => `${type} · nivå ${nivaa}`,
+    /** «Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag i alt». */
+    forsteForslag: (mengde: number, uke: number, forfalt: number, antall: number) =>
+      `Første bestillingsforslag: ${formaterTall(mengde)} i uke ${uke}${forfalt > 0 ? `, ${formaterTall(forfalt)} forfalt` : ''} · ${formaterTall(antall)} forslag i alt`,
+    ingenForslag: 'Ingen bestillingsforslag',
+    seForklaring: 'Se forklaring →',
+    /** Det tilgjengelige navnet på hele linjen: «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring». */
+    knappNavn: (varenummer: string, beskrivelse: string, merker: string[], setninger: string[]) =>
+      `${varenummer} ${beskrivelse}, ${merker.join(', ')}. ${setninger.join(' ')} Se forklaring`,
+  },
+
+  // Forklaringspanelet (Story 3.2, FR-18, UX-DR26). Forklaringstekstene selv står i tekster/forklaring.ts (Story 3.1).
+  panel: {
+    /** Navnet på `<aside>` (EXPERIENCE.md › Forklaringspanel). */
+    navn: 'Forklaring',
+    lukk: 'Lukk',
+    /** «300-003 Hjul – Nettobehov, uke 1», «300-003 Hjul – Nettobehov» eller «300-003 Hjul». */
+    overskrift: {
+      celle: (varenummer: string, beskrivelse: string, rad: string, uke: number) => `${varenummer} ${beskrivelse} – ${rad}, uke ${uke}`,
+      rad: (varenummer: string, beskrivelse: string, rad: string) => `${varenummer} ${beskrivelse} – ${rad}`,
+      del: (varenummer: string, beskrivelse: string) => `${varenummer} ${beskrivelse}`,
+    },
+    /** Overskriftene til lag 2–4. Lag 1 (svaret) står uten overskrift rett under eksepsjonene. */
+    lag: { utregning: 'Utregning', tall: 'Tallene', regel: 'Regelen' },
+    /** Ledetekstene i eksepsjonsmeldingen (de fire delene fra Story 2.4). */
+    melding: 'Melding:',
+    hvorfor: 'Hvorfor:',
+    /** Delens felt uten eksepsjoner. */
+    ingenEksepsjoner: 'Ingen eksepsjoner',
+    /**
+     * Etter en henvisning til en del som filteret «Vis bare kritiske deler» skjuler. Midlertidig til gruppen har avgjort G1
+     * (Carmen 30.11): henvisningen er ren tekst, og filteret endres ikke.
+     */
+    skjultAvFilter: '(skjult av filteret)',
+    /**
+     * Linjen øverst i panelet for en celle uten eksepsjon i en del som har eksepsjoner (Story 3.3, UX-DR26):
+     * «Hjul har 1 eksepsjon:» og så hver eksepsjon som «Bestilling forsinket, uke 1 → Vis». «Vis» flytter valgt celle til
+     * eksepsjonens celle. Beskrivelsen står slik den er i Excel.
+     */
+    andreEksepsjoner: {
+      innledning: (beskrivelse: string, antall: number, harEgen = false) =>
+        harEgen
+          ? `${beskrivelse} har også ${antall} ${antall === 1 ? 'annen eksepsjon' : 'andre eksepsjoner'}:`
+          : `${beskrivelse} har ${antall} ${antall === 1 ? 'eksepsjon' : 'eksepsjoner'}:`,
+      /** «Bestilling forsinket, uke 1», eller «Ledetid overskrider horisont, hele delen». */
+      navn: (typenavn: string, uke: string) => `${typenavn}, ${uke}`,
+      vis: 'Vis',
+      /**
+       * Det tilgjengelige navnet på knappen. Det starter med den synlige teksten og har setningen fra 2.4 med, så to eksepsjoner
+       * av samme type og uke får ulike navn: «Vis Mottak forsinket, uke 2. Mottaket i uke 3 trengs allerede i uke 2.»
+       */
+      visNavn: (navn: string, setning: string) => `Vis ${navn}. ${setning}`,
+    },
+    /** Lenken som er neste tabulatorstopp etter tabellen når panelet er åpent, og som flytter fokus til overskriften (Story 3.3). */
+    gaTilForklaringen: 'Gå til forklaringen',
+    /** Det et lite element i panelet kunngjør cirka 300 ms etter at målet har stoppet: overskriften og første kort. */
+    kunngjoring: (overskrift: string, forste: string) => `${overskrift}. ${forste}`,
   },
 } as const
 

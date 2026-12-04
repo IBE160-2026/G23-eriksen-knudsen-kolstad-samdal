@@ -555,6 +555,7 @@ h2[tabindex='-1']:focus {
 /* --- Resultattabellen (Story 2.7, UX-DR21–UX-DR24, DESIGN.md › Layout & Spacing › Tabeller) --- */
 
 .resultattabell {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--spacing-2);
@@ -729,6 +730,12 @@ h2[tabindex='-1']:focus {
   border-top: 2px solid var(--line-faint);
 }
 
+/* Fyllradene i en virtualisert tabell (GitHub #51): bare høyde, ingen linjer. Høyden settes i Resultattabell.tsx. */
+.tabellfyll td {
+  padding: 0;
+  border: 0;
+}
+
 .delfelt {
   position: sticky;
   left: 0;
@@ -857,6 +864,27 @@ h2[tabindex='-1']:focus {
   background: var(--exc-horizon-soft);
 }
 
+/* Fokus i rutenettet (Story 2.9). Ringen ligger inne i cellen, ellers klippes den av området med rulling. En valgt celle har
+   allerede en ring på 2 px innerst, så fokusringen ligger rett innenfor den. */
+.resultattabell-tabell [tabindex]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: -2px;
+}
+
+.resultattabell-tabell .celle-valgt:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Etter et hopp fra kritiske deler vises ringen på målcellen mens delen er markert, også etter et museklikk. */
+.resultattabell-tabell .fokusring {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: -2px;
+}
+
+.resultattabell-tabell .celle-valgt.fokusring {
+  outline-offset: -4px;
+}
+
 .celle-innhold {
   display: flex;
   align-items: center;
@@ -878,6 +906,319 @@ h2[tabindex='-1']:focus {
 
 .celle-sterk .tall {
   font-weight: 700;
+}
+
+/* --- Kritiske deler (Story 2.10, UX-DR17, DESIGN.md › Components › Linje i kritiske deler) --- */
+
+.resultat-seksjon {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+/* Seksjonen og meldingen uten kritiske deler skal stå rett under kjøringslinjen når Kari hopper hit. */
+.resultat-seksjon > [id^='seksjon-'] {
+  scroll-margin-top: calc(var(--kjoringslinje-hoyde, 0px) + 12px);
+}
+
+.resultat-seksjon > .informasjonsboks:focus {
+  outline: none;
+}
+
+.kritiske-deler {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kritisk-linje {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 2.4fr) auto;
+  align-items: start;
+  gap: var(--spacing-4);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--spacing-3) var(--spacing-4);
+  font: inherit;
+  color: var(--ink-primary);
+  text-align: left;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--exc-critical);
+  border-radius: var(--rounded-lg);
+  cursor: pointer;
+}
+
+/* Venstrekanten har fargen til delens tidligste eksepsjon. */
+.kant-eks-kritisk {
+  border-left-color: var(--exc-critical);
+}
+
+.kant-eks-sikkerhetslager,
+.kant-eks-mottak {
+  border-left-color: var(--exc-warning);
+}
+
+.kant-eks-kanseller {
+  border-left-color: var(--exc-info);
+}
+
+.kant-eks-horisont {
+  border-left-color: var(--exc-horizon);
+}
+
+/* Ved peking får rammen accent. Venstrekanten beholder eksepsjonens farge. */
+.kritisk-linje:hover {
+  border-top-color: var(--accent);
+  border-right-color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.kritisk-linje-del,
+.kritisk-linje-eksepsjoner {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.kritisk-linje-varenummer {
+  font-family: var(--font-mono);
+  font-size: var(--typography-code-size);
+}
+
+.kritisk-linje-beskrivelse {
+  font-weight: 700;
+}
+
+.kritisk-linje-meta {
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+
+.kritisk-eksepsjon {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.kritisk-eksepsjon-merke {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.kritisk-linje-handling {
+  align-self: center;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+/* Delen i tabellen er markert kort etter et hopp. Med prefers-reduced-motion står markeringen uten bevegelse. */
+/* Hele delen lyses opp når et hopp lander i den (Story 3.3): alle cellene, men ikke de som alt har en egen farge (eksepsjon, valgt
+   celle). Delens felt og radnavnene gjorde det før. */
+.del-markert td:not([class*='eks-']):not(.celle-valgt),
+.del-markert .delfelt,
+.del-markert .radnavn {
+  animation: del-markert 1.6s ease-out;
+}
+
+.del-markert > tr:first-child > * {
+  border-top-color: var(--accent);
+}
+
+@keyframes del-markert {
+  from {
+    background: var(--accent-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .del-markert td:not([class*='eks-']):not(.celle-valgt),
+  .del-markert .delfelt,
+  .del-markert .radnavn {
+    animation: none;
+    background: var(--accent-soft);
+  }
+}
+
+@media (max-width: 899.98px) {
+  .kritisk-linje {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kritisk-linje-handling {
+    align-self: start;
+  }
+}
+
+/* --- Bestillingsforslag (Story 2.11, UX-DR18, UX-DR19, DESIGN.md › Components › Bestillingsforslag og Ukefilter) --- */
+
+.bestillingsforslag {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.forslag-hjelp {
+  max-width: 80ch;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+/* Ukefilteret: «Alle uker» først, så uke 1 til H, med antall i ink-secondary. Runde knapper er bare for dette og seksjonsmenyen. */
+.ukefilter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-2);
+}
+
+.ukechip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  color: var(--ink-primary);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-faint);
+  border-radius: var(--rounded-full);
+  cursor: pointer;
+}
+
+.ukechip:hover {
+  background: var(--surface-sunken);
+}
+
+.ukechip[aria-pressed='true'] {
+  font-weight: 600;
+  color: var(--surface-raised);
+  background: var(--ink-primary);
+  border-color: var(--ink-primary);
+}
+
+.ukechip-antall {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-secondary);
+}
+
+.ukechip[aria-pressed='true'] .ukechip-antall {
+  color: inherit;
+}
+
+.filterstatus-plass {
+  min-height: calc(1em * var(--typography-body-line-height));
+}
+
+/* Fast høyde og egen rulling. Høyden regnes ut av alle forslagene (Bestillingsforslag.tsx), så siden ikke hopper ved filter. */
+.forslagomrade {
+  height: min(360px, calc(var(--antall-rader, 10) * var(--spacing-row-height) + 36px));
+  overflow: auto;
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-lg);
+}
+
+.forslagtabell {
+  width: 100%;
+  font-size: var(--typography-table-size);
+  line-height: var(--typography-table-line-height);
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.forslagtabell thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 12px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  background: var(--surface-sunken);
+  border-bottom: 1px solid var(--line);
+}
+
+.forslagtabell td {
+  height: var(--spacing-row-height);
+  padding: 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Målerade (Bestillingsforslag.tsx): innholdet ligger i en usynlig blokk med høyde 0. Raden synes ikke og har ingen høyde,
+   men innholdet teller med i kolonnebreddene i alle nettlesere (avvik A17). */
+.forslagtabell .forslag-maal td {
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border: 0;
+}
+
+.forslag-maal-innhold {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* De to tomme radene i en virtualisert liste: bare høyde, ingen linjer. Høyden settes i Bestillingsforslag.tsx. */
+.forslagtabell .forslag-avstand td {
+  padding: 0;
+  border: 0;
+}
+
+.forslagtabell .forslag-tall {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.forslag-mengde {
+  font-weight: 700;
+}
+
+.forslag-varenummer {
+  font-family: var(--font-mono);
+  font-size: var(--typography-code-size);
+}
+
+.forslag-uke1 td {
+  background: var(--accent-soft);
+}
+
+.forslag-beskrivelse {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Merkelappen for innkjøp eller produksjonsordre. */
+.art-merke {
+  display: inline-block;
+  padding: 1px 8px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  background: var(--surface-sunken);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-sm);
+}
+
+/* Merket for forfalt mengde: en knapp uten ramme, med fokusring som alle knapper. */
+.forfalt-knapp {
+  padding: 2px 8px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--exc-critical);
+  background: var(--exc-critical-soft);
+  border: 0;
+  border-radius: var(--rounded-sm);
+  cursor: pointer;
 }
 
 /* --- Veiledning (UX-DR31) -------------------------------------------------------- */
@@ -925,4 +1266,269 @@ h2[tabindex='-1']:focus {
     font-size: clamp(26px, 9vw, 40px);
     overflow-wrap: anywhere;
   }
+}
+
+/* --- Forklaringspanelet (Story 3.2, UX-DR26, UX-DR34, DESIGN.md › Components › Forklaringspanel og Layout) --------- */
+
+/* Når panelet er åpent, blir arbeidsflaten to kolonner: siden gir plass til høyre, så panelet aldri dekker tabellen,
+   kritiske deler eller tallboksene. Resultatside endres ikke, plassen settes her med :has(). */
+.resultatside:has(.forklaringspanel) {
+  padding-right: calc(var(--spacing-panel-width) + var(--spacing-4));
+}
+
+/* Fast til høyre under kjøringslinjen, med egen rulling. Høyrekanten følger høyrekanten av innholdet, som er høyst
+   1500 px bredt (.visning) og står etter appmenyen (232 px). */
+.forklaringspanel {
+  position: fixed;
+  z-index: 15;
+  top: calc(var(--kjoringslinje-hoyde, 0px) + var(--spacing-6) + var(--spacing-2));
+  right: max(var(--spacing-gutter), calc(100vw - 232px - 1500px - var(--spacing-gutter)));
+  bottom: var(--spacing-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  width: var(--spacing-panel-width);
+  padding: var(--spacing-4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: var(--typography-body-size);
+  line-height: var(--typography-body-line-height);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-lg);
+  animation: forklaring-inn 160ms ease-out;
+}
+
+@keyframes forklaring-inn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+
+.forklaringspanel p,
+.forklaringspanel ul,
+.forklaringspanel h3,
+.forklaringspanel h4 {
+  margin: 0;
+}
+
+.forklaringspanel-topp {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+/* «Gå til forklaringen» flytter fokus hit (Story 3.3): fokus skal synes, også når nettleseren ikke regner det som tastaturfokus. */
+.forklaringspanel-overskrift:focus {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.forklaringspanel-overskrift {
+  font-size: var(--typography-label-size);
+  font-weight: var(--typography-label-weight);
+  line-height: var(--typography-label-line-height);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--ink-secondary);
+}
+
+.forklaringspanel-verdi {
+  font-size: var(--typography-section-size);
+  font-weight: var(--typography-section-weight);
+  line-height: var(--typography-section-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.forklaringspanel h4 {
+  font-size: var(--typography-label-size);
+  font-weight: var(--typography-label-weight);
+  letter-spacing: var(--typography-label-letter-spacing);
+  color: var(--ink-secondary);
+}
+
+.eksepsjonskort-liste,
+.forklaring-tall,
+.forklaring-delfakta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: 0;
+  list-style: none;
+}
+
+.eksepsjonskort {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: var(--spacing-3);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-md);
+}
+
+.eksepsjonskort-merke {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.eksepsjonskort-setning {
+  font-weight: 600;
+}
+
+.forklaring-utregning {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.forklaring-utregning th,
+.forklaring-utregning td {
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.forklaring-utregning th {
+  font-weight: 400;
+  color: var(--ink-secondary);
+}
+
+.forklaring-utregning .forklaring-resultat th,
+.forklaring-utregning .forklaring-resultat td {
+  font-weight: 700;
+  color: var(--ink-primary);
+  background: var(--accent-soft);
+  border-bottom: 0;
+}
+
+.forklaring-tall .lenkeknapp {
+  text-align: left;
+}
+
+.forklaring-skjult {
+  color: var(--ink-secondary);
+}
+
+.forklaring-regel {
+  padding: var(--spacing-2) var(--spacing-3);
+  background: var(--surface-sunken);
+  border-radius: var(--rounded-md);
+}
+
+/* Ark nederst under 1200 px (D5, Carmen 30.11), på inntil 60 % av høyden, med den eneste skyggen i appen. Siden får plass
+   nederst, så cellen med fokus kan rulles fri av arket (rull.ts, WCAG 2.4.11). */
+@media (max-width: 1199.98px) {
+  .resultatside:has(.forklaringspanel) {
+    /* Høyden på arket: inntil 60 % av vinduet. Over arket skal det være plass til ukeoverskriften og delens felt
+       (seks rader, 240 px med luft), så fokus aldri skjules (UX-DR22, WCAG 2.4.11). Er det ikke plass til det uten at
+       arket blir lavere enn 200 px (høy zoom), får tabellen minst ukeoverskriften og én rad (120 px). Kjøringslinjen
+       er høy på smal skjerm, fordi seksjonsmenyen brytes. */
+    --ark-hoyde: min(
+      60vh,
+      max(
+        calc(100vh - var(--kjoringslinje-hoyde, 0px) - 240px),
+        min(200px, calc(100vh - var(--kjoringslinje-hoyde, 0px) - 120px))
+      )
+    );
+    padding-right: 0;
+    padding-bottom: 60vh;
+  }
+
+  /* Tabellområdet er aldri høyere enn plassen mellom kjøringslinjen og arket (med 4 px luft over og under, som i
+     rull.ts). Da kan området selv rulle til de siste radene, og siden trenger aldri å rulle ukeoverskriften bak
+     kjøringslinjen for å få dem fri av arket (UX-DR22). Gjelder bare mens arket er åpent. */
+  .resultatside:has(.forklaringspanel) .tabellomrade {
+    min-height: 0;
+    max-height: calc(100vh - var(--kjoringslinje-hoyde, 0px) - var(--ark-hoyde) - 2 * var(--spacing-1));
+  }
+
+  .forklaringspanel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 232px;
+    width: auto;
+    /* Fast høyde, så arket ikke hopper når målet byttes, og så tabellområdet vet hvor mye plass det har. */
+    height: var(--ark-hoyde);
+    border-radius: var(--rounded-lg) var(--rounded-lg) 0 0;
+    box-shadow: 0 -6px 18px color-mix(in srgb, var(--ink-primary) 18%, transparent);
+    animation-name: forklaring-opp;
+  }
+}
+
+/* Under 900 px står appmenyen øverst, så arket går over hele bredden. */
+@media (max-width: 899.98px) {
+  .forklaringspanel {
+    left: 0;
+  }
+}
+
+@keyframes forklaring-opp {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+/* Med redusert bevegelse vises panelet uten å gli inn. Det blir ikke et ark av det (D1). */
+@media (prefers-reduced-motion: reduce) {
+  .forklaringspanel {
+    animation: none;
+  }
+}
+
+/* «Gå til forklaringen» (Story 3.3): neste tabulatorstopp etter tabellen når panelet er åpent. Skjult for øyet (men ikke for
+   skjermleseren) til den får fokus. Hvor den vises ved fokus, står i regelen under. */
+.forklaring-hopplenke:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Står i DOM-en rett etter tabellen (neste tabulatorstopp, EXPERIENCE.md), men vises øverst til venstre over tabellen når den
+   har fokus (DESIGN.md › Components). Da dekker verken arket nederst (under 1200 px) eller de faste lagene den. */
+.forklaring-hopplenke:focus {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  scroll-margin-top: 6rem;
+  padding: var(--spacing-2) var(--spacing-3);
+  font: inherit;
+  color: var(--ink-primary);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-md);
+}
+
+/* Linjen øverst i panelet for en celle uten eksepsjon i en del som har eksepsjoner (Story 3.3). */
+.andre-eksepsjoner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  padding: var(--spacing-3);
+  background: var(--accent-soft);
+  border-radius: var(--rounded-md);
+}
+
+.andre-eksepsjoner ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: 0;
+  list-style: none;
+}
+
+.andre-setning {
+  color: var(--ink-secondary);
 }
