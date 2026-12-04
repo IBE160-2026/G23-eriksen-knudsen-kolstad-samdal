@@ -51,6 +51,8 @@ test.describe('testeksempel 02 og så 03 (UJ-3)', () => {
     const borte = liste.locator('.endringslinje-borte', { hasText: /^200-002 .*Mottak forsinket · uke 3$/ })
     await expect(borte).toBeVisible()
     await expect(borte).toHaveCSS('text-decoration-line', 'line-through')
+    // Også eksepsjonsmerket (inline-flex), som ikke arver streken fra elementet rundt (Sebastians funn i #68).
+    await expect(borte.locator('.endringslinje-eksepsjonsmerke')).toHaveCSS('text-decoration-line', 'line-through')
     await expect(liste.getByRole('button', { name: /Borte/ })).toHaveCount(0)
   })
 
