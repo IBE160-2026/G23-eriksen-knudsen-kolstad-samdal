@@ -154,4 +154,5 @@
 - [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — svar på #58: funn 3 (alvorlighet) og «Klar for prøvetesten» ja/nei (løst 2026-12-04: «kan vente» og «ja» lagt inn på #58)
 - [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — etter prøvetesten: fyll ut avsnitt 10 og punkt 3, 7 og 9 i avsnitt 2 i `brukertest-resultat.md`
 - [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — funn 3 i 3.4 (200 % zoom med panelet åpent) har ingen ansvarlig: avgjøres etter brukertesten 11.–14. desember (Sebastian tar det ikke)
-- [ ] 2026-12-04 [kontroll-pr-68-endringer](944-2026-12-04-20-55-00-kontroll-pr-68-endringer.md) — `tests/ui/forklaringspanel.test.ts:195` får tidsavbrudd på 5 s i hele vitest-suiten (også på `main`): gi testen en lengre tidsgrense i en egen PR
+- [ ] 2026-12-04 [kontroll-pr-68-endringer](944-2026-12-04-20-55-00-kontroll-pr-68-endringer.md) — `tests/ui/forklaringspanel.test.ts:195` får tidsavbrudd på 5 s i hele vitest-suiten (også på `main`): gi testen en lengre tidsgrense i en egen PR (Idun tar den, avtalt 4.12)
+- [ ] 2026-12-04 [kontroll-pr-68-endringer](944-2026-12-04-20-55-00-kontroll-pr-68-endringer.md) — prøv README på en ren kopi av repoet (sensor følger bare README, rad 16 i fremdriftsplanen) når appen er mer ferdig
