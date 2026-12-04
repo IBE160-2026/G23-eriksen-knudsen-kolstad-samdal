@@ -157,31 +157,33 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 | Sjekk | OK / funn | Merknad |
 |---|---|---|
-| Hele meldingen for 300-003 Hjul, Nettobehov uke 1, er synlig i panelet uten å rulle, når panelet åpnes fra kritiske deler | | |
-| Panelet legger seg ikke over tabellen, og cellen med fokus er synlig | | |
-| Eksepsjonen står øverst for hver av de fire delene | | |
-| Kanseller mottak (testeksempel 02) viser meldingen med «Hvorfor:» | | |
+| Hele meldingen for 300-003 Hjul, Nettobehov uke 1, er synlig i panelet uten å rulle, når panelet åpnes fra kritiske deler | **Funn 1** | Ikke hele det røde eksepsjonskortet synes. Cirka 2 linjer nederst må rulles fram, fordi overskriften i panelet tar mye plass. Skjermen var 1920 × 1080 ved 125 % skalering (cirka 1536 × 864 CSS-piksler). På minimumsskjermen 1366 × 768 ved 100 % er høyden enda mindre |
+| Panelet legger seg ikke over tabellen, og cellen med fokus er synlig | OK | |
+| Eksepsjonen står øverst for hver av de fire delene | OK | 300-003, 300-004, 300-005 og 300-006 |
+| Kanseller mottak (testeksempel 02) viser meldingen med «Hvorfor:» | OK | 300-005 Gassfjær i testeksempel 02 |
 
 | | |
 |---|---|
-| Dato | |
-| Bygg (pushet commit eller adresse) | |
-| Deltaker 1 (ID, bakgrunn uten navn) | |
-| Deltaker 2 (ID, bakgrunn uten navn), valgfri | |
+| Dato | 4. desember 2026 |
+| Bygg (pushet commit eller adresse) | https://cosi-mrp-brukertest.vercel.app (`brukertest` `37d2d7e`). Microsoft Edge (InPrivate) på en bærbar Windows 11-PC, 1920 × 1080 ved 125 % skalering, maksimert vindu og 100 % zoom |
+| Deltaker 1 (ID, bakgrunn uten navn) | D1: Oda, gruppemedlem. Kjenner appen og svarene |
+| Deltaker 2 (ID, bakgrunn uten navn), valgfri | Ingen. Oda og Carmen gikk gjennom panelet sammen 3. desember på eldre bygg (`main` `d90a2ad` og `21126c4`), men det ble ikke notert |
 
 | Kritisk del | Deltaker | Åpnet panelet fra (kritiske deler / tabell) | Forklart med egne ord (kort) | Forstått (ja/delvis/nei) | Hva var uklart |
 |---|---|---|---|---|---|
-| 300-003 Hjul | | | | | |
-| 300-004 Armlene | | | | | |
-| 300-005 Gassfjær | | | | | |
-| 300-006 Stolfot | | | | | |
-| Kanseller mottak (testeksempel 02) | | | | | |
+| 300-003 Hjul | D1 | Kritiske deler | Ikke notert (forklart uten problemer) | Ja | Ingenting |
+| 300-004 Armlene | D1 | Kritiske deler | Ikke notert (forklart uten problemer) | Ja | Ingenting |
+| 300-005 Gassfjær | D1 | Kritiske deler | Ikke notert (forklart uten problemer) | Ja | Ingenting |
+| 300-006 Stolfot | D1 | Kritiske deler | Ikke notert (forklart uten problemer) | Ja | Ingenting |
+| Kanseller mottak (testeksempel 02) | D1 | Kritiske deler (300-005 Gassfjær) | «Mottaket på 50 er det ikke behov for» | Ja | Ingenting |
+
+**Begrensning:** Den eneste deltakeren er et gruppemedlem som kjenner appen og svarene. Akseptsjekken er gyldig, men om forklaringene forstås av en som ikke kjenner appen, prøves først i prøvetesten 5. desember (oppgave 2).
 
 **Funn og hva som rettes før prøvetesten:**
 
 | Nr | Funn | Tekst eller layout | Rettet eller `issues.md` | Ansvarlig |
 |---|---|---|---|---|
-| | | | | |
+| 1 | Hele meldingen for 300-003 Hjul synes ikke uten å rulle i panelet. Cirka 2 linjer nederst i det røde eksepsjonskortet er skjult, fordi overskriften tar mye plass (EXPERIENCE.md, linje 187) | Layout | `issues.md`. `brukertest` kan ikke endres før prøvetesten, så funnet rettes i den ene oppdateringen etter prøvetesten (før 7. desember, avsnitt 2). Testlederen noterer i prøvetesten om P0 må rulle i panelet, og om det påvirker svaret på oppgave 2 | Sebastian (satt av Oda 4. desember, siden han er testleder og trolig ser det samme i prøvetesten) |
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
