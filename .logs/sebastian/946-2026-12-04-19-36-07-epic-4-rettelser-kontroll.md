@@ -21,9 +21,8 @@
 - **#70 (4.5):** D1 B og punkt 1–10 er rettet. Bagatell: JSDoc-kommentaren over `meldingFor` i `src/excel/eksport.ts` sier fortsatt «med tallet fra tabellen der det finnes».
 - `app/kunngjoring.ts` er samme blob (2a16c34) i #68, #69 og #70.
 - Vercel-sjekkene er grønne på alle fire. #68–#70 har flettekonflikter mot `main` etter #66: spec 4.1, `ordbank.md`, `app/kjoring.ts` og, for 4.5, også `Kjoringslinje.tsx` og `sider.css`. Flettingen skjer i rekkefølgen #67, #68, #69, #70.
-- Ingenting er lagt inn på GitHub i denne økten.
+- Etter at Sebastian sa ja, ble det lagt inn kommentarer på #67 («ja» til forbeholdet i AC-en), #68 (funnet med gjennomstrekingen), #69 (ingen nye merknader) og #70 (bagatellen med `meldingFor`). Sebastian/Branch er pushet.
 
 ### Åpne punkter
-- Bekreft ordlyden i forbeholdet i AC-en for Story 4.3 i `epics.md` på #67 («ja»).
-- #68: eksepsjonsmerket på Borte-linjer blir ikke gjennomstreket (`inline-flex`). Fiks CSS-en og la testen sjekke selve merket. Funnet må meldes på #68.
-- #70: rett JSDoc-kommentaren over `meldingFor` (den sier fortsatt «med tallet fra tabellen»).
+- #68: eksepsjonsmerket på Borte-linjer blir ikke gjennomstreket (`inline-flex`). Idun fikser CSS-en og lar testen sjekke selve merket (meldt på #68).
+- #70: Idun retter JSDoc-kommentaren over `meldingFor` (den sier fortsatt «med tallet fra tabellen»; meldt på #70).
