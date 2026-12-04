@@ -21,7 +21,7 @@ Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» 
 | Dato og tid | Del B (NVDA): 3. desember 2026. Del A: _fylles ut_ |
 | Tester (tastatur) | _navn_ |
 | Tester (NVDA) | Oda |
-| Bygg | _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Skriv inn adressen eller commiten her før testen. Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
+| Bygg | **Del B (NVDA, 3. desember):** produksjonsadressen, `main` `d90a2ad`. **Ny test av B11 og B20 (4. desember):** Vercel-forhåndsvisningen for #65 (`story/3.4-nvda-funn`). _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Skriv inn adressen eller commiten her før testen. Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
 | Nettleser og versjon | Del B: Chrome, versjon _fylles ut_ |
 | NVDA-versjon | _fylles ut_. Bærbart tastaturoppsett med Caps Lock som NVDA-tast |
 | Operativsystem | Windows 11 Home |
