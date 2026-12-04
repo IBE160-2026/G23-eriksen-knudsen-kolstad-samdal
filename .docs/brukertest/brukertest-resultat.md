@@ -191,7 +191,7 @@ Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor grup
 |---|---|
 | Dato | |
 | Hvem løste oppgavene | P0 (person utenfor gruppen, grov bakgrunn uten navn) |
-| Testleder | |
+| Testleder | Sebastian (avgjort 4. desember på Teams, B6 i #60) |
 | Bygg (commit og adresse) | |
 
 | Oppgave | Tid | Løst / feilet | Veien | Hva forvirret |
