@@ -36,5 +36,6 @@
 - [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — «Klar for prøvetesten» i konklusjonen for 3.4 er ikke fylt ut (løst 2026-12-04, Sebastians svar i #58)
 - [x] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — Sebastian og Idun har ikke godkjent oppgavelappene og rubrikken (B2, B3, B9); fjern [ASSUMPTION] når de har det (løst 2026-12-04)
 - [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — PR #83 (lappene og rubrikken godkjent av alle, [ASSUMPTION] fjernet) må godkjennes og slås sammen før lappene skrives ut til prøvetesten 5.12
-- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — funn 3 (200 % med panelet åpent) tas etter brukertesten 11.–14. desember hvis vi rekker det; ansvarlig avgjøres da
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — funn 3 (200 % med panelet åpent) tas etter brukertesten 11.–14. desember hvis vi rekker det; ansvarlig: Oda
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — Idun og Carmen har ikke svart på funn 3 og «Klar for prøvetesten» i 3.4 (bare Sebastian har svart i #58)
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — avgjøre om konklusjonen i 3.4 skal si at synlig fokus ikke er notert for A2, A3, A10, A18, A22, A24 og A25
