@@ -22,8 +22,8 @@ Steg som **krever Story 3.3** (hoppene åpner panelet, «Gå til forklaringen» 
 | Tester (tastatur) | _navn_ |
 | Tester (NVDA) | Oda |
 | Bygg | **Del B (NVDA, 3. desember):** produksjonsadressen, `main` `d90a2ad`. **Ny test av B11 og B20 (4. desember):** Vercel-forhåndsvisningen for #65 (`story/3.4-nvda-funn`). _pushet commit eller Vercel-adresse som testen kjøres på_. Testen kjøres på et bygg fra `main` `3996828` (eller nyere), som har Story 3.2 og 3.3 (hoppene). Skriv inn adressen eller commiten her før testen. Forhåndsmålingene i del C og D er gjort på `2a6af55` (PR #56, Story 3.2). `2a6af55` er samme kode som `main` `d5ca8af` (squash-fletting av #56). **Story 3.3 er ikke med i forhåndsmålingene:** kontrast og reflow for «Gå til forklaringen», «har også» og fokusringen på panelets overskrift er ikke målt, så del C og D bør ses over for dem under testen |
-| Nettleser og versjon | Del B: Chrome, versjon _fylles ut_ |
-| NVDA-versjon | _fylles ut_. Bærbart tastaturoppsett med Caps Lock som NVDA-tast |
+| Nettleser og versjon | Del B (3. og 4. desember): Microsoft Edge, versjon 158.0.4370.45 (lest av på testmaskinen 4. desember) |
+| NVDA-versjon | NVDA 2026.3.2. Bærbart tastaturoppsett med Caps Lock som NVDA-tast |
 | Operativsystem | Windows 11 Home |
 | Testdata | `testdata/testeksempel-01.xlsx` (Kontorstol Basic). For Kanseller mottak: `testeksempel-02.xlsx`. For feiloppsummeringen: en fil med tre feil, som i UJ-4 |
 | Vindu og zoom | 1366 × 768 ved 100 %, så 1366 × 630 og zoom opp til 200 % (del D) |
