@@ -18,9 +18,9 @@
 - [x] 2026-12-03 [status-mot-provetesten](996-2026-12-03-19-45-00-status-mot-provetesten.md) — fr-2 (3.4) er krysset av i lista, men del A (tastatur) er ikke gjort (avkrysningen fjernet 2026-12-03)
 - [x] 2026-12-03 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — forkast de ucommittede endringene i prd.md, EXPERIENCE.md og ordbank.md på 3.4-grenen (dekket av #64) (løst 2026-12-03)
 - [x] 2026-12-03 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — Carmen og Idun har ikke sagt ja til den strammede introduksjonsteksten (løst 2026-12-04 for Idun, Carmen står igjen, se under)
-- [ ] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — fyll ut feltene i samtykkeskjemaet (lagringssted, hvem som ser opptaket, slettedato, kontakt, veileder)
-- [ ] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — spør veilederen om meldeplikt til Sikt for lydopptak før 7.12
-- [ ] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — slett opptakene etter vurderingen (dato og ansvarlig settes)
+- [x] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — fyll ut feltene i samtykkeskjemaet (lagringssted, hvem som ser opptaket, slettedato, kontakt, veileder) (gjelder ikke: ingen opptak, B7 avgjort 4.12) (løst 2026-12-04)
+- [x] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — spør veilederen om meldeplikt til Sikt for lydopptak før 7.12 (gjelder ikke: ingen opptak, B7 avgjort 4.12) (løst 2026-12-04)
+- [x] 2026-12-03 [samtykkeskjema-opptak](994-2026-12-03-20-09-31-samtykkeskjema-opptak.md) — slett opptakene etter vurderingen (dato og ansvarlig settes) (gjelder ikke: ingen opptak, B7 avgjort 4.12) (løst 2026-12-04)
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — gruppen er uenig om utførelsen av prøvetesten; muligheten for samme person i prøvetest og brukertest er midlertidig og kan bli endret
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — gruppen godkjenner forslaget om at testlederen ikke sier til P0 om svarene var riktige, og merkingen av P0 i resultatet
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — Carmen har ikke sagt ja til den strammede introduksjonsteksten
