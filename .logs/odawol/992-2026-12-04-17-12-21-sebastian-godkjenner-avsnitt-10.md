@@ -23,3 +23,24 @@ Oda spurte om 3.4 og Epic 3 kan markeres som ferdige, og hva som gjenstår med #
 - PR #81 må godkjennes og flettes.
 - Carmen har ikke svart på forslaget i avsnitt 10 (P0 og testlederen).
 - Sebastian og Idun har ikke godkjent oppgavelappene og rubrikken (B2, B3, B9). Når de har det, skal `[ASSUMPTION]` fjernes.
+
+## 2026-12-04 kl. 20:42 — Odawol
+
+### Oppgave
+Se om det var tilbakemeldinger på #81, slå sammen #81 og legge statusendringen for lappene og rubrikken (B2, B3, B9) i en egen PR.
+
+### Plan
+- Les godkjenningene og kommentarene i #81.
+- Squash-merge #81.
+- Lag en ny branch fra `main` i en midlertidig worktree, oppdater statusen og åpne en PR.
+
+### Resultat
+- #81: Idun godkjente på siste commit (`03e2aa2`). Hun kontrollerte svarene mot fasiten og `37d2d7e` og godkjente avsnitt 10 på nytt. Sebastian sa ja i en kommentar. Ingen kommentarer i koden, og sjekkene var grønne. Ingenting måtte rettes.
+- #81 er squash-merget til `main` (`0590224`). Branchen ble ikke slettet, fordi auto-modus nektet `--delete-branch`.
+- PR #83 (`docs/lapper-godkjent-av-alle`):
+  - `brukertest-resultat.md`: `[ASSUMPTION]` og «har ikke svart» er fjernet fra statusen og frontmatter. Avsnitt 6 sier at gruppen har valgt at én del av A er nok (B9), og eksemplene for vurdererne står ikke lenger som forslag.
+  - `gruppens-avklaringer-2026-12-01.md`: B2, B3 og B9 er markert som avgjort 4. desember.
+- Selve lappene, svarene og rubrikken er ikke endret.
+
+### Åpne punkter
+- #83 må godkjennes og slås sammen før lappene skrives ut til prøvetesten 5. desember.
