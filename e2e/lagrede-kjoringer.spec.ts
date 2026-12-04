@@ -36,6 +36,19 @@ test('uten lagrede kjøringer: «Ingen lagrede kjøringer ennå.»', async ({ pa
   await expect(page.getByText('Ingen lagrede kjøringer ennå.')).toBeVisible()
 })
 
+test('blokkert lagring: siden sier at nettleseren ikke tillater lagring (L4)', async ({ page }) => {
+  await page.addInitScript(() => {
+    const blokkert = () => {
+      throw new DOMException('Lagringen er blokkert', 'SecurityError')
+    }
+    Storage.prototype.getItem = blokkert
+    Storage.prototype.setItem = blokkert
+  })
+  await page.goto('/#/lagrede-kjoringer')
+  await expect(page.getByText('Nettleseren tillater ikke lagring. Lagrede kjøringer er derfor ikke tilgjengelige.')).toBeVisible()
+  await expect(page.getByText('Ingen lagrede kjøringer ennå.')).toHaveCount(0)
+})
+
 test('én linje per ferdigprodukt, sletting med bekreftelse i linjen, og neste opplasting er uten sammenligning (FR-21)', async ({ page }) => {
   await beregn(page, 'testeksempel-01.xlsx')
   await beregn(page, 'testeksempel-02.xlsx')

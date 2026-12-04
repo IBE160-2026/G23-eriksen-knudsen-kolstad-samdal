@@ -240,6 +240,7 @@ Godkjent 22.11 (U12). Kritiske deler, endringslisten og knappen for forfalt meng
 | Bare bestillingsplan | Resultat | Ingen kapasitetsseksjon og ingen knapp for den i seksjonsmenyen |
 | Begge valgt | Resultat | Kapasitetspanelet står sist, med egen knapp i seksjonsmenyen. Eksporten inneholder bare bestillingsplanen (FR-30) |
 | Ingen lagrede kjøringer | Lagrede kjøringer | «Ingen lagrede kjøringer ennå.» |
+| Lagring blokkert | Lagrede kjøringer | «Nettleseren tillater ikke lagring. Lagrede kjøringer er derfor ikke tilgjengelige.» i en informasjonsboks, i stedet for «Ingen lagrede kjøringer ennå.» (Story 4.4, L4) |
 | Sletting feilet | Lagrede kjøringer | «Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.» Listen er uendret, og fokus går tilbake til «Slett» (Story 4.4, L5) |
 | Sammenslått visning (bare hvis ytelsen krever det) | Resultattabell | Én linje per del med varenummer, beskrivelse, eksepsjonsmarkør og første uke med eksepsjon. «Fold ut alle» og «Fold sammen alle». Et hopp fra kritiske deler folder ut delen først |
 

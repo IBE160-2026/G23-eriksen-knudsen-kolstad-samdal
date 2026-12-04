@@ -5,13 +5,15 @@ import { lesAlleLagredeKjoringer, slettLagretKjoring } from '../lagring/lagrede-
 
 /** Det siden trenger. Testene gir sin egen. */
 export type LagredeKjoringerKilde = {
-  hent: () => LagretKjoring[]
+  /** Null når nettleseren ikke tillater lagring (L4). */
+  hent: () => LagretKjoring[] | null
   slett: (varenummer: string) => boolean
 }
 
-/** De lagrede kjøringene, med den nyeste øverst (L1 i spec-en for 4.4). */
-export function hentLagredeKjoringer(): LagretKjoring[] {
-  return [...lesAlleLagredeKjoringer()].sort((a, b) => b.tidspunkt.localeCompare(a.tidspunkt))
+/** De lagrede kjøringene, med den nyeste øverst (L1 i spec-en for 4.4), eller null når lagringen er blokkert (L4). */
+export function hentLagredeKjoringer(): LagretKjoring[] | null {
+  const kjoringer = lesAlleLagredeKjoringer()
+  return kjoringer === null ? null : [...kjoringer].sort((a, b) => b.tidspunkt.localeCompare(a.tidspunkt))
 }
 
 export const NETTLESERENS_KJORINGER: LagredeKjoringerKilde = {

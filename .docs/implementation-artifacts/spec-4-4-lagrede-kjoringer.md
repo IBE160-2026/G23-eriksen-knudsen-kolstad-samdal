@@ -2,7 +2,7 @@
 title: 'Story 4.4: Lagrede kjøringer'
 type: 'feature'
 created: '2026-12-03'
-status: 'draft'
+status: 'ready-for-dev'
 baseline_commit: '21126c4'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -26,7 +26,7 @@ context:
 | L1 | Rekkefølgen på linjene. Ingen dokumenter sier noe | Nyeste kjøring øverst |
 | L2 | Hvor går fokus når kjøringen er slettet? Linjen med «Slett» er borte | Til «Slett» i linjen som nå står på samme plass (eller linjen over), og til h1 når listen er tom. Meldingen «Lagret kjøring er slettet …» står øverst på siden og kunngjøres én gang, gjennom statusregionen (endret 4. desember, D1) |
 | L3 | Et utdrag appen ikke forstår (ukjent versjon, ødelagt JSON) | Står ikke i listen, siden det regnes som om det ikke finnes (AD-10). Det blir erstattet ved neste kjøring for ferdigproduktet. Godtatt for v1, der bare versjon 1 finnes (D1) |
-| L4 | Blokkert lagring | Siden viser «Ingen lagrede kjøringer ennå.», som er sant: appen kan ikke huske noe |
+| L4 | Blokkert lagring | **Endret 4. desember (Carmens kontroll, avgjort av Idun):** siden viser «Nettleseren tillater ikke lagring. Lagrede kjøringer er derfor ikke tilgjengelige.» i stedet for «Ingen lagrede kjøringer ennå.», som kunne villede. `lesAlleLagredeKjoringer` gir `null` når lagringen er blokkert. Står i EXPERIENCE.md › Tilstander |
 | L5 | Sletting som feiler (lagringen blokkert mellom visning og sletting) | «Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.» Listen er uendret, og fokus går tilbake til «Slett». Står i EXPERIENCE.md › Tilstander (D1) |
 | L6 | Esc i bekreftelsen | Gjør det samme som «Avbryt» |
 | L7 | Hva heter «Slett» for skjermleseren, når det står én per linje? | «Slett lagret kjøring for Kontorstol Basic (100-002)», både i linjen og i bekreftelsen |
@@ -69,5 +69,6 @@ context:
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
 | 2026-12-04 | Sebastians gjennomgang av #69: L1–L7 godkjent av Sebastian og Idun (4. desember, D1 A) med endringer. L2: meldingen kunngjøres én gang, gjennom statusregionen, og fokus går til neste «Slett» eller h1. L5 står i EXPERIENCE.md. L3 godtas for v1. D2 A: en slettet kjøring som vises på Resultat, fjernes derfra (ny handling `SLETTET_LAGRET_KJORING`). Felles hjelper for kunngjøring (`app/kunngjoring.ts`), bekreftelsen er en gruppe med spørsmålet som navn, «Slett» i bekreftelsen er sekundærknapp med eget navn, og listen hentes på nytt bare ved vellykket sletting. Nye tester for nyeste øverst, sletting som feiler og sletting av kjøringen som vises | Claude (for Idun) |
 | 2026-12-04 | Punkt 3 i #80 (Carmens godkjenning av #66): Always sier at en lagret kjøring kan forsvinne når neste lagring feiler (D2 i 4.1). Den nyeste 4.3 er hentet inn (med 4.1, #78 og 4.2 fra `main`). Sebastian har kontrollert rettelsene i `859de7d` uten nye merknader | Claude (for Idun) |
+| 2026-12-04 | Carmens kontroll av #69: L4 endret (Idun, A). Blokkert lagring gir egen melding, og `lesAlleLagredeKjoringer` gir `null` når lagringen er blokkert, også når nøklene kan gås gjennom, men lesingen kaster. Tester i lagringen, UI-et og e2e. Status `ready-for-dev`. `main` med 4.3 er hentet inn (`sider.css`: stilene for 4.3 og 4.4 er begge med) | Claude (for Idun) |
 
 </frozen-after-approval>

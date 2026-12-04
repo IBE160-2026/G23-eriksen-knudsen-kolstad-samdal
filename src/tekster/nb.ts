@@ -1040,6 +1040,8 @@ export const lagringOgEksport = {
   /** Siden Lagrede kjøringer (Story 4.4, UX-DR30, EXPERIENCE.md). */
   lagredeKjoringer: {
     ingen: 'Ingen lagrede kjøringer ennå.',
+    /** Når nettleseren ikke tillater lagring (L4 i spec-en for 4.4, Carmens kontroll). */
+    blokkert: 'Nettleseren tillater ikke lagring. Lagrede kjøringer er derfor ikke tilgjengelige.',
     kjort: (tidspunkt: string) => `Kjørt ${tidspunkt}`,
     slett: 'Slett',
     /** Det tilgjengelige navnet på «Slett» i en linje og i bekreftelsen, så knappene ikke bare heter «Slett». */

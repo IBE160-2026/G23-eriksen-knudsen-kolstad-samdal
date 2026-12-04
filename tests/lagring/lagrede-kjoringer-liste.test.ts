@@ -37,12 +37,22 @@ describe('lesAlleLagredeKjoringer (AD-10)', () => {
   it('et utdrag appen ikke forstår, er ikke med', () => {
     const lager = medTo()
     lager.data.set(nokkelForKjoring('100-009'), '{ødelagt')
-    expect(lesAlleLagredeKjoringer(lager).map((k) => k.ferdigprodukt.varenummer)).toEqual(['100-002', '100-001'])
+    expect(lesAlleLagredeKjoringer(lager)?.map((k) => k.ferdigprodukt.varenummer)).toEqual(['100-002', '100-001'])
   })
 
-  it('uten lagrede kjøringer og ved blokkert lagring er listen tom', () => {
+  it('uten lagrede kjøringer er listen tom, og blokkert lagring gir null (L4)', () => {
     expect(lesAlleLagredeKjoringer(minneLager())).toEqual([])
-    expect(lesAlleLagredeKjoringer(null)).toEqual([])
+    expect(lesAlleLagredeKjoringer(null)).toBeNull()
+    // Nøklene kan gås gjennom, men lesingen kaster (som i e2e-oppsettet for blokkert lagring).
+    const lesingKaster: Listelager = {
+      getItem: () => {
+        throw new DOMException('Blokkert', 'SecurityError')
+      },
+      removeItem: () => undefined,
+      key: () => 'cosi-mrp:kjoring:100-002',
+      length: 1,
+    }
+    expect(lesAlleLagredeKjoringer(lesingKaster)).toBeNull()
     const kaster: Listelager = {
       getItem: () => null,
       removeItem: () => undefined,
@@ -51,7 +61,7 @@ describe('lesAlleLagredeKjoringer (AD-10)', () => {
       },
       length: 1,
     }
-    expect(lesAlleLagredeKjoringer(kaster)).toEqual([])
+    expect(lesAlleLagredeKjoringer(kaster)).toBeNull()
   })
 })
 

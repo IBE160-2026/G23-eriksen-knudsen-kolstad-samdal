@@ -7,6 +7,8 @@
 // Når kjøringen er slettet, står meldingen øverst på siden og kunngjøres én gang, gjennom statusregionen (L2). Fokus går
 // til «Slett» i linjen som nå står på samme plass (eller linjen over), og til h1 når listen er tom. Vises den slettede
 // kjøringen på Resultat, fjernes den derfra også (D2). Feiler slettingen, er listen uendret, og fokus går tilbake til «Slett».
+//
+// Tillater ikke nettleseren lagring, sier siden det, i stedet for «Ingen lagrede kjøringer ennå.» (L4, Carmens kontroll).
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { useKunngjoring } from '../../app/kunngjoring.ts'
@@ -20,7 +22,8 @@ const t = lagringOgEksport.lagredeKjoringer
 export function LagredeKjoringer({ kilde = NETTLESERENS_KJORINGER }: { kilde?: LagredeKjoringerKilde }) {
   const { send } = useTilstand()
   const { kunngjor } = useKunngjoring()
-  const [kjoringer, setKjoringer] = useState<LagretKjoring[]>(() => kilde.hent())
+  /** Null når nettleseren ikke tillater lagring (L4). */
+  const [kjoringer, setKjoringer] = useState<LagretKjoring[] | null>(() => kilde.hent())
   /** Varenummeret til linjen som spør om sletting, eller null. */
   const [sporsmal, setSporsmal] = useState<string | null>(null)
   const [melding, setMelding] = useState<string | null>(null)
@@ -53,9 +56,9 @@ export function LagredeKjoringer({ kilde = NETTLESERENS_KJORINGER }: { kilde?: L
   function slett(varenummer: string) {
     const ok = kilde.slett(varenummer)
     if (ok) {
-      const plass = kjoringer.findIndex((k) => k.ferdigprodukt.varenummer === varenummer)
+      const plass = (kjoringer ?? []).findIndex((k) => k.ferdigprodukt.varenummer === varenummer)
       const nye = kilde.hent()
-      fokusTil.current = (nye[plass] ?? nye[plass - 1])?.ferdigprodukt.varenummer ?? null
+      fokusTil.current = (nye?.[plass] ?? nye?.[plass - 1])?.ferdigprodukt.varenummer ?? null
       setKjoringer(nye)
       send({ type: 'SLETTET_LAGRET_KJORING', varenummer })
     } else {
@@ -81,9 +84,9 @@ export function LagredeKjoringer({ kilde = NETTLESERENS_KJORINGER }: { kilde?: L
         {felles.visninger.lagredeKjoringer}
       </h1>
       {melding !== null && <p className="lagrede-melding">{melding}</p>}
-      {kjoringer.length === 0 ? (
+      {kjoringer === null || kjoringer.length === 0 ? (
         <div className="informasjonsboks">
-          <p>{t.ingen}</p>
+          <p>{kjoringer === null ? t.blokkert : t.ingen}</p>
         </div>
       ) : (
         <ul className="lagrede-kjoringer">

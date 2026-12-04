@@ -24,6 +24,13 @@ describe('Lagrede kjøringer (UX-DR30)', () => {
     expect(html).toContain('Ingen lagrede kjøringer ennå.')
   })
 
+  it('blokkert lagring: egen melding, ikke «Ingen lagrede kjøringer ennå.» (L4)', () => {
+    const html = tegn({ hent: () => null, slett: () => false })
+    expect(html).toContain('Nettleseren tillater ikke lagring. Lagrede kjøringer er derfor ikke tilgjengelige.')
+    expect(html).not.toContain('Ingen lagrede kjøringer ennå.')
+    expect(html).not.toContain('lagret-kjoring')
+  })
+
   it('én linje per ferdigprodukt med beskrivelse, varenummer i code, tidspunkt og «Slett» med eget navn', () => {
     const html = tegn({ hent: () => [LAGRET_KJORING_01], slett: () => true })
     expect(html).toContain('<span class="lagret-kjoring-beskrivelse">Kontorstol Basic</span>')
