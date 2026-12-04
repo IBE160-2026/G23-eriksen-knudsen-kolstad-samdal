@@ -202,14 +202,3 @@ export function lesAlleLagredeKjoringer(lager: Listelager | null = nettleserensL
     return []
   }
 }
-
-/** Sletter den lagrede kjøringen for ett ferdigprodukt (FR-21). Andre ferdigprodukter røres ikke. Gir false hvis det feilet. */
-export function slettLagretKjoring(varenummer: string, lager: Listelager | null = nettleserensListelager()): boolean {
-  if (!lager) return false
-  try {
-    lager.removeItem(nokkelForKjoring(varenummer))
-    return true
-  } catch {
-    return false
-  }
-}
