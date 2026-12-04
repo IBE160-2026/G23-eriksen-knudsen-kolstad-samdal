@@ -17,7 +17,9 @@ Oda spurte om 3.4 og Epic 3 kan markeres som ferdige, og hva som gjenstår med #
 - Kontroll 2b: det er Idun som har ansvaret (avtalt i #63). Oda har i tillegg åpnet https://cosi-mrp-brukertest.vercel.app i et privat vindu uten innlogging 4.12, og er en ekstra kilde. Idun er varslet i en kommentar i #63. Punktet i `issues.md` er oppdatert, men står fortsatt åpent til Idun har ført inn commit og sjekksum.
 
 - #68 (Story 4.3): Oda svarte ja til E5 i en kommentar 4.12 (et hopp fra Endringer slår av «Vis bare kritiske deler» når delen er skjult, og statusregionen sier fra; resten av G1 står). #68 venter fortsatt på #78 og #67, på at flettekonfliktene løses, og på Carmens godkjenning.
+- Oda godkjente oppgavelappene og rubrikken (B2, B3, B9) 4.12, og opplever hele brukertestdokumentet som tydelig. Ført inn i #81 (`gruppens-avklaringer` og statusen i `brukertest-resultat.md`). Sebastian og Idun er spurt i en kommentar i #81. `[ASSUMPTION]` står til de har svart.
 
 ### Åpne punkter
 - PR #81 må godkjennes og flettes.
 - Carmen har ikke svart på forslaget i avsnitt 10 (P0 og testlederen).
+- Sebastian og Idun har ikke godkjent oppgavelappene og rubrikken (B2, B3, B9). Når de har det, skal `[ASSUMPTION]` fjernes.

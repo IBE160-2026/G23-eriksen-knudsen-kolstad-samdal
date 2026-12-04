@@ -34,3 +34,4 @@
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — kontroll 2b (ansvarlig: Idun, avtalt i #63): åpne brukertest-bygget (37d2d7e) i privat vindu, og skriv commit og sjekksum for testeksempel 01 inn i brukertestdokumentet. Oda har verifisert i tillegg 4.12: adressen åpnet i privat vindu uten innlogging
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — funn 3 (D, 200 % med panelet åpent): gruppen avgjør alvorlighet og ansvarlig (forslag: kan vente)
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — «Klar for prøvetesten» i konklusjonen for 3.4 er ikke fylt ut
+- [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — Sebastian og Idun har ikke godkjent oppgavelappene og rubrikken (B2, B3, B9); fjern [ASSUMPTION] når de har det
