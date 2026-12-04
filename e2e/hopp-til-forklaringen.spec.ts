@@ -562,3 +562,34 @@ test.describe('«Vis» i «har også» og fokus på overskriften (Carmen, #57)',
     await expect(overskrift).not.toHaveCSS('outline-style', 'none')
   })
 })
+
+test.describe('Funnene fra NVDA-testen (Story 3.4)', () => {
+  test.use({ viewport: { width: 1366, height: 768 } })
+
+  test('funn 1: delens felt har lager, sikkerhetslager og ledetid i navnet', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-003', 'bruttobehov', 1).click()
+    // Uke 1 → radnavnet → delens felt.
+    await page.keyboard.press('ArrowLeft')
+    await page.keyboard.press('ArrowLeft')
+    const felt = del(page, '300-003').locator('[data-k="0"]')
+    await expect(felt).toBeFocused()
+    await expect(felt).toHaveAttribute(
+      'aria-label',
+      '300-003 Hjul, Komponent (Kjøpes inn), lagerbeholdning 80, sikkerhetslager 30, ledetid 1 uke, Kritisk del',
+    )
+  })
+
+  test('funn 2: Esc i tabellen lukker panelet og kunngjør «Forklaringen er lukket.», også andre gang', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    const status = page.locator('[role="status"]').first()
+    for (let gang = 0; gang < 2; gang++) {
+      await celle(page, '300-003', 'nettobehov', 1).click()
+      await expect(panel(page)).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(panel(page)).toHaveCount(0)
+      expect(await fokus(page)).toEqual({ del: '300-003', r: 3, k: 2 })
+      await expect(status).toHaveText('Forklaringen er lukket.')
+    }
+  })
+})

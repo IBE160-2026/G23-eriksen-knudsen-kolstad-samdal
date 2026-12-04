@@ -582,7 +582,14 @@ export type Sammenligningslinje =
   | { gruppe: 'DEL'; endring: 'NY' | 'FJERNET'; varenummer: string; beskrivelse: string }
 
 /** Endringslinjene i fast rekkefølge (AD-11). Ingen linjer betyr «ingen endringer» (FR-20). */
-export type Sammenligning = { linjer: Sammenligningslinje[] }
+export type Sammenligning = {
+  /**
+   * Tidspunktet for kjøringen det sammenlignes med (det forrige utdraget), som ISO 8601-tekst, slik `LagretKjoring.tidspunkt`.
+   * Ikke formatert: overskriften «13.11 kl. 07:31 → 08:04» lages i tekster/ (UX-DR20, Story 4.3).
+   */
+  forrigeTidspunkt: string
+  linjer: Sammenligningslinje[]
+}
 
 // ===========================================================================
 // Kjøringen (AD-3, AD-12)

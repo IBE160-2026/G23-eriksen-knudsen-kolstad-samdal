@@ -14,6 +14,7 @@ import type {
   Feilsted,
   Filfeilkode,
   HoppetOverKontroll,
+  Lagringsstatus,
   Valideringsfeil,
   Valideringskode,
 } from '../domene/typer.ts'
@@ -101,6 +102,11 @@ export const felles = {
         `${tall(kritiskeDeler)} ${kritiskeDeler === 1 ? 'kritisk del' : 'kritiske deler'}.`,
       /** Når bestillingsplanen ikke er beregnet (bare produksjonskapasitet er valgt, Epic 5). */
       ferdigUtenPlan: 'Kjøringen er ferdig. Filen er lest og har ingen feil.',
+      /**
+       * Kunngjøringen når kjøringen ikke kan lagres: ferdig-meldingen og så meldingen om lagringen, i én tekst (Story 4.1, V3),
+       * så den ene ikke erstatter den andre i statusregionen.
+       */
+      ferdigIkkeLagret: (ferdig: string) => `${ferdig} ${resultat.ikkeLagret}`,
     },
   },
   // Veiledning (Story 1.4, UX-DR31): hvordan nettsiden brukes. Utfyllingen av malen står i malens ark Veiledning.
@@ -706,6 +712,17 @@ export const resultat = {
     felles.sidetittel(`${beskrivelse} (${varenummer}) – ${felles.visninger.resultat}`),
   horisont: (uker: number) => `Horisont: ${uker} ${uker === 1 ? 'uke' : 'uker'}`,
   kjort: (tidspunkt: string) => `Kjørt ${tidspunkt}`,
+  /** Lagringsstatusen i kjøringslinjen, som tekst (Story 4.1, UX-DR13). */
+  lagringsstatus: {
+    LAGRET: 'Lagret i nettleseren',
+    IKKE_LAGRET_BLOKKERT: 'Ikke lagret',
+    IKKE_LAGRET_FULL: 'Ikke lagret',
+    IKKE_LAGRET_BARE_KAPASITET: 'Ikke lagret',
+  } satisfies Record<Lagringsstatus, string>,
+  /** Statusmeldingen når lagringen er blokkert eller full (NFR-10, UX-DR29, EXPERIENCE.md). Samme for begge (V2 i spec-en for 4.1). */
+  ikkeLagret:
+    'Kjøringen blir ikke lagret, fordi nettleseren ikke tillater lagring. Neste opplasting kan ikke sammenlignes. ' +
+    'Eksporter til Excel for å ta vare på den.',
   lastOppNyFil: 'Last opp ny fil',
   // Midlertidig til beregningen er bygd (Epic 2, deferred-work.md). Resultat skal ikke se ut som en ferdig plan.
   ikkeBeregnet: [
@@ -804,8 +821,18 @@ export const resultat = {
     celleNavn: (varenummer: string, beskrivelse: string, rad: string, uke: number, verdi: number, eksepsjoner: string[]) =>
       [`${varenummer} ${beskrivelse}`, rad, `Uke ${uke}`, formaterTall(verdi), ...eksepsjoner].join(', '),
     radnavnNavn: (varenummer: string, beskrivelse: string, rad: string) => `${varenummer} ${beskrivelse}, ${rad}`,
-    feltNavn: (varenummer: string, beskrivelse: string, type: string, kritisk: boolean, eksepsjoner: string[]) =>
-      [`${varenummer} ${beskrivelse}`, type, ...(kritisk ? ['Kritisk del'] : []), ...eksepsjoner].join(', '),
+    /**
+     * Navnet på delens felt når det har fokus. Lager, sikkerhetslager og ledetid er med, siden de står synlig i feltet og NVDA i
+     * fokusmodus bare leser navnet (funn 1 i tastatur- og NVDA-testen, Story 3.4).
+     */
+    feltNavn: (
+      varenummer: string,
+      beskrivelse: string,
+      type: string,
+      lagerOgLedetid: string[],
+      kritisk: boolean,
+      eksepsjoner: string[],
+    ) => [`${varenummer} ${beskrivelse}`, type, ...lagerOgLedetid, ...(kritisk ? ['Kritisk del'] : []), ...eksepsjoner].join(', '),
     filter: {
       bareKritiske: 'Vis bare kritiske deler',
       viser: (synlige: number, totalt: number) => `Viser ${formaterTall(synlige)} av ${formaterTall(totalt)} deler`,
@@ -869,6 +896,8 @@ export const resultat = {
     /** Navnet på `<aside>` (EXPERIENCE.md › Forklaringspanel). */
     navn: 'Forklaring',
     lukk: 'Lukk',
+    /** Kunngjøres i statusregionen når panelet lukkes. Ellers sier skjermleseren ingenting når fokus allerede står på cellen (funn 2, Story 3.4). */
+    lukket: 'Forklaringen er lukket.',
     /** «300-003 Hjul – Nettobehov, uke 1», «300-003 Hjul – Nettobehov» eller «300-003 Hjul». */
     overskrift: {
       celle: (varenummer: string, beskrivelse: string, rad: string, uke: number) => `${varenummer} ${beskrivelse} – ${rad}, uke ${uke}`,
