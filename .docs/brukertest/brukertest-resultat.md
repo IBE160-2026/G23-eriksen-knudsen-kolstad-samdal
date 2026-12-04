@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er ikke godkjent av alle, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av Carmen og Oda, men ikke av alle, og ingen test er gjort
 created: 2026-12-01
 updated: 2026-12-04
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-04
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Carmen (1. desember) og Oda (4. desember) har godkjent dem. Sebastian og Idun har ikke svart. Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
@@ -185,7 +185,7 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
-Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **Inntil videre er det åpnet for at P0 også kan gjøre brukertesten 7.–10. desember** (Oda, 4. desember). Det betyr ikke at det blir slik, bare at det er mulig. Gruppen er uenig om hvordan prøvetesten skal gjøres, og har lite tid og få folk tilgjengelig, så dette kan bli endret. Gjør P0 brukertesten, er ulempen at P0 har sett oppgavene og kan ha fått vite hva som er riktig svar når brukertesten gjøres. Forslag: testlederen sier ikke til P0 om svarene var riktige etter prøvetesten, og P0 merkes i resultatet (avsnitt 11). Idun ville 4. desember at P0 ikke skulle være med i brukertesten. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
+Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **Inntil videre er det åpnet for at P0 også kan gjøre brukertesten 7.–10. desember** (Oda, 4. desember). Det betyr ikke at det blir slik, bare at det er mulig. Gruppen er uenig om hvordan prøvetesten skal gjøres, og har lite tid og få folk tilgjengelig, så dette kan bli endret. Gjør P0 brukertesten, er ulempen at P0 har sett oppgavene og kan ha fått vite hva som er riktig svar når brukertesten gjøres. **Godtatt av Idun og Sebastian (4. desember):** testlederen sier ikke til P0 om svarene var riktige etter prøvetesten, og P0 merkes i resultatet (avsnitt 11). Idun godkjente i #77, og Sebastian ga godkjenningen til Oda på Teams. Carmen har ikke svart. Idun ville 4. desember at P0 ikke skulle være med i brukertesten. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
 | | |
 |---|---|
