@@ -395,6 +395,14 @@
   color: var(--ink-secondary);
 }
 
+/* Statusmeldingen når kjøringen ikke kan lagres (Story 4.1, UX-DR29): tekst med «ⓘ» i linjen, uten boks og lukkeknapp
+   (DESIGN.md › Kjøringslinje). */
+.kjoringslinje-statusmelding {
+  max-width: 60ch;
+  font-size: var(--typography-label-size);
+  color: var(--ink-primary);
+}
+
 .kjoringslinje > .knapp {
   margin-left: auto;
 }
