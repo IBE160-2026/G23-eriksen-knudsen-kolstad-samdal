@@ -151,5 +151,6 @@
 - [ ] 2026-12-04 [epic-4-rettelser-kontroll](946-2026-12-04-19-36-07-epic-4-rettelser-kontroll.md) — etter #81: fjern `[ASSUMPTION]` i `brukertest-resultat.md`, og stryk «Gruppen kan velge «begge må med» i stedet» og «(forslag, til gruppen er enig)» i avsnitt 6
 - [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — sett Windows-skaleringen til 125 % før prøvetesten (150 % gir 1280 × 800, under kravet 1366 × 768)
 - [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — forhåndsprøven av forklaringspanelet (avsnitt 9, B11) er ikke gjort: gruppen avgjør hvordan den håndteres før prøvetesten
-- [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — svar på #58: funn 3 (alvorlighet) og «Klar for prøvetesten» ja/nei
+- [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — svar på #58: funn 3 (alvorlighet) og «Klar for prøvetesten» ja/nei (løst 2026-12-04: «kan vente» og «ja» lagt inn på #58)
 - [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — etter prøvetesten: fyll ut avsnitt 10 og punkt 3, 7 og 9 i avsnitt 2 i `brukertest-resultat.md`
+- [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — funn 3 i 3.4 (200 % zoom med panelet åpent) har ingen ansvarlig: avgjøres etter brukertesten 11.–14. desember (Sebastian tar det ikke)
