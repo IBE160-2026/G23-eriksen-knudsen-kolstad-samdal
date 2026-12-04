@@ -2,8 +2,8 @@
 
 - [x] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — gjennomføre NVDA-testen (del B) med den nye siden, og føre svarene inn i testskjemaet (løst 2026-12-03)
 - [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — sjekke i vanlig Chrome om bestillingslisten blir tom og hvit etter at man har tabbet gjennom den
-- [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — sette alvorlighet, sted for retting og ansvarlig på funn 1 (B11) og funn 2 (B20) i tilgjengelighetstesten
-- [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — B20: sjekke om fokus kommer tilbake til cellen når panelet lukkes med Esc
+- [x] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — sette alvorlighet, sted for retting og ansvarlig på funn 1 (B11) og funn 2 (B20) i tilgjengelighetstesten (løst 2026-12-04)
+- [x] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — B20: sjekke om fokus kommer tilbake til cellen når panelet lukkes med Esc (løst 2026-12-04)
 - [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — føre NVDA-versjon og Chrome-versjon inn i oppsettet i testskjemaet
 - [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — si fra til Carmen at B18 er gjort, så punktet om NVDA-test av feiloppsummeringen kan lukkes
 - [ ] 2026-12-03 [nvda-steg-for-steg](999-2026-12-03-10-55-46-nvda-steg-for-steg.md) — del A (bare tastatur) i tilgjengelighetstesten er ikke gjort
@@ -24,3 +24,6 @@
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — gruppen er uenig om utførelsen av prøvetesten; muligheten for samme person i prøvetest og brukertest er midlertidig og kan bli endret
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — gruppen godkjenner forslaget om at testlederen ikke sier til P0 om svarene var riktige, og merkingen av P0 i resultatet
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — Carmen har ikke sagt ja til den strammede introduksjonsteksten
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — godkjenne og flette #65, og få rettelsene inn på brukertest før prøvetesten 5. desember
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — fylle inn byggreferansen for NVDA-testen 3. desember i raden «Bygg» i tilgjengelighetstesten
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — føre inn den ordrette NVDA-teksten fra den nye testen av B11 og B20
