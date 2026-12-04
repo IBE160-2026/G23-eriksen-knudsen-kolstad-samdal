@@ -44,3 +44,20 @@ Se om det var tilbakemeldinger på #81, slå sammen #81 og legge statusendringen
 
 ### Åpne punkter
 - #83 må godkjennes og slås sammen før lappene skrives ut til prøvetesten 5. desember.
+
+## 2026-12-04 kl. 21:29 — Odawol
+
+### Oppgave
+Slå sammen #83 uten godkjenning fra en annen, etter en forklarende kommentar. Oda bestemte dette på vegne av gruppen.
+
+### Plan
+- Sjekke om `main` krever godkjenning før sammenslåing. Det gjør den ikke, siden `main` ikke har branch-beskyttelse.
+- Sjekke den røde sjekken på #83. Den skyldtes grensen for antall Vercel-bygg i `g23-eriksen-knudsen-kolstad-samdal`, ikke innholdet.
+- Skrive Odas kommentar i #83 og squash-merge.
+
+### Resultat
+- Kommentar i #83: innholdet i B2, B3 og B9 er godkjent av alle fire (Carmen 1.12, Oda 4.12, Idun og Sebastian i #81).
+- #83 er squash-merget til `main` (`254bf21`). `[ASSUMPTION]` er dermed borte fra lappene og rubrikken på `main`, og lappene kan skrives ut.
+
+### Åpne punkter
+Ingen.
