@@ -32,3 +32,5 @@
 - [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — ny NVDA-test mangler ordrett tekst for B11c (kritisk del), og for B20 er det ikke notert om cellen ble lest etter «Forklaringen er lukket.» (løst 2026-12-04)
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — «Forventet» i B20 sier at NVDA leser cellen, men etter #65 leses bare «Forklaringen er lukket.»: avgjøre om teksten under «Forventet» skal endres
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — kontroll 2b (ansvarlig: Idun, avtalt i #63): åpne brukertest-bygget (37d2d7e) i privat vindu, og skriv commit og sjekksum for testeksempel 01 inn i brukertestdokumentet. Oda har verifisert i tillegg 4.12: adressen åpnet i privat vindu uten innlogging
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — funn 3 (D, 200 % med panelet åpent): gruppen avgjør alvorlighet og ansvarlig (forslag: kan vente)
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — «Klar for prøvetesten» i konklusjonen for 3.4 er ikke fylt ut
