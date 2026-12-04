@@ -26,6 +26,7 @@
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — Carmen har ikke sagt ja til den strammede introduksjonsteksten
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — flette #79 (main → brukertest, med rettelsene fra #65) før prøvetesten 5. desember, ikke squash
 - [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — fylle inn byggreferansen for NVDA-testen 3. desember i raden «Bygg» i tilgjengelighetstesten (løst 2026-12-04, d90a2ad)
-- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — føre inn den ordrette NVDA-teksten fra den nye testen av B11 og B20
+- [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — føre inn den ordrette NVDA-teksten fra den nye testen av B11 og B20 (løst 2026-12-04)
 - [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — PR #81 (Sebastians godkjenning av avsnitt 10) må godkjennes og flettes
 - [ ] 2026-12-04 [sebastian-godkjenner-avsnitt-10](992-2026-12-04-17-12-21-sebastian-godkjenner-avsnitt-10.md) — Carmen har ikke svart på forslaget i avsnitt 10 (P0 og testlederen)
+- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — ny NVDA-test mangler ordrett tekst for B11c (kritisk del), og for B20 er det ikke notert om cellen ble lest etter «Forklaringen er lukket.»
