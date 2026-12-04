@@ -13,10 +13,11 @@
 //
 // Lagringen (Story 4.1, AD-12 steg 3 og 6): med bestillingsplan leses forrige utdrag for ferdigproduktet, og det nye
 // lagres som siste steg før kjøringen gis til tilstanden. Valideringsfeil, filfeil, uventet feil og tidsgrense lagrer
-// ingenting (FR-4, NFR-9). Sammenligningen med forrige utdrag (steg 4) kommer i Story 4.2 og 4.3.
+// ingenting (FR-4, NFR-9). Finnes et forrige utdrag, sammenlignes det med det nye (steg 4, Story 4.3).
 
 import type { Dispatch } from 'react'
-import type { Filfeil, Kjoring, LagretKjoring, Lagringsstatus, Valg, Valideringsresultat } from '../domene/typer.ts'
+import type { Filfeil, Kjoring, LagretKjoring, Lagringsstatus, Sammenligning, Valg, Valideringsresultat } from '../domene/typer.ts'
+import { sammenlign } from '../domene/sammenlign.ts'
 import { lagUtdrag } from '../domene/utdrag.ts'
 import { gjenopprettForrige, lagreKjoring, lesLagretKjoring, type Lagringssvar } from '../lagring/lagrede-kjoringer.ts'
 import { erWorkerSvar, type WorkerInn, type WorkerSvar } from '../worker/meldinger.ts'
@@ -153,13 +154,18 @@ function utfallFor(svar: WorkerSvar, { valg, filnavn }: { valg: Valg; filnavn: s
         const navn = { varenummer: ferdigprodukt.varenummer, beskrivelse: ferdigprodukt.beskrivelse }
         // En kjøring med bare produksjonskapasitet lagres ikke (FR-30).
         let lagring: Lagringsstatus = 'IKKE_LAGRET_BARE_KAPASITET'
+        let sammenligning: Sammenligning | null = null
         if (valg !== 'PRODUKSJONSKAPASITET') {
           // Bestillingsplanen er valgt, så worker-en skal ha gitt et resultat. Mangler det, er svaret ikke til å stole på.
           if (svar.resultat === null) return UVENTET
-          // Steg 3: forrige utdrag. Det brukes av sammenligningen i Story 4.3, og til å angre lagringen hvis noe feiler.
+          // Steg 3: forrige utdrag for ferdigproduktet, eller null ved første kjøring og blokkert lagring. Det brukes også til å
+          // angre lagringen hvis noe feiler etterpå (D1).
           const forrige = av.lesForrige(navn.varenummer)
+          // Steg 4: utdraget av den nye kjøringen, sammenlignet med det forrige (Story 4.3, FR-20).
+          const utdrag = lagUtdrag({ ferdigprodukt: navn, tidspunkt, resultat: svar.resultat })
+          sammenligning = forrige === null ? null : sammenlign(forrige, utdrag)
           // Steg 6: utdraget lagres som siste steg før kjøringen vises, når alt annet har gått bra.
-          lagring = av.lagre(lagUtdrag({ ferdigprodukt: navn, tidspunkt, resultat: svar.resultat }))
+          lagring = av.lagre(utdrag)
           if (lagring === 'LAGRET') angre = () => av.angreLagring(navn.varenummer, forrige)
         }
         const kjoring: Kjoring = {
@@ -170,7 +176,7 @@ function utfallFor(svar: WorkerSvar, { valg, filnavn }: { valg: Valg; filnavn: s
           horisont: svar.inndata.horisont,
           resultat: svar.resultat,
           kapasitet: svar.kapasitet,
-          sammenligning: null,
+          sammenligning,
           lagring,
         }
         av.send({ type: 'VIS_KJORING', kjoring })

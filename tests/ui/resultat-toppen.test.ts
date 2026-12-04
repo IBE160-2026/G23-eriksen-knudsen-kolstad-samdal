@@ -34,7 +34,7 @@ function forslag(frigivelsesuke: number, forfaltMengde: number): Bestillingsfors
 
 describe('tell (UX-DR15)', () => {
   it('fasit 01: 4 kritiske deler, 5 forslag i alt, 5 i uke 1 og 2 med forfalt mengde', () => {
-    expect(tell(RESULTAT_01)).toEqual({ kritiskeDeler: 4, forslagUke1: 5, forslagIAlt: 5, forslagForfalt: 2 })
+    expect(tell(RESULTAT_01)).toEqual({ kritiskeDeler: 4, forslagUke1: 5, forslagIAlt: 5, forslagForfalt: 2, endringer: null })
   })
 
   it('uke 1 teller bare frigivelsesuke 1, og forfalt teller bare forslag med forfalt mengde over 0', () => {
