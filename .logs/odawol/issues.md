@@ -25,5 +25,5 @@
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — gruppen godkjenner forslaget om at testlederen ikke sier til P0 om svarene var riktige, og merkingen av P0 i resultatet
 - [ ] 2026-12-04 [provetest-pr-og-duplikat](995-2026-12-03-20-05-00-provetest-pr-og-duplikat.md) — Carmen har ikke sagt ja til den strammede introduksjonsteksten
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — godkjenne og flette #65, og få rettelsene inn på brukertest før prøvetesten 5. desember
-- [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — fylle inn byggreferansen for NVDA-testen 3. desember i raden «Bygg» i tilgjengelighetstesten
+- [x] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — fylle inn byggreferansen for NVDA-testen 3. desember i raden «Bygg» i tilgjengelighetstesten (løst 2026-12-04, d90a2ad)
 - [ ] 2026-12-04 [nvda-ny-test-b11-b20](993-2026-12-04-15-27-55-nvda-ny-test-b11-b20.md) — føre inn den ordrette NVDA-teksten fra den nye testen av B11 og B20
