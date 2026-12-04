@@ -43,7 +43,7 @@ Oda meldte at Sebastian og Idun godkjenner introduksjonsteksten, uten setningen 
 - Oppdatere B1 og B4 i `gruppens-avklaringer-2026-12-01.md`, `brukertest-resultat.md` (status, avsnitt 1, 4, 10 og 11), EXPERIENCE.md › Brukertest og Åpne designbeslutninger 1, og PRD §8.1 og §9 nr. 4.
 
 ### Resultat
-- Commit `fb09966` på `docs/provetest-og-introduksjon-4-12` (pushet, PR #77, ingen reviewer satt): introduksjonen står som godkjent av Sebastian, Idun og Oda (3.–4.12). B4 har et tillegg «Inntil videre (Oda, 4. desember)»: det er åpnet for at samme person som gjør prøvetesten, også kan gjøre brukertesten. Det betyr ikke at det blir slik, bare at det er mulig (Oda presiserte dette). Iduns forslag 4.12 om at P0 ikke er med i brukertesten, er derfor ikke en fast regel.
+- Commit `fb09966` på `docs/provetest-og-introduksjon-4-12` (pushet, PR #77, reviewere Idun og Sebastian): introduksjonen står som godkjent av Sebastian, Idun og Oda (3.–4.12). B4 har et tillegg «Inntil videre (Oda, 4. desember)»: det er åpnet for at samme person som gjør prøvetesten, også kan gjøre brukertesten. Det betyr ikke at det blir slik, bare at det er mulig (Oda presiserte dette). Iduns forslag 4.12 om at P0 ikke er med i brukertesten, er derfor ikke en fast regel.
 - `brukertest-resultat.md` avsnitt 10 nevner ulempen (P0 har sett oppgavene) og har et forslag om at testlederen ikke sier til P0 om svarene var riktige. Avsnitt 11 sier at P0 merkes «gjorde prøvetesten 5.12» i merknaden, så resultatet kan leses med og uten P0.
 - Tolkningen «samme person som testperson i begge» er Claudes lesning av meldingen, ikke bekreftet av Oda.
 
