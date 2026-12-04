@@ -31,7 +31,7 @@ Sebastian ba om code review av #69 (Iduns Story 4.4), den siste PR-en i Epic 4 u
   - D2: A. Fjern kjøringen fra Resultat når den slettede er den som vises.
 - Lagt inn som review-kommentar (COMMENTED) på #69, 07:49Z: https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/69
 - Alle fem PR-ene i Epic 4 (#66–#70) har nå review fra Sebastian.
+- Rettelsen er også lagt som en kort kommentar på #70 (issuecomment-7405365427).
 
 ### Åpne punkter
 - Idun retter punkt 1–6 i #69, og gjør endringene for D1: A og D2: A (fjern kjøringen fra Resultat ved sletting, med en e2e-test). Gruppen godkjenner L1–L7 med endringene, og L5-teksten skrives inn i EXPERIENCE.md.
-- Rettelsen til punkt 11 i #70 står bare i kommentaren på #69. Idun må se den før hun retter #70.
