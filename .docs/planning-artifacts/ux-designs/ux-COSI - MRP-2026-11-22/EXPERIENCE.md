@@ -6,7 +6,7 @@ authors:
   - Sebastian (resultattabell, tekster, tilgjengelighet og brukertest, 13.11)
   - Oda (prototypene v1–v4 og avklaringene 22.11)
 created: 2026-11-12
-updated: 2026-11-30
+updated: 2026-12-04
 sources:
   - ../../prds/prd-COSI - MRP-2026-10-19/prd.md
   - ../../prds/prd-COSI - MRP-2026-10-19/addendum.md
@@ -362,13 +362,13 @@ Med i v1, men kuttes først (PRD §7.1), og planlegges som et eget, senere epic 
 
 ## Brukertest (SM-3)
 
-Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen er åpen (PRD §9 nr. 4) og skal avgjøres av gruppen innen 4.12, før prøvetesten 5.12. Forslaget under er Sebastians, tilpasset avklaringene 22.11. `[ASSUMPTION]` til gruppen har godkjent det.
+Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen (PRD §9 nr. 4) ble godkjent 3.–4.12 og står under. Den nevner ikke grensen på 3 minutter.
 
 **Før testuka.**
 
 1. **Testbygg:** én fast adresse for 7.–10.12 (flyttet på kuttmøtet 30.11), som ikke endres i testuka. Radiogruppen er skjult, så Beregn gir bestillingsplanen (§8.1: bare trinn 1–2). Før første test bekreftes SM-1 og SM-2 for testeksempel 01 på akkurat den adressen.
-2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. PRD §8.1 sier at et gruppemedlem løser oppgavene. Sebastian foreslår en person utenfor gruppen (se Åpne designbeslutninger). Introduksjonen og oppgavelappene låses etterpå.
-3. **Samtykke og notater:** ingen opptak. Testpersonen gir samtykke til å delta (muntlig holder) og til at notatene brukes anonymisert. Notatføreren skriver svaret ordrett og veien. Forslag (B7 i #60, `gruppens-avklaringer-2026-12-01.md`: Carmen ja, ikke avgjort ennå). Rettes til «besluttet» når B7 er avgjort.
+2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. En person utenfor gruppen løser oppgavene (besluttet 3.12, PRD §8.1). Inntil videre er det åpnet for at samme person også kan gjøre brukertesten (4.12). Det betyr ikke at det blir slik, bare at det er mulig. Det kan bli endret, fordi gruppen er presset på tid og hvem som er tilgjengelig. Introduksjonen og oppgavelappene låses etterpå.
+3. **Samtykke og notater:** ingen opptak. Testpersonen gir samtykke til å delta (muntlig holder) og til at notatene brukes anonymisert. Notatføreren skriver svaret ordrett og veien. Besluttet 4. desember (B7 i #60, `gruppens-avklaringer-2026-12-01.md`). Samtykketeksten testlederen leser, står i avsnitt 8 i `.docs/brukertest/brukertest-resultat.md`.
 
 **Oppsett per testperson.**
 
@@ -387,9 +387,17 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 4. **Testlederen** sier bare «Hva ser du etter nå?» og «Fortsett slik du ville gjort selv.» Alt annet regnes som hjelp og noteres.
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 
-**Introduksjon (forslag):**
+**Introduksjon (godkjent 3.–4.12):**
 
-> «Takk for at du vil hjelpe oss. Tenk deg at du er Kari. Hun er innkjøper i en liten møbelfabrikk, og hver morgen må hun finne ut hva som skal bestilles. Hun bruker COSI - MRP til dette: Hun laster opp en Excel-fil med stykklisten, lageret og behovene, og appen regner ut bestillingsplanen. Det er appen vi tester, ikke deg. Du kan klikke på det du vil vite mer om. Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Først laster du opp filen testeksempel 01, som ligger på skrivebordet. Deretter får du tre korte oppgaver, én om gangen.»
+**Godkjent 3.–4.12** (Sebastian, Idun og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+
+> «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
+>
+> Tenk deg at du er Kari. Hun kjøper inn deler til en liten fabrikk som lager kontorstoler. Hun bruker appen COSI - MRP til å finne ut hva hun må bestille, og når. Hun laster opp en Excel-fil som viser hva stolene består av, hva som ligger på lager og hva som skal lages. Så regner appen ut resten.
+>
+> Først laster du opp filen «testeksempel 01», som ligger på skrivebordet, og trykker Beregn. Deretter får du tre korte oppgaver på hver sin lapp, én om gangen. Les lappen høyt, og si fra når du har svaret.
+>
+> Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Har du noen spørsmål før vi begynner?»
 
 **Oppgavelapper og fasitsvar** (fra `testdata/testeksempel-01-fasit.xlsx`):
 
@@ -423,14 +431,14 @@ Utsatt fra v1. Gjenopptas bare ved behov.
 
 ## Åpne designbeslutninger
 
-Bare spørsmål 1 og 2 må avgjøres snart. Ingen av spørsmålene stopper arkitekturen eller epics (PRD §9).
+Spørsmål 1 og 2 ble avgjort 3.12. Ingen av spørsmålene stopper arkitekturen eller epics (PRD §9).
 
 Besluttet 22.11 og ikke lenger åpent: rekkefølgen (U14), én lang side (U1), ukefilteret starter på «Alle uker» (U4), ingen ukeplan (U5), introduksjonsside og startside (U6), lys og mørk (U7), ordene (U3, U8), Endringer etter bestillingsforslagene (U9), filteret for kritiske deler (U10), valg av beregning (U11), eksepsjonsmarkøren (U12), meldingene (U2, U13), tallboksene og seksjonsmenyen. Spørsmål 3 og 7 er avgjort i arkitekturen 22.11 (se tabellen).
 
 | # | Spørsmål | Forslag i dette utkastet | Frist | Ansvarlig | Kilde |
 |---|---|---|---|---|---|
-| 1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset (se Brukertest). Den er kort, som gruppen bestemte 9.11 | **Innen 4.12, før prøvetesten 5.12** | Gruppen | PRD §9 nr. 4 |
-| 2 | Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen? | Følg PRD-en, eller endre §8.1 hvis gruppen vil ha en utenfor gruppen | **Innen 4.12, før prøvetesten 5.12** | Gruppen | Sebastian mot PRD §8.1 |
+| ~~1~~ | ~~Introduksjonen til brukertesten (PRD §9 nr. 4)~~ | **Avgjort 3.12:** en strammet versjon av Sebastians tekst (se Brukertest), godkjent av Sebastian, Idun og Oda (4.12). Grensen på 3 minutter nevnes ikke | Lukket | Gruppen | PRD §9 nr. 4 |
+| ~~2~~ | ~~Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen?~~ | **Avgjort 3.12:** en person utenfor gruppen, slik Sebastian foreslo. PRD §8.1 er endret | Lukket | Gruppen | Sebastian mot PRD §8.1 |
 | ~~3~~ | ~~Skriften: selvhostet (NFR-4) eller fra Google Fonts som i prototypen?~~ | **Avgjort i arkitekturen 22.11 (AD-1):** IBM Plex Sans, IBM Plex Sans Condensed og IBM Plex Mono selvhostes i appen via `@fontsource`. Prototypen kan beholde Google Fonts | Lukket | Arkitekturen | DESIGN.md, Sebastian |
 | 4 | Endelig ordlyd i meldingene (FR-13) | Tekstene over prøves i prøvetesten og språkvaskes etterpå | Etter prøvetesten | Gruppen | Sebastian, fasitene |
 | 5 | Diskret tegn i cellen for fremskyndet mottak og mottak med forfalt frigivelse | Prøves mot SM-C3 i prøvetesten | Etter prøvetesten eller brukertesten | Gruppen | Sebastian |

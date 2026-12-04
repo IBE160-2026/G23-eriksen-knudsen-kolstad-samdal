@@ -1,20 +1,21 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen, lappene og rubrikken er ikke godkjent av gruppen, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er ikke godkjent av alle, og ingen test er gjort
 created: 2026-12-01
+updated: 2026-12-04
 ---
 
 # Brukertest (SM-3, Story 3.5)
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen, oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
 ## 1. Beslutninger
 
-Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. Navn til B4, B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
+Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. B4 er avgjort 3. desember (en person utenfor gruppen). Inntil videre er det åpnet for at samme person også kan gjøre brukertesten (4. desember, se avsnitt 10). Navn til B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
 
 ## 2. Testbygget (Story 3.5, AD-17, UX-DR36)
 
@@ -55,9 +56,17 @@ Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 6. Testlederen kan hjelpe med tekniske problemer (for eksempel at siden ikke laster), men aldri med hvordan oppgavene løses.
 
-## 4. Introduksjon (forslag, leses ordrett)
+## 4. Introduksjon (godkjent, leses ordrett)
 
-> «Takk for at du vil hjelpe oss. Tenk deg at du er Kari. Hun er innkjøper i en liten møbelfabrikk, og hver morgen må hun finne ut hva som skal bestilles. Hun bruker COSI - MRP til dette: Hun laster opp en Excel-fil med stykklisten, lageret og behovene, og appen regner ut bestillingsplanen. Det er appen vi tester, ikke deg. Du kan klikke på det du vil vite mer om. Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Først laster du opp filen testeksempel 01, som ligger på skrivebordet. Deretter får du tre korte oppgaver, én om gangen.»
+**Godkjent 3.–4.12** (Sebastian, Idun og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+
+> «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
+>
+> Tenk deg at du er Kari. Hun kjøper inn deler til en liten fabrikk som lager kontorstoler. Hun bruker appen COSI - MRP til å finne ut hva hun må bestille, og når. Hun laster opp en Excel-fil som viser hva stolene består av, hva som ligger på lager og hva som skal lages. Så regner appen ut resten.
+>
+> Først laster du opp filen «testeksempel 01», som ligger på skrivebordet, og trykker Beregn. Deretter får du tre korte oppgaver på hver sin lapp, én om gangen. Les lappen høyt, og si fra når du har svaret.
+>
+> Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Har du noen spørsmål før vi begynner?»
 
 ## 5. Oppgavelapper og svar
 
@@ -92,7 +101,7 @@ Er svaret blandet (noe riktig og noe feil), regnes det som ikke godkjent for den
 
 | | |
 |---|---|
-| Testperson-ID (ikke navn) | T__ |
+| Testperson-ID (ikke navn) | T__ (P0 for prøvetesten) |
 | Dato og tid | |
 | Testleder og notatfører | |
 | Bakgrunn (innkjøp og planlegging, Excel, fag. Uten navn) | |
@@ -119,14 +128,26 @@ Er svaret blandet (noe riktig og noe feil), regnes det som ikke godkjent for den
 
 Fritt notat (hva testpersonen sa høyt, hva hun lette etter, hva som forvirret):
 
-## 8. Samtykke og personvern (forslag)
+## 8. Samtykke og personvern (avgjort 4. desember)
 
-**B7 i #60: forslag om ingen opptak** (Carmen: ja. Ikke avgjort ennå). Det som velges, står likt her og i EXPERIENCE.md › Brukertest.
+**B7 i #60: ingen opptak** (Carmen: ja 1. desember, Idun: avgjort 4. desember). Det står likt her og i EXPERIENCE.md › Brukertest.
 
-- **Alternativ 1, uten opptak (Carmens forslag, ja 1. desember):** ingen opptak. Notatføreren skriver svaret ordrett og veien (tallbokser, seksjonsmeny, rulling, tabell, panel), og vurderingen gjøres fra notatene. Testpersonen gir **samtykke til å delta** (muntlig holder) og til at **notatene brukes anonymisert**. Enklere for personvernet. EXPERIENCE.md › Brukertest (oppsett, punkt 3) er rettet tilsvarende i samme PR.
-- **Alternativ 2, med opptak (EXPERIENCE.md og det første utkastet):** skriftlig samtykke fra hver testperson til opptak av skjerm og lyd, før testen. Samtykket sier hva opptaket brukes til (å vurdere appen), at bare gruppen ser det, at resultatet anonymiseres, og at opptaket **slettes etter vurderingen**.
-- I `brukertest-resultat.md` står testpersonene bare med ID og bakgrunn, aldri navn.
-- Ingen persondata ligger i repoet. Samtykkene oppbevares utenfor repoet.
+- **Ingen opptak** av skjerm eller lyd. Notatføreren skriver svaret ordrett og veien (tallbokser, seksjonsmeny, rulling, tabell, panel), og vurderingen gjøres fra notatene.
+- Testpersonen gir **samtykke til å delta** og til at **notatene brukes anonymisert**. Muntlig samtykke holder. Testlederen leser teksten under ordrett, **før** introduksjonen (avsnitt 4), og notatføreren krysser av i notatskjemaet (avsnitt 7). Sier personen nei, gjøres ingen test, og ingenting noteres.
+- I dette dokumentet står testpersonene bare med kode (P0, T1–T8) og en grov bakgrunn, aldri med navn.
+- Ingen persondata ligger i repoet. Hvem som har vært testperson, skrives ikke ned noe sted.
+
+### Samtykketekst (leses ordrett av testlederen)
+
+> «Før vi begynner: Vi er en studentgruppe i emnet IBE160 som har laget en app, og vi vil se om den er lett å bruke. Det tar cirka 15 minutter.
+>
+> Det er frivillig å være med, og du kan stoppe når som helst uten å si hvorfor.
+>
+> Vi tar ikke opptak av skjermen eller av lyd. En av oss skriver ned hva du svarer og hvordan du finner fram i appen. Notatene har ikke navnet ditt, bare en kode, og vi skriver bare kort om bakgrunnen din, for eksempel om du har jobbet med innkjøp eller Excel. Notatene brukes til å forbedre appen og i rapporten vår, og ingen skal kunne kjenne deg igjen i dem.
+>
+> Er det greit for deg?»
+
+Svarer personen ja, krysser notatføreren av «ja» i notatskjemaet, og testlederen går videre til introduksjonen.
 
 ## 9. Forhåndsprøve av forklaringspanelet (AK 2 i Story 3.5)
 
@@ -164,12 +185,12 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
-Prøvetesten gjøres med full prosedyre og tidtaking av en person gruppen har valgt (B4 i #60). Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
+Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **Inntil videre er det åpnet for at P0 også kan gjøre brukertesten 7.–10. desember** (Oda, 4. desember). Det betyr ikke at det blir slik, bare at det er mulig. Gruppen er uenig om hvordan prøvetesten skal gjøres, og har lite tid og få folk tilgjengelig, så dette kan bli endret. Gjør P0 brukertesten, er ulempen at P0 har sett oppgavene og kan ha fått vite hva som er riktig svar når brukertesten gjøres. Forslag: testlederen sier ikke til P0 om svarene var riktige etter prøvetesten, og P0 merkes i resultatet (avsnitt 11). Idun ville 4. desember at P0 ikke skulle være med i brukertesten. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
 | | |
 |---|---|
 | Dato | |
-| Hvem løste oppgavene | |
+| Hvem løste oppgavene | P0 (person utenfor gruppen, grov bakgrunn uten navn) |
 | Testleder | |
 | Bygg (commit og adresse) | |
 
@@ -186,14 +207,14 @@ Prøvetesten gjøres med full prosedyre og tidtaking av en person gruppen har va
 | | | | | |
 
 Kjente punkter å se etter i prøvetesten (fra tidligere stories):
-- Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. «Tabellen viser 30 i uke 1, høyere enn −20» er uklart (Odas funn, Story 3.1), og delnavnet har stor forbokstav midt i setningen («mangler det 50 Hjul»).
+- Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. Odas to funn fra Story 3.1 er rettet 4. desember: «høyere enn −20» er byttet med «Uten dem blir lageret −20 i uke 1.», og delnavnet har liten forbokstav midt i setningen («mangler det 50 hjul»). Se om ordlyden ellers er forståelig.
 - Åpne designbeslutninger #4 (endelig ordlyd i meldingene, FR-13) og #5 (diskret tegn i cellen for fremskyndet mottak og forfalt frigivelse) prøves her.
 - Forhåndsprøven av forklaringspanelet (avsnitt 9) skal være gjort og funnene rettet før prøvetesten.
 - D1, D5 og G1 er avgjort 1. desember i #60, og #56 og #57 er flettet. K2/V1, V2, V7 og V10 står i #60 som «meldt av Idun» til Oda har bekreftet dem skriftlig. Ingen av dem ligger på oppgaveveien, så de var ikke krav før prøvetesten.
 
 ## 11. Resultat fra brukertesten 7.–10. desember
 
-Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs.
+Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs. Gjør personen fra prøvetesten (P0) også brukertesten, skrives «gjorde prøvetesten 5.12» i merknaden, så resultatet kan leses med og uten P0.
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|

@@ -2,23 +2,35 @@
 
 import { describe, expect, it } from 'vitest'
 import type { LagretKjoring } from '../../src/domene/typer.ts'
-import { lagreKjoring, lesLagretKjoring, nokkelForKjoring, PREFIKS_KJORING, type Lager } from '../../src/lagring/lagrede-kjoringer.ts'
+import {
+  lagreKjoring,
+  lesLagretKjoring,
+  nokkelForKjoring,
+  PREFIKS_KJORING,
+  slettLagretKjoring,
+  type Kjoringslager,
+  type Lager,
+} from '../../src/lagring/lagrede-kjoringer.ts'
 import { LAGRET_KJORING_01 } from '../domene/typer-eksempler.ts'
 
-function minneLager(): Lager & { data: Map<string, string> } {
+function minneLager(): Lager & Kjoringslager & { data: Map<string, string> } {
   const data = new Map<string, string>()
   return {
     data,
     getItem: (nokkel) => data.get(nokkel) ?? null,
     setItem: (nokkel, verdi) => void data.set(nokkel, verdi),
+    removeItem: (nokkel) => void data.delete(nokkel),
   }
 }
 
-const kaster = (navn: string): Lager => ({
+const kaster = (navn: string): Lager & Kjoringslager => ({
   getItem: () => {
     throw new DOMException('Lagringen virker ikke', navn)
   },
   setItem: () => {
+    throw new DOMException('Lagringen virker ikke', navn)
+  },
+  removeItem: () => {
     throw new DOMException('Lagringen virker ikke', navn)
   },
 })
@@ -82,5 +94,61 @@ describe('lagreKjoring og lesLagretKjoring', () => {
   it('blokkert lagring gir null ved lesing, uten å kaste', () => {
     expect(lesLagretKjoring('100-002', kaster('SecurityError'))).toBeNull()
     expect(lesLagretKjoring('100-002', null)).toBeNull()
+  })
+})
+
+describe('når skrivingen feiler, slettes det forrige utdraget (D2 i gjennomgangen av #66)', () => {
+  it('full lagring: det gamle utdraget for ferdigproduktet er borte, og andre ferdigprodukter er urørt', () => {
+    const lager = minneLager()
+    lagreKjoring(UTDRAG, lager)
+    lagreKjoring(ANNET, lager)
+    const fullt: Kjoringslager = {
+      setItem: () => {
+        throw new DOMException('Lagringen er full', 'QuotaExceededError')
+      },
+      removeItem: (n) => void lager.data.delete(n),
+    }
+    expect(lagreKjoring({ ...UTDRAG, tidspunkt: '2026-12-04T08:00:00.000Z' }, fullt)).toBe('IKKE_LAGRET_FULL')
+    expect(lesLagretKjoring('100-002', lager)).toBeNull()
+    expect(lesLagretKjoring('100-001', lager)).toEqual(ANNET)
+  })
+
+  it('en sletting som også feiler, kaster ikke', () => {
+    expect(lagreKjoring(UTDRAG, kaster('SecurityError'))).toBe('IKKE_LAGRET_BLOKKERT')
+  })
+})
+
+describe('slettLagretKjoring', () => {
+  it('fjerner bare nøkkelen for ferdigproduktet, og gir false ved blokkert lagring', () => {
+    const lager = minneLager()
+    lagreKjoring(UTDRAG, lager)
+    lagreKjoring(ANNET, lager)
+    expect(slettLagretKjoring('100-002', lager)).toBe(true)
+    expect([...lager.data.keys()]).toEqual(['cosi-mrp:kjoring:100-001'])
+    expect(slettLagretKjoring('100-002', null)).toBe(false)
+    expect(slettLagretKjoring('100-002', kaster('SecurityError'))).toBe(false)
+  })
+})
+
+describe('formsjekken av et lagret utdrag (AD-10)', () => {
+  const nokkel = nokkelForKjoring('100-002')
+  it.each([
+    ['ukjent eksepsjonskode', { ...UTDRAG, eksepsjoner: [{ varenummer: '300-003', uke: 1, kode: 'UKJENT' }] }],
+    ['uke som tekst', { ...UTDRAG, eksepsjoner: [{ varenummer: '300-003', uke: '1', kode: 'BESTILLING_FORSINKET' }] }],
+    ['del uten beskrivelse', { ...UTDRAG, deler: [{ varenummer: '300-003' }] }],
+    ['deler som ikke er en liste', { ...UTDRAG, deler: 'Hjul' }],
+    ['uten tidspunkt', { ...UTDRAG, tidspunkt: undefined }],
+    ['mengde som ikke er et tall', { ...UTDRAG, bestillingsforslag: [{ varenummer: '300-003', frigivelsesuke: 1, mengde: 'mange' }] }],
+  ])('%s gir null', (_navn, data) => {
+    const lager = minneLager()
+    lager.data.set(nokkel, JSON.stringify(data))
+    expect(lesLagretKjoring('100-002', lager)).toBeNull()
+  })
+
+  it('«hele delen» (uke null) er gyldig', () => {
+    const lager = minneLager()
+    const medHeleDelen = { ...UTDRAG, eksepsjoner: [{ varenummer: '300-006', uke: null, kode: 'LEDETID_OVERSKRIDER_HORISONT' }] }
+    lager.data.set(nokkel, JSON.stringify(medHeleDelen))
+    expect(lesLagretKjoring('100-002', lager)).toEqual(medHeleDelen)
   })
 })

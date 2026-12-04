@@ -6,6 +6,7 @@
 import type { ReactNode, Ref } from 'react'
 import type { Kjoring } from '../../domene/typer.ts'
 import { formaterTidspunkt, resultat } from '../../tekster/nb.ts'
+import { lagringFeilet } from '../felles/lagringsstatus.ts'
 import { ruteFor } from '../ruter.ts'
 
 type Props = {
@@ -29,9 +30,13 @@ export function Kjoringslinje({ kjoring, meny, ref }: Props) {
           <span>{resultat.kjort(formaterTidspunkt(kjoring.tidspunkt))}</span>
           <span className="kjoringslinje-lagring">{resultat.lagringsstatus[kjoring.lagring]}</span>
         </p>
-        {(kjoring.lagring === 'IKKE_LAGRET_BLOKKERT' || kjoring.lagring === 'IKKE_LAGRET_FULL') && (
+        {lagringFeilet(kjoring.lagring) && (
           // Ingen egen statusregion: meldingen kunngjøres én gang sammen med ferdig-meldingen (NyKjoring).
-          <p className="kjoringslinje-statusmelding">{resultat.ikkeLagret}</p>
+          // Som tekst med «ⓘ» (DESIGN.md › Kjøringslinje). Tegnet er pynt for skjermleseren.
+          <p className="kjoringslinje-statusmelding">
+            <span aria-hidden="true">ⓘ </span>
+            {resultat.ikkeLagret}
+          </p>
         )}
       </div>
       {/* Går til startsiden som en vanlig lenke, så Tilbake og Frem virker som før (AD-13). */}

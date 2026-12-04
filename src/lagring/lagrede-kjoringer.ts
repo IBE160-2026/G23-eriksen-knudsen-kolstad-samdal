@@ -7,7 +7,7 @@
 // Unntak: `public/visning.js` leser `cosi-mrp:visning` før siden tegnes første gang, så siden ikke
 // blinker i feil visning (AD-1, AD-10). Den bruker samme nøkkel, og tests/ui/visning.test.ts sjekker det.
 
-import type { LagretKjoring, Lagringsstatus } from '../domene/typer.ts'
+import type { Eksepsjonskode, LagretKjoring, Lagringsstatus } from '../domene/typer.ts'
 
 /** Den delen av `Storage` fila bruker. Testene setter inn sin egen lager. */
 export type Lager = Pick<Storage, 'getItem' | 'setItem'>
@@ -77,18 +77,45 @@ export function lagreVisning(visning: Visning, lager: Lager | null = nettleseren
   }
 }
 
+/** Den delen av `Storage` lagringen av kjøringer bruker: skrive, og slette når skrivingen feiler. */
+export type Kjoringslager = Pick<Storage, 'setItem' | 'removeItem'>
+
+function nettleserensKjoringslager(): Kjoringslager | null {
+  try {
+    return globalThis.localStorage ?? null
+  } catch {
+    return null
+  }
+}
+
 /**
  * Lagrer utdraget av en kjøring (Story 4.1, FR-19). Et nytt utdrag erstatter det gamle for samme ferdigprodukt, og
  * nøklene for andre ferdigprodukter røres ikke. Er lagringen full (`QuotaExceededError`), gir den `IKKE_LAGRET_FULL`.
  * Alle andre feil, og en nettleser uten lagring, gir `IKKE_LAGRET_BLOKKERT` (AD-10).
+ *
+ * Feiler skrivingen, slettes det forrige utdraget for ferdigproduktet (D2 i gjennomgangen av #66). Ellers ville neste
+ * opplasting bli sammenlignet med en eldre kjøring enn den Kari så, mens meldingen sier at den ikke kan sammenlignes.
  */
-export function lagreKjoring(utdrag: LagretKjoring, lager: Lager | null = nettleserensLager()): Lagringssvar {
+export function lagreKjoring(utdrag: LagretKjoring, lager: Kjoringslager | null = nettleserensKjoringslager()): Lagringssvar {
   if (!lager) return 'IKKE_LAGRET_BLOKKERT'
+  const nokkel = nokkelForKjoring(utdrag.ferdigprodukt.varenummer)
   try {
-    lager.setItem(nokkelForKjoring(utdrag.ferdigprodukt.varenummer), JSON.stringify(utdrag))
+    lager.setItem(nokkel, JSON.stringify(utdrag))
     return 'LAGRET'
   } catch (feil) {
+    slettLagretKjoring(utdrag.ferdigprodukt.varenummer, lager)
     return erFull(feil) ? 'IKKE_LAGRET_FULL' : 'IKKE_LAGRET_BLOKKERT'
+  }
+}
+
+/** Sletter den lagrede kjøringen for ett ferdigprodukt (FR-21). Andre ferdigprodukter røres ikke. Gir false hvis det feilet. */
+export function slettLagretKjoring(varenummer: string, lager: Pick<Storage, 'removeItem'> | null = nettleserensKjoringslager()): boolean {
+  if (!lager) return false
+  try {
+    lager.removeItem(nokkelForKjoring(varenummer))
+    return true
+  } catch {
+    return false
   }
 }
 
@@ -118,12 +145,22 @@ function erFull(feil: unknown): boolean {
   return feil instanceof Error && (feil.name === 'QuotaExceededError' || feil.name === 'NS_ERROR_DOM_QUOTA_REACHED')
 }
 
+/** Alle eksepsjonskodene. `satisfies` sørger for at lista er komplett (lagring/ kan bare bruke typer fra domene/). */
+const EKSEPSJONSKODER: Record<Eksepsjonskode, true> = {
+  LEDETID_OVERSKRIDER_HORISONT: true,
+  BESTILLING_FORSINKET: true,
+  BRUK_AV_SIKKERHETSLAGER: true,
+  MOTTAK_FORSINKET: true,
+  KANSELLER_MOTTAK: true,
+}
+const erEksepsjonskode = (verdi: unknown): boolean => typeof verdi === 'string' && Object.hasOwn(EKSEPSJONSKODER, verdi)
+
 const erObjekt = (verdi: unknown): verdi is Record<string, unknown> => typeof verdi === 'object' && verdi !== null
 const erTekst = (verdi: unknown): verdi is string => typeof verdi === 'string'
 const erTall = (verdi: unknown): verdi is number => typeof verdi === 'number' && Number.isFinite(verdi)
 const erDelNavn = (verdi: unknown): boolean => erObjekt(verdi) && erTekst(verdi.varenummer) && erTekst(verdi.beskrivelse)
 
-/** Om dataene har formen til `LagretKjoring` med `schemaVersjon` 1. Koden til en eksepsjon kontrolleres bare som tekst. */
+/** Om dataene har formen til `LagretKjoring` med `schemaVersjon` 1, og koden til hver eksepsjon er en kjent kode. */
 function erLagretKjoring(data: unknown): data is LagretKjoring {
   if (!erObjekt(data) || data.schemaVersjon !== 1 || !erDelNavn(data.ferdigprodukt) || !erTekst(data.tidspunkt)) return false
   const { deler, bestillingsforslag, eksepsjoner } = data
@@ -133,6 +170,6 @@ function erLagretKjoring(data: unknown): data is LagretKjoring {
     Array.isArray(bestillingsforslag) &&
     bestillingsforslag.every((f) => erObjekt(f) && erTekst(f.varenummer) && erTall(f.frigivelsesuke) && erTall(f.mengde)) &&
     Array.isArray(eksepsjoner) &&
-    eksepsjoner.every((e) => erObjekt(e) && erTekst(e.varenummer) && (e.uke === null || erTall(e.uke)) && erTekst(e.kode))
+    eksepsjoner.every((e) => erObjekt(e) && erTekst(e.varenummer) && (e.uke === null || erTall(e.uke)) && erEksepsjonskode(e.kode))
   )
 }
