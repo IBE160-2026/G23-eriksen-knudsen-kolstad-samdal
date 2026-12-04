@@ -1,18 +1,23 @@
-﻿# Lager de to valideringsfilene som må være lagret fra Excel (Story 1.5, AD-15).
+﻿# Lager filene som må være lagret fra Excel (Story 1.5 og 4.5, AD-15, AD-16, NFR-11).
 #
 # Krever Excel for Windows. Kjør fra hvilken som helst mappe:
 #   powershell -ExecutionPolicy Bypass -File testdata/lag_excelfiler.ps1
 #
-# Begge filene bygger på testeksempel-02.xlsx:
+# De to valideringsfilene bygger på testeksempel-02.xlsx:
 # - validering/V-F10.xlsx: lagret med passordet «cosi». Appen skal avvise den (NFR-9, PASSORDBESKYTTET).
 # - validering/V-G05.xlsx: lagret på nytt i Excel, med formelen =200+200 i Stykkliste!F5 i stedet for tallet 400.
 #   Excel lagrer da verdiene til alle formlene (også Kontroll-kolonnen og hjelpekolonnene). Filen er gyldig og gir 0 feil.
+#
+# I tillegg lagres testeksempel 01 og 02 på nytt i Excel for Windows uten endringer (Story 4.5, NFR-11):
+# - testeksempel-01-excel-windows.xlsx og testeksempel-02-excel-windows.xlsx. De skal gi samme Inndata og samme
+#   resultat som testeksempel-01.xlsx og testeksempel-02.xlsx. Kopiene fra Excel for macOS lages for hånd.
 #
 # Filene fra lag_testdata.py har ingen lagrede formelverdier, så de kan ikke vise at appen leser
 # verdier og ikke formler. Dette skriptet lager filene som kan det. Excel skriver tidspunkt i filene,
 # så en ny kjøring gir ikke like bytes, men likt innhold.
 #
-# NB: `lag_testdata.py --alle` sletter V-filer den ikke kjenner. Kjør dette skriptet på nytt etterpå.
+# NB: `lag_testdata.py --alle` sletter V-filer den ikke kjenner, og lager testeksempel 01 og 02 på nytt.
+# Kjør dette skriptet på nytt etterpå.
 
 $ErrorActionPreference = 'Stop'
 
@@ -20,6 +25,9 @@ $kilde = Join-Path $PSScriptRoot 'testeksempel-02.xlsx'
 $validering = Join-Path $PSScriptRoot 'validering'
 $passordfil = Join-Path $validering 'V-F10.xlsx'
 $formelfil = Join-Path $validering 'V-G05.xlsx'
+$lagretPaNytt = @('01', '02') | ForEach-Object {
+    @{ Kilde = Join-Path $PSScriptRoot "testeksempel-$_.xlsx"; Ny = Join-Path $PSScriptRoot "testeksempel-$_-excel-windows.xlsx" }
+}
 
 $XL_OPENXML_WORKBOOK = 51
 
@@ -55,6 +63,18 @@ try {
         $bok.Close($false)
         [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($bok)
     }
+
+    # Testeksempel 01 og 02 lagret på nytt i Excel for Windows, uten endringer (NFR-11)
+    foreach ($par in $lagretPaNytt) {
+        if (Test-Path $par.Ny) { Remove-Item $par.Ny -Force -Confirm:$false }
+        $bok = $excel.Workbooks.Open($par.Kilde)
+        try {
+            $bok.SaveAs($par.Ny, $XL_OPENXML_WORKBOOK)
+        } finally {
+            $bok.Close($false)
+            [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($bok)
+        }
+    }
 } finally {
     $excel.Quit()
     [void][System.Runtime.InteropServices.Marshal]::ReleaseComObject($excel)
@@ -64,3 +84,4 @@ try {
 
 Write-Output "Laget $passordfil"
 Write-Output "Laget $formelfil"
+foreach ($par in $lagretPaNytt) { Write-Output "Laget $($par.Ny)" }
