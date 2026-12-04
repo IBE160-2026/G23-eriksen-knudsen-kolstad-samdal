@@ -167,3 +167,4 @@
 - [ ] 2026-12-04 [carmens-kontroll-4-1-og-4-2](911-2026-12-04-16-45-00-carmens-kontroll-4-1-og-4-2.md) — 4.4 og 4.5 pushet og hos Carmen. Carmens punkter på 4.1 (b9e9ac6, AD-10/AD-12) og 4.2 (79c7826, S3-test) rettet. Hele Epic 4 hos Carmen
 - [ ] 2026-12-04 [carmens-kontroll-4-3](910-2026-12-04-17-30-00-carmens-kontroll-4-3.md) — Carmens testhull i 4.3 lukket (300-022, rekkefølge mot fasit 03), E5 med kunngjøring, Oda bedt om å godkjenne E5. 37acc49, e2e 398/398
 - [ ] 2026-12-04 [4-1-flettet](909-2026-12-04-17-50-00-4-1-flettet.md) — #66 godkjent av Carmen og flettet (6e5872d). Oppfølgingspunktene i #80
+- [ ] 2026-12-04 [kontroll-2b-78-og-81](908-2026-12-04-19-20-00-kontroll-2b-78-og-81.md) — kontroll 2b gjort (#82), #78 flettet, #67 klar (venter på Sebastian), Idun godkjente oppgavelappene og rubrikken i #81
