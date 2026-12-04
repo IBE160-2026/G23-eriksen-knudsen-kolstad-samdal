@@ -4,8 +4,9 @@
 import { describe, expect, it } from 'vitest'
 import { lagKjorer, RESULTAT_ADRESSE, TIDSGRENSE_MS, type WorkerGrensesnitt } from '../../src/app/kjoring.ts'
 import type { Handling } from '../../src/app/tilstand-handlinger.ts'
-import type { Inndata, LagretKjoring, Lagringsstatus, Valg, Valideringsresultat } from '../../src/domene/typer.ts'
-import { RESULTAT_01 } from '../domene/typer-eksempler.ts'
+import type { Inndata, LagretKjoring, Valg, Valideringsresultat } from '../../src/domene/typer.ts'
+import type { Lagringssvar } from '../../src/lagring/lagrede-kjoringer.ts'
+import { LAGRET_KJORING_01, RESULTAT_01 } from '../domene/typer-eksempler.ts'
 import type { WorkerInn } from '../../src/worker/meldinger.ts'
 
 class FalskWorker implements WorkerGrensesnitt {
@@ -33,7 +34,9 @@ class FalskWorker implements WorkerGrensesnitt {
 
 const NAA = '2026-11-24T12:00:00.000Z'
 
-function oppsett(alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean; lagreSvar?: Lagringsstatus } = {}) {
+function oppsett(
+  alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean; lagreSvar?: Lagringssvar; forrige?: LagretKjoring } = {},
+) {
   const workere: FalskWorker[] = []
   const tidtakere: { kall: () => void; millisekunder: number; fjernet: boolean }[] = []
   const handlinger: Handling[] = []
@@ -65,12 +68,15 @@ function oppsett(alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean
     gaTil: (adresse) => void adresser.push(adresse),
     lesForrige: (varenummer) => {
       logg.push(`les ${varenummer}`)
-      return null
+      return alternativer.forrige ?? null
     },
     lagre: (utdrag) => {
       logg.push('lagre')
       lagret.push(utdrag)
       return alternativer.lagreSvar ?? 'LAGRET'
+    },
+    angreLagring: (varenummer, forrige) => {
+      logg.push(`angre ${varenummer} ${forrige === null ? 'slett' : forrige.tidspunkt}`)
     },
   })
   return { kjorer, workere, tidtakere, handlinger, adresser, logg, lagret }
@@ -288,6 +294,7 @@ function oppsettMedSendefeil() {
     gaTil: () => undefined,
     lesForrige: () => null,
     lagre: () => 'LAGRET',
+    angreLagring: () => undefined,
   })
   return { kjorer, workere }
 }
@@ -447,5 +454,39 @@ describe('lagringen av kjøringen (Story 4.1, AD-12 steg 3 og 6)', () => {
     expect(await utfall).toEqual({ type: 'UVENTET_FEIL' })
     expect(lagret).toEqual([])
     expect(handlinger).toEqual([])
+  })
+})
+
+describe('en uventet feil etter lagringen setter lagringen tilbake (D1 i gjennomgangen av #66, FR-19, NFR-9)', () => {
+  it('uten forrige kjøring slettes det nye utdraget, og svaret er uventet feil', async () => {
+    const { kjorer, workere, logg } = oppsett({ sendKaster: true })
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    expect(await utfall).toEqual({ type: 'UVENTET_FEIL' })
+    expect(logg).toEqual(['les 100-002', 'lagre', 'angre 100-002 slett'])
+  })
+
+  it('med forrige kjøring skrives den tilbake', async () => {
+    const { kjorer, workere, logg } = oppsett({ sendKaster: true, forrige: LAGRET_KJORING_01 })
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    expect(await utfall).toEqual({ type: 'UVENTET_FEIL' })
+    expect(logg).toEqual(['les 100-002', 'lagre', `angre 100-002 ${LAGRET_KJORING_01.tidspunkt}`])
+  })
+
+  it('ble ingenting lagret (blokkert lagring), er det ingenting å angre', async () => {
+    const { kjorer, workere, logg } = oppsett({ sendKaster: true, lagreSvar: 'IKKE_LAGRET_BLOKKERT' })
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    await utfall
+    expect(logg).toEqual(['les 100-002', 'lagre'])
+  })
+
+  it('går alt bra, angres ingenting', async () => {
+    const { kjorer, workere, logg } = oppsett()
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    await utfall
+    expect(logg.some((l) => l.startsWith('angre'))).toBe(false)
   })
 })

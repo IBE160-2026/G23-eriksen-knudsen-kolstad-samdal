@@ -102,6 +102,11 @@ export const felles = {
         `${tall(kritiskeDeler)} ${kritiskeDeler === 1 ? 'kritisk del' : 'kritiske deler'}.`,
       /** Når bestillingsplanen ikke er beregnet (bare produksjonskapasitet er valgt, Epic 5). */
       ferdigUtenPlan: 'Kjøringen er ferdig. Filen er lest og har ingen feil.',
+      /**
+       * Kunngjøringen når kjøringen ikke kan lagres: ferdig-meldingen og så meldingen om lagringen, i én tekst (Story 4.1, V3),
+       * så den ene ikke erstatter den andre i statusregionen.
+       */
+      ferdigIkkeLagret: (ferdig: string) => `${ferdig} ${resultat.ikkeLagret}`,
     },
   },
   // Veiledning (Story 1.4, UX-DR31): hvordan nettsiden brukes. Utfyllingen av malen står i malens ark Veiledning.
