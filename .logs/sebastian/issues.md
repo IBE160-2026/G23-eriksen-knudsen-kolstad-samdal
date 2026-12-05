@@ -156,5 +156,5 @@
 - [ ] 2026-12-04 [klargjoring-provetest](945-2026-12-04-19-50-00-klargjoring-provetest.md) — funn 3 i 3.4 (200 % zoom med panelet åpent) har ingen ansvarlig: avgjøres etter brukertesten 11.–14. desember (Sebastian tar det ikke)
 - [ ] 2026-12-04 [kontroll-pr-68-endringer](944-2026-12-04-20-55-00-kontroll-pr-68-endringer.md) — `tests/ui/forklaringspanel.test.ts:195` får tidsavbrudd på 5 s i hele vitest-suiten (også på `main`): gi testen en lengre tidsgrense i en egen PR (Idun tar den, avtalt 4.12)
 - [ ] 2026-12-04 [kontroll-pr-68-endringer](944-2026-12-04-20-55-00-kontroll-pr-68-endringer.md) — prøv README på en ren kopi av repoet (sensor følger bare README, rad 16 i fremdriftsplanen) når appen er mer ferdig
-- [ ] 2026-12-05 [provetest-ansvar](942-2026-12-05-07-37-00-provetest-ansvar.md) — legg inn Ignored Build Step i Vercel-prosjektet `cosi-mrp-brukertest` (bare `brukertest` bygges) og svar på #63
+- [x] 2026-12-05 [provetest-ansvar](942-2026-12-05-07-37-00-provetest-ansvar.md) — legg inn Ignored Build Step i Vercel-prosjektet `cosi-mrp-brukertest` (bare `brukertest` bygges) og svar på #63 (løst 2026-12-05: lagt inn og meldt på #63)
 - [ ] 2026-12-05 [provetest-ansvar](942-2026-12-05-07-37-00-provetest-ansvar.md) — #87: rett forklaringspanelet for Hjul i oppdateringen av `brukertest` før 7.12, og kontroller på 1366 × 768 ved 100 % zoom
