@@ -158,5 +158,5 @@
 - [ ] 2026-12-04 [kontroll-pr-68-endringer](944-2026-12-04-20-55-00-kontroll-pr-68-endringer.md) — prøv README på en ren kopi av repoet (sensor følger bare README, rad 16 i fremdriftsplanen) når appen er mer ferdig
 - [x] 2026-12-05 [provetest-ansvar](942-2026-12-05-07-37-00-provetest-ansvar.md) — legg inn Ignored Build Step i Vercel-prosjektet `cosi-mrp-brukertest` (bare `brukertest` bygges) og svar på #63 (løst 2026-12-05: lagt inn og meldt på #63)
 - [ ] 2026-12-05 [provetest-ansvar](942-2026-12-05-07-37-00-provetest-ansvar.md) — #87: rett forklaringspanelet for Hjul i oppdateringen av `brukertest` før 7.12, og kontroller på 1366 × 768 ved 100 % zoom (rettelsen er laget 5.12, se [gh-87-panel-hjul](941-2026-12-05-08-14-03-gh-87-panel-hjul.md))
-- [ ] 2026-12-05 [gh-87-panel-hjul](941-2026-12-05-08-14-03-gh-87-panel-hjul.md) — push `fix/gh-87-panel-hjul` og lag PR til `main`. Oda må godkjenne den nye bredden på panelet (380 px)
+- [ ] 2026-12-05 [gh-87-panel-hjul](941-2026-12-05-08-14-03-gh-87-panel-hjul.md) — PR #88: få Odas godkjenning av den nye bredden på panelet (380 px), og flett den til `main`
 - [ ] 2026-12-05 [gh-87-panel-hjul](941-2026-12-05-08-14-03-gh-87-panel-hjul.md) — etter prøvetesten: cherry-pick `1bed20a` til `brukertest` sammen med de andre rettelsene, sjekk at Vercel bygger før 7.12, og oppdater funn 1 i `brukertest-resultat.md` og #87
