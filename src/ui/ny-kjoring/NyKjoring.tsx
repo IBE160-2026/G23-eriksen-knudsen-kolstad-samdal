@@ -19,6 +19,7 @@
 // Radiogruppen «Hva vil du beregne?» kommer i Epic 5. Til da gir Beregn bestillingsplanen (UX-DR9).
 
 import { useEffect, useMemo, useReducer, useRef } from 'react'
+import { useKunngjoring } from '../../app/kunngjoring.ts'
 import { useTilstand } from '../../app/tilstand-handlinger.ts'
 import { felles, filfeilOgValidering } from '../../tekster/nb.ts'
 import { lagringFeilet } from '../felles/lagringsstatus.ts'
@@ -31,27 +32,17 @@ import { Opplastingssone } from './Opplastingssone.tsx'
 const MAL = '/COSI-MRP-mal.xlsx'
 const TESTEKSEMPEL_01 = '/testeksempel-01.xlsx'
 
-/** Hvor lenge statusregionen står tom før en ny melding, så samme tekst to ganger også blir lest opp. */
-const KUNNGJORING_PAUSE_MS = 50
-
 const tekst = felles.nyKjoring
 
 const redusent = (tilstand: Filvalg<File>, handling: FilvalgHandling<File>) => endreFilvalg(tilstand, handling)
 
 export function NyKjoring() {
-  const { send, kjorer } = useTilstand()
+  const { kjorer } = useTilstand()
   const [filvalg, sendFilvalg] = useReducer(redusent, undefined, startFilvalg<File>)
   const velgFilKnapp = useRef<HTMLButtonElement>(null)
   const feilbrett = useRef<HTMLElement>(null)
   const pagar = useRef(false)
-  const kunngjoring = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-
-  /** Gir teksten til statusregionen. Den tømmes først, så en gjentatt melding også leses opp. */
-  function kunngjor(melding: string) {
-    clearTimeout(kunngjoring.current)
-    send({ type: 'FJERN_STATUSMELDING' })
-    kunngjoring.current = setTimeout(() => send({ type: 'VIS_STATUSMELDING', melding }), KUNNGJORING_PAUSE_MS)
-  }
+  const { kunngjor, fjern: fjernKunngjoring } = useKunngjoring()
 
   const oppsummering = useMemo(
     () => (filvalg.valideringsfeil === null ? null : lagOppsummering(filvalg.valideringsfeil)),
@@ -126,8 +117,7 @@ export function NyKjoring() {
           break
         case 'VALIDERINGSFEIL':
           // Meldingen får fokus og leses opp derfra. Statusregionen tømmes.
-          clearTimeout(kunngjoring.current)
-          send({ type: 'FJERN_STATUSMELDING' })
+          fjernKunngjoring()
           break
         case 'OPPTATT':
           break
