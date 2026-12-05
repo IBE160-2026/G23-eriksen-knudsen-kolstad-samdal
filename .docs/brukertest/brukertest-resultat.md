@@ -1,15 +1,15 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten er ikke gjort
 created: 2026-12-01
-updated: 2026-12-04
+updated: 2026-12-05
 ---
 
 # Brukertest (SM-3, Story 3.5)
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten er gjort 5. desember (avsnitt 10). Brukertesten er **ikke gjort**, og resultatfeltene i avsnitt 11 er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
@@ -26,13 +26,13 @@ Mål: én fast versjon som alle testpersonene bruker, så testen måler appen og
 | 1 | Branchen `brukertest` er laget fra `main` når **Story 3.2, 3.3 og eventuelle rettelser fra 3.4** er flettet (Carmen, 1. desember). 3.4 er et testdokument og stopper ikke bygget. Forklaringspanelet og hoppene er med | 3.–4. desember, Idun | commit: `37d2d7e` (lik `main` 4. desember). Har 3.1–3.3, rettelsene for NVDA-funnene B11 og B20 fra 3.4 (#65) og logoen (#71). Ikke Epic 4. 3.4-testen (#58) er gjennomført (del A–D), og tilleggskontrollen av del A, den nye NVDA-testen av B11 og B20, og del C og D er gjort på `37d2d7e` |
 | 2 | Branchen har en fast adresse på Vercel som ikke endres 7.–10. desember. **Adressen er åpen uten innlogging.** Vercel krever innlogging for forhåndsvisninger av brancher, men ikke for produksjonsadressen, så testbygget trenger et eget Vercel-prosjekt med `brukertest` som produksjonsbranch, eller at beskyttelsen for forhåndsvisninger er slått av. Den som lager bygget, gjør dette sammen med Sebastian | 2. og 4. desember, Oda (for Sebastian) | adresse: https://cosi-mrp-brukertest.vercel.app (eget Vercel-prosjekt `cosi-mrp-brukertest`, produksjonsbranch `brukertest` fra 4. desember, #63) |
 | 2b | **Adressen er åpnet i et privat vindu uten innlogging og viser appen** (ingen innloggingsside fra Vercel). Gjøres på akkurat den adressen testpersonene får | 4. desember, Oda og Idun | Oda åpnet adressen i et privat vindu uten innlogging, og appen vises (#63). Idun: adressen svarer 200 uten omdirigering til `vercel.com/sso-api`, og den laster `index-BFPdMJ1r.js` og `index-Cg6MAElD.css`, de samme filene som et lokalt bygg av `37d2d7e` gir. Vite gir filene navn etter innholdet, så adressen viser `37d2d7e` |
-| 3 | Prøvetesten 5. desember kjøres på brukertest-adressen. **Én oppdatering er tillatt etter prøvetesten** (rettelser fra den). Fra **7. desember** er branchen **frosset** til 10. desember: ingen flettinger og ingen rettelser, heller ikke «bare en liten tekst». Adressen endres ikke | | |
+| 3 | Prøvetesten 5. desember kjøres på brukertest-adressen. **Én oppdatering er tillatt etter prøvetesten** (rettelser fra den). Fra **7. desember** er branchen **frosset** til 10. desember: ingen flettinger og ingen rettelser, heller ikke «bare en liten tekst». Adressen endres ikke | 5. desember, Sebastian | Prøvetesten ble kjørt på https://cosi-mrp-brukertest.vercel.app, som lastet `index-BFPdMJ1r.js` (`37d2d7e`). Den ene oppdateringen er ikke gjort. Den skal ha rettelsen for #87 og eventuelle rettelser for funnene i avsnitt 10 |
 | 4 | Bygget viser bare bestillingsplanen (§8.1: trinn 1–2). Produksjonskapasiteten er ikke bygd (Epic 5 er kuttet), og flagget `VITE_KAPASITET` er ikke innført, så vilkåret «er den flettet inn, skjules den» slår aldri til. Radiogruppen «Hva vil du beregne?» **finnes ikke** i bygget (den kommer i Epic 5): kontroller at Ny kjøring ikke viser noe valg | 4. desember, Idun | Ingen radiogruppe på Ny kjøring på adressen |
 | 5 | **SM-1 og SM-2 for testeksempel 01 er bekreftet på akkurat den adressen** før første test: Beregn gir 59 bestillingsforslag og 4 kritiske deler (300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær og 300-006 Stolfot). Fasittestene (`tests/fasit/`) er grønne på akkurat den commiten | 4. desember, Idun | På adressen: testeksempel 01 gir 59 bestillingsforslag i alt og 4 kritiske deler (300-003, 300-004, 300-005 og 300-006). `tests/fasit/` på `37d2d7e`: 46/46 grønne. Sjekkes på nytt før første test 7. desember |
-| 6 | `testeksempel-01.xlsx` som appen deler ut, er **samme fil** som den som ligger på testmaskinen (sammenlignet med sjekksum) | | sjekksum (SHA-256): `1ac6e8db71e54352305acdd5209693efe6ecb6f6932dee7a632379530ba6540a`. Fila adressen deler ut, `public/` og `testdata/` på `37d2d7e` har denne (Idun, 4. desember). Gjenstår: sammenligne med fila på testmaskinen |
-| 7 | Fasiten ligger ikke på testmaskinen | | |
+| 6 | `testeksempel-01.xlsx` som appen deler ut, er **samme fil** som den som ligger på testmaskinen (sammenlignet med sjekksum) | 4.–5. desember, Idun og Sebastian | sjekksum (SHA-256): `1ac6e8db71e54352305acdd5209693efe6ecb6f6932dee7a632379530ba6540a`. Fila adressen deler ut, `public/` og `testdata/` på `37d2d7e` har denne (Idun, 4. desember). Fila på skrivebordet på testmaskinen har samme sjekksum (Sebastian, 5. desember) |
+| 7 | Fasiten ligger ikke på testmaskinen | 5. desember, Sebastian | Fasiten var ikke tilgjengelig under prøvetesten. Den finnes i repoet på PC-en (`testdata/`), men ikke på skrivebordet |
 | 8 | Ingen tredjeparts analyse eller måling er slått på (NFR-4) | 4. desember, Idun | `index.html` på adressen har bare `/visning.js` og `/assets/index-BFPdMJ1r.js`, og CSP-en sier `default-src 'self'` og `connect-src 'self'` |
-| 9 | Prøvd i samme nettleser og på samme PC som skal brukes i testen (Chrome eller Edge, maksimert vindu, 100 % zoom) | | |
+| 9 | Prøvd i samme nettleser og på samme PC som skal brukes i testen (Chrome eller Edge, maksimert vindu, 100 % zoom) | 5. desember, Sebastian (gjelder bare hans PC) | Edge på Sebastians Lenovo-PC med 125 % skalering i Windows, maksimert vindu og 100 % zoom. Den samme PC-en brukes i hans brukertester. De andre i gruppen bruker egne PC-er, og hver av dem må gjøre dette punktet på sin egen PC før første test |
 
 Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være gjort før prøvetesten, og funnene rettet eller ført i `issues.md`.
 
@@ -191,22 +191,27 @@ Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor grup
 
 | | |
 |---|---|
-| Dato | |
-| Hvem løste oppgavene | P0 (person utenfor gruppen, grov bakgrunn uten navn) |
-| Testleder | Sebastian (avgjort 4. desember på Teams, B6 i #60) |
-| Bygg (commit og adresse) | |
+| Dato | 5. desember 2026 kl. 12:30 |
+| Hvem løste oppgavene | P0 (person utenfor gruppen). Ingen erfaring med innkjøp, middels i Excel, litt praktisk logistikk fra helsefag |
+| Testleder | Sebastian (avgjort 4. desember på Teams, B6 i #60), også notatfører |
+| Bygg (commit og adresse) | https://cosi-mrp-brukertest.vercel.app (`brukertest` `37d2d7e`) |
+| Nettleser, PC og vindu | Edge på en Lenovo-PC, 125 % skalering i Windows, maksimert vindu og 100 % zoom |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+| Vurdering av oppgave 2 | Bare Sebastian vurderte. Rubrikken krever to vurderere (avsnitt 6), men prøvetesten teller ikke med i SM-3 |
 
-| Oppgave | Tid | Løst / feilet | Veien | Hva forvirret |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Hva forvirret |
+|---|---|---|---|---|---|
+| 1 | 0:03 | Løst, ingen hjelp | «Det mest kritiske er hjul» | Rullet ikke. Gikk rett til Kritiske deler og leste derfra. Sa «mest kritisk» fordi Hjul er rødt og står øverst i listen | Ingenting |
+| 2 | 2:03 | Løst, ingen hjelp. A og B godkjent (Sebastian) | «Det som er galt er at den kalkulerer at det er −20 på hjul i uke 1. Bør bestille nå og ikke i uke 1. Bestill før uke 1» | Rullet litt opp og ned. Kom fram til at eksepsjon må bety at noe er galt, og åpnet forklaringen for Hjul i Kritiske deler. Leste nettobehovet under «Hvorfor:» ordrett. Måtte rulle i forklaringspanelet (#87), men det så ikke ut til å være et problem | Ordet «eksepsjon» i lappen |
+| 3 | 0:58 | Løst, ingen hjelp | «Kari må bestille 25 rygger i uke 2» | Sa først at det ikke var noe å finne i Kritiske deler. Var innom Bestillingsforslag, rullet ned til resultattabellen og så en stund på Rygg. Gikk tilbake til Bestillingsforslag, valgte uke 1 i ukefilteret (ingen rygg), så uke 2, og fant Rygg med 25 | Lette først i Kritiske deler og resultattabellen |
 
 **Funn fra prøvetesten og hva som rettes før testuka** (endringer i tekst eller layout rettes eller føres i `issues.md` før 7. desember):
 
 | Nr | Funn | Tekst eller layout | Rettet eller `issues.md` | Ansvarlig |
 |---|---|---|---|---|
-| | | | | |
+| 1 | P0 forsto ikke «… forslag i alt» under delene i Kritiske deler («Første bestillingsforslag: … · 9 forslag i alt»). P0 fant ikke hvor de 9 forslagene vises | Tekst eller layout | `issues.md` (Sebastian). Alle i gruppen gir en anbefaling. Retter vi noe, gjøres det i den ene oppdateringen før 7. desember (avsnitt 2, punkt 3) | Hele gruppen gir en anbefaling. Ikke avgjort hvem som retter |
+| 2 | P0 forsto ikke ordet «eksepsjon» i lappen til oppgave 2, men kom fram til at det betyr at noe er galt, og løste oppgaven | Tekst (lappen eller appen) | `issues.md` (Sebastian). Alle i gruppen gir en anbefaling. Retter vi noe, gjøres det i den ene oppdateringen før 7. desember. Lappen og introduksjonen er godkjent av gruppen, og introduksjonen låses etter prøvetesten (avsnitt 4) | Hele gruppen gir en anbefaling. Ikke avgjort hvem som retter |
+| 3 | P0 måtte rulle i forklaringspanelet for Hjul, slik funn 1 i avsnitt 9 sier. Det så ikke ut til å påvirke svaret på oppgave 2 | Layout | Rettes i den ene oppdateringen før 7. desember som planlagt (#87) | Sebastian |
 
 Kjente punkter å se etter i prøvetesten (fra tidligere stories):
 - Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. Odas to funn fra Story 3.1 er rettet 4. desember: «høyere enn −20» er byttet med «Uten dem blir lageret −20 i uke 1.», og delnavnet har liten forbokstav midt i setningen («mangler det 50 hjul»). Se om ordlyden ellers er forståelig.
