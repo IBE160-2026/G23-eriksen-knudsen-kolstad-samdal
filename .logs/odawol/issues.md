@@ -89,3 +89,6 @@
 - [ ] 2026-12-02 [svar-pa-pr-60-del-1](974-2026-12-01-22-04-44-svar-pa-pr-60-del-1.md) — T3 er Odas: funnlogg og konklusjon for brukertesten
 - [ ] 2026-12-02 [vercel-tilgang-og-tilgjengelighetstest-3-4](973-2026-12-02-19-23-32-vercel-tilgang-og-tilgjengelighetstest-3-4.md) — kjør del A–D av tilgjengelighetstesten (https://claude.ai/artifact/JZVic3oNwDJNyGWzUSvCHc) og før resultatene inn i skjemaet i PR #58
 - [x] 2026-12-04 [retro-epic-2-rettelser-etter-idun](972-2026-12-04-21-16-56-retro-epic-2-rettelser-etter-idun.md) — flett #61 (retroen for Epic 2 er godkjent av Idun) (løst 2026-12-06)
+- [ ] 2026-12-06 [review-pr-89-provetest-funn](969-2026-12-06-14-04-25-review-pr-89-provetest-funn.md) — når alle fire har godkjent ny tekst på lapp 2: oppdater avsnitt 5 i `brukertest-resultat.md` og EXPERIENCE.md, og skriv ut lappen på nytt
+- [ ] 2026-12-06 [review-pr-89-provetest-funn](969-2026-12-06-14-04-25-review-pr-89-provetest-funn.md) — funn 1 («9 forslag for denne delen», `src/tekster/nb.ts:941`): venter på gruppen, og hvem som retter er ikke avgjort
+- [ ] 2026-12-06 [review-pr-89-provetest-funn](969-2026-12-06-14-04-25-review-pr-89-provetest-funn.md) — ta opp med Sebastian i #89: tiden 0:03 på oppgave 1, fasiten i repoet på testmaskinen (punkt 7) og skjermoppløsningen som mangler i punkt 9
