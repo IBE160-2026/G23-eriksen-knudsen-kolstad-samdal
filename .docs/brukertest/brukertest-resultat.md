@@ -2,7 +2,7 @@
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
 status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten er ikke gjort
 created: 2026-12-01
-updated: 2026-12-05
+updated: 2026-12-06
 ---
 
 # Brukertest (SM-3, Story 3.5)
@@ -195,7 +195,7 @@ Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor grup
 | Hvem løste oppgavene | P0 (person utenfor gruppen). Ingen erfaring med innkjøp, middels i Excel, litt praktisk logistikk fra helsefag |
 | Testleder | Sebastian (avgjort 4. desember på Teams, B6 i #60), også notatfører |
 | Bygg (commit og adresse) | https://cosi-mrp-brukertest.vercel.app (`brukertest` `37d2d7e`) |
-| Nettleser, PC og vindu | Edge på en Lenovo-PC, 125 % skalering i Windows, maksimert vindu og 100 % zoom |
+| Nettleser, PC og vindu | Edge på en Lenovo-PC med skjermoppløsning 1920 × 1200 og 125 % skalering i Windows, maksimert vindu og 100 % zoom |
 | Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
 | Vurdering av oppgave 2 | Bare Sebastian vurderte. Rubrikken krever to vurderere (avsnitt 6), men prøvetesten teller ikke med i SM-3 |
 
@@ -209,9 +209,9 @@ Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor grup
 
 | Nr | Funn | Tekst eller layout | Rettet eller `issues.md` | Ansvarlig |
 |---|---|---|---|---|
-| 1 | P0 forsto ikke «… forslag i alt» under delene i Kritiske deler («Første bestillingsforslag: … · 9 forslag i alt»). P0 fant ikke hvor de 9 forslagene vises | Tekst eller layout | `issues.md` (Sebastian). Alle i gruppen gir en anbefaling. Retter vi noe, gjøres det i den ene oppdateringen før 7. desember (avsnitt 2, punkt 3) | Hele gruppen gir en anbefaling. Ikke avgjort hvem som retter |
-| 2 | P0 forsto ikke ordet «eksepsjon» i lappen til oppgave 2, men kom fram til at det betyr at noe er galt, og løste oppgaven | Tekst (lappen eller appen) | `issues.md` (Sebastian). Alle i gruppen gir en anbefaling. Retter vi noe, gjøres det i den ene oppdateringen før 7. desember. Lappen og introduksjonen er godkjent av gruppen, og introduksjonen låses etter prøvetesten (avsnitt 4) | Hele gruppen gir en anbefaling. Ikke avgjort hvem som retter |
-| 3 | P0 måtte rulle i forklaringspanelet for Hjul, slik funn 1 i avsnitt 9 sier. Det så ikke ut til å påvirke svaret på oppgave 2 | Layout | Rettes i den ene oppdateringen før 7. desember som planlagt (#87) | Sebastian |
+| 1 | P0 forsto ikke «… forslag i alt» under delene i Kritiske deler («Første bestillingsforslag: … · 9 forslag i alt»). P0 fant ikke hvor de 9 forslagene vises | Tekst | Rettes i appen: «9 forslag i alt» blir «9 forslag for denne delen», siden tallet bare gjelder delen på linja og kan forveksles med tallboksen «Bestillingsforslag i alt» (Odas forslag, godkjent av Sebastian 6. desember, #89). Rettelsen er #90, og den tas med i den ene oppdateringen før 7. desember (avsnitt 2, punkt 3). At P0 ikke fant hvor de 9 forslagene vises, løses ikke av teksten og står åpent, fordi en lenke ikke passer rett før frysen | Sebastian (#90), review av Oda |
+| 2 | P0 forsto ikke ordet «eksepsjon» i lappen til oppgave 2, men kom fram til at det betyr at noe er galt, og løste oppgaven | Tekst (lappen) | Rettes på lappen, ikke i appen. Ny tekst på lappen til oppgave 2: «Appen har markert hjul som kritisk del. Forklar med egne ord hva som er galt, og hva Kari bør gjøre.» (Odas forslag). Lappene er godkjent av hele gruppen (PRD §9 nr. 4), så endringen trenger alle fire: godkjent av Oda, Sebastian og Carmen 6. desember (#89), Idun gjenstår. P0 fikk den opprinnelige teksten. Lappen i avsnitt 5 og EXPERIENCE.md oppdateres, og lapp 2 skrives ut på nytt, når alle fire har sagt ja | Oda (forslaget). Ikke avgjort hvem som oppdaterer lappen |
+| 3 | P0 måtte rulle i forklaringspanelet for Hjul, slik funn 1 i avsnitt 9 sier. Det så ikke ut til å påvirke svaret på oppgave 2 | Layout | Rettes i den ene oppdateringen før 7. desember som planlagt (#87). Rettelsen er #88, godkjent av Oda for UX og flettet til `main` 6. desember (`c2b251a`) | Sebastian |
 
 Kjente punkter å se etter i prøvetesten (fra tidligere stories):
 - Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. Odas to funn fra Story 3.1 er rettet 4. desember: «høyere enn −20» er byttet med «Uten dem blir lageret −20 i uke 1.», og delnavnet har liten forbokstav midt i setningen («mangler det 50 hjul»). Se om ordlyden ellers er forståelig.
