@@ -90,7 +90,7 @@ function bestillingsforslag(resultat: Resultat): Rader {
   ]
 }
 
-/** Meldingen («Melding:»-teksten) for en eksepsjon, med tallet fra tabellen der det finnes (som i panelet). */
+/** Meldingen («Melding:»-teksten) for en eksepsjon. */
 function meldingFor(e: Resultat['eksepsjoner'][number]): string {
   return eksepsjonstekster.melding(e).melding
 }
