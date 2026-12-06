@@ -15,9 +15,18 @@ Oda gikk gjennom #89 (Sebastian: resultatene fra prøvetesten 5.12 i `brukertest
   - Funn 2 (forslag, ikke vedtatt): ny tekst på lappen til oppgave 2: «Appen har markert hjul som kritisk del. Forklar med egne ord hva som er galt, og hva Kari bør gjøre.» Alle fire må godkjenne (PRD §9 nr. 4). Lappene gis én og én, og lapp 2 må ikke ligge synlig før oppgave 1 er ferdig, fordi den avslører et svar på oppgave 1.
   - Funn 1 (forslag, ikke vedtatt): «9 forslag i alt» endres til «9 forslag for denne delen». Tallet er antall forslag for delen på linja (`forslag.length` i `KritiskeDeler.tsx`). Endringen er bare i teksten (`src/tekster/nb.ts:941`) og kan tas med i den ene oppdateringen av `brukertest` sammen med #88.
 - #89 er den eneste åpne PR-en med oppgavelappene. Teksten står også i EXPERIENCE.md (linje 409) på `main`.
-- Ikke tatt med i kommentaren: tiden 0:03 på oppgave 1, at fasiten ligger i repoet på testmaskinen (punkt 7), og at skjermoppløsningen mangler i punkt 9.
+- Ikke tatt med i den første kommentaren: tiden 0:03 på oppgave 1, at fasiten ligger i repoet på testmaskinen (punkt 7), og at skjermoppløsningen mangler i punkt 9.
+- Oppfølgingskommentar på #89 med tagg av hele gruppen: https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/89#issuecomment-7458161140
+  - Funn 2 (lappen): Oda har godkjent den nye teksten. Venter på ja eller nei fra Sebastian, Idun og Carmen. Lappene gis én og én.
+  - Funn 1 («9 forslag»): det står hvor teksten er (den grå linja under hver av de fire delene i Kritiske deler), med teksten i dag og forslaget i en tabell. Sebastian går over og godkjenner.
+- Sebastians svar om prøvetesten (gitt videre av Oda):
+  - 0:03 på oppgave 1 er riktig: tiden starter etter at lappen er lest, og det første man ser, er Kritiske deler. Ingen rettelse.
+  - Punkt 7 (fasiten): skal stå som «delvis». Fasiten ligger på maskinen (i repoet), selv om den ikke synes på skrivebordet.
+  - Punkt 9 (skjermen): Sebastian sjekker skjermen sin.
+  - Loggfilene i #89 får stå. De trenger verken å fjernes eller komprimeres.
 
 ### Åpne punkter
-- Lapp 2 diskuteres fortsatt. Hvis alle fire godkjenner den nye teksten: oppdatere avsnitt 5 i `brukertest-resultat.md` og EXPERIENCE.md, og skrive ut lappen på nytt.
-- Funn 1 («9 forslag for denne delen»): venter på gruppens anbefaling, og hvem som retter er ikke avgjort.
-- Punktene om 0:03, fasiten og skjermoppløsningen i #89 er ikke tatt opp med Sebastian.
+- Lapp 2: godkjent av Oda, venter på Sebastian, Idun og Carmen. Når alle fire har sagt ja: oppdatere avsnitt 5 i `brukertest-resultat.md` og EXPERIENCE.md, og skrive ut lappen på nytt.
+- Funn 1 («9 forslag for denne delen»): venter på godkjenning fra Sebastian, og hvem som retter er ikke avgjort.
+- Punkt 7 i avsnitt 2 i `brukertest-resultat.md` (#89) skal endres til «delvis».
+- Punkt 9: venter på at Sebastian sjekker skjermen sin.
