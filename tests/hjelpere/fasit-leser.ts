@@ -1,7 +1,7 @@
 // Leser fasitfilene testdata/testeksempel-0N-fasit.xlsx til fasittestene (Story 2.2, AD-15, AD-16).
 //
 // Denne fila og tests/hjelpere/lag-arbeidsbok.ts er de eneste i tests/ som kan bruke SheetJS
-// (SHEETJS_UNNTAK). Den leser bare arkene Fasittabell og Bestillingsforslag. Eksepsjoner,
+// (SHEETJS_UNNTAK). Den leser arkene Fasittabell, Bestillingsforslag, Eksepsjoner og Sammenligning.
 // Utregning og Kapasitet hører til senere stories.
 //
 // Arkene i fasitene:
@@ -9,6 +9,9 @@
 //   og en tom rad mellom delene.
 // - Bestillingsforslag: Varenummer, Beskrivelse, Frigivelsesuke, Mengde, Art, Forfalt mengde.
 //   Tom forfalt mengde betyr 0. Art er teksten «Innkjøp» eller «Produksjonsordre».
+// - Eksepsjoner: Varenummer, Uke («–» for hele delen), Eksepsjonstype, Melding.
+// - Sammenligning (bare fasit 03): noen linjer med regler, og så én seksjon per retning med en tittel
+//   («Fra testeksempel 02 til 03 …»), overskriften Hva, Endring, Varenummer, Uke, Før, Etter, Melding, og linjene.
 //
 // Leseren er streng, så en feil i fasitfilen aldri gir en falsk grønn test: ukekolonnene må være
 // Uke 1 … Uke H rett etter Rad, og en rad kan ikke stå to ganger for samme del.
@@ -16,7 +19,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { read, utils, type WorkSheet } from 'xlsx'
-import type { Bestillingsforslag, Eksepsjonskode } from '../../src/domene/typer.ts'
+import type { Bestillingsforslag, Eksepsjonskode, Sammenligningslinje } from '../../src/domene/typer.ts'
 
 const TESTDATA = join(import.meta.dirname, '..', '..', 'testdata')
 
@@ -173,4 +176,82 @@ export function lesFasitEksepsjoner(nr: string): Fasiteksepsjon[] {
   const sheet = bok.Sheets['Eksepsjoner']
   if (sheet === undefined) throw new Error(`${fil}: arket Eksepsjoner mangler`)
   return tolkFasitEksepsjoner(fil, utils.sheet_to_json<unknown[]>(sheet, { header: 1, blankrows: false, defval: null }))
+}
+
+// ---------------------------------------------------------------------------
+// Arket Sammenligning i fasit 03 (Story 4.2, FR-20, SM-5)
+// ---------------------------------------------------------------------------
+//
+// Arket har noen linjer med regler, og så én seksjon per retning: en tittel («Fra testeksempel 02 til 03 …»), en
+// overskrift (Hva, Endring, Varenummer, Uke, Før, Etter, Melding) og linjene. For et bestillingsforslag er Før og Etter
+// mengdene. For en eksepsjon er Før eller Etter typenavnet. Meldingen sammenlignes ikke (AD-16). Arket har ingen
+// linjer for deler, så en «Del»-linje gir en feil i stedet for å bli gjettet.
+
+const SAMMENLIGNING_KOLONNER = ['Hva', 'Endring', 'Varenummer', 'Uke', 'Før', 'Etter', 'Melding']
+
+/** Linjene per retning, med nøkkel som «02→03». */
+export type FasitSammenligning = Map<string, Sammenligningslinje[]>
+
+/** Tolker radene i arket Sammenligning. Kaster ved en ukjent «Hva» eller «Endring», eller en linje uten seksjon. */
+export function tolkFasitSammenligning(fil: string, rader: readonly (readonly unknown[])[]): FasitSammenligning {
+  const seksjoner: FasitSammenligning = new Map()
+  let linjer: Sammenligningslinje[] | null = null
+  let ventOverskrift = false
+  for (const rad of rader) {
+    const forste = rad[0]
+    if (forste === null || forste === undefined || forste === '') continue
+    const tittel = /^Fra testeksempel (\d+) til (\d+)/.exec(String(forste))
+    if (tittel) {
+      linjer = []
+      seksjoner.set(`${tittel[1]}→${tittel[2]}`, linjer)
+      ventOverskrift = true
+      continue
+    }
+    if (ventOverskrift) {
+      if (SAMMENLIGNING_KOLONNER.some((navn, i) => rad[i] !== navn)) throw new Error(`${fil}: uventet overskrift i Sammenligning`)
+      ventOverskrift = false
+      continue
+    }
+    // Reglene øverst i arket står før første seksjon.
+    if (linjer === null) continue
+    linjer.push(tolkSammenligningslinje(fil, rad))
+  }
+  return seksjoner
+}
+
+function tolkSammenligningslinje(fil: string, rad: readonly unknown[]): Sammenligningslinje {
+  const [hva, endring, varenummerCelle, ukeCelle, forCelle, etterCelle] = rad
+  const varenummer = String(varenummerCelle).trim()
+  if (hva === 'Bestillingsforslag') {
+    const uke = heltall(ukeCelle, `${fil} uke`)
+    if (endring === 'Nytt') return { gruppe: 'BESTILLINGSFORSLAG', endring: 'NY', varenummer, uke, mengdeEtter: heltall(etterCelle, `${fil} etter`) }
+    if (endring === 'Fjernet') return { gruppe: 'BESTILLINGSFORSLAG', endring: 'FJERNET', varenummer, uke, mengdeFor: heltall(forCelle, `${fil} før`) }
+    if (endring === 'Endret mengde') {
+      return {
+        gruppe: 'BESTILLINGSFORSLAG',
+        endring: 'ENDRET_MENGDE',
+        varenummer,
+        uke,
+        mengdeFor: heltall(forCelle, `${fil} før`),
+        mengdeEtter: heltall(etterCelle, `${fil} etter`),
+      }
+    }
+  }
+  if (hva === 'Eksepsjon' && (endring === 'Ny' || endring === 'Borte')) {
+    const typenavn = String(endring === 'Ny' ? etterCelle : forCelle)
+    const kode = KODE_FRA_TYPENAVN[typenavn]
+    if (kode === undefined) throw new Error(`${fil}: ukjent eksepsjonstype «${typenavn}» i Sammenligning`)
+    const uke = ukeCelle === '–' ? null : heltall(ukeCelle, `${fil} uke`)
+    return { gruppe: 'EKSEPSJON', endring: endring === 'Ny' ? 'NY' : 'BORTE', varenummer, uke, kode }
+  }
+  throw new Error(`${fil}: ukjent linje i Sammenligning: «${String(hva)}», «${String(endring)}»`)
+}
+
+/** Leser arket Sammenligning i fasiten for testeksempelet `nr` (i dag bare «03»). */
+export function lesFasitSammenligning(nr: string): FasitSammenligning {
+  const fil = `testeksempel-${nr}-fasit.xlsx`
+  const bok = read(readFileSync(join(TESTDATA, fil)), { type: 'buffer' })
+  const sheet = bok.Sheets['Sammenligning']
+  if (sheet === undefined) throw new Error(`${fil}: arket Sammenligning mangler`)
+  return tolkFasitSammenligning(fil, utils.sheet_to_json<unknown[]>(sheet, { header: 1, blankrows: false, defval: null }))
 }

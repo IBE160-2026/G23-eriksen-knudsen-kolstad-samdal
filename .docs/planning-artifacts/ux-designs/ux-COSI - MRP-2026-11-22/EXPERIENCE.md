@@ -6,7 +6,7 @@ authors:
   - Sebastian (resultattabell, tekster, tilgjengelighet og brukertest, 13.11)
   - Oda (prototypene v1–v4 og avklaringene 22.11)
 created: 2026-11-12
-updated: 2026-12-03
+updated: 2026-12-04
 sources:
   - ../../prds/prd-COSI - MRP-2026-10-19/prd.md
   - ../../prds/prd-COSI - MRP-2026-10-19/addendum.md
@@ -161,10 +161,10 @@ Oppførsel. Det visuelle står i DESIGN.md › Components, med de samme navnene.
 | Ukefilter | Bestillingsforslag | Ett valg om gangen: «Alle uker» eller én uke, hver med antall (FR-17). «Alle uker» er første knapp og er valgt når resultatet åpnes. Når en uke er valgt, står «Viser 3 av 12 forslag · Vis alle uker» over listen. Uke uten forslag viser «Ingen bestillingsforslag skal frigis i uke 6.» med «Vis alle uker». Filteret gjelder bare denne listen, ikke tallboksene eller eksporten |
 | Endringsliste | Endringer | Overskriften sier hvilke to kjøringer som sammenlignes, for eksempel «13.11 kl. 07:31 → 08:04». Grupper i fast rekkefølge: Bestillingsforslag, Eksepsjoner, Deler (FR-20), med antall i hver gruppeoverskrift. En gruppe uten endringer vises med «ingen endringer». Etikettene er de samme som i arket Sammenligning i fasit 03 og i eksporten (FR-23): **Nytt**, **Endret mengde** og **Fjernet** for bestillingsforslag, **Ny** og **Borte** for eksepsjoner, **Ny** og **Fjernet** for deler. Et forslag som har flyttet uke, vises som Fjernet og Nytt rett under hverandre, ikke som én linje. Alle linjene vises. Nytt og Endret mengde for et forslag, og Ny for en eksepsjon, kan velges og gjør det samme som i kritiske deler. Fjernet, Borte og alle linjer i gruppen Deler er bare tekst |
 | Resultattabell | Resultattabell | Delene i stykklisterekkefølge. En felles del står der den står første gang (FR-16). Seks rader per del i rekkefølgen fra FR-14. Delens felt (varenummer, beskrivelse, nivå og type) spenner over de seks radene, og en kritisk del har merket «● Kritisk del» der. WAI-ARIA grid på en ekte `<table>` med én tabulatorstopp (se Interaction Primitives). Klikk, Enter eller mellomrom på en celle åpner eller oppdaterer forklaringspanelet. Klikk på radnavn eller delens felt forklarer hele raden eller delen. Peking åpner aldri noe (FR-18). Valgt celle beholdes til en annen velges. Over tabellen står tegnforklaringen for de fem eksepsjonene, merket for kritisk del og valgt celle |
-| Filter for kritiske deler | Resultattabell | Avkrysningsboks «Vis bare kritiske deler» over tabellen, av når resultatet åpnes. Skjuler delene uten eksepsjon, og rekkefølgen fra stykklisten beholdes (FR-16). Over tabellen står «Viser 4 av 14 deler · Vis alle deler». Valgt celle i en del som skjules, nullstilles, og panelet lukkes. Endrer ikke tallboksene eller eksporten |
+| Filter for kritiske deler | Resultattabell | Avkrysningsboks «Vis bare kritiske deler» over tabellen, av når resultatet åpnes. Skjuler delene uten eksepsjon, og rekkefølgen fra stykklisten beholdes (FR-16). Over tabellen står «Viser 4 av 14 deler · Vis alle deler». Valgt celle i en del som skjules, nullstilles, og panelet lukkes. Endrer ikke tallboksene eller eksporten. Velger Kari en linje i Endringer for en del som filteret skjuler, slås filteret av, så hoppet kan lande i cellen, og statusregionen sier «Vis bare kritiske deler er slått av, så delen kan vises.» (Story 4.3, E5, besluttet 4. desember. Avviker fra G1, så Oda må også godkjenne) |
 | Eksepsjonsmarkør | Resultattabell | Står i cellen eksepsjonen gjelder (Sebastians kobling, se tabellen under). Det er ingen egen rad for eksepsjoner, så hver del har seks rader (FR-14). Flere eksepsjoner i samme celle står side om side. Aktivering åpner alle meldingene for cellen i panelet. Markøren har et tilgjengelig navn, for eksempel «Bestilling forsinket, uke 1» |
 | Forklaringspanel | Resultat | Se «Forklaringspanel» under tabellen |
-| Lagrede kjøringer | Lagrede kjøringer | Én linje per ferdigprodukt: beskrivelse, varenummer, tidspunkt og «Slett». «Slett» spør i siden selv («Slette lagret kjøring for Kontorstol Pro (100-001)? Neste opplasting vises uten sammenligning.» med «Slett» og «Avbryt»), ikke med en nettleserdialog. Fokus starter på «Avbryt». Slett fjerner bare kjøringen for dette ferdigproduktet (FR-21), og statusmeldingen «Lagret kjøring er slettet …» vises |
+| Lagrede kjøringer | Lagrede kjøringer | Én linje per ferdigprodukt: beskrivelse, varenummer, tidspunkt og «Slett». «Slett» spør i siden selv («Slette lagret kjøring for Kontorstol Pro (100-001)? Neste opplasting vises uten sammenligning.» med «Slett» og «Avbryt»), ikke med en nettleserdialog. Fokus starter på «Avbryt». Slett fjerner bare kjøringen for dette ferdigproduktet (FR-21), og statusmeldingen «Lagret kjøring er slettet …» vises og kunngjøres én gang gjennom statusregionen. Fokus går til neste «Slett» i listen, eller til overskriften når listen er tom. Er den slettede kjøringen den som vises på Resultat, fjernes den derfra også (Story 4.4) |
 | Statusmelding | Resultat (lagring blokkert, eksport feilet, eksport ferdig) | Står i kjøringslinjen. Lagring blokkert står så lenge resultatet vises. Eksport feilet står til neste eksport lykkes. «Excel-filen er lastet ned.» står til neste handling. Ingen lukkeknapp, ingen popup og ingen toast (NFR-10). Kunngjøres én gang gjennom statusregionen |
 | Eksport | Kjøringslinje | Laster ned den viste kjøringen som `.xlsx` med innholdet FR-22 og FR-23 krever. Arket Sammenligning er med når det finnes en sammenligning, også når Endringer viser «Ingen endringer», og er bygd som arket i fasit 03. Filnavn: ferdigproduktets beskrivelse og dato, for eksempel «COSI-MRP Kontorstol Basic 2026-11-13.xlsx». Ukefilteret og «Vis bare kritiske deler» påvirker ikke eksporten. Tallene lagres som tall. Kapasiteten er aldri med (FR-30) |
 | Kapasitetspanel | Produksjonskapasitet | Se «Produksjonskapasitet (trinn 4)» |
@@ -240,6 +240,8 @@ Godkjent 22.11 (U12). Kritiske deler, endringslisten og knappen for forfalt meng
 | Bare bestillingsplan | Resultat | Ingen kapasitetsseksjon og ingen knapp for den i seksjonsmenyen |
 | Begge valgt | Resultat | Kapasitetspanelet står sist, med egen knapp i seksjonsmenyen. Eksporten inneholder bare bestillingsplanen (FR-30) |
 | Ingen lagrede kjøringer | Lagrede kjøringer | «Ingen lagrede kjøringer ennå.» |
+| Lagring blokkert | Lagrede kjøringer | «Nettleseren tillater ikke lagring. Lagrede kjøringer er derfor ikke tilgjengelige.» i en informasjonsboks, i stedet for «Ingen lagrede kjøringer ennå.» (Story 4.4, L4) |
+| Sletting feilet | Lagrede kjøringer | «Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.» Listen er uendret, og fokus går tilbake til «Slett» (Story 4.4, L5) |
 | Sammenslått visning (bare hvis ytelsen krever det) | Resultattabell | Én linje per del med varenummer, beskrivelse, eksepsjonsmarkør og første uke med eksepsjon. «Fold ut alle» og «Fold sammen alle». Et hopp fra kritiske deler folder ut delen først |
 
 ## Interaction Primitives
@@ -362,12 +364,12 @@ Med i v1, men kuttes først (PRD §7.1), og planlegges som et eget, senere epic 
 
 ## Brukertest (SM-3)
 
-Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen (PRD §9 nr. 4) ble godkjent 3.12 og står under. Den nevner ikke grensen på 3 minutter.
+Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren og tidspunktet i PRD §8.1. Introduksjonen (PRD §9 nr. 4) ble godkjent 3.–4.12 og står under. Den nevner ikke grensen på 3 minutter.
 
 **Før testuka.**
 
 1. **Testbygg:** én fast adresse for 7.–10.12 (flyttet på kuttmøtet 30.11), som ikke endres i testuka. Radiogruppen er skjult, så Beregn gir bestillingsplanen (§8.1: bare trinn 1–2). Før første test bekreftes SM-1 og SM-2 for testeksempel 01 på akkurat den adressen.
-2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. En person utenfor gruppen løser oppgavene (besluttet 3.12, PRD §8.1). Introduksjonen og oppgavelappene låses etterpå.
+2. **Prøvetest** lørdag 5.12 med full prosedyre og tidtaking. En person utenfor gruppen løser oppgavene (besluttet 3.12, PRD §8.1). Inntil videre er det åpnet for at samme person også kan gjøre brukertesten (4.12). Det betyr ikke at det blir slik, bare at det er mulig. Det kan bli endret, fordi gruppen er presset på tid og hvem som er tilgjengelig. Introduksjonen og oppgavelappene låses etterpå.
 3. **Samtykke og notater:** ingen opptak. Testpersonen gir samtykke til å delta (muntlig holder) og til at notatene brukes anonymisert. Notatføreren skriver svaret ordrett og veien. Besluttet 4. desember (B7 i #60, `gruppens-avklaringer-2026-12-01.md`). Samtykketeksten testlederen leser, står i avsnitt 8 i `.docs/brukertest/brukertest-resultat.md`.
 
 **Oppsett per testperson.**
@@ -387,9 +389,9 @@ Oppgavene og grensen på 3 minutter står i SM-3, og testpersonene, prosedyren o
 4. **Testlederen** sier bare «Hva ser du etter nå?» og «Fortsett slik du ville gjort selv.» Alt annet regnes som hjelp og noteres.
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 
-**Introduksjon (godkjent 3.12):**
+**Introduksjon (godkjent 3.–4.12):**
 
-**Godkjent 3.12** (Sebastian og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+**Godkjent 3.–4.12** (Sebastian, Idun og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
 
 > «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
 >
@@ -437,7 +439,7 @@ Besluttet 22.11 og ikke lenger åpent: rekkefølgen (U14), én lang side (U1), u
 
 | # | Spørsmål | Forslag i dette utkastet | Frist | Ansvarlig | Kilde |
 |---|---|---|---|---|---|
-| ~~1~~ | ~~Introduksjonen til brukertesten (PRD §9 nr. 4)~~ | **Avgjort 3.12:** en strammet versjon av Sebastians tekst (se Brukertest), godkjent av Sebastian og Oda. Grensen på 3 minutter nevnes ikke | Lukket | Gruppen | PRD §9 nr. 4 |
+| ~~1~~ | ~~Introduksjonen til brukertesten (PRD §9 nr. 4)~~ | **Avgjort 3.12:** en strammet versjon av Sebastians tekst (se Brukertest), godkjent av Sebastian, Idun og Oda (4.12). Grensen på 3 minutter nevnes ikke | Lukket | Gruppen | PRD §9 nr. 4 |
 | ~~2~~ | ~~Prøvetest med et gruppemedlem (PRD §8.1) eller en person utenfor gruppen?~~ | **Avgjort 3.12:** en person utenfor gruppen, slik Sebastian foreslo. PRD §8.1 er endret | Lukket | Gruppen | Sebastian mot PRD §8.1 |
 | ~~3~~ | ~~Skriften: selvhostet (NFR-4) eller fra Google Fonts som i prototypen?~~ | **Avgjort i arkitekturen 22.11 (AD-1):** IBM Plex Sans, IBM Plex Sans Condensed og IBM Plex Mono selvhostes i appen via `@fontsource`. Prototypen kan beholde Google Fonts | Lukket | Arkitekturen | DESIGN.md, Sebastian |
 | 4 | Endelig ordlyd i meldingene (FR-13) | Tekstene over prøves i prøvetesten og språkvaskes etterpå | Etter prøvetesten | Gruppen | Sebastian, fasitene |
