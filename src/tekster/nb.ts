@@ -1060,3 +1060,36 @@ export const lagringOgEksport = {
 
 // --- Kapasitet ------------------------------------------------------------
 export const kapasitet = {} as const
+
+// --- Eksport til Excel (Story 4.5, FR-22, FR-23, UX-DR28, UX-DR29) --------
+// Arkene og kolonnene er de samme som i fasitfilene i testdata/, så eksporten kan leses av fasittestene.
+export const eksport = {
+  knapp: 'Eksporter til Excel',
+  lastetNed: 'Excel-filen er lastet ned.',
+  feilet: 'Excel-filen kunne ikke lages. Prøv Eksporter til Excel en gang til.',
+  /** «COSI-MRP Kontorstol Basic 2026-12-03.xlsx». Tegn som ikke kan stå i et filnavn, byttes med bindestrek. */
+  filnavn: (beskrivelse: string, dato: string) => `COSI-MRP ${beskrivelse.replace(/[\\/:*?"<>|]/g, '-')} ${dato}.xlsx`,
+  ark: {
+    om: 'Om kjøringen',
+    tabell: 'Resultattabell',
+    forslag: 'Bestillingsforslag',
+    eksepsjoner: 'Eksepsjoner',
+    sammenligning: 'Sammenligning',
+  },
+  om: {
+    tittel: 'COSI - MRP: bestillingsplan',
+    ferdigprodukt: 'Ferdigprodukt',
+    varenummer: 'Varenummer',
+    horisont: 'Horisont (uker)',
+    kjort: 'Kjørt',
+    fil: 'Fil',
+  },
+  tabellKolonner: { varenummer: 'Varenummer', rad: 'Rad', uke: (n: number) => `Uke ${n}` },
+  forslagKolonner: ['Varenummer', 'Beskrivelse', 'Frigivelsesuke', 'Mengde', 'Art', 'Forfalt mengde'],
+  eksepsjonKolonner: ['Varenummer', 'Uke', 'Eksepsjonstype', 'Melding'],
+  /** «–» i ukekolonnen for en eksepsjon som gjelder hele delen, som i fasitene. */
+  heleDelen: '–',
+  sammenligningKolonner: ['Hva', 'Endring', 'Varenummer', 'Uke', 'Før', 'Etter', 'Melding'],
+  sammenligningTittel: (forrige: string, ny: string) => `Før/etter-sammenligning: ${forrige} → ${ny}`,
+  hva: { BESTILLINGSFORSLAG: 'Bestillingsforslag', EKSEPSJON: 'Eksepsjon', DEL: 'Del' },
+} as const

@@ -369,8 +369,10 @@
 
 .kjoringslinje-innhold {
   display: flex;
+  flex: 1 1 20rem;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .kjoringslinje-produkt {
@@ -403,7 +405,10 @@
   color: var(--ink-primary);
 }
 
-.kjoringslinje > .knapp {
+.kjoringslinje-knapper {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--spacing-2);
   margin-left: auto;
 }
 
