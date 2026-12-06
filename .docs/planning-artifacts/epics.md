@@ -2,7 +2,7 @@
 title: 'COSI - MRP: epics og stories'
 status: ferdig
 created: '2026-11-23'
-updated: '2026-11-30'
+updated: '2026-12-06'
 language: nb
 stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories', 'step-04-final-validation']
 inputDocuments:
@@ -188,7 +188,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 - **UX-DR23 Eksepsjonsmarkør:** symbolet (20 × 20 px, `!`, `S`, `M`, `K`, `⧗`) til venstre for tallet og eksepsjonens lyse bakgrunn i cellen: Nettobehov uke t for Bestilling forsinket og Bruk av sikkerhetslager, Nettobehov i uka mottaket fremskyndes til for Mottak forsinket, Planlagte mottak i mottaksuka for Kanseller mottak, og delens felt for Ledetid overskrider horisont. Flere side om side. Tilgjengelig navn «‹type›, uke N».
 - **UX-DR24 Filter for kritiske deler:** avkrysningsboks «Vis bare kritiske deler», av ved start, skjult uten kritiske deler. «Viser X av Y deler · Vis alle deler». Valgt celle i skjult del nullstilles og panelet lukkes. Påvirker ikke tallbokser eller eksport.
 - **UX-DR25 Eksepsjonsmeldinger:** fire deler (variant B): typenavn og uke, én setning i vanlig språk, «Melding:» med opplysningene kravet krever og handlingen først, «Hvorfor:» med regel og tall. Tekstforslagene i EXPERIENCE.md brukes som grunnlag. Produksjonsordre bruker «starte produksjonen». Bestilling forsinket og Bruk av sikkerhetslager forklarer hvorfor tabellen viser et annet lagertall. Ledetid overskrider horisont og Kanseller mottak sier at de bare gjelder innenfor horisonten.
-- **UX-DR26 Forklaringspanel:** ikke-modalt `<aside aria-label="Forklaring">` 340 px til høyre som skyver tabellen og står fast under kjøringslinjen med egen rulling. Overskrift «‹del› – ‹rad›, uke N» og «Lukk». Eksepsjonene øverst (alle). I en kritisk del uten eksepsjon i cellen står lenke «… → Vis». Fire lag: svaret, utregningen steg for steg, tallene som lenker til egen forklaring, regelen. Bruttobehov viser hver overordnet del («Kontorstol Basic: 20 × 5 = 100»). Tekstene for nettobehov, forfalt frigivelse, forventet lagerbeholdning, frigivelser og fremskyndet mottak fra EXPERIENCE.md. Fokus blir i tabellen mens piltaster flytter cellen. «Gå til forklaringen» vises ved fokus etter tabellen. Esc eller «Lukk» gir fokus tilbake til cellen. `aria-live="polite"` bare på overskrift og første kort, cirka 300 ms etter at cellen har stoppet. Hele meldingen for 300-003 Hjul synlig uten rulling på 1366 × 768. Glir inn, respekterer `prefers-reduced-motion`. Under 900 px blir panelet et ark nederst.
+- **UX-DR26 Forklaringspanel:** ikke-modalt `<aside aria-label="Forklaring">` 340 px (380 px fra 5.12, #87) til høyre som skyver tabellen og står fast under kjøringslinjen med egen rulling. Overskrift «‹del› – ‹rad›, uke N» og «Lukk». Eksepsjonene øverst (alle). I en kritisk del uten eksepsjon i cellen står lenke «… → Vis». Fire lag: svaret, utregningen steg for steg, tallene som lenker til egen forklaring, regelen. Bruttobehov viser hver overordnet del («Kontorstol Basic: 20 × 5 = 100»). Tekstene for nettobehov, forfalt frigivelse, forventet lagerbeholdning, frigivelser og fremskyndet mottak fra EXPERIENCE.md. Fokus blir i tabellen mens piltaster flytter cellen. «Gå til forklaringen» vises ved fokus etter tabellen. Esc eller «Lukk» gir fokus tilbake til cellen. `aria-live="polite"` bare på overskrift og første kort, cirka 300 ms etter at cellen har stoppet. Hele meldingen for 300-003 Hjul synlig uten rulling på 1366 × 768. Glir inn, respekterer `prefers-reduced-motion`. Under 900 px blir panelet et ark nederst.
 - **UX-DR27 Tomme og spesielle tilstander i Resultat:** `#/resultat` uten kjøring i minnet (reload, bokmerke) viser kort melding med lenke til Ny kjøring. Tilbake i nettleseren går til startsiden. Første kjøring: «Første kjøring for ‹beskrivelse›. Det finnes ingen tidligere kjøring å sammenligne med.» Lagring blokkert: statusmeldingen står fast i kjøringslinjen, og Endringer vises aldri.
 - **UX-DR28 Eksport:** «Eksporter til Excel» laster ned direkte. Filnavn «COSI-MRP ‹beskrivelse› ‹ÅÅÅÅ-MM-DD›.xlsx». Tallene lagres som tall. Arket Sammenligning med når det finnes en sammenligning, også ved «Ingen endringer». Filtre påvirker ikke eksporten. Kapasiteten er aldri med. «Excel-filen er lastet ned.» eller «Excel-filen kunne ikke lages. Prøv Eksporter til Excel en gang til.» som statusmelding.
 - **UX-DR29 Statusmelding:** står i kjøringslinjen til den ikke gjelder lenger, uten lukkeknapp, popup eller toast, og kunngjøres én gang gjennom statusregionen.
@@ -1184,7 +1184,7 @@ slik at jeg ser først det som krever handling.
 **Gitt** en kjøring med kritiske deler
 **Når** seksjonen Kritiske deler vises
 **Så** står én linje per kritisk del i stykklisterekkefølge, før bestillingsforslagene (FR-16, UX-DR17)
-**Og** linjen viser varenummer, beskrivelse, type og nivå, alle eksepsjonsmerkene med typenavn, uke og setningen i vanlig språk, delens første bestillingsforslag («Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag i alt») og «Se forklaring →»
+**Og** linjen viser varenummer, beskrivelse, type og nivå, alle eksepsjonsmerkene med typenavn, uke og setningen i vanlig språk, delens første bestillingsforslag («Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag for denne delen») og «Se forklaring →»
 **Og** linjen har 4 px venstrekant i fargen til delens tidligste eksepsjon
 
 **Gitt** en linje
@@ -1288,7 +1288,7 @@ slik at jeg kan lese forklaringen og tallene samtidig.
 
 **Gitt** resultattabellen
 **Når** Kari klikker, trykker eller bruker Enter eller mellomrom på en celle, et radnavn eller delens felt
-**Så** åpnes forklaringspanelet som ikke-modalt `<aside aria-label="Forklaring">`, 340 px til høyre, og skyver tabellen til side uten å dekke den (FR-18, UX-DR26)
+**Så** åpnes forklaringspanelet som ikke-modalt `<aside aria-label="Forklaring">`, 340 px (380 px fra 5.12, #87) til høyre, og skyver tabellen til side uten å dekke den (FR-18, UX-DR26)
 **Og** panelet står fast under kjøringslinjen med egen rulling og overskrift som «300-003 Hjul – Nettobehov, uke 1» og knappen «Lukk»
 **Og** en celle forklarer cellen, et radnavn forklarer raden, og delens felt viser alle delens eksepsjoner øverst
 **Og** peking åpner aldri panelet

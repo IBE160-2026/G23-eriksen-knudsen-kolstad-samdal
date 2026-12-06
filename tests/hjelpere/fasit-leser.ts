@@ -255,3 +255,25 @@ export function lesFasitSammenligning(nr: string): FasitSammenligning {
   if (sheet === undefined) throw new Error(`${fil}: arket Sammenligning mangler`)
   return tolkFasitSammenligning(fil, utils.sheet_to_json<unknown[]>(sheet, { header: 1, blankrows: false, defval: null }))
 }
+
+// ---------------------------------------------------------------------------
+// Eksportfila (Story 4.5, FR-22, FR-23): arkene leses tilbake med de samme tolkerne som fasitene
+// ---------------------------------------------------------------------------
+
+/** Radene i hvert ark i en arbeidsbok, i arkenes rekkefølge. Tomme rader er ikke med (`blankrows: false`). */
+export function lesArbeidsbokRader(innhold: ArrayBuffer | Uint8Array): Map<string, unknown[][]> {
+  const bok = read(innhold, { type: 'array' })
+  return new Map(
+    bok.SheetNames.map((navn) => [navn, utils.sheet_to_json<unknown[]>(bok.Sheets[navn]!, { header: 1, blankrows: false, defval: null })]),
+  )
+}
+
+/** Linjene i et ark Sammenligning med én seksjon: alt etter overskriften (Hva, Endring, …). Tittelen over den leses ikke. */
+export function tolkSammenligningslinjer(fil: string, rader: readonly (readonly unknown[])[]): Sammenligningslinje[] {
+  const overskrift = rader.findIndex((rad) => SAMMENLIGNING_KOLONNER.every((navn, i) => rad[i] === navn))
+  if (overskrift < 0) throw new Error(`${fil}: overskriften mangler i Sammenligning`)
+  return rader
+    .slice(overskrift + 1)
+    .filter((rad) => rad[0] !== null && rad[0] !== undefined && rad[0] !== '')
+    .map((rad) => tolkSammenligningslinje(fil, rad))
+}

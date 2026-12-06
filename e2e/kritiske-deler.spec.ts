@@ -81,8 +81,8 @@ test.describe('Kritiske deler med testeksempel 01', () => {
   test('første bestillingsforslag stemmer med fasiten for testeksempel 01', async ({ page }) => {
     await beregnTesteksempel01(page)
     const seksjon = page.getByRole('region', { name: 'Kritiske deler' })
-    await expect(seksjon.getByRole('button', { name: /^300-003 Hjul/ })).toContainText('175 i uke 1, 50 forfalt · 9 forslag i alt')
-    await expect(seksjon.getByRole('button', { name: /^300-005 Gassfjær/ })).toContainText('20 i uke 5 · 4 forslag i alt')
+    await expect(seksjon.getByRole('button', { name: /^300-003 Hjul/ })).toContainText('175 i uke 1, 50 forfalt · 9 forslag for denne delen')
+    await expect(seksjon.getByRole('button', { name: /^300-005 Gassfjær/ })).toContainText('20 i uke 5 · 4 forslag for denne delen')
     await expect(seksjon.getByRole('button', { name: /^300-006 Stolfot/ })).toContainText('Ingen bestillingsforslag')
   })
 
