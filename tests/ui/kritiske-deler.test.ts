@@ -139,22 +139,23 @@ describe('Kritiske deler: linjene (FR-16, UX-DR17)', () => {
     expect(t).toContain('Se forklaring →')
   })
 
-  it('viser første bestillingsforslag med forfalt mengde og antall forslag i alt', () => {
+  it('viser første bestillingsforslag med forfalt mengde og antall forslag for denne delen, ikke for hele planen', () => {
     const resultat: ResultatData = {
       ...RESULTAT_TABELL,
-      bestillingsforslag: [forslag('300-003', 1, 175, 50), forslag('300-003', 4, 150), forslag('300-003', 6, 125)],
+      // Forslaget for 300-004 skal ikke telles med for Hjul.
+      bestillingsforslag: [forslag('300-003', 1, 175, 50), forslag('300-004', 2, 60), forslag('300-003', 4, 150), forslag('300-003', 6, 125)],
     }
     const hjul = seksjon(tegn(resultat))
-    expect(tekst(hjul)).toContain('Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag i alt')
+    expect(tekst(hjul)).toContain('Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag for denne delen')
   })
 
   it('uten forfalt mengde står ikke «forfalt», og en del uten forslag sier det', () => {
     const t = tekst(del)
-    expect(t).toContain('Første bestillingsforslag: 60 i uke 1, 10 forfalt · 1 forslag i alt') // 300-004 Armlene
+    expect(t).toContain('Første bestillingsforslag: 60 i uke 1, 10 forfalt · 1 forslag for denne delen') // 300-004 Armlene
     // Eksempeldataene har bare de første forslagene, så tallene her er ikke fasitens. Fasitens tekster står i e2e-testen.
     expect(tekst(linjer[3] ?? '')).toContain('Ingen bestillingsforslag') // 300-006 Stolfot
     const utenForfalt = tegn({ ...RESULTAT_TABELL, bestillingsforslag: [forslag('300-004', 2, 60)] })
-    expect(tekst(seksjon(utenForfalt))).toContain('Første bestillingsforslag: 60 i uke 2 · 1 forslag i alt')
+    expect(tekst(seksjon(utenForfalt))).toContain('Første bestillingsforslag: 60 i uke 2 · 1 forslag for denne delen')
   })
 
   it('Ledetid overskrider horisont står som «hele delen», og venstrekanten har eksepsjonens farge', () => {

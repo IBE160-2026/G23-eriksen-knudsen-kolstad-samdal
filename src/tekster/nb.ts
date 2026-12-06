@@ -936,9 +936,12 @@ export const resultat = {
   kritiskeDeler: {
     ingen: 'Ingen kritiske deler. Planen går opp for alle delene.',
     typeOgNivaa: (type: string, nivaa: string) => `${type} · nivå ${nivaa}`,
-    /** «Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag i alt». */
+    /**
+     * «Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag for denne delen». Antallet gjelder bare delen på
+     * linja, og «for denne delen» skiller det fra tallboksen «Bestillingsforslag i alt» (funn 1 i prøvetesten 5.12).
+     */
     forsteForslag: (mengde: number, uke: number, forfalt: number, antall: number) =>
-      `Første bestillingsforslag: ${formaterTall(mengde)} i uke ${uke}${forfalt > 0 ? `, ${formaterTall(forfalt)} forfalt` : ''} · ${formaterTall(antall)} forslag i alt`,
+      `Første bestillingsforslag: ${formaterTall(mengde)} i uke ${uke}${forfalt > 0 ? `, ${formaterTall(forfalt)} forfalt` : ''} · ${formaterTall(antall)} forslag for denne delen`,
     ingenForslag: 'Ingen bestillingsforslag',
     seForklaring: 'Se forklaring →',
     /** Det tilgjengelige navnet på hele linjen: «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring». */
