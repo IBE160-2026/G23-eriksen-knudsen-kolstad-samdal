@@ -22,11 +22,13 @@ Oda gikk gjennom #89 (Sebastian: resultatene fra prøvetesten 5.12 i `brukertest
 - Sebastians svar om prøvetesten (gitt videre av Oda):
   - 0:03 på oppgave 1 er riktig: tiden starter etter at lappen er lest, og det første man ser, er Kritiske deler. Ingen rettelse.
   - Punkt 7 (fasiten): skal stå som «delvis». Fasiten ligger på maskinen (i repoet), selv om den ikke synes på skrivebordet.
-  - Punkt 9 (skjermen): Sebastian sjekker skjermen sin.
+  - Punkt 9 (skjermen): Sebastians skjerm er 1920 × 1200 med 125 % skalering. Det gir cirka 1536 × 960 CSS-piksler, som er over minstekravet på 1366 × 630.
+- Endringsforslag («suggestion») på linjene i #89, som Sebastian kan godta med «Commit suggestion». Ingenting er pushet til `Sebastian/Branch`:
+  - Punkt 7 endres til «Delvis», fordi fasiten ligger i repoet på testmaskinen: https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/89#pullrequestreview-6210897633
+  - Punkt 9 får skjermoppløsningen 1920 × 1200 og cirka 1536 × 960 CSS-piksler: https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/89#pullrequestreview-6210905680
   - Loggfilene i #89 får stå. De trenger verken å fjernes eller komprimeres.
 
 ### Åpne punkter
 - Lapp 2: godkjent av Oda, venter på Sebastian, Idun og Carmen. Når alle fire har sagt ja: oppdatere avsnitt 5 i `brukertest-resultat.md` og EXPERIENCE.md, og skrive ut lappen på nytt.
 - Funn 1 («9 forslag for denne delen»): venter på godkjenning fra Sebastian, og hvem som retter er ikke avgjort.
-- Punkt 7 i avsnitt 2 i `brukertest-resultat.md` (#89) skal endres til «delvis».
-- Punkt 9: venter på at Sebastian sjekker skjermen sin.
+- Punkt 7 og 9 i avsnitt 2 i `brukertest-resultat.md` (#89): endringsforslagene ligger i PR-en og venter på at Sebastian godtar dem.
