@@ -88,4 +88,4 @@
 - [ ] 2026-12-02 [svar-pa-pr-60-del-1](974-2026-12-01-22-04-44-svar-pa-pr-60-del-1.md) — **FRIST 3.12:** navn for B4 (prøvetesten), B6 (testleder og notatfører) og B11 (forhåndsprøven) i #60
 - [ ] 2026-12-02 [svar-pa-pr-60-del-1](974-2026-12-01-22-04-44-svar-pa-pr-60-del-1.md) — T3 er Odas: funnlogg og konklusjon for brukertesten
 - [ ] 2026-12-02 [vercel-tilgang-og-tilgjengelighetstest-3-4](973-2026-12-02-19-23-32-vercel-tilgang-og-tilgjengelighetstest-3-4.md) — kjør del A–D av tilgjengelighetstesten (https://claude.ai/artifact/JZVic3oNwDJNyGWzUSvCHc) og før resultatene inn i skjemaet i PR #58
-- [ ] 2026-12-04 [retro-epic-2-rettelser-etter-idun](972-2026-12-04-21-16-56-retro-epic-2-rettelser-etter-idun.md) — flett #61 (retroen for Epic 2 er godkjent av Idun)
+- [x] 2026-12-04 [retro-epic-2-rettelser-etter-idun](972-2026-12-04-21-16-56-retro-epic-2-rettelser-etter-idun.md) — flett #61 (retroen for Epic 2 er godkjent av Idun) (løst 2026-12-06)

@@ -21,3 +21,20 @@ Sjekke om kommentarene på #67 og #70 krevde noe av Oda, og så gjøre Iduns tre
 
 ### Åpne punkter
 - Flett #61 (retroen er godkjent av Idun).
+
+## 2026-12-06 kl. 13:20 — Odawol
+
+### Oppgave
+Oda ba om å sjekke om hun hadde fått tilbakemeldinger på PR-ene sine, og deretter flette #61.
+
+### Plan
+- Gå gjennom åpne og nylig flettede PR-er, nevnelser og tildelte issues.
+- Flette #61 med squash, slik gruppen har gjort i det siste.
+
+### Resultat
+- Ingen tilbakemeldinger krevde handling. #61 var godkjent av Idun, og alle punktene hennes var rettet i `1b837ae`. Etter at #79–#85 ble flettet, har det bare kommet kvitteringer. Sebastian løste Vercel-forespørselen i #63 5. desember.
+- #61 er flettet til `main` med squash som `e2543ae`. Vercel-sjekkene feilet bare på grunn av byggegrensen på gratisplanen, og PR-en inneholder ikke kode. Branchen `docs/epic-2-retro` er ikke slettet.
+- Lukket punktet «flett #61» i `issues.md`.
+
+### Åpne punkter
+Ingen.
