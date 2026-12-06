@@ -14,6 +14,7 @@ import type {
   Feilsted,
   Filfeilkode,
   HoppetOverKontroll,
+  Lagringsstatus,
   Valideringsfeil,
   Valideringskode,
 } from '../domene/typer.ts'
@@ -101,6 +102,11 @@ export const felles = {
         `${tall(kritiskeDeler)} ${kritiskeDeler === 1 ? 'kritisk del' : 'kritiske deler'}.`,
       /** Når bestillingsplanen ikke er beregnet (bare produksjonskapasitet er valgt, Epic 5). */
       ferdigUtenPlan: 'Kjøringen er ferdig. Filen er lest og har ingen feil.',
+      /**
+       * Kunngjøringen når kjøringen ikke kan lagres: ferdig-meldingen og så meldingen om lagringen, i én tekst (Story 4.1, V3),
+       * så den ene ikke erstatter den andre i statusregionen.
+       */
+      ferdigIkkeLagret: (ferdig: string) => `${ferdig} ${resultat.ikkeLagret}`,
     },
   },
   // Veiledning (Story 1.4, UX-DR31): hvordan nettsiden brukes. Utfyllingen av malen står i malens ark Veiledning.
@@ -567,8 +573,11 @@ export function tabellforklaring(uke: number, disponibel: number, forfalt: numbe
   const trekker = `de ${tall(ikkeKommet)} som er fremskyndet og ikke er kommet ennå`
   if (tabellverdi > disponibel) {
     return (
-      `Tabellen viser ${tall(tabellverdi)} i uke ${uke}, høyere enn ${tall(disponibel)}, fordi den regner med at de ${tall(forfalt)} kommer i tide.` +
-      (ikkeKommet > 0 ? ` Den trekker samtidig fra ${trekker}.` : '')
+      // Odas funn i #53: «høyere enn −20» sa ikke hva −20 er. Nå står det hva lageret blir uten det tabellen regner med.
+      `Tabellen viser ${tall(tabellverdi)} i uke ${uke}, fordi den regner med at de ${tall(forfalt)} kommer i tide.` +
+      (ikkeKommet > 0
+        ? ` Den trekker samtidig fra ${trekker}. Uten disse to justeringene blir lageret ${tall(disponibel)} i uke ${uke}.`
+        : ` Uten dem blir lageret ${tall(disponibel)} i uke ${uke}.`)
     )
   }
   if (tabellverdi < disponibel) {
@@ -703,6 +712,17 @@ export const resultat = {
     felles.sidetittel(`${beskrivelse} (${varenummer}) – ${felles.visninger.resultat}`),
   horisont: (uker: number) => `Horisont: ${uker} ${uker === 1 ? 'uke' : 'uker'}`,
   kjort: (tidspunkt: string) => `Kjørt ${tidspunkt}`,
+  /** Lagringsstatusen i kjøringslinjen, som tekst (Story 4.1, UX-DR13). */
+  lagringsstatus: {
+    LAGRET: 'Lagret i nettleseren',
+    IKKE_LAGRET_BLOKKERT: 'Ikke lagret',
+    IKKE_LAGRET_FULL: 'Ikke lagret',
+    IKKE_LAGRET_BARE_KAPASITET: 'Ikke lagret',
+  } satisfies Record<Lagringsstatus, string>,
+  /** Statusmeldingen når lagringen er blokkert eller full (NFR-10, UX-DR29, EXPERIENCE.md). Samme for begge (V2 i spec-en for 4.1). */
+  ikkeLagret:
+    'Kjøringen blir ikke lagret, fordi nettleseren ikke tillater lagring. Neste opplasting kan ikke sammenlignes. ' +
+    'Eksporter til Excel for å ta vare på den.',
   lastOppNyFil: 'Last opp ny fil',
   // Midlertidig til beregningen er bygd (Epic 2, deferred-work.md). Resultat skal ikke se ut som en ferdig plan.
   ikkeBeregnet: [
@@ -715,6 +735,7 @@ export const resultat = {
   seksjoner: {
     kritiskeDeler: 'Kritiske deler',
     bestillingsforslag: 'Bestillingsforslag',
+    endringer: 'Endringer',
     resultattabell: 'Resultattabell',
   },
   seksjonsmenyNavn: 'Seksjoner i resultatet',
@@ -724,6 +745,9 @@ export const resultat = {
       tittel: 'Kritiske deler',
       forklaring: 'Deler der planen ikke går opp.',
       forklaringNull: 'Planen går opp for alle delene.',
+      /** Med én kritisk del leses tallet og tittelen som én frase: «1 Kritisk del», ikke «1 Kritiske deler». */
+      tittelEn: 'Kritisk del',
+      forklaringEn: 'Delen der planen ikke går opp.',
     },
     forslagUke1: {
       tittel: 'Bestillingsforslag i uke 1',
@@ -740,12 +764,64 @@ export const resultat = {
       forklaring: 'Noe av mengden skulle vært bestilt før uke 1.',
       forklaringNull: 'Ingenting skulle vært bestilt før uke 1.',
     },
+    /** Den femte boksen, bare når Endringer vises (Story 4.3, UX-DR15). */
+    endringer: {
+      tittel: 'Endringer',
+      forklaring: 'Siden forrige kjøring for samme ferdigprodukt.',
+      forklaringNull: 'Ingenting er endret i forslag, eksepsjoner eller deler.',
+    },
   },
   slikLeserDu: {
     overskrift: 'Slik leser du resultatet',
     kritiskeDeler: 'Kritiske deler er delene der planen ikke går opp. Start her.',
     bestillingsforslag: 'Bestillingsforslag viser hva du må bestille eller sette i produksjon, og i hvilken uke.',
+    endringer: 'Endringer viser hva som er nytt, endret eller borte siden forrige kjøring for samme ferdigprodukt.',
     resultattabell: 'Resultattabellen viser hele planen per del og uke, med eksepsjonene markert der planen ikke går opp.',
+  },
+
+  // Endringslisten (Story 4.3, FR-20, UX-DR20, UX-DR27). Etikettene er de samme som i arket Sammenligning i fasit 03.
+  endringer: {
+    /**
+     * «13.11 kl. 07:31 → 08:04». Fra hver sin dag: «12.11 kl. 15:00 → 13.11 kl. 08:04». Fra hvert sitt år står året med:
+     * «13.11.2025 kl. 07:31 → 13.11.2026 kl. 08:04» (E2, D1 i gjennomgangen av #68).
+     */
+    overskrift: (forrige: string, ny: string) => {
+      const [fd, ft, fa] = datoOgKlokke(forrige)
+      const [nd, nt, na] = datoOgKlokke(ny)
+      if (fa !== na) return `${fd}.${fa} kl. ${ft} → ${nd}.${na} kl. ${nt}`
+      return fd === nd ? `${fd} kl. ${ft} → ${nt}` : `${fd} kl. ${ft} → ${nd} kl. ${nt}`
+    },
+    grupper: { BESTILLINGSFORSLAG: 'Bestillingsforslag', EKSEPSJON: 'Eksepsjoner', DEL: 'Deler' },
+    ingenIGruppe: 'ingen endringer',
+    etikett: {
+      BESTILLINGSFORSLAG: { NY: 'Nytt', ENDRET_MENGDE: 'Endret mengde', FJERNET: 'Fjernet' },
+      EKSEPSJON: { NY: 'Ny', BORTE: 'Borte' },
+      DEL: { NY: 'Ny', FJERNET: 'Fjernet' },
+    },
+    /** «130 → 205 (+75)», for skjermleseren. Skjermen viser delene for seg, så pilen kan stå i `ink-secondary` (DESIGN.md). */
+    endretMengde: (for_: number, etter: number) => {
+      const d = endretMengdeDeler(for_, etter)
+      return `${d.for} → ${d.etter} ${d.forskjell}`
+    },
+    /** Delene i «130 → 205 (+75)»: tallene og forskjellen i parentes, med tusenskille (AD-9). */
+    endretMengdeDeler,
+    /** En mengde med tusenskille, som i resten av appen («1 500»). */
+    mengde: (n: number) => formaterTall(n),
+    /** «300-004 Hjul». En del som ikke er i den nye kjøringen, står med bare varenummeret (E3). */
+    del: (varenummer: string, beskrivelse: string | null) => (beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`),
+    /** «300-004 Hjul, uke 1». */
+    forslag: (varenummer: string, beskrivelse: string | null, uke: number) =>
+      `${beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`}, uke ${uke}`,
+    /** Eksepsjonsmerket, som i forklaringspanelet: «Bruk av sikkerhetslager · uke 1» eller «… · hele delen» (DESIGN.md). */
+    eksepsjonsmerke: (kode: Eksepsjonskode, uke: number | null) => `${TYPENAVN[kode]} · ${uke === null ? 'hele delen' : `uke ${uke}`}`,
+    /** «300-004 Hjul – Bruk av sikkerhetslager · uke 1», for skjermleseren. */
+    eksepsjon: (varenummer: string, beskrivelse: string | null, kode: Eksepsjonskode, uke: number | null) =>
+      `${beskrivelse === null ? varenummer : `${varenummer} ${beskrivelse}`} – ${TYPENAVN[kode]} · ${uke === null ? 'hele delen' : `uke ${uke}`}`,
+    /** Det tilgjengelige navnet på en linje som kan velges: etiketten, linjen og hva den gjør. */
+    velg: (etikett: string, linje: string) => `${etikett}: ${linje}. Se forklaring`,
+    ingen: (tidspunkt: string) =>
+      `Ingen endringer i bestillingsforslag, eksepsjoner eller deler siden forrige kjøring (${kortTidspunkt(tidspunkt)}). Andre tall kan ha endret seg.`,
+    forsteKjoring: (beskrivelse: string) => `Første kjøring for ${beskrivelse}. Det finnes ingen tidligere kjøring å sammenligne med.`,
   },
 
   // Resultattabellen (Story 2.7, UX-DR21–UX-DR24, FR-14–FR-16).
@@ -798,12 +874,24 @@ export const resultat = {
     celleNavn: (varenummer: string, beskrivelse: string, rad: string, uke: number, verdi: number, eksepsjoner: string[]) =>
       [`${varenummer} ${beskrivelse}`, rad, `Uke ${uke}`, formaterTall(verdi), ...eksepsjoner].join(', '),
     radnavnNavn: (varenummer: string, beskrivelse: string, rad: string) => `${varenummer} ${beskrivelse}, ${rad}`,
-    feltNavn: (varenummer: string, beskrivelse: string, type: string, kritisk: boolean, eksepsjoner: string[]) =>
-      [`${varenummer} ${beskrivelse}`, type, ...(kritisk ? ['Kritisk del'] : []), ...eksepsjoner].join(', '),
+    /**
+     * Navnet på delens felt når det har fokus. Lager, sikkerhetslager og ledetid er med, siden de står synlig i feltet og NVDA i
+     * fokusmodus bare leser navnet (funn 1 i tastatur- og NVDA-testen, Story 3.4).
+     */
+    feltNavn: (
+      varenummer: string,
+      beskrivelse: string,
+      type: string,
+      lagerOgLedetid: string[],
+      kritisk: boolean,
+      eksepsjoner: string[],
+    ) => [`${varenummer} ${beskrivelse}`, type, ...lagerOgLedetid, ...(kritisk ? ['Kritisk del'] : []), ...eksepsjoner].join(', '),
     filter: {
       bareKritiske: 'Vis bare kritiske deler',
       viser: (synlige: number, totalt: number) => `Viser ${formaterTall(synlige)} av ${formaterTall(totalt)} deler`,
       visAlle: 'Vis alle deler',
+      /** Kunngjøres når et hopp fra Endringer slår av filteret, fordi delen var skjult (Story 4.3, E5). */
+      slattAvVedHopp: 'Vis bare kritiske deler er slått av, så delen kan vises.',
     },
   },
 
@@ -848,9 +936,12 @@ export const resultat = {
   kritiskeDeler: {
     ingen: 'Ingen kritiske deler. Planen går opp for alle delene.',
     typeOgNivaa: (type: string, nivaa: string) => `${type} · nivå ${nivaa}`,
-    /** «Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag i alt». */
+    /**
+     * «Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag for denne delen». Antallet gjelder bare delen på
+     * linja, og «for denne delen» skiller det fra tallboksen «Bestillingsforslag i alt» (funn 1 i prøvetesten 5.12).
+     */
     forsteForslag: (mengde: number, uke: number, forfalt: number, antall: number) =>
-      `Første bestillingsforslag: ${formaterTall(mengde)} i uke ${uke}${forfalt > 0 ? `, ${formaterTall(forfalt)} forfalt` : ''} · ${formaterTall(antall)} forslag i alt`,
+      `Første bestillingsforslag: ${formaterTall(mengde)} i uke ${uke}${forfalt > 0 ? `, ${formaterTall(forfalt)} forfalt` : ''} · ${formaterTall(antall)} forslag for denne delen`,
     ingenForslag: 'Ingen bestillingsforslag',
     seForklaring: 'Se forklaring →',
     /** Det tilgjengelige navnet på hele linjen: «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring». */
@@ -863,6 +954,8 @@ export const resultat = {
     /** Navnet på `<aside>` (EXPERIENCE.md › Forklaringspanel). */
     navn: 'Forklaring',
     lukk: 'Lukk',
+    /** Kunngjøres i statusregionen når panelet lukkes. Ellers sier skjermleseren ingenting når fokus allerede står på cellen (funn 2, Story 3.4). */
+    lukket: 'Forklaringen er lukket.',
     /** «300-003 Hjul – Nettobehov, uke 1», «300-003 Hjul – Nettobehov» eller «300-003 Hjul». */
     overskrift: {
       celle: (varenummer: string, beskrivelse: string, rad: string, uke: number) => `${varenummer} ${beskrivelse} – ${rad}, uke ${uke}`,
@@ -919,6 +1012,25 @@ export function formaterTall(verdi: number): string {
   return verdi < 0 && Number(tekst.replace(/ /g, '').replace(',', '.')) !== 0 ? `−${tekst}` : tekst
 }
 
+/** «13.11», «07:31» og «2026» i lokal tid (Story 4.3). */
+function datoOgKlokke(iso: string): [string, string, string] {
+  const d = new Date(iso)
+  const to = (n: number) => String(n).padStart(2, '0')
+  return [`${to(d.getDate())}.${to(d.getMonth() + 1)}`, `${to(d.getHours())}:${to(d.getMinutes())}`, String(d.getFullYear())]
+}
+
+/** «130», «205» og «(+75)» (Story 4.3, DESIGN.md › Endringsmerke). */
+function endretMengdeDeler(for_: number, etter: number): { for: string; etter: string; forskjell: string } {
+  const forskjell = etter - for_
+  return { for: formaterTall(for_), etter: formaterTall(etter), forskjell: `(${forskjell > 0 ? '+' : '−'}${formaterTall(Math.abs(forskjell))})` }
+}
+
+/** «13.11 kl. 07:31» (EXPERIENCE.md › Ingen endringer). */
+function kortTidspunkt(iso: string): string {
+  const [dato, klokke] = datoOgKlokke(iso)
+  return `${dato} kl. ${klokke}`
+}
+
 /** Tidspunktet som «13.11.2026 kl. 08:04» i nettleserens tidssone (UX-DR2). Tar ISO 8601-tekst. */
 export function formaterTidspunkt(iso: string): string {
   const d = new Date(iso)
@@ -927,7 +1039,57 @@ export function formaterTidspunkt(iso: string): string {
 }
 
 // --- Lagring og eksport ---------------------------------------------------
-export const lagringOgEksport = {} as const
+export const lagringOgEksport = {
+  /** Siden Lagrede kjøringer (Story 4.4, UX-DR30, EXPERIENCE.md). */
+  lagredeKjoringer: {
+    ingen: 'Ingen lagrede kjøringer ennå.',
+    /** Når nettleseren ikke tillater lagring (L4 i spec-en for 4.4, Carmens kontroll). */
+    blokkert: 'Nettleseren tillater ikke lagring. Lagrede kjøringer er derfor ikke tilgjengelige.',
+    kjort: (tidspunkt: string) => `Kjørt ${tidspunkt}`,
+    slett: 'Slett',
+    /** Det tilgjengelige navnet på «Slett» i en linje og i bekreftelsen, så knappene ikke bare heter «Slett». */
+    slettNavn: (beskrivelse: string, varenummer: string) => `Slett lagret kjøring for ${beskrivelse} (${varenummer})`,
+    bekreft: (beskrivelse: string, varenummer: string) =>
+      `Slette lagret kjøring for ${beskrivelse} (${varenummer})? Neste opplasting vises uten sammenligning.`,
+    avbryt: 'Avbryt',
+    slettet: 'Lagret kjøring er slettet. Neste opplasting vises uten sammenligning.',
+    /** Når nettleseren ikke tillater sletting (L5 i spec-en for 4.4). */
+    kunneIkkeSlette: 'Den lagrede kjøringen kunne ikke slettes, fordi nettleseren ikke tillater det. Prøv igjen.',
+  },
+} as const
 
 // --- Kapasitet ------------------------------------------------------------
 export const kapasitet = {} as const
+
+// --- Eksport til Excel (Story 4.5, FR-22, FR-23, UX-DR28, UX-DR29) --------
+// Arkene og kolonnene er de samme som i fasitfilene i testdata/, så eksporten kan leses av fasittestene.
+export const eksport = {
+  knapp: 'Eksporter til Excel',
+  lastetNed: 'Excel-filen er lastet ned.',
+  feilet: 'Excel-filen kunne ikke lages. Prøv Eksporter til Excel en gang til.',
+  /** «COSI-MRP Kontorstol Basic 2026-12-03.xlsx». Tegn som ikke kan stå i et filnavn, byttes med bindestrek. */
+  filnavn: (beskrivelse: string, dato: string) => `COSI-MRP ${beskrivelse.replace(/[\\/:*?"<>|]/g, '-')} ${dato}.xlsx`,
+  ark: {
+    om: 'Om kjøringen',
+    tabell: 'Resultattabell',
+    forslag: 'Bestillingsforslag',
+    eksepsjoner: 'Eksepsjoner',
+    sammenligning: 'Sammenligning',
+  },
+  om: {
+    tittel: 'COSI - MRP: bestillingsplan',
+    ferdigprodukt: 'Ferdigprodukt',
+    varenummer: 'Varenummer',
+    horisont: 'Horisont (uker)',
+    kjort: 'Kjørt',
+    fil: 'Fil',
+  },
+  tabellKolonner: { varenummer: 'Varenummer', rad: 'Rad', uke: (n: number) => `Uke ${n}` },
+  forslagKolonner: ['Varenummer', 'Beskrivelse', 'Frigivelsesuke', 'Mengde', 'Art', 'Forfalt mengde'],
+  eksepsjonKolonner: ['Varenummer', 'Uke', 'Eksepsjonstype', 'Melding'],
+  /** «–» i ukekolonnen for en eksepsjon som gjelder hele delen, som i fasitene. */
+  heleDelen: '–',
+  sammenligningKolonner: ['Hva', 'Endring', 'Varenummer', 'Uke', 'Før', 'Etter', 'Melding'],
+  sammenligningTittel: (forrige: string, ny: string) => `Før/etter-sammenligning: ${forrige} → ${ny}`,
+  hva: { BESTILLINGSFORSLAG: 'Bestillingsforslag', EKSEPSJON: 'Eksepsjon', DEL: 'Del' },
+} as const

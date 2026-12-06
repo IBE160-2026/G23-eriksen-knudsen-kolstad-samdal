@@ -80,3 +80,16 @@ test.describe('med vilje brudd på CSP-en', () => {
     expect(naddeFram, 'forespørselen nådde nettverket').toEqual([])
   })
 })
+
+test('appen har et favicon, og det lastes fra appen selv uten CSP-brudd', async ({ page, request }) => {
+  await page.goto('/')
+  const lenke = page.locator('link[rel="icon"]')
+  // Logoen til COSI - MRP, i 64 × 64 px.
+  await expect(lenke).toHaveAttribute('href', '/favicon.png')
+  await expect(lenke).toHaveAttribute('type', 'image/png')
+  const svar = await request.get('/favicon.png')
+  expect(svar.status()).toBe(200)
+  expect(svar.headers()['content-type']).toContain('image/png')
+  // En PNG starter med bytene 89 50 4E 47 («‰PNG»).
+  expect((await svar.body()).subarray(0, 4).toString('hex')).toBe('89504e47')
+})

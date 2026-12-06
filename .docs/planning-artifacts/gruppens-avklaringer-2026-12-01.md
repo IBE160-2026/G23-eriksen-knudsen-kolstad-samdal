@@ -2,7 +2,7 @@
 title: Det gruppen må avklare (Epic 3, 1. desember 2026)
 status: D1, D5, G1, K2/V1, V2, V7 og V10 er avgjort, navnene mangler
 created: 2026-12-01
-updated: 2026-12-01 (kveld)
+updated: 2026-12-04
 ---
 
 # Det gruppen må avklare
@@ -24,7 +24,7 @@ Samlet liste over det som venter på en avgjørelse fra gruppen, med et forslag 
 | Hva | Frist |
 |---|---|
 | ~~D1, D5, G1 (del 1) og K2/V1, V2, V7 og V10 (del 2)~~ avgjort 1. desember | ~~2. desember~~ |
-| Navn på testere, testleder og forhåndsprøve (T1–T3, B4, B6, B11) | **3. desember** |
+| Navn på testere, testleder og forhåndsprøve (T1–T3, ~~B4~~, B6, B11) | **3. desember** |
 | Resten av del 4 (brukertesten, PRD §9 nr. 4) | **4. desember** |
 
 ## Del 1. Story 3.2, forklaringspanelet (PR #56). Blokkerer flettingen
@@ -68,17 +68,17 @@ Carmen har gjennomgått spec-en. Koden er bygget og testet lokalt, og pushes ett
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|
-| B1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset 22. november (avsnitt 4 i `brukertest-resultat.md`) | Carmen: ja (1. desember) |
-| B2 | Oppgavelappene og svarene | Som i avsnitt 5. Svarene er fra `testeksempel-01-fasit.xlsx` | Carmen: ja (1. desember) |
-| B3 | Rubrikken for oppgave 2 (hva som er galt, og hva Kari bør gjøre) | Som i avsnitt 6 | Carmen: ja (1. desember) |
-| B4 | Hvem gjør **prøvetesten** 5. desember? PRD §8.1 sier et gruppemedlem. Sebastian foreslår en person utenfor gruppen | Følg PRD-en (et gruppemedlem). Velger dere en utenfor gruppen, må PRD §8.1 rettes | **Trenger navn innen 3. desember** |
+| B1 | Introduksjonen til brukertesten (PRD §9 nr. 4) | Sebastians tekst, tilpasset 22. november. Strammet inn 3. desember (avsnitt 4 i `brukertest-resultat.md`) | Carmen: ja til Sebastians tekst (1. desember). **Avgjort 3.–4. desember:** Sebastian, Idun og Oda har godkjent den strammede teksten. Grensen på 3 minutter nevnes ikke (meldt av Oda, 3. og 4. desember) |
+| B2 | Oppgavelappene og svarene | Som i avsnitt 5. Svarene er fra `testeksempel-01-fasit.xlsx` | Carmen: ja (1. desember). Oda: ja (4. desember). **Avgjort 4. desember:** Idun og Sebastian har også godkjent (#81) |
+| B3 | Rubrikken for oppgave 2 (hva som er galt, og hva Kari bør gjøre) | Som i avsnitt 6 | Carmen: ja (1. desember). Oda: ja (4. desember). **Avgjort 4. desember:** Idun og Sebastian har også godkjent (#81) |
+| B4 | Hvem gjør **prøvetesten** 5. desember? PRD §8.1 sier et gruppemedlem. Sebastian foreslår en person utenfor gruppen | Følg PRD-en (et gruppemedlem). Velger dere en utenfor gruppen, må PRD §8.1 rettes | **Avgjort 3. desember:** en person utenfor gruppen, slik Sebastian foreslo. PRD §8.1, EXPERIENCE.md og ordbanken er rettet (meldt av Oda, 3. desember) **Inntil videre (Oda, 4. desember):** det er åpnet for at samme person som gjør prøvetesten, også kan gjøre brukertesten. Det betyr ikke at det blir slik, bare at det er mulig. Gruppen er uenig om hvordan prøvetesten skal gjøres, og er presset på tid og hvem som er tilgjengelig, så dette kan bli endret. Iduns forslag 4. desember om at P0 ikke er med i brukertesten, er derfor ikke en fast regel. **Forslaget i avsnitt 10 i `brukertest-resultat.md`** (testlederen sier ikke til P0 om svarene var riktige, og P0 merkes «gjorde prøvetesten 5.12» i avsnitt 11) **er godtatt av Idun (#77) og Sebastian (til Oda på Teams), 4. desember.** Carmen har ikke svart |
 | B5 | Hvem vurderer oppgave 2 (to gruppemedlemmer, hver for seg)? | To som ikke var testleder | Carmen: ja (1. desember) |
-| B6 | Hvem er testleder, og hvem tar tiden og skriver notater? | | **Trenger navn innen 3. desember** |
-| B7 | **Opptak eller ikke?** | Ingen opptak (Carmen). Samtykke til å delta (muntlig holder) og til anonymiserte notater. Notatføreren skriver svaret ordrett og veien. `brukertest-resultat.md` avsnitt 8 og EXPERIENCE.md › Brukertest (linje 371) er rettet likt i #59 | Carmen: ja (1. desember) |
+| B6 | Hvem er testleder, og hvem tar tiden og skriver notater? | | **Testleder avgjort 4. desember:** Sebastian (avgjort på Teams, meldt av Oda). **Tidtaking og notater avgjort 4. desember:** Sebastian tar tiden og skriver notatene i prøvetesten, og skriver ut lappene fra avsnitt 5 i `brukertest-resultat.md` (avgjort av Oda, #86). Sebastian kan ikke være en av de to som vurderer oppgave 2 (B5) |
+| B7 | **Opptak eller ikke?** | Ingen opptak (Carmen). Samtykke til å delta (muntlig holder) og til anonymiserte notater. Notatføreren skriver svaret ordrett og veien. `brukertest-resultat.md` avsnitt 8 og EXPERIENCE.md › Brukertest (linje 371) er rettet likt i #59 | **Avgjort 4. desember:** ingen opptak (Carmen: ja 1. desember, Idun 4. desember). Samtykketeksten står i avsnitt 8 i `brukertest-resultat.md` |
 | B8 | Hvem lager branchen `brukertest` og den faste Vercel-adressen, og når? | Når **3.2, 3.3 og eventuelle rettelser fra 3.4 er flettet** (ikke «3.1–3.4»: 3.4 er et testdokument og stopper ikke bygget), helst før prøvetesten 5. desember. Branchen frosses 7.–10. desember | Carmen: ja (1. desember) |
-| B9 | Rubrikken for oppgave 2: må **begge** deler av A («for sent ute» og «mangler hjul i uke 1») med, eller er én nok? | Én av dem er nok, uten at testpersonen sier noe feil, og både A og B må være dekket for at oppgaven er løst. Eksempler står i avsnitt 6 | Carmen: ja (1. desember) |
+| B9 | Rubrikken for oppgave 2: må **begge** deler av A («for sent ute» og «mangler hjul i uke 1») med, eller er én nok? | Én av dem er nok, uten at testpersonen sier noe feil, og både A og B må være dekket for at oppgaven er løst. Eksempler står i avsnitt 6 | Carmen: ja (1. desember). Oda: ja (4. desember). **Avgjort 4. desember:** Idun og Sebastian har også godkjent (#81) |
 | B10 | Skal D1, D5, G1 og K2 være krav før prøvetesten 5. desember? | Nei. Ingen av dem ligger på oppgaveveien. De må likevel avgjøres før #56 kan flettes | Carmen: ja (1. desember) |
-| B11 | Hvem gjør forhåndsprøven av forklaringspanelet på 1–2 personer (akseptkriterium 2 i Story 3.5), og når? | Før prøvetesten 5. desember, på bygget som har 3.2 og 3.3. Funnene rettes før prøvetesten | **Trenger navn innen 3. desember** |
+| B11 | Hvem gjør forhåndsprøven av forklaringspanelet på 1–2 personer (akseptkriterium 2 i Story 3.5), og når? | Før prøvetesten 5. desember, på bygget som har 3.2 og 3.3. Funnene rettes før prøvetesten | **Gjort 4. desember:** Oda gjorde forhåndsprøven på `37d2d7e` (avsnitt 9 i `brukertest-resultat.md`). Hun er gruppemedlem og kjenner svarene. Funn 1 (cirka 2 linjer av meldingen for Hjul må rulles fram) er ført i issue #87 som «bør rettes», med Sebastian som ansvarlig, og rettes etter prøvetesten. Carmen godtok #87 som registrering (#85) |
 
 ## Del 5. Annet
 

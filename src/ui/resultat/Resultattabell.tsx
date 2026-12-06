@@ -14,6 +14,7 @@
 import {
   Fragment,
   useCallback,
+  useContext,
   useEffect,
   useImperativeHandle,
   useLayoutEffect,
@@ -27,6 +28,7 @@ import {
   type UIEvent,
 } from 'react'
 import type { Eksepsjon, Kjoring, Resultat } from '../../domene/typer.ts'
+import { Tilstandskontekst } from '../../app/tilstand-handlinger.ts'
 import type { Henvisning } from '../../tekster/forklaring.ts'
 import { formaterTall, resultat as tekster } from '../../tekster/nb.ts'
 import { Forklaringspanel, PANELOVERSKRIFT_ID } from '../forklaringspanel/Forklaringspanel.tsx'
@@ -94,6 +96,11 @@ function Tegnforklaring() {
 export type Tabellstyring = {
   /** Ruller til delen, flytter fokus til cellen med delens tidligste eksepsjon og markerer delen kort. */
   hoppTilDel: (varenummer: string) => void
+  /**
+   * Hopper til en bestemt celle eller til delens felt, og åpner panelet der (Story 4.3: endringslisten). Skjuler filteret
+   * «Vis bare kritiske deler» delen, slås filteret av, så cellen finnes. Gir true når filteret ble slått av.
+   */
+  hoppTil: (plass: Rutenettplass) => boolean
 }
 
 /** Rulleposisjonen i tabellkroppen (under bildeteksten og ukeoverskriften) og høyden på rulleområdet, i px. */
@@ -119,6 +126,8 @@ function Fyllrad({ hoyde, kolonner }: { hoyde: number; kolonner: number }) {
 
 /** Hvor lenge delen er markert etter et hopp, i ms. */
 const MARKERING_MS = 1600
+/** Pausen mellom at statusregionen tømmes og «Forklaringen er lukket.» settes, så meldingen leses også andre gang (som i NyKjoring). */
+const LUKKET_PAUSE_MS = 50
 
 type Props = { kjoring: Kjoring; resultat: Resultat; ref?: Ref<Tabellstyring> }
 
@@ -274,10 +283,12 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
 
   useImperativeHandle(
     ref,
-    () => ({
-      hoppTilDel(varenummer) {
-        const mal = hoppPlass(resultat.eksepsjoner, varenummer)
-        if (mal === null) return
+    () => {
+      const hoppTil = (mal: Rutenettplass) => {
+        const varenummer = mal.varenummer
+        // Uten filteret er alle delene synlige, så en skjult del betyr at filteret er på.
+        const slattAv = !varenumre.includes(varenummer)
+        if (slattAv) setBareKritiske(false)
         skalFokusere.current = true
         skalRulleTilDel.current = true
         setAktiv(mal)
@@ -289,9 +300,17 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         // Lander hoppet i delens felt (bare Ledetid overskrider horisont), fjernes en gammel valgt celle i samme del, så det ikke
         // står to markeringer samtidig (Story 3.3, B, Odas observasjon). Valgt celle i en annen del står uendret.
         if (mal.k === KOLONNE_FELT) setValgt((forrige) => (forrige?.varenummer === varenummer ? null : forrige))
-      },
-    }),
-    [resultat.eksepsjoner, folgMal],
+        return slattAv
+      }
+      return {
+        hoppTil,
+        hoppTilDel(varenummer) {
+          const mal = hoppPlass(resultat.eksepsjoner, varenummer)
+          if (mal !== null) hoppTil(mal)
+        },
+      }
+    },
+    [resultat.eksepsjoner, folgMal, varenumre],
   )
 
   /** Cellen et element står i. Delens felt husker raden Kari kom fra. */
@@ -316,11 +335,28 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
   }
 
 
+  // Statusregionen i appen. Valgfri, så tabellen kan tegnes alene i enhetstestene.
+  const send = useContext(Tilstandskontekst)?.send
+  const sendNaa = useRef(send)
+  useLayoutEffect(() => {
+    sendNaa.current = send
+  }, [send])
+  const kunngjoring = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(kunngjoring.current), [])
+
   // Stabile tilbakekall, så det memoiserte panelet ikke tegnes på nytt når bare tabellen endres.
   const lukk = useCallback((returnerFokus = true) => {
     const naa = malNaa.current
     if (naa === null) return
     setMal(null)
+    // «Forklaringen er lukket.» i statusregionen (funn 2 i Story 3.4): med Esc i tabellen står fokus allerede på cellen, så
+    // skjermleseren sa ingenting. Regionen tømmes først, så meldingen også leses når panelet lukkes flere ganger etter hverandre.
+    const sendTil = sendNaa.current
+    if (sendTil !== undefined) {
+      clearTimeout(kunngjoring.current)
+      sendTil({ type: 'FJERN_STATUSMELDING' })
+      kunngjoring.current = setTimeout(() => sendTil({ type: 'VIS_STATUSMELDING', melding: tekster.panel.lukket }), LUKKET_PAUSE_MS)
+    }
     // Fokus tilbake på elementet målet står på. Delens felt beholder raden når fokus står i samme del. Lukkes panelet fra en
     // kontroll utenfor tabellen og panelet (Story 3.3, V7), beholder kontrollen fokus.
     if (!returnerFokus) return

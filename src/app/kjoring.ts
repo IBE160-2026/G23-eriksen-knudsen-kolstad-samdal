@@ -9,11 +9,17 @@
 //   med en falsk worker og falske tidtakere.
 //
 // Statusmeldingene («Leser filen …» og «Beregner …») og feilmeldingene hører til Story 1.11. Denne fila gir
-// feilene tilbake som en verdi, så skjermen kan vise dem. Lagring og sammenligning med forrige kjøring (AD-12,
-// punkt 3–6) kommer i Epic 4 (Story 4.1 og 4.2).
+// feilene tilbake som en verdi, så skjermen kan vise dem.
+//
+// Lagringen (Story 4.1, AD-12 steg 3 og 6): med bestillingsplan leses forrige utdrag for ferdigproduktet, og det nye
+// lagres som siste steg før kjøringen gis til tilstanden. Valideringsfeil, filfeil, uventet feil og tidsgrense lagrer
+// ingenting (FR-4, NFR-9). Finnes et forrige utdrag, sammenlignes det med det nye (steg 4, Story 4.3).
 
 import type { Dispatch } from 'react'
-import type { Filfeil, Kjoring, Valg, Valideringsresultat } from '../domene/typer.ts'
+import type { Filfeil, Kjoring, LagretKjoring, Lagringsstatus, Sammenligning, Valg, Valideringsresultat } from '../domene/typer.ts'
+import { sammenlign } from '../domene/sammenlign.ts'
+import { lagUtdrag } from '../domene/utdrag.ts'
+import { gjenopprettForrige, lagreKjoring, lesLagretKjoring, type Lagringssvar } from '../lagring/lagrede-kjoringer.ts'
 import { erWorkerSvar, type WorkerInn, type WorkerSvar } from '../worker/meldinger.ts'
 import type { Handling } from './tilstand-handlinger.ts'
 
@@ -43,6 +49,15 @@ export type KjoringAvhengigheter = {
   send: Dispatch<Handling>
   /** Går til en adresse i appen. */
   gaTil: (adresse: string) => void
+  /** Siste lagrede kjøring for ferdigproduktet, eller null (AD-10, steg 3). */
+  lesForrige: (varenummer: string) => LagretKjoring | null
+  /** Lagrer utdraget og gir lagringsstatusen (AD-10, steg 6). */
+  lagre: (utdrag: LagretKjoring) => Lagringssvar
+  /**
+   * Setter lagringen tilbake som den var før kjøringen: skriver forrige utdrag tilbake, eller sletter nøkkelen hvis det ikke
+   * fantes et. Brukes når noe feiler etter at det nye utdraget er lagret (D1 i gjennomgangen av #66, FR-19, NFR-9).
+   */
+  angreLagring: (varenummer: string, forrige: LagretKjoring | null) => void
 }
 
 /** Det som skal leses og beregnes. `innhold` overføres til worker-en, så det er tomt i styringen etterpå. */
@@ -132,23 +147,48 @@ function utfallFor(svar: WorkerSvar, { valg, filnavn }: { valg: Valg; filnavn: s
     case 'GYLDIG': {
       const ferdigprodukt = svar.inndata.stykkliste[0]
       if (!ferdigprodukt) return UVENTET
+      // Settes når det nye utdraget er lagret, så en feil etterpå kan sette lagringen tilbake (D1).
+      let angre: (() => void) | null = null
       try {
+        const tidspunkt = av.naa()
+        const navn = { varenummer: ferdigprodukt.varenummer, beskrivelse: ferdigprodukt.beskrivelse }
+        // En kjøring med bare produksjonskapasitet lagres ikke (FR-30).
+        let lagring: Lagringsstatus = 'IKKE_LAGRET_BARE_KAPASITET'
+        let sammenligning: Sammenligning | null = null
+        if (valg !== 'PRODUKSJONSKAPASITET') {
+          // Bestillingsplanen er valgt, så worker-en skal ha gitt et resultat. Mangler det, er svaret ikke til å stole på.
+          if (svar.resultat === null) return UVENTET
+          // Steg 3: forrige utdrag for ferdigproduktet, eller null ved første kjøring og blokkert lagring. Det brukes også til å
+          // angre lagringen hvis noe feiler etterpå (D1).
+          const forrige = av.lesForrige(navn.varenummer)
+          // Steg 4: utdraget av den nye kjøringen, sammenlignet med det forrige (Story 4.3, FR-20).
+          const utdrag = lagUtdrag({ ferdigprodukt: navn, tidspunkt, resultat: svar.resultat })
+          sammenligning = forrige === null ? null : sammenlign(forrige, utdrag)
+          // Steg 6: utdraget lagres som siste steg før kjøringen vises, når alt annet har gått bra.
+          lagring = av.lagre(utdrag)
+          if (lagring === 'LAGRET') angre = () => av.angreLagring(navn.varenummer, forrige)
+        }
         const kjoring: Kjoring = {
           valg,
           filnavn,
-          tidspunkt: av.naa(),
-          ferdigprodukt: { varenummer: ferdigprodukt.varenummer, beskrivelse: ferdigprodukt.beskrivelse },
+          tidspunkt,
+          ferdigprodukt: navn,
           horisont: svar.inndata.horisont,
           resultat: svar.resultat,
           kapasitet: svar.kapasitet,
-          sammenligning: null,
-          // Midlertidig til lagring av kjøringer er bygd (Story 4.1): ingenting lagres ennå.
-          lagring: valg === 'PRODUKSJONSKAPASITET' ? 'IKKE_LAGRET_BARE_KAPASITET' : 'IKKE_LAGRET_BLOKKERT',
+          sammenligning,
+          lagring,
         }
         av.send({ type: 'VIS_KJORING', kjoring })
         av.gaTil(RESULTAT_ADRESSE)
         return { type: 'FERDIG', kjoring }
       } catch {
+        // «Ingenting er vist eller lagret» (EXPERIENCE.md): lagringen settes tilbake som den var (D1).
+        try {
+          angre?.()
+        } catch {
+          // Lagringen kunne ikke settes tilbake. Kjøringen vises uansett ikke.
+        }
         return UVENTET
       }
     }
@@ -170,5 +210,8 @@ export function lagStandardKjorer(send: Dispatch<Handling>): Kjorer {
     gaTil: (adresse) => {
       window.location.hash = adresse
     },
+    lesForrige: (varenummer) => lesLagretKjoring(varenummer),
+    lagre: (utdrag) => lagreKjoring(utdrag),
+    angreLagring: (varenummer, forrige) => gjenopprettForrige(varenummer, forrige),
   })
 }

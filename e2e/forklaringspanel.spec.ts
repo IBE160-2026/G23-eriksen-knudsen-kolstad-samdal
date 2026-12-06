@@ -62,6 +62,104 @@ const ukeoverskriftSynlig = (page: Page) =>
     return th.top >= document.querySelector('.kjoringslinje')!.getBoundingClientRect().bottom - 1
   })
 
+/** Står hele kortet innenfor panelets innhold (inni polstringen), uten at panelet er rullet? */
+const kortetSynlig = (page: Page) =>
+  panel(page)
+    .locator('.eksepsjonskort')
+    .first()
+    .evaluate((k) => {
+      const p = k.closest<HTMLElement>('.forklaringspanel')!
+      const pr = p.getBoundingClientRect()
+      const stil = getComputedStyle(p)
+      const kr = k.getBoundingClientRect()
+      const topp = pr.top + parseFloat(stil.paddingTop)
+      const bunn = pr.bottom - parseFloat(stil.paddingBottom)
+      return { rullet: p.scrollTop, inni: kr.top >= topp - 1 && kr.bottom <= bunn + 1, iVinduet: kr.bottom <= innerHeight }
+    })
+
+// DESIGN.md › Layout & Spacing: 1366 × 768 gir et vindu på cirka 1366 × 630 px, og alle krav om «uten rulling» gjelder det
+// vinduet. Funn 1 i forhåndsprøven (#87): kortet for Hjul fikk ikke plass der.
+test.describe('Forklaringspanelet i 1366 × 630 (#87)', () => {
+  test.use({ viewport: { width: 1366, height: 630 } })
+
+  test('Hjul fra kritiske deler: hele eksepsjonskortet synes uten rulling i panelet', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await page.getByRole('button', { name: /^300-003 Hjul, Bestilling forsinket, uke 1\./ }).click()
+    await expect(overskrift(page)).toHaveText('300-003 Hjul – Nettobehov, uke 1')
+    await expect(panel(page).locator('.eksepsjonskort')).toHaveCount(1)
+    await expect.poll(() => kortetSynlig(page)).toEqual({ rullet: 0, inni: true, iVinduet: true })
+  })
+
+  test('Hjul, Nettobehov uke 1 fra tabellen: hele eksepsjonskortet synes uten rulling, og verdien står ved overskriften', async ({
+    page,
+  }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-003', 'nettobehov', 1).click()
+    await expect(overskrift(page)).toHaveText('300-003 Hjul – Nettobehov, uke 1')
+    await expect.poll(() => kortetSynlig(page)).toEqual({ rullet: 0, inni: true, iVinduet: true })
+    // Verdien står under overskriften og til venstre for «Lukk», ikke på en egen rad under dem.
+    const verdi = (await panel(page).locator('.forklaringspanel-verdi').boundingBox())!
+    const lukk = (await panel(page).getByRole('button', { name: 'Lukk' }).boundingBox())!
+    const h3 = (await overskrift(page).boundingBox())!
+    await expect(panel(page).locator('.forklaringspanel-verdi')).toHaveText('50')
+    expect(verdi.y).toBeGreaterThanOrEqual(h3.y + h3.height - 1)
+    expect(verdi.x + verdi.width).toBeLessThanOrEqual(lukk.x)
+    expect(verdi.y).toBeLessThan(lukk.y + lukk.height)
+  })
+
+  test('panelet står under kjøringslinjen også når siden rulles helt til toppen', async ({ page }) => {
+    await beregn(page, 'testeksempel-01.xlsx')
+    await celle(page, '300-003', 'nettobehov', 1).click()
+    await expect(panel(page)).toBeVisible()
+    const avstand = () =>
+      page.evaluate(() =>
+        Math.round(
+          document.querySelector('.forklaringspanel')!.getBoundingClientRect().top -
+            document.querySelector('.kjoringslinje')!.getBoundingClientRect().bottom,
+        ),
+      )
+    // Klikket ruller siden, så kjøringslinjen står fast øverst. Så rulles siden til toppen, der linjen står 24 px lavere.
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+    await expect.poll(avstand).toBe(16)
+    await page.evaluate(() => window.scrollTo(0, 0))
+    await expect.poll(avstand).toBe(16)
+    // Også der, der panelet er lavest, får hele kortet for Hjul plass.
+    await expect.poll(() => kortetSynlig(page)).toEqual({ rullet: 0, inni: true, iVinduet: true })
+  })
+
+  // Panelet er 40 px bredere enn før (#87), så tabellen er smalere. Cellen med fokus skal fortsatt aldri skjules (WCAG 2.4.11),
+  // også ned mot 1200 px, der panelet blir et ark.
+  for (const bredde of [1366, 1200]) {
+    test(`${bredde} × 630 med panelet til høyre: piltaster, Ctrl+End, PgDn og delens felt holder cellen med fokus synlig`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: bredde, height: 630 })
+      await beregn(page, 'testeksempel-01.xlsx')
+      await celle(page, '300-003', 'nettobehov', 1).click()
+      await expect(panel(page)).not.toHaveCSS('bottom', '0px')
+      const sjekk = async (steg: string) => {
+        await expect.poll(() => synligITabellen(page.locator(':focus')), { message: `${steg}: cellen` }).toBe(true)
+        await expect.poll(() => ukeoverskriftSynlig(page), { message: `${steg}: ukeoverskriften` }).toBe(true)
+      }
+      await sjekk('åpnet')
+      for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight')
+      await sjekk('piltaster')
+      await page.keyboard.press('PageDown')
+      await sjekk('PgDn')
+      await page.keyboard.press('Control+End')
+      expect(await fokus(page)).toMatchObject({ r: 5, k: 11 })
+      await sjekk('Ctrl+End')
+      await page.keyboard.press('Home')
+      await page.keyboard.press('ArrowLeft')
+      await page.keyboard.press('ArrowLeft')
+      expect((await fokus(page))?.k).toBe(0)
+      await sjekk('delens felt')
+      await page.keyboard.press('Control+Home')
+      await sjekk('Ctrl+Home')
+    })
+  }
+})
+
 test.describe('Forklaringspanelet med testeksempel 01 på 1366 × 768', () => {
   test.use({ viewport: { width: 1366, height: 768 } })
 
@@ -84,7 +182,7 @@ test.describe('Forklaringspanelet med testeksempel 01 på 1366 × 768', () => {
     })
     expect(synlig).toEqual({ rullet: 0, inni: true, iVinduet: true })
     // Så de fire lagene fra Story 3.1.
-    await expect(panel(page)).toContainText('I uke 1 mangler det 50 Hjul for å holde sikkerhetslageret på 30.')
+    await expect(panel(page)).toContainText('I uke 1 mangler det 50 hjul for å holde sikkerhetslageret på 30.')
     await expect(panel(page).getByRole('heading', { level: 4 })).toHaveText(['Utregning', 'Tallene', 'Regelen'])
     await expect(panel(page).locator('.forklaring-resultat')).toContainText('50')
   })

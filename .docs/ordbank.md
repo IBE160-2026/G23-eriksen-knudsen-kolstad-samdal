@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-11-30
+updated: 2026-12-03
 ---
 
 # Ordbank: COSI - MRP
@@ -155,7 +155,11 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Resultattabell | MRP-tabellen per del og uke, med eksepsjonene markert. Én seksjon på resultatsiden. | MRP-tabell, resultatside (om tabellen), oversikt |
 | Virtualisering | At en lang tabell eller liste bare tegner radene som synes i rulleområdet, pluss en buffer, så siden holder seg rask. Resten er fyllrader som holder høyden, og skjermleseren får antall og plass med `aria-rowcount` og `aria-rowindex`. Brukes i resultattabellen over 100 deler og i bestillingsforslagene over 200 forslag (NFR-5, UX-DR35, arkitektur kap. 12). Lagt inn 30.11 (GitHub #51). | windowing |
 | Fyllrad | En tom rad uten innhold i en virtualisert tabell eller liste, som tar plassen til radene som ikke er tegnet, så rullefeltet er like langt som før. Skjult for skjermleseren. Lagt inn 30.11 (GitHub #51). | avstandsrad, plassholder |
-| Før/etter-sammenligning | Forskjellen i bestillingsforslag og eksepsjoner mellom forrige og ny kjøring for samme ferdigprodukt. Appen husker siste kjøring per ferdigprodukt (PRD FR-19, besluttet 2026-11-05). | – |
+| Målerad | En usynlig rad uten høyde under listen over bestillingsforslag, med de bredeste forslagene blant alle. Nettleseren tar den med når kolonnebreddene regnes ut, så kolonnene står stille når ukefilteret byttes eller listen rulles. Skjult for skjermleseren. Lagt inn 1.12 (avvik A17 i kontrolltesten av Epic 2). | størrelsesrad, sizer-rad |
+| Utdrag | Det appen lagrer av en kjøring i nettleseren: ferdigproduktet, tidspunktet, delene, bestillingsforslagene og eksepsjonene, uten Excel-filen, resultattabellen og meldingene (AD-10, NFR-10). Neste opplasting for samme ferdigprodukt sammenlignes med det. Lagt inn 4.12 (Story 4.1). | lagret kjøring, øyeblikksbilde |
+| Før/etter-sammenligning | Forskjellen i bestillingsforslag, eksepsjoner og deler (lagt til i eller fjernet fra stykklisten) mellom forrige og ny kjøring for samme ferdigprodukt. Appen husker siste kjøring per ferdigprodukt (PRD FR-19, besluttet 2026-11-05). | – |
+| Endringsmerke | Etiketten på en linje i Endringer: **Nytt**, **Endret mengde** og **Fjernet** for bestillingsforslag, **Ny** og **Borte** for eksepsjoner, og **Ny** og **Fjernet** for deler, som i arket Sammenligning i fasit 03 (FR-20, FR-23, DESIGN.md › Endringsmerke). Fjernet og Borte er nøytrale og gjennomstreket. Lagt inn 4.12 (Story 4.3). | endringstype, status |
+| Første kjøring | En kjøring for et ferdigprodukt som appen ikke har noen lagret kjøring for. Resultat viser da «Første kjøring for ‹beskrivelse›. Det finnes ingen tidligere kjøring å sammenligne med.» og ingen Endringer (UX-DR27). Lagt inn 4.12 (Story 4.3). | – |
 | Testeksempel | Et utfylt datasett med fasit, i `testdata/` (01–05). | øvingseksempel (slettet, se merknad 4) |
 | Fasit | Manuelt kontrollert forventet resultattabell og eksepsjonsliste for et testeksempel. | – |
 | Fasittest | Automatisk test som kjører et testeksempel samme vei som appen (lesing, validering og beregning) og sammenligner tallene og bestillingsforslagene med fasiten, og fra Story 2.3 også eksepsjonene. Ordlyden sammenlignes ikke (arkitektur AD-16, PRD SM-1). Lagt inn 26.11 (Story 2.2). | fasitsjekk, regresjonstest (alene) |
@@ -186,9 +190,12 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Feilgrense | Den delen av appen som fanger en uventet feil mens en side tegnes, og viser en norsk melding med lenke til Ny kjøring i stedet for en tom side. Appmenyen står, og brukeren kan fortsette uten å laste siden på nytt (arkitektur AD-5). Lagt inn 24.11 (Story 1.3). | error boundary, krasjside |
 | Lokal lagring | Nettleserens lagring på brukerens maskin, der appen husker siste kjøring per ferdigprodukt. Den opplastede Excel-filen lagres ikke (PRD FR-19, NFR-10). Hvilken lagring i nettleseren som brukes, velges i arkitekturen. | – |
 | Brukertest | Test der testpersoner løser de samme tre oppgavene i appen etter en kort introduksjon, hver for seg og uten veiledning. En oppgave er løst ved riktig svar innen 3 minutter. Holdes 7.–10. desember 2026 (PRD SM-3, §8.1). | brukstest, brukstesting, brukertesting |
-| Prøvetest | En prøve av brukertesten med et gruppemedlem, for å se at introduksjonen og oppgavene fungerer. Teller ikke med i resultatet (PRD §8.1). | pilottest |
+| Prøvetest | En prøve av brukertesten med en person utenfor gruppen, for å se at introduksjonen og oppgavene fungerer. Teller ikke med i resultatet (PRD §8.1). | pilottest |
 | Testperson | En person som deltar i brukertesten. Trenger ikke ha brukt appen før. 4–8 i alt, 1–2 per gruppemedlem (PRD §8.1). | testbruker |
 | Testleder | Gruppemedlemmet som gjennomfører brukertesten med en testperson. Kan hjelpe med tekniske problemer, men ikke med oppgavene (PRD §8.1). | – |
+| Oppgavelapp | Lappen med én av de tre oppgavene i brukertesten. Den skrives ut én per ark og ligger synlig hele oppgaven (`.docs/brukertest/brukertest-resultat.md`). Lagt inn 3.12. | oppgavekort |
+| Rubrikk | Kravene et svar på oppgave 2 i brukertesten må dekke for å være løst: A, hva som er galt, og B, hva Kari bør gjøre. Vurderes av to gruppemedlemmer hver for seg. Lagt inn 3.12. | fasitrubrikk, vurderingsskjema |
+| Notatskjema | Skjemaet som fylles ut per testperson: svar ordrett, vei, tid, hjelp og utfall per oppgave. Testpersonen har bare en kode (P0 for prøvetesten, T1–T8 i brukertesten). Lagt inn 3.12. | observasjonsskjema |
 | Sikkerhetshode | Et HTTP-hode som ber nettleseren beskytte siden, for eksempel CSP, `X-Content-Type-Options` og `Referrer-Policy` i `vercel.json` (arkitektur AD-17). Lagt inn 23.11. | sikkerhetsheader |
 | CSP-vakt | Den felles kontrollen i `e2e/csp-vakt.ts` som får hver e2e-test til å feile ved brudd på CSP-en, konsollfeil og unntak (arkitektur AD-17). Lagt inn 23.11. | – |
 | Grensetilfelle (*edge case*) | Testtilfelle i ytterkanten av det normale, f.eks. behov i uke 1, eller ledetid lik eller lengre enn horisonten. | – |

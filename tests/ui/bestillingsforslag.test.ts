@@ -14,6 +14,9 @@ import {
   antallPerUke,
   BUFFER_RADER,
   filtrerUke,
+  KANDIDATER,
+  maalerader,
+  type Forslagstekster,
   synligeRader,
   VIRTUALISER_OVER,
 } from '../../src/ui/resultat/forslag-modell.ts'
@@ -73,7 +76,8 @@ describe('forslag-modell (UX-DR19)', () => {
 describe('Bestillingsforslag: listen (FR-17, UX-DR18)', () => {
   const html = tegn()
   const del = seksjon(html)
-  const rader = [...del.matchAll(/<tr[^>]*>(?:(?!<\/tr>)[\s\S])*<td[\s\S]*?<\/tr>/g)].map((m) => m[0])
+  // Bare radene i <tbody>. Målerade i <tfoot> (avvik A17) testes for seg.
+  const rader = [...(/<tbody>[\s\S]*?<\/tbody>/.exec(del)?.[0] ?? '').matchAll(/<tr[^>]*>(?:(?!<\/tr>)[\s\S])*<td[\s\S]*?<\/tr>/g)].map((m) => m[0])
 
   it('har h2 «Bestillingsforslag» og hjelpeteksten over listen', () => {
     expect(del).toContain('<h2 id="seksjon-bestillingsforslag" tabindex="-1">Bestillingsforslag</h2>')
@@ -133,7 +137,8 @@ describe('Bestillingsforslag: listen (FR-17, UX-DR18)', () => {
 
 describe('Bestillingsforslag: forfalt mengde (FR-17, FR-10)', () => {
   const del = seksjon(tegn())
-  const rader = [...del.matchAll(/<tr[^>]*>(?:(?!<\/tr>)[\s\S])*<td[\s\S]*?<\/tr>/g)].map((m) => m[0])
+  // Bare radene i <tbody>. Målerade i <tfoot> (avvik A17) testes for seg.
+  const rader = [...(/<tbody>[\s\S]*?<\/tbody>/.exec(del)?.[0] ?? '').matchAll(/<tr[^>]*>(?:(?!<\/tr>)[\s\S])*<td[\s\S]*?<\/tr>/g)].map((m) => m[0])
 
   it('et forslag med forfalt mengde har knappen «! 50 forfalt» med tilgjengelig navn, og symbolet er skjult for skjermleseren', () => {
     expect(rader[1]).toContain(
@@ -143,7 +148,7 @@ describe('Bestillingsforslag: forfalt mengde (FR-17, FR-10)', () => {
   })
 
   it('bare forslag med forfalt mengde har knappen, og det er ingen knapper andre steder på raden', () => {
-    expect(del.match(/<button type="button" class="forfalt-knapp"/g)).toHaveLength(2)
+    expect(rader.join('').match(/<button type="button" class="forfalt-knapp"/g)).toHaveLength(2)
     expect(rader[0]).not.toContain('<button')
     expect(rader[3]).not.toContain('<button')
     expect(rader[1]!.match(/<button/g)).toHaveLength(1)
@@ -263,5 +268,52 @@ describe('Bestillingsforslag: en kjøring uten forslag', () => {
 
   it('overskriften finnes fortsatt, så seksjonsmenyen har et mål', () => {
     expect(del).toContain('id="seksjon-bestillingsforslag"')
+  })
+})
+
+describe('maalerader: de bredeste forslagene blant alle, så kolonnene står stille (avvik A17 i kontrolltesten av Epic 2)', () => {
+  const TEKSTER: Forslagstekster = { forfalt: (mengde) => `${mengde} forfalt`, tall: String }
+  const med = (f: Forslag, endring: Partial<Forslag>): Forslag => ({ ...f, ...endring })
+
+  it('tar med det bredeste forslaget i hver kolonne, også fra uker filteret skjuler, i listens rekkefølge og uten doble', () => {
+    const alle = [
+      forslag('A', 1, 5),
+      med(forslag('300-00001', 2, 5), { beskrivelse: 'B' }),
+      forslag('C', 3, 12345),
+      med(forslag('D', 12, 5), { art: 'PRODUKSJONSORDRE' }),
+      forslag('E', 4, 5, 1000),
+    ]
+    const valgt = maalerader(alle, new Map(), TEKSTER).map((f) => f.varenummer)
+    // Uke 12 (to sifre og produksjonsordre), langt varenummer, stor mengde og forfalt er med. Innkjøp er med via den første.
+    expect(valgt).toEqual(expect.arrayContaining(['300-00001', 'C', 'D', 'E', 'A']))
+    expect(new Set(valgt).size).toBe(valgt.length)
+    expect(valgt).toEqual(alle.map((f) => f.varenummer).filter((v) => valgt.includes(v)))
+  })
+
+  it('markørene teller med i beskrivelsen, så en kort beskrivelse med tre markører kan være bredere enn en lang uten', () => {
+    const lange = Array.from({ length: KANDIDATER }, (_, i) => med(forslag(`L${i}`, 1), { beskrivelse: 'Lengre navn' }))
+    const kort = med(forslag('K', 1), { beskrivelse: 'Hjul' })
+    expect(maalerader([...lange, kort], new Map([['K', 3]]), TEKSTER).map((f) => f.varenummer)).toContain('K')
+    expect(maalerader([...lange, kort], new Map(), TEKSTER).map((f) => f.varenummer)).not.toContain('K')
+  })
+
+  it('er tom uten forslag, og tar ikke med forslag uten forfalt mengde bare for kolonnen Forfalt', () => {
+    expect(maalerader([], new Map(), TEKSTER)).toEqual([])
+    // De fem lengste beskrivelsene står sist. Uten forfalt mengde skal ingen av de første tas med for kolonnen Forfalt.
+    const ulike = Array.from({ length: 20 }, (_, i) => med(forslag(`V${String(i).padStart(2, '0')}`, 1, 5), { beskrivelse: 'x'.repeat(i + 1) }))
+    const valgt = maalerader(ulike, new Map(), TEKSTER).map((f) => f.varenummer)
+    expect(valgt).toEqual(['V00', 'V15', 'V16', 'V17', 'V18', 'V19'])
+  })
+
+  it('målerade står i en skjult <tfoot>, med samme celler som radene, og knappen i dem kan ikke få fokus', () => {
+    const del = seksjon(tegn())
+    const fot = /<tfoot class="forslag-maal" aria-hidden="true">([\s\S]*?)<\/tfoot>/.exec(del)?.[1] ?? ''
+    expect(fot).not.toBe('')
+    expect([...fot.matchAll(/<tr>/g)].length).toBeGreaterThan(0)
+    for (const rad of fot.match(/<tr>[\s\S]*?<\/tr>/g) ?? []) expect([...rad.matchAll(/<td/g)]).toHaveLength(6)
+    expect(fot).toContain('tabindex="-1"')
+    // Radene i listen er uendret: knappen der kan få fokus.
+    const kropp = /<tbody>([\s\S]*?)<\/tbody>/.exec(del)?.[1] ?? ''
+    expect(kropp).not.toContain('tabindex="-1"')
   })
 })

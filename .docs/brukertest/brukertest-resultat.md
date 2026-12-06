@@ -1,20 +1,21 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen, lappene og rubrikken er ikke godkjent av gruppen, og ingen test er gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten er ikke gjort
 created: 2026-12-01
+updated: 2026-12-06
 ---
 
 # Brukertest (SM-3, Story 3.5)
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen, oppgavelappene og rubrikken under er **forslag** (`[ASSUMPTION]` til gruppen har godkjent dem, PRD §9 nr. 4). Prøvetesten og brukertesten er **ikke gjort**. Alle resultatfeltene er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten er gjort 5. desember (avsnitt 10). Brukertesten er **ikke gjort**, og resultatfeltene i avsnitt 11 er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
 ## 1. Beslutninger
 
-Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. Navn til B4, B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
+Beslutningene for Story 3.5 (introduksjonen, lappene, rubrikken, hvem som gjør prøvetesten, vurderere, testleder, opptak og bygget) står i **én tabell, i del 4 (B1–B11) i `.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md` (#60)**, med forslag, svar og dato. Dette dokumentet har ingen egen beslutningstabell, så det bare er én kilde. B4 er avgjort 3. desember (en person utenfor gruppen). Inntil videre er det åpnet for at samme person også kan gjøre brukertesten (4. desember, se avsnitt 10). Navn til B6 og B11 trengs innen 3. desember, og resten av del 4 innen 4. desember (PRD §9 nr. 4).
 
 ## 2. Testbygget (Story 3.5, AD-17, UX-DR36)
 
@@ -22,16 +23,16 @@ Mål: én fast versjon som alle testpersonene bruker, så testen måler appen og
 
 | # | Krav | Gjort (dato, av hvem) | Merknad |
 |---|---|---|---|
-| 1 | Branchen `brukertest` er laget fra `main` når **Story 3.2, 3.3 og eventuelle rettelser fra 3.4** er flettet (Carmen, 1. desember). 3.4 er et testdokument og stopper ikke bygget. Forklaringspanelet og hoppene er med | | commit: |
-| 2 | Branchen har en fast adresse på Vercel som ikke endres 7.–10. desember. **Adressen er åpen uten innlogging.** Vercel krever innlogging for forhåndsvisninger av brancher, men ikke for produksjonsadressen, så testbygget trenger et eget Vercel-prosjekt med `brukertest` som produksjonsbranch, eller at beskyttelsen for forhåndsvisninger er slått av. Den som lager bygget, gjør dette sammen med Sebastian | | adresse: |
-| 2b | **Adressen er åpnet i et privat vindu uten innlogging og viser appen** (ingen innloggingsside fra Vercel). Gjøres på akkurat den adressen testpersonene får | | |
-| 3 | Prøvetesten 5. desember kjøres på brukertest-adressen. **Én oppdatering er tillatt etter prøvetesten** (rettelser fra den). Fra **7. desember** er branchen **frosset** til 10. desember: ingen flettinger og ingen rettelser, heller ikke «bare en liten tekst». Adressen endres ikke | | |
-| 4 | Bygget viser bare bestillingsplanen (§8.1: trinn 1–2). Produksjonskapasiteten er ikke bygd (Epic 5 er kuttet), og flagget `VITE_KAPASITET` er ikke innført, så vilkåret «er den flettet inn, skjules den» slår aldri til. Radiogruppen «Hva vil du beregne?» **finnes ikke** i bygget (den kommer i Epic 5): kontroller at Ny kjøring ikke viser noe valg | | |
-| 5 | **SM-1 og SM-2 for testeksempel 01 er bekreftet på akkurat den adressen** før første test: Beregn gir 59 bestillingsforslag og 4 kritiske deler (300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær og 300-006 Stolfot). Fasittestene (`tests/fasit/`) er grønne på akkurat den commiten | | |
-| 6 | `testeksempel-01.xlsx` som appen deler ut, er **samme fil** som den som ligger på testmaskinen (sammenlignet med sjekksum) | | sjekksum: |
-| 7 | Fasiten ligger ikke på testmaskinen | | |
-| 8 | Ingen tredjeparts analyse eller måling er slått på (NFR-4) | | |
-| 9 | Prøvd i samme nettleser og på samme PC som skal brukes i testen (Chrome eller Edge, maksimert vindu, 100 % zoom) | | |
+| 1 | Branchen `brukertest` er laget fra `main` når **Story 3.2, 3.3 og eventuelle rettelser fra 3.4** er flettet (Carmen, 1. desember). 3.4 er et testdokument og stopper ikke bygget. Forklaringspanelet og hoppene er med | 3.–4. desember, Idun | commit: `37d2d7e` (lik `main` 4. desember). Har 3.1–3.3, rettelsene for NVDA-funnene B11 og B20 fra 3.4 (#65) og logoen (#71). Ikke Epic 4. 3.4-testen (#58) er gjennomført (del A–D), og tilleggskontrollen av del A, den nye NVDA-testen av B11 og B20, og del C og D er gjort på `37d2d7e` |
+| 2 | Branchen har en fast adresse på Vercel som ikke endres 7.–10. desember. **Adressen er åpen uten innlogging.** Vercel krever innlogging for forhåndsvisninger av brancher, men ikke for produksjonsadressen, så testbygget trenger et eget Vercel-prosjekt med `brukertest` som produksjonsbranch, eller at beskyttelsen for forhåndsvisninger er slått av. Den som lager bygget, gjør dette sammen med Sebastian | 2. og 4. desember, Oda (for Sebastian) | adresse: https://cosi-mrp-brukertest.vercel.app (eget Vercel-prosjekt `cosi-mrp-brukertest`, produksjonsbranch `brukertest` fra 4. desember, #63) |
+| 2b | **Adressen er åpnet i et privat vindu uten innlogging og viser appen** (ingen innloggingsside fra Vercel). Gjøres på akkurat den adressen testpersonene får | 4. desember, Oda og Idun | Oda åpnet adressen i et privat vindu uten innlogging, og appen vises (#63). Idun: adressen svarer 200 uten omdirigering til `vercel.com/sso-api`, og den laster `index-BFPdMJ1r.js` og `index-Cg6MAElD.css`, de samme filene som et lokalt bygg av `37d2d7e` gir. Vite gir filene navn etter innholdet, så adressen viser `37d2d7e` |
+| 3 | Prøvetesten 5. desember kjøres på brukertest-adressen. **Én oppdatering er tillatt etter prøvetesten** (rettelser fra den). Fra **7. desember** er branchen **frosset** til 10. desember: ingen flettinger og ingen rettelser, heller ikke «bare en liten tekst». Adressen endres ikke | 5. og 6. desember, Sebastian | Prøvetesten ble kjørt på https://cosi-mrp-brukertest.vercel.app, som lastet `index-BFPdMJ1r.js` (`37d2d7e`). **Den ene oppdateringen er gjort 6. desember:** `brukertest` står på `98fa269`, med #88 (#87, funn 1 i avsnitt 9 og funn 3 i avsnitt 10) og #90 (funn 1 i avsnitt 10), tatt fra `main` (`c2b251a` og `a8c7435`). Lint, bygg, enhetstestene og e2e for Kritiske deler og forklaringspanelet (Chromium og Firefox) var grønne før push. Adressen laster `index-lVZOHCCn.js` og `index-BbMXAubV.css`, de samme filene som et lokalt bygg av `98fa269`. Sebastian kontrollerte adressen i Chrome i 1366 × 630 ved 100 %: linja for Hjul i Kritiske deler viser «… · 9 forslag for denne delen», og hele eksepsjonskortet for Hjul synes i panelet uten rulling. `testeksempel-01.xlsx` er ikke endret (punkt 6). Fra 7. desember er branchen frosset |
+| 4 | Bygget viser bare bestillingsplanen (§8.1: trinn 1–2). Produksjonskapasiteten er ikke bygd (Epic 5 er kuttet), og flagget `VITE_KAPASITET` er ikke innført, så vilkåret «er den flettet inn, skjules den» slår aldri til. Radiogruppen «Hva vil du beregne?» **finnes ikke** i bygget (den kommer i Epic 5): kontroller at Ny kjøring ikke viser noe valg | 4. desember, Idun | Ingen radiogruppe på Ny kjøring på adressen |
+| 5 | **SM-1 og SM-2 for testeksempel 01 er bekreftet på akkurat den adressen** før første test: Beregn gir 59 bestillingsforslag og 4 kritiske deler (300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær og 300-006 Stolfot). Fasittestene (`tests/fasit/`) er grønne på akkurat den commiten | 4. desember, Idun | På adressen: testeksempel 01 gir 59 bestillingsforslag i alt og 4 kritiske deler (300-003, 300-004, 300-005 og 300-006). `tests/fasit/` på `37d2d7e`: 46/46 grønne. **Sjekket på nytt på `98fa269` (6. desember, Idun):** testeksempel 01 gir 59 bestillingsforslag og 4 kritiske deler på adressen, og `tests/fasit/` er 46/46 grønne |
+| 6 | `testeksempel-01.xlsx` som appen deler ut, er **samme fil** som den som ligger på testmaskinen (sammenlignet med sjekksum) | 4.–5. desember, Idun og Sebastian | sjekksum (SHA-256): `1ac6e8db71e54352305acdd5209693efe6ecb6f6932dee7a632379530ba6540a`. Fila adressen deler ut, `public/` og `testdata/` på `37d2d7e` har denne (Idun, 4. desember). Fila på skrivebordet på testmaskinen har samme sjekksum (Sebastian, 5. desember) |
+| 7 | Fasiten ligger ikke på testmaskinen | 5. desember, Sebastian | **Delvis.** Fasiten var ikke tilgjengelig under prøvetesten og ligger ikke på skrivebordet, men den finnes i repoet på PC-en (`testdata/`) og ligger dermed på testmaskinen. Det gjelder Sebastians PC. De andre i gruppen må sjekke det samme på sin egen PC før første test, som i punkt 9 |
+| 8 | Ingen tredjeparts analyse eller måling er slått på (NFR-4) | 4. desember, Idun. 6. desember, Sebastian | `index.html` på adressen har bare `/visning.js` og `/assets/index-BFPdMJ1r.js`, og CSP-en sier `default-src 'self'` og `connect-src 'self'`. Sjekket på nytt etter oppdateringen 6. desember (`98fa269`): bare `/visning.js`, `/assets/index-lVZOHCCn.js` og `/assets/index-BbMXAubV.css`, og den samme CSP-en |
+| 9 | Prøvd i samme nettleser og på samme PC som skal brukes i testen (Chrome eller Edge, maksimert vindu, 100 % zoom) | 5. desember, Sebastian (gjelder bare hans PC) | Edge på Sebastians Lenovo-PC med skjermoppløsning 1920 × 1200 og 125 % skalering i Windows (cirka 1536 × 960 CSS-piksler, over minsteskjermen på 1366 × 768), maksimert vindu og 100 % zoom. Den samme PC-en brukes i hans brukertester. De andre i gruppen bruker egne PC-er, og hver av dem må gjøre dette punktet på sin egen PC før første test |
 
 Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være gjort før prøvetesten, og funnene rettet eller ført i `issues.md`.
 
@@ -48,16 +49,24 @@ Tastatur- og skjermlesertesten (Story 3.4, `tilgjengelighetstest.md`) skal være
 
 **Under oppgavene:**
 
-1. Oppgavene gis én og én på en lapp, som ligger synlig hele oppgaven.
+1. Oppgavene gis én og én på en lapp, som ligger synlig hele oppgaven. De neste lappene holdes skjult til forrige oppgave er besvart og notert (Carmen, 6. desember).
 2. **Nullstill før hver lapp:** lukk panelet med «Lukk» (ikke Esc). Story 3.3 er flettet, og Esc lukker nå panelet fra hele resultatsiden (V7), men «Lukk» gjør nullstillingen lik for alle og ikke avhengig av hvor fokus står, sett ukefilteret til «Alle uker», slå av «Vis bare kritiske deler» og rull til toppen av resultatet. Det gjøres likt for alle og er ikke hjelp.
 3. **Tidsregel:** klokka starter når testpersonen har lest lappen høyt, og stopper når hun sier at hun har svaret og begynner å si det. Ved 3:00 er oppgaven feilet.
 4. **Testlederen** sier bare «Hva ser du etter nå?» og «Fortsett slik du ville gjort selv.» Alt annet regnes som hjelp og noteres.
 5. **Notater:** svaret ordrett, veien (tallbokser, seksjonsmeny, rulling, tabell, panel) og tid.
 6. Testlederen kan hjelpe med tekniske problemer (for eksempel at siden ikke laster), men aldri med hvordan oppgavene løses.
 
-## 4. Introduksjon (forslag, leses ordrett)
+## 4. Introduksjon (godkjent, leses ordrett)
 
-> «Takk for at du vil hjelpe oss. Tenk deg at du er Kari. Hun er innkjøper i en liten møbelfabrikk, og hver morgen må hun finne ut hva som skal bestilles. Hun bruker COSI - MRP til dette: Hun laster opp en Excel-fil med stykklisten, lageret og behovene, og appen regner ut bestillingsplanen. Det er appen vi tester, ikke deg. Du kan klikke på det du vil vite mer om. Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Først laster du opp filen testeksempel 01, som ligger på skrivebordet. Deretter får du tre korte oppgaver, én om gangen.»
+**Godkjent 3.–4.12** (Sebastian, Idun og Oda), en strammet versjon av Sebastians tekst. Grensen på 3 minutter nevnes ikke i introduksjonen. Teksten låses etter prøvetesten 5.12.
+
+> «Takk for at du stiller opp. Det er appen vi tester, ikke deg, så du kan ikke gjøre noe feil.
+>
+> Tenk deg at du er Kari. Hun kjøper inn deler til en liten fabrikk som lager kontorstoler. Hun bruker appen COSI - MRP til å finne ut hva hun må bestille, og når. Hun laster opp en Excel-fil som viser hva stolene består av, hva som ligger på lager og hva som skal lages. Så regner appen ut resten.
+>
+> Først laster du opp filen «testeksempel 01», som ligger på skrivebordet, og trykker Beregn. Deretter får du tre korte oppgaver på hver sin lapp, én om gangen. Les lappen høyt, og si fra når du har svaret.
+>
+> Si gjerne høyt hva du tenker og ser etter mens du jobber. Jeg kan ikke hjelpe deg med selve oppgavene, bare hvis noe teknisk slutter å virke. Har du noen spørsmål før vi begynner?»
 
 ## 5. Oppgavelapper og svar
 
@@ -66,19 +75,19 @@ Svarene er fra `testdata/testeksempel-01-fasit.xlsx`. Lappene skrives ut én per
 | Oppgave (SM-3) | Tekst på lappen | Riktig svar | Kjente feilsvar som noteres | Flater som skal bære den |
 |---|---|---|---|---|
 | **1. Finn en kritisk del** | «Finn en kritisk del i planen. Si hvilken del det er.» | Én av 300-003 Hjul, 300-004 Armlene, 300-005 Gassfjær eller 300-006 Stolfot. Svar med bare typen eller antallet er ikke løst | 100-002 Kontorstol Basic og 300-008 Trekk | Tallboksen og Kritiske deler øverst. Merket «Kritisk del» og markøren i tabellen |
-| **2. Forklar en eksepsjon med egne ord** | «Appen har funnet en eksepsjon for hjul. Forklar med dine egne ord hva som er galt, og hva Kari bør gjøre.» | Bestilling forsinket i uke 1 for 300-003 Hjul. Løst når både A og B i rubrikken er dekket | «leverandøren er sen», «hjulene er ødelagt» og en forklaring av bruttobehovet alene | Linjen i kritiske deler og forklaringspanelet med eksepsjonen først |
+| **2. Forklar en eksepsjon med egne ord** | «Appen har markert hjul som kritisk del. Forklar med egne ord hva som er galt, og hva Kari bør gjøre.» (fra 6. desember, funn 2 i avsnitt 10) | Bestilling forsinket i uke 1 for 300-003 Hjul. Løst når både A og B i rubrikken er dekket | «leverandøren er sen», «hjulene er ødelagt» og en forklaring av bruttobehovet alene | Linjen i kritiske deler og forklaringspanelet med eksepsjonen først |
 | **3. Les av mengde og frigivelsesuke** | «Appen foreslår å bestille rygger. Finn det første bestillingsforslaget for Rygg (det med tidligst uke). Hvor mange rygger gjelder det? I hvilken uke må Kari sende bestillingen til leverandøren?» | **25 rygger, frigivelsesuke 2** (300-002 Rygg) | Uke 3, som er uka ryggene kommer | Bestillingsforslag med hjelpeteksten om frigivelsesuke. Med «Alle uker» som startvalg er svaret synlig uten å endre filteret |
 
 En oppgave er løst når svaret er riktig **innen 3 minutter**. Målet er at alle testpersonene løser alle oppgavene. Feiler to eller flere testpersoner på samme oppgave, endres teksten eller layouten (SM-3).
 
 ## 6. Rubrikk for oppgave 2
 
-- **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1. **A er dekket når testpersonen sier minst én av de to** (at bestillingen er for sen, eller at det mangler hjul i uke 1) **og ikke sier noe feil.** Begge delene trenger ikke med, siden de henger sammen, og kravet skal ikke være strengere enn at en som ikke er fagperson kan klare det. Gruppen kan velge «begge må med» i stedet (beslutning 3).
+- **A, hva som er galt:** Kari er for sent ute med å bestille hjul, så det mangler hjul i uke 1. **A er dekket når testpersonen sier minst én av de to** (at bestillingen er for sen, eller at det mangler hjul i uke 1) **og ikke sier noe feil.** Begge delene trenger ikke med, siden de henger sammen, og kravet skal ikke være strengere enn at en som ikke er fagperson kan klare det. Gruppen har valgt at én er nok (B9 i #60, 4. desember).
 - **B, hva hun bør gjøre:** bestille nå, be om raskere levering eller si fra at leveransen blir forsinket. Én av de tre er nok.
 - **Oppgave 2 er løst når både A og B er dekket** innen 3 minutter (SM-3).
 - **Ikke godkjent:** «leverandøren er sen», «hjulene er ødelagt», og en forklaring av bruttobehovet alene.
 
-**Eksempler for de to vurdererne** (forslag, til gruppen er enig):
+**Eksempler for de to vurdererne** (godkjent av gruppen 4. desember):
 
 | | Godkjent | Ikke godkjent |
 |---|---|---|
@@ -92,7 +101,7 @@ Er svaret blandet (noe riktig og noe feil), regnes det som ikke godkjent for den
 
 | | |
 |---|---|
-| Testperson-ID (ikke navn) | T__ |
+| Testperson-ID (ikke navn) | T__ (P0 for prøvetesten) |
 | Dato og tid | |
 | Testleder og notatfører | |
 | Bakgrunn (innkjøp og planlegging, Excel, fag. Uten navn) | |
@@ -119,14 +128,26 @@ Er svaret blandet (noe riktig og noe feil), regnes det som ikke godkjent for den
 
 Fritt notat (hva testpersonen sa høyt, hva hun lette etter, hva som forvirret):
 
-## 8. Samtykke og personvern (forslag)
+## 8. Samtykke og personvern (avgjort 4. desember)
 
-**B7 i #60: forslag om ingen opptak** (Carmen: ja. Ikke avgjort ennå). Det som velges, står likt her og i EXPERIENCE.md › Brukertest.
+**B7 i #60: ingen opptak** (Carmen: ja 1. desember, Idun: avgjort 4. desember). Det står likt her og i EXPERIENCE.md › Brukertest.
 
-- **Alternativ 1, uten opptak (Carmens forslag, ja 1. desember):** ingen opptak. Notatføreren skriver svaret ordrett og veien (tallbokser, seksjonsmeny, rulling, tabell, panel), og vurderingen gjøres fra notatene. Testpersonen gir **samtykke til å delta** (muntlig holder) og til at **notatene brukes anonymisert**. Enklere for personvernet. EXPERIENCE.md › Brukertest (oppsett, punkt 3) er rettet tilsvarende i samme PR.
-- **Alternativ 2, med opptak (EXPERIENCE.md og det første utkastet):** skriftlig samtykke fra hver testperson til opptak av skjerm og lyd, før testen. Samtykket sier hva opptaket brukes til (å vurdere appen), at bare gruppen ser det, at resultatet anonymiseres, og at opptaket **slettes etter vurderingen**.
-- I `brukertest-resultat.md` står testpersonene bare med ID og bakgrunn, aldri navn.
-- Ingen persondata ligger i repoet. Samtykkene oppbevares utenfor repoet.
+- **Ingen opptak** av skjerm eller lyd. Notatføreren skriver svaret ordrett og veien (tallbokser, seksjonsmeny, rulling, tabell, panel), og vurderingen gjøres fra notatene.
+- Testpersonen gir **samtykke til å delta** og til at **notatene brukes anonymisert**. Muntlig samtykke holder. Testlederen leser teksten under ordrett, **før** introduksjonen (avsnitt 4), og notatføreren krysser av i notatskjemaet (avsnitt 7). Sier personen nei, gjøres ingen test, og ingenting noteres.
+- I dette dokumentet står testpersonene bare med kode (P0, T1–T8) og en grov bakgrunn, aldri med navn.
+- Ingen persondata ligger i repoet. Hvem som har vært testperson, skrives ikke ned noe sted.
+
+### Samtykketekst (leses ordrett av testlederen)
+
+> «Før vi begynner: Vi er en studentgruppe i emnet IBE160 som har laget en app, og vi vil se om den er lett å bruke. Det tar cirka 15 minutter.
+>
+> Det er frivillig å være med, og du kan stoppe når som helst uten å si hvorfor.
+>
+> Vi tar ikke opptak av skjermen eller av lyd. En av oss skriver ned hva du svarer og hvordan du finner fram i appen. Notatene har ikke navnet ditt, bare en kode, og vi skriver bare kort om bakgrunnen din, for eksempel om du har jobbet med innkjøp eller Excel. Notatene brukes til å forbedre appen og i rapporten vår, og ingen skal kunne kjenne deg igjen i dem.
+>
+> Er det greit for deg?»
+
+Svarer personen ja, krysser notatføreren av «ja» i notatskjemaet, og testlederen går videre til introduksjonen.
 
 ## 9. Forhåndsprøve av forklaringspanelet (AK 2 i Story 3.5)
 
@@ -136,64 +157,71 @@ Forklaringspanelet prøves på **1–2 personer før prøvetesten**, med de fire
 
 | Sjekk | OK / funn | Merknad |
 |---|---|---|
-| Hele meldingen for 300-003 Hjul, Nettobehov uke 1, er synlig i panelet uten å rulle, når panelet åpnes fra kritiske deler | | |
-| Panelet legger seg ikke over tabellen, og cellen med fokus er synlig | | |
-| Eksepsjonen står øverst for hver av de fire delene | | |
-| Kanseller mottak (testeksempel 02) viser meldingen med «Hvorfor:» | | |
+| Hele meldingen for 300-003 Hjul, Nettobehov uke 1, er synlig i panelet uten å rulle, når panelet åpnes fra kritiske deler | **Funn 1** | Ikke hele det røde eksepsjonskortet synes. Cirka 2 linjer nederst må rulles fram, fordi overskriften i panelet tar mye plass. Skjermen var 1920 × 1080 ved 125 % skalering (cirka 1536 × 864 CSS-piksler). På minimumsskjermen 1366 × 768 ved 100 % er høyden enda mindre |
+| Panelet legger seg ikke over tabellen, og cellen med fokus er synlig | OK | |
+| Eksepsjonen står øverst for hver av de fire delene | OK | 300-003, 300-004, 300-005 og 300-006 |
+| Kanseller mottak (testeksempel 02) viser meldingen med «Hvorfor:» | OK | 300-005 Gassfjær i testeksempel 02 |
 
 | | |
 |---|---|
-| Dato | |
-| Bygg (pushet commit eller adresse) | |
-| Deltaker 1 (ID, bakgrunn uten navn) | |
-| Deltaker 2 (ID, bakgrunn uten navn), valgfri | |
+| Dato | 4. desember 2026 |
+| Bygg (pushet commit eller adresse) | https://cosi-mrp-brukertest.vercel.app (`brukertest` `37d2d7e`). Microsoft Edge (InPrivate) på en bærbar Windows 11-PC, 1920 × 1080 ved 125 % skalering, maksimert vindu og 100 % zoom |
+| Deltaker 1 (ID, bakgrunn uten navn) | D1: Oda, gruppemedlem. Kjenner appen og svarene |
+| Deltaker 2 (ID, bakgrunn uten navn), valgfri | Ingen. Oda og Carmen gikk gjennom panelet sammen 3. desember på eldre bygg (`main` `d90a2ad` og `21126c4`), men det ble ikke notert |
 
 | Kritisk del | Deltaker | Åpnet panelet fra (kritiske deler / tabell) | Forklart med egne ord (kort) | Forstått (ja/delvis/nei) | Hva var uklart |
 |---|---|---|---|---|---|
-| 300-003 Hjul | | | | | |
-| 300-004 Armlene | | | | | |
-| 300-005 Gassfjær | | | | | |
-| 300-006 Stolfot | | | | | |
-| Kanseller mottak (testeksempel 02) | | | | | |
+| 300-003 Hjul | D1 | Kritiske deler | Ikke notert (forklart uten problemer) | Ja | Ingenting |
+| 300-004 Armlene | D1 | Kritiske deler | Ikke notert (forklart uten problemer) | Ja | Ingenting |
+| 300-005 Gassfjær | D1 | Kritiske deler | Ikke notert (forklart uten problemer) | Ja | Ingenting |
+| 300-006 Stolfot | D1 | Kritiske deler | Ikke notert (forklart uten problemer) | Ja | Ingenting |
+| Kanseller mottak (testeksempel 02) | D1 | Kritiske deler (300-005 Gassfjær) | «Mottaket på 50 er det ikke behov for» | Ja | Ingenting |
+
+**Begrensning:** Den eneste deltakeren er et gruppemedlem som kjenner appen og svarene. Akseptsjekken er gyldig, men om forklaringene forstås av en som ikke kjenner appen, prøves først i prøvetesten 5. desember (oppgave 2).
 
 **Funn og hva som rettes før prøvetesten:**
 
 | Nr | Funn | Tekst eller layout | Rettet eller `issues.md` | Ansvarlig |
 |---|---|---|---|---|
-| | | | | |
+| 1 | Hele meldingen for 300-003 Hjul synes ikke uten å rulle i panelet. Cirka 2 linjer nederst i det røde eksepsjonskortet er skjult, fordi overskriften tar mye plass (EXPERIENCE.md, linje 187) | Layout | Registrert i GitHub-issue #87 som **bør rettes** (Carmens forslag i #85): «Melding:» synes, men slutten av «Hvorfor:»-teksten krever rulling, og mer må rulles på 1366 × 768. `brukertest` kan ikke endres før prøvetesten, så funnet rettes i den ene oppdateringen etter prøvetesten (før 7. desember, avsnitt 2). Testlederen noterer i prøvetesten om P0 må rulle i panelet, og om det påvirker svaret på oppgave 2. **Rettet** i #88 (flettet til `main` 6. desember, `c2b251a`) og med i oppdateringen av `brukertest` 6. desember (`98fa269`, avsnitt 2 punkt 3). Kontrollert av Sebastian i Chrome i 1366 × 630: hele kortet synes uten rulling. #87 er lukket | Sebastian (satt av Oda 4. desember, siden han er testleder og trolig ser det samme i prøvetesten). Bekreftes i #87 |
 
 ## 10. Prøvetesten lørdag 5. desember (teller ikke med i resultatet)
 
-Prøvetesten gjøres med full prosedyre og tidtaking av en person gruppen har valgt (B4 i #60). Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
+Prøvetesten gjøres med full prosedyre og tidtaking av **en person utenfor gruppen** (avgjort 3. desember, B4 i #60, PRD §8.1). Personen kalles **P0** i notatene, aldri med navn. **Inntil videre er det åpnet for at P0 også kan gjøre brukertesten 7.–10. desember** (Oda, 4. desember). Det betyr ikke at det blir slik, bare at det er mulig. Gruppen er uenig om hvordan prøvetesten skal gjøres, og har lite tid og få folk tilgjengelig, så dette kan bli endret. Gjør P0 brukertesten, er ulempen at P0 har sett oppgavene og kan ha fått vite hva som er riktig svar når brukertesten gjøres. **Godtatt av Idun og Sebastian (4. desember):** testlederen sier ikke til P0 om svarene var riktige etter prøvetesten, og P0 merkes i resultatet (avsnitt 11). Idun godkjente i #77, og Sebastian ga godkjenningen til Oda på Teams. Carmen har ikke svart. Idun ville 4. desember at P0 ikke skulle være med i brukertesten. Formålet er å se at introduksjonen og oppgavene fungerer. Resultatet teller ikke med i SM-3 (PRD §8.1).
 
 | | |
 |---|---|
-| Dato | |
-| Hvem løste oppgavene | |
-| Testleder | |
-| Bygg (commit og adresse) | |
+| Dato | 5. desember 2026 kl. 12:30 |
+| Hvem løste oppgavene | P0 (person utenfor gruppen). Ingen erfaring med innkjøp, middels i Excel, litt praktisk logistikk fra helsefag |
+| Testleder | Sebastian (avgjort 4. desember på Teams, B6 i #60), også notatfører |
+| Bygg (commit og adresse) | https://cosi-mrp-brukertest.vercel.app (`brukertest` `37d2d7e`) |
+| Nettleser, PC og vindu | Edge på en Lenovo-PC med skjermoppløsning 1920 × 1200 og 125 % skalering i Windows, maksimert vindu og 100 % zoom |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+| Vurdering av oppgave 2 | Bare Sebastian vurderte. Rubrikken krever to vurderere (avsnitt 6), men prøvetesten teller ikke med i SM-3 |
 
-| Oppgave | Tid | Løst / feilet | Veien | Hva forvirret |
-|---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
+| Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Hva forvirret |
+|---|---|---|---|---|---|
+| 1 | 0:03 | Løst, ingen hjelp | «Det mest kritiske er hjul» | Rullet ikke. Gikk rett til Kritiske deler og leste derfra. Sa «mest kritisk» fordi Hjul er rødt og står øverst i listen | Ingenting |
+| 2 | 2:03 | Løst, ingen hjelp. A og B godkjent (Sebastian) | «Det som er galt er at den kalkulerer at det er −20 på hjul i uke 1. Bør bestille nå og ikke i uke 1. Bestill før uke 1» | Rullet litt opp og ned. Kom fram til at eksepsjon må bety at noe er galt, og åpnet forklaringen for Hjul i Kritiske deler. Leste nettobehovet under «Hvorfor:» ordrett. Måtte rulle i forklaringspanelet (#87), men det så ikke ut til å være et problem | Ordet «eksepsjon» i lappen |
+| 3 | 0:58 | Løst, ingen hjelp | «Kari må bestille 25 rygger i uke 2» | Sa først at det ikke var noe å finne i Kritiske deler. Var innom Bestillingsforslag, rullet ned til resultattabellen og så en stund på Rygg. Gikk tilbake til Bestillingsforslag, valgte uke 1 i ukefilteret (ingen rygg), så uke 2, og fant Rygg med 25 | Lette først i Kritiske deler og resultattabellen |
 
 **Funn fra prøvetesten og hva som rettes før testuka** (endringer i tekst eller layout rettes eller føres i `issues.md` før 7. desember):
 
 | Nr | Funn | Tekst eller layout | Rettet eller `issues.md` | Ansvarlig |
 |---|---|---|---|---|
-| | | | | |
+| 1 | P0 forsto ikke «… forslag i alt» under delene i Kritiske deler («Første bestillingsforslag: … · 9 forslag i alt»). P0 fant ikke hvor de 9 forslagene vises | Tekst | Rettes i appen: «9 forslag i alt» blir «9 forslag for denne delen», siden tallet bare gjelder delen på linja og kan forveksles med tallboksen «Bestillingsforslag i alt» (Odas forslag, godkjent av Sebastian 6. desember, #89). Rettelsen er #90 (flettet til `main` 6. desember, `a8c7435`), og den er med i den ene oppdateringen av `brukertest` 6. desember (`98fa269`, avsnitt 2 punkt 3). Kontrollert på adressen av Sebastian. At P0 ikke fant hvor de 9 forslagene vises, løses ikke av teksten og står åpent, fordi en lenke ikke passer rett før frysen | Sebastian (#90), godkjent av Oda |
+| 2 | P0 forsto ikke ordet «eksepsjon» i lappen til oppgave 2, men kom fram til at det betyr at noe er galt, og løste oppgaven | Tekst (lappen) | Rettes på lappen, ikke i appen. Ny tekst på lappen til oppgave 2: «Appen har markert hjul som kritisk del. Forklar med egne ord hva som er galt, og hva Kari bør gjøre.» (Odas forslag). Lappene er godkjent av hele gruppen (PRD §9 nr. 4), så endringen trenger alle fire: godkjent av Oda, Sebastian, Carmen og Idun 6. desember (#89). P0 fikk den opprinnelige teksten. **Rettet 6. desember:** lappen i avsnitt 5 og i EXPERIENCE.md › Brukertest har den nye teksten, og avsnitt 3 sier at de neste lappene holdes skjult til forrige oppgave er besvart og notert (Carmen). Lapp 2 skrives ut på nytt før første test | Oda (forslaget), Sebastian (dokumentene og utskriften) |
+| 3 | P0 måtte rulle i forklaringspanelet for Hjul, slik funn 1 i avsnitt 9 sier. Det så ikke ut til å påvirke svaret på oppgave 2 | Layout | Rettet i den ene oppdateringen 6. desember som planlagt (#87): #88, godkjent av Oda for UX, flettet til `main` (`c2b251a`) og med på `brukertest` (`98fa269`, avsnitt 2 punkt 3). Kontrollert av Sebastian i Chrome i 1366 × 630 | Sebastian |
 
 Kjente punkter å se etter i prøvetesten (fra tidligere stories):
-- Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. «Tabellen viser 30 i uke 1, høyere enn −20» er uklart (Odas funn, Story 3.1), og delnavnet har stor forbokstav midt i setningen («mangler det 50 Hjul»).
+- Ordlyden i forklaringene utenfor EXPERIENCE.md er utkast. Odas to funn fra Story 3.1 er rettet 4. desember: «høyere enn −20» er byttet med «Uten dem blir lageret −20 i uke 1.», og delnavnet har liten forbokstav midt i setningen («mangler det 50 hjul»). Se om ordlyden ellers er forståelig.
 - Åpne designbeslutninger #4 (endelig ordlyd i meldingene, FR-13) og #5 (diskret tegn i cellen for fremskyndet mottak og forfalt frigivelse) prøves her.
 - Forhåndsprøven av forklaringspanelet (avsnitt 9) skal være gjort og funnene rettet før prøvetesten.
 - D1, D5 og G1 er avgjort 1. desember i #60, og #56 og #57 er flettet. K2/V1, V2, V7 og V10 står i #60 som «meldt av Idun» til Oda har bekreftet dem skriftlig. Ingen av dem ligger på oppgaveveien, så de var ikke krav før prøvetesten.
 
 ## 11. Resultat fra brukertesten 7.–10. desember
 
-Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs.
+Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs. Gjør personen fra prøvetesten (P0) også brukertesten, skrives «gjorde prøvetesten 5.12» i merknaden, så resultatet kan leses med og uten P0.
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|

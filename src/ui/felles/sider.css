@@ -369,8 +369,10 @@
 
 .kjoringslinje-innhold {
   display: flex;
+  flex: 1 1 20rem;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .kjoringslinje-produkt {
@@ -395,7 +397,18 @@
   color: var(--ink-secondary);
 }
 
-.kjoringslinje > .knapp {
+/* Statusmeldingen når kjøringen ikke kan lagres (Story 4.1, UX-DR29): tekst med «ⓘ» i linjen, uten boks og lukkeknapp
+   (DESIGN.md › Kjøringslinje). */
+.kjoringslinje-statusmelding {
+  max-width: 60ch;
+  font-size: var(--typography-label-size);
+  color: var(--ink-primary);
+}
+
+.kjoringslinje-knapper {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--spacing-2);
   margin-left: auto;
 }
 
@@ -457,9 +470,11 @@
 }
 
 /* Tallboksene: én rad på summary-bg med tynne lyse skillelinjer og 16 px hjørner rundt hele raden. */
+/* Én rad med bokser (DESIGN.md › Tallbokser): fire, og fem når Endringer vises (Story 4.3). */
 .tallbokser {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   gap: 1px;
   overflow: hidden;
   background: var(--summary-ink2);
@@ -1152,6 +1167,21 @@ h2[tabindex='-1']:focus {
   border-bottom: 1px solid var(--line);
 }
 
+/* Målerade (Bestillingsforslag.tsx): innholdet ligger i en usynlig blokk med høyde 0. Raden synes ikke og har ingen høyde,
+   men innholdet teller med i kolonnebreddene i alle nettlesere (avvik A17). */
+.forslagtabell .forslag-maal td {
+  height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border: 0;
+}
+
+.forslag-maal-innhold {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
 /* De to tomme radene i en virtualisert liste: bare høyde, ingen linjer. Høyden settes i Bestillingsforslag.tsx. */
 .forslagtabell .forslag-avstand td {
   padding: 0;
@@ -1240,6 +1270,7 @@ h2[tabindex='-1']:focus {
   /* Tallboksene legger seg under hverandre, og seksjonsmenyen bryter over flere linjer (UX-DR14, UX-DR15). */
   .tallbokser {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
   }
 
   .intro-flate {
@@ -1262,11 +1293,12 @@ h2[tabindex='-1']:focus {
 }
 
 /* Fast til høyre under kjøringslinjen, med egen rulling. Høyrekanten følger høyrekanten av innholdet, som er høyst
-   1500 px bredt (.visning) og står etter appmenyen (232 px). */
+   1500 px bredt (.visning) og står etter appmenyen (232 px). Toppen står 16 px under underkanten av kjøringslinjen, som
+   Resultatside oppdaterer når siden rulles, så hele eksepsjonskortet for Hjul får plass i 1366 × 630 (#87). */
 .forklaringspanel {
   position: fixed;
   z-index: 15;
-  top: calc(var(--kjoringslinje-hoyde, 0px) + var(--spacing-6) + var(--spacing-2));
+  top: calc(var(--kjoringslinje-bunn, calc(var(--kjoringslinje-hoyde, 0px) + var(--spacing-6))) + var(--spacing-4));
   right: max(var(--spacing-gutter), calc(100vw - 232px - 1500px - var(--spacing-gutter)));
   bottom: var(--spacing-4);
   display: flex;
@@ -1303,6 +1335,14 @@ h2[tabindex='-1']:focus {
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--spacing-3);
+}
+
+/* Overskriften med verdien under, til venstre for «Lukk» (#87). */
+.forklaringspanel-tittel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 /* «Gå til forklaringen» flytter fokus hit (Story 3.3): fokus skal synes, også når nettleseren ikke regner det som tastaturfokus. */
@@ -1346,8 +1386,11 @@ h2[tabindex='-1']:focus {
 .eksepsjonskort {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
-  padding: var(--spacing-3);
+  /* Tettere enn resten av panelet, så hele meldingen for Hjul synes uten rulling i 1366 × 630, også når siden er rullet
+     helt til toppen og panelet står 24 px lavere (#87). */
+  gap: 2px;
+  padding: 10px;
+  line-height: 1.4;
   border: 1px solid var(--line);
   border-radius: var(--rounded-md);
 }
@@ -1516,4 +1559,164 @@ h2[tabindex='-1']:focus {
 
 .andre-setning {
   color: var(--ink-secondary);
+}
+
+/* Endringslisten (Story 4.3, UX-DR20, DESIGN.md › Endringsmerke). Nytt og Ny i change-new, Endret mengde i exc-info,
+   Fjernet og Borte nøytrale og gjennomstreket. Rødt og grønt brukes aldri som motpar. */
+.endringsliste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-4);
+}
+
+.endringsliste-periode {
+  color: var(--ink-secondary);
+}
+
+.endringsgruppe h3 {
+  margin: 0 0 var(--spacing-2);
+  font-size: var(--typography-label-size);
+  font-weight: 600;
+}
+
+.endringsgruppe-antall,
+.endringsgruppe-ingen {
+  color: var(--ink-secondary);
+}
+
+.endringsgruppe ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.endringslinje-knapp {
+  padding: 2px var(--spacing-1);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: var(--rounded-sm);
+}
+
+.endringslinje-knapp:hover .endringslinje-tekst {
+  text-decoration: underline;
+}
+
+.endringslinje-knapp:focus-visible {
+  outline: var(--focus-ring-width) solid var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.endringsmerke {
+  display: inline-block;
+  padding: 0 var(--spacing-1);
+  font-size: var(--typography-label-size);
+  font-weight: 600;
+  border-radius: var(--rounded-sm);
+}
+
+.endringsmerke-ny {
+  color: var(--change-new);
+  background: var(--change-new-soft);
+}
+
+.endringsmerke-endret {
+  color: var(--exc-info);
+  background: var(--exc-info-soft);
+}
+
+.endringsmerke-fjernet {
+  color: var(--ink-secondary);
+  text-decoration: line-through;
+  background: var(--surface-sunken);
+}
+
+.endringslinje-borte {
+  color: var(--ink-secondary);
+  text-decoration: line-through;
+}
+
+.endringslinje-mengde {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Pilen i «130 → 205 (+75)» står i ink-secondary (DESIGN.md › Endringsmerke). */
+.endringslinje-pil {
+  color: var(--ink-secondary);
+}
+
+/* Eksepsjonsmerket som i forklaringspanelet: symbolet i eksepsjonsfargen, så typenavnet og uken. */
+.endringslinje-eksepsjonsmerke {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+}
+
+/* Gjennomstrekingen arves ikke inn i et atomisk inline-element (inline-flex), så merket på en Borte-linje får sin egen. Inne i
+   merket er symbolet og teksten flex-elementer, som får streken (Sebastians funn i #68). */
+.endringslinje-borte .endringslinje-eksepsjonsmerke {
+  text-decoration: line-through;
+}
+
+.forste-kjoring {
+  margin-top: var(--spacing-4);
+}
+
+/* Lagrede kjøringer (Story 4.4, DESIGN.md › Lagrede kjøringer): én linje per ferdigprodukt på surface-raised, og
+   bekreftelsen i linjen. */
+.lagrede-kjoringer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+  max-width: 60rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.lagret-kjoring {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3) var(--spacing-4);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--rounded-md);
+}
+
+.lagret-kjoring-beskrivelse {
+  font-weight: 600;
+}
+
+.lagret-kjoring-varenummer {
+  font-family: var(--font-mono);
+}
+
+.lagret-kjoring-tidspunkt {
+  margin-right: auto;
+  color: var(--ink-secondary);
+}
+
+.lagret-kjoring-sporsmal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2);
+}
+
+.lagret-kjoring-knapper {
+  display: flex;
+  gap: var(--spacing-2);
+}
+
+.lagrede-melding {
+  max-width: 60rem;
+  margin-bottom: var(--spacing-3);
 }
