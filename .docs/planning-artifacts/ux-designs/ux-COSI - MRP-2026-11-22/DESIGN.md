@@ -7,7 +7,7 @@ authors:
   - Sebastian (regler for tall, skrift, minste skjerm og tilgjengelighet, 13.11)
   - Oda (prototypene v1–v4 og avklaringene 22.11)
 created: 2026-11-12
-updated: 2026-11-26
+updated: 2026-12-05
 sources:
   - ../../prds/prd-COSI - MRP-2026-10-19/prd.md
   - ../../../ordbank.md
@@ -130,7 +130,7 @@ spacing:
   '5': 20px
   '6': 24px
   row-height: 32px
-  panel-width: 340px
+  panel-width: 380px # 340 px til 5.12: hele meldingen for Hjul fikk ikke plass i 1366 × 630 (#87)
   gutter: 18px
   min-viewport: 1366x630px # minste vindu, se Layout & Spacing
 components:
@@ -344,7 +344,7 @@ Skala: 4 / 8 / 12 / 16 / 20 / 24 px (`{spacing.1}`–`{spacing.6}`). Søskengrup
 - **Siden:** appmenyen står fast til venstre, og hovedfeltet tar resten av bredden med `{spacing.gutter}` på sidene.
 - **Introduksjonsside:** én stor flate øverst med overskrift, to korte avsnitt og «Kom i gang», og under den de tre stegene som tre bokser i én rad.
 - **Startside:** h1 og setningen om ett ferdigprodukt per fil øverst. Under står tre nummererte kort: «Fyll ut Excel-malen» og «Last opp filen» side om side, og «Velg hva du vil beregne, og beregn» over hele bredden, med radiogruppen til venstre og Beregn til høyre. Opplastingssonen, radiogruppen og Beregn er synlige uten rulling i et vindu på 1366 × 630 px når det ikke vises feil. Med valideringsfeil står feiloppsummeringen over kortene, overskriften er synlig og har fokus, og Kari ruller ned til opplastingen og Beregn (vedtatt av gruppen 26.11, Story 1.12). Med flere feil får ikke både oppsummeringen og kortene plass i vinduet.
-- **Resultat:** kjøringslinjen med seksjonsmenyen står fast øverst i hovedfeltet. Under står tallboksene, «Slik leser du resultatet» og seksjonene i én kolonne i fast rekkefølge (se EXPERIENCE.md). Når forklaringspanelet er åpent, blir arbeidsflaten to kolonner: tabellen tar resten, og panelet er `{spacing.panel-width}` bredt og står fast til høyre mens brukeren blar. Panelet skyver tabellen til side og legger seg ikke over den.
+- **Resultat:** kjøringslinjen med seksjonsmenyen står fast øverst i hovedfeltet. Under står tallboksene, «Slik leser du resultatet» og seksjonene i én kolonne i fast rekkefølge (se EXPERIENCE.md). Når forklaringspanelet er åpent, blir arbeidsflaten to kolonner: tabellen tar resten, og panelet er `{spacing.panel-width}` bredt og står fast til høyre mens brukeren blar, 16 px under kjøringslinjen (#87). Panelet skyver tabellen til side og legger seg ikke over den.
 - **Tabeller:** radhøyde `{spacing.row-height}`. Tynne skillelinjer og ingen sebrastriper. Delene skilles med en tykkere linje over delens felt. Radene i en del har bare tynne linjer.
 - **Faste kolonner (NFR-8):** delens felt og radnavnene står fast ved sidescroll, med ugjennomsiktig bakgrunn. Ukeoverskriften står fast ved loddrett rulling i tabellområdet.
 - **Smal skjerm** (under 900 px): appmenyen legger seg øverst, panelet blir et ark nederst på skjermen (inntil 60 % av høyden), knappene i seksjonsmenyen brytes over flere linjer, og tallboksene legger seg under hverandre. Tabellen ruller sideveis i sitt eget område. Mobil er ikke et mål (NFR-6), men siden skal ikke knekke.
@@ -389,7 +389,7 @@ Små, presise hjørner: `{rounded.sm}` (3 px) for merkelapper, `{rounded.md}` (5
 | Resultattabellcelle | `{components.result-table-cell}`. Nuller i `ink-secondary`. Valgt celle får 2 px innvendig ramme i `accent` og `accent-soft` bakgrunn. Radnavn og ukeoverskrift for valgt celle blir fete. Har den valgte cellen også fokus, vises fokusringen i tillegg |
 | Eksepsjonsmarkør | Symbolet (20 × 20 px, `exception-badge-*`) står til venstre for tallet i cellen eksepsjonen gjelder, og cellen får eksepsjonens lyse bakgrunn. Raden følger tabellen i EXPERIENCE.md (Eksepsjonsmarkør: hvilken celle). Ingen egen rad for eksepsjoner |
 | Filter for kritiske deler | Avkrysningsboks med etiketten «Vis bare kritiske deler» i 13,5 px, til høyre over tabellen |
-| Forklaringspanel | `{components.explanation-panel}`. Overskrift: del og uke i `label`, verdien i `section`, og «Lukk» som sekundærknapp. Eksepsjonsmeldingene øverst i bokser med eksepsjonens lyse bakgrunn: merket med typenavn og uke, så setningen i vanlig språk, så «Melding:» og «Hvorfor:» med fet ledetekst. Så de fire lagene: svaret i `body`, utregningen som en tabell med to kolonner der siste linje (resultatet) står på `accent-soft` og fet, tallene som lenker, og regelen i en grå boks |
+| Forklaringspanel | `{components.explanation-panel}`. Overskrift: del og uke i `label` med verdien i `section` under, og «Lukk» som sekundærknapp til høyre for dem. Eksepsjonskortene har linjehøyde 1,4 og 10 px polstring, så hele meldingen for 300-003 Hjul synes uten rulling i 1366 × 630 (#87). Eksepsjonsmeldingene øverst i bokser med eksepsjonens lyse bakgrunn: merket med typenavn og uke, så setningen i vanlig språk, så «Melding:» og «Hvorfor:» med fet ledetekst. Så de fire lagene: svaret i `body`, utregningen som en tabell med to kolonner der siste linje (resultatet) står på `accent-soft` og fet, tallene som lenker, og regelen i en grå boks |
 | «Gå til forklaringen» | Hopplenke øverst til venstre over tabellen, vist som sekundærknapp bare ved fokus |
 | Kapasitetspanel | `{components.capacity-panel}`. Overskrift i `section`. Innledningen som fire korte punkter. Tegnforklaringen som to bokser side om side, hver med symbolet i en fylt, farget firkant (28 px) og ordet Lager eller Ledetid i fet. Kapasitetstallet i 16 px fet. Under tallet står den begrensende delen med symbolet (20 px) og ordet i årsakens farge, og varenummer og beskrivelse i 11,5 px `ink-secondary`. «Grunnlaget per del» som en vanlig tabell |
 | Lagrede kjøringer | Én linje per ferdigprodukt på `surface-raised`: beskrivelse, varenummer i `code`, tidspunkt i `ink-secondary` og «Slett». Bekreftelsen står i linjen, med tekst og knappene «Slett» og «Avbryt» |
