@@ -1,9 +1,12 @@
 // Testeksempel 01 og 02, åpnet og lagret på nytt i Excel for Windows og Excel for macOS (NFR-11, AD-16, Story 4.5).
-// Hver kopi kjøres gjennom det samme som worker-en gjør med en fil (kjorFil), og skal gi samme `Inndata`, samme
-// resultat og samme kapasitet som originalen fra lag_testdata.py.
+// Hver kopi kjøres gjennom det samme som worker-en gjør med en fil (kjorFil), og skal gi samme `Inndata` og samme
+// resultat som originalen fra lag_testdata.py.
 //
-// Windows-kopiene lages av testdata/lag_excelfiler.ps1. macOS-kopiene er lagret for hånd i Excel for Mac (16.0),
-// fordi COM bare finnes i Windows.
+// Kapasiteten er null til Epic 5 er bygd (worker/kjor.ts), så den sammenlignes ikke ennå. Linjen for kapasiteten
+// står likevel, så den sjekkes av seg selv når Epic 5 fyller den ut.
+//
+// Windows-kopiene lages av testdata/lag_excelfiler.ps1. macOS-kopiene er lagret for hånd i Excel for Mac 16.114.4
+// (26110224), fordi COM bare finnes i Windows.
 
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -19,14 +22,15 @@ function svarFor(navn: string): WorkerSvar {
   return kjorFil({ innhold, filnavn: navn, valg: 'BEGGE' })
 }
 
+// `original` er et eget felt, fordi «$nr.xlsx» i testnavnet blir lest som feltet xlsx i nr (og gir «undefined»).
 const KOPIER = ['01', '02'].flatMap((nr) => [
-  { nr, excel: 'Windows', fil: `testeksempel-${nr}-excel-windows.xlsx` },
-  { nr, excel: 'macOS', fil: `testeksempel-${nr}-excel-macos.xlsx` },
+  { nr, original: `testeksempel-${nr}.xlsx`, excel: 'Windows', fil: `testeksempel-${nr}-excel-windows.xlsx` },
+  { nr, original: `testeksempel-${nr}.xlsx`, excel: 'macOS', fil: `testeksempel-${nr}-excel-macos.xlsx` },
 ])
 
 describe('testeksempel 01 og 02 lagret på nytt i Excel (NFR-11)', () => {
-  it.each(KOPIER)('$fil (Excel for $excel) gir samme Inndata og resultat som testeksempel-$nr.xlsx', ({ nr, fil }) => {
-    const original = svarFor(`testeksempel-${nr}.xlsx`)
+  it.each(KOPIER)('$fil (Excel for $excel) gir samme Inndata og resultat som $original', ({ original: originalfil, fil }) => {
+    const original = svarFor(originalfil)
     const kopi = svarFor(fil)
     expect(original.type).toBe('GYLDIG')
     expect(kopi.type).toBe('GYLDIG')
@@ -34,11 +38,12 @@ describe('testeksempel 01 og 02 lagret på nytt i Excel (NFR-11)', () => {
     expect(original.resultat).not.toBeNull()
     expect(kopi.inndata).toEqual(original.inndata)
     expect(kopi.resultat).toEqual(original.resultat)
+    // Null til Epic 5 (se øverst).
     expect(kopi.kapasitet).toEqual(original.kapasitet)
   })
 
-  it.each(KOPIER)('$fil er ikke den samme fila som originalen', ({ nr, fil }) => {
+  it.each(KOPIER)('$fil er ikke den samme fila som $original', ({ original, fil }) => {
     // Ellers tester testen over ingenting: kopien skal være skrevet av Excel, ikke kopiert.
-    expect(readFileSync(join(TESTDATA, fil)).equals(readFileSync(join(TESTDATA, `testeksempel-${nr}.xlsx`)))).toBe(false)
+    expect(readFileSync(join(TESTDATA, fil)).equals(readFileSync(join(TESTDATA, original)))).toBe(false)
   })
 })
