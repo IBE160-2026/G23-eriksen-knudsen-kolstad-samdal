@@ -44,16 +44,37 @@ export function Resultatside({ kjoring, resultat }: { kjoring: Kjoring; resultat
   const tabellRef = useRef<Tabellstyring>(null)
 
   // Kjøringslinjen har fast posisjon og skiftende høyde (seksjonsmenyen brytes på smal skjerm).
-  // Høyden settes som CSS-variabel, så `scroll-margin-top` på overskriftene alltid stemmer.
+  // Høyden settes som CSS-variabel, så `scroll-margin-top` på overskriftene alltid stemmer. Underkanten settes også, så
+  // forklaringspanelet kan stå like under linjen både før og etter at siden er rullet (linjen står lavere før, #87).
   useEffect(() => {
     const element = linje.current
     const mal = side.current
     if (!element || !mal) return
-    const oppdater = () => mal.style.setProperty('--kjoringslinje-hoyde', `${element.getBoundingClientRect().height}px`)
+    let ventende = 0
+    const oppdater = () => {
+      ventende = 0
+      const boks = element.getBoundingClientRect()
+      mal.style.setProperty('--kjoringslinje-hoyde', `${boks.height}px`)
+      mal.style.setProperty('--kjoringslinje-bunn', `${boks.bottom}px`)
+    }
+    const planlegg = () => {
+      if (ventende === 0) ventende = requestAnimationFrame(oppdater)
+    }
     oppdater()
-    const observator = new ResizeObserver(oppdater)
+    // Ny størrelse oppdateres med en gang. En planlagt oppdatering avlyses først, så den ikke blir hengende etter avmontering.
+    const observator = new ResizeObserver(() => {
+      cancelAnimationFrame(ventende)
+      oppdater()
+    })
     observator.observe(element)
-    return () => observator.disconnect()
+    window.addEventListener('scroll', planlegg, { passive: true })
+    window.addEventListener('resize', planlegg)
+    return () => {
+      observator.disconnect()
+      window.removeEventListener('scroll', planlegg)
+      window.removeEventListener('resize', planlegg)
+      cancelAnimationFrame(ventende)
+    }
   }, [])
 
   // Seksjonen som er i bildet, oppdateres mens Kari ruller.

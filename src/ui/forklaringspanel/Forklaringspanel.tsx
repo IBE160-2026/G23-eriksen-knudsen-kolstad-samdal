@@ -200,15 +200,18 @@ export const Forklaringspanel = memo(function Forklaringspanel({ mal, del, deler
 
   return (
     <aside className="forklaringspanel" aria-label={t.navn} onKeyDown={tast}>
+      {/* Verdien står under overskriften, til venstre for «Lukk», så eksepsjonskortet får plass uten rulling (#87). */}
       <div className="forklaringspanel-topp">
-        <h3 className="forklaringspanel-overskrift" id={PANELOVERSKRIFT_ID} tabIndex={-1}>
-          {overskrift}
-        </h3>
+        <div className="forklaringspanel-tittel">
+          <h3 className="forklaringspanel-overskrift" id={PANELOVERSKRIFT_ID} tabIndex={-1}>
+            {overskrift}
+          </h3>
+          {verdi !== null && <p className={`forklaringspanel-verdi${verdi < 0 ? ' tall-negativ' : ''}`}>{formaterTall(verdi)}</p>}
+        </div>
         <button type="button" className="knapp" onClick={onLukk}>
           {t.lukk}
         </button>
       </div>
-      {verdi !== null && <p className={`forklaringspanel-verdi${verdi < 0 ? ' tall-negativ' : ''}`}>{formaterTall(verdi)}</p>}
       <Kunngjoring tekst={t.kunngjoring(overskrift, forste)} />
 
       {eksepsjoner.length > 0 && (

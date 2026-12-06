@@ -134,9 +134,10 @@ describe('Panelet (Forklaringspanel.tsx) med testeksempel 01', () => {
     expect(html).not.toContain('aria-live="assertive"')
     expect(html).toContain('<h3 class="forklaringspanel-overskrift" id="forklaringspanel-overskrift" tabindex="-1">300-003 Hjul – Nettobehov, uke 1</h3>')
     const t = tekst(html)
-    // Rekkefølgen: overskrift, Lukk, verdien, eksepsjonen, lag 1, utregningen, tallene og regelen.
+    // Rekkefølgen: overskrift, verdien, Lukk, eksepsjonen, lag 1, utregningen, tallene og regelen.
     const rekkefolge = [
       '300-003 Hjul – Nettobehov, uke 1',
+      '50',
       'Lukk',
       'Bestilling forsinket · uke 1',
       'Bestillingen skulle vært sendt før uke 1.',
@@ -270,6 +271,21 @@ describe('De andre eksepsjonene i delen (Story 3.3, UX-DR26)', () => {
     expect(html).toContain('class="andre-eksepsjoner"')
     expect(tegn(R01, HJUL_NETTOBEHOV_1)).not.toContain('andre-eksepsjoner')
     expect(tegn(R01, { type: 'DEL', varenummer: '300-003' })).not.toContain('andre-eksepsjoner')
+  })
+
+  it('verdien står under overskriften i toppen, til venstre for «Lukk», og over «Hjul har 1 eksepsjon:» (#87)', () => {
+    const html = tegn(R01, HJUL_BRUTTOBEHOV_3)
+    expect(html).toMatch(
+      /<div class="forklaringspanel-topp"><div class="forklaringspanel-tittel"><h3 [^>]*>300-003 Hjul – Bruttobehov, uke 3<\/h3><p class="forklaringspanel-verdi">[^<]+<\/p><\/div><button type="button" class="knapp">Lukk<\/button><\/div>/,
+    )
+    expect(html.indexOf('forklaringspanel-verdi')).toBeLessThan(html.indexOf('andre-eksepsjoner'))
+    expect(tegn(R01, HJUL_NETTOBEHOV_1)).toContain(
+      '<div class="forklaringspanel-tittel"><h3 class="forklaringspanel-overskrift" id="forklaringspanel-overskrift" tabindex="-1">300-003 Hjul – Nettobehov, uke 1</h3><p class="forklaringspanel-verdi">50</p></div>',
+    )
+    // Uten verdi (radnavn) står bare overskriften i kolonnen, uten et tomt element.
+    expect(tegn(R01, { type: 'RAD', varenummer: '300-003', rad: 'nettobehov' })).toMatch(
+      /<div class="forklaringspanel-tittel"><h3 [^>]*>300-003 Hjul – Nettobehov<\/h3><\/div>/,
+    )
   })
 
   it('HTML: Ledetid overskrider horisont står som «hele delen»', () => {

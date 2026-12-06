@@ -1277,11 +1277,12 @@ h2[tabindex='-1']:focus {
 }
 
 /* Fast til høyre under kjøringslinjen, med egen rulling. Høyrekanten følger høyrekanten av innholdet, som er høyst
-   1500 px bredt (.visning) og står etter appmenyen (232 px). */
+   1500 px bredt (.visning) og står etter appmenyen (232 px). Toppen står 16 px under underkanten av kjøringslinjen, som
+   Resultatside oppdaterer når siden rulles, så hele eksepsjonskortet for Hjul får plass i 1366 × 630 (#87). */
 .forklaringspanel {
   position: fixed;
   z-index: 15;
-  top: calc(var(--kjoringslinje-hoyde, 0px) + var(--spacing-6) + var(--spacing-2));
+  top: calc(var(--kjoringslinje-bunn, calc(var(--kjoringslinje-hoyde, 0px) + var(--spacing-6))) + var(--spacing-4));
   right: max(var(--spacing-gutter), calc(100vw - 232px - 1500px - var(--spacing-gutter)));
   bottom: var(--spacing-4);
   display: flex;
@@ -1318,6 +1319,14 @@ h2[tabindex='-1']:focus {
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--spacing-3);
+}
+
+/* Overskriften med verdien under, til venstre for «Lukk» (#87). */
+.forklaringspanel-tittel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
 /* «Gå til forklaringen» flytter fokus hit (Story 3.3): fokus skal synes, også når nettleseren ikke regner det som tastaturfokus. */
@@ -1361,8 +1370,11 @@ h2[tabindex='-1']:focus {
 .eksepsjonskort {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-1);
-  padding: var(--spacing-3);
+  /* Tettere enn resten av panelet, så hele meldingen for Hjul synes uten rulling i 1366 × 630, også når siden er rullet
+     helt til toppen og panelet står 24 px lavere (#87). */
+  gap: 2px;
+  padding: 10px;
+  line-height: 1.4;
   border: 1px solid var(--line);
   border-radius: var(--rounded-md);
 }
