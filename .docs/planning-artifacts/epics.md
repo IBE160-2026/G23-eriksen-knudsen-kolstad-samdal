@@ -2,7 +2,7 @@
 title: 'COSI - MRP: epics og stories'
 status: ferdig
 created: '2026-11-23'
-updated: '2026-11-30'
+updated: '2026-12-06'
 language: nb
 stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories', 'step-04-final-validation']
 inputDocuments:
@@ -1184,7 +1184,7 @@ slik at jeg ser først det som krever handling.
 **Gitt** en kjøring med kritiske deler
 **Når** seksjonen Kritiske deler vises
 **Så** står én linje per kritisk del i stykklisterekkefølge, før bestillingsforslagene (FR-16, UX-DR17)
-**Og** linjen viser varenummer, beskrivelse, type og nivå, alle eksepsjonsmerkene med typenavn, uke og setningen i vanlig språk, delens første bestillingsforslag («Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag i alt») og «Se forklaring →»
+**Og** linjen viser varenummer, beskrivelse, type og nivå, alle eksepsjonsmerkene med typenavn, uke og setningen i vanlig språk, delens første bestillingsforslag («Første bestillingsforslag: 175 i uke 1, 50 forfalt · 3 forslag for denne delen») og «Se forklaring →»
 **Og** linjen har 4 px venstrekant i fargen til delens tidligste eksepsjon
 
 **Gitt** en linje
