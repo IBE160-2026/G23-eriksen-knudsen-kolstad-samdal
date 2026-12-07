@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Tilgjengelighetstest (Story 3.4)
-status: testen er ferdig (del A–D, 3.–4. desember). Funn 1 og 2 er rettet i #65, og funn 3 kan vente. Konklusjonen er godkjent av Sebastian og Idun. Venter på Carmen
+status: testen er ferdig (del A–D, 3.–4. desember). Funn 1 og 2 er rettet i #65, og funn 3 kan vente. Konklusjonen er godkjent av Sebastian, Idun og Carmen
 created: 2026-12-01
 ---
 
@@ -10,7 +10,7 @@ Dette dokumentet er testskjemaet og resultatet for tastaturtesten og skjermleser
 
 **Regel (AK i Story 3.4):** appen testes **manuelt** med bare tastatur og med **NVDA**. Automatiske verktøy erstatter ikke de to testene. Målingene i del C og D er forhåndskontroller som sparer tid, og de teller ikke som test.
 
-**Status:** testen er **ferdig**, og begge testene er gjort manuelt. Del B (NVDA) er **gjort 3. desember**, og funn 1 og 2 er testet på nytt 4. desember etter #65. Del C og D er kontrollert manuelt 4. desember. Funn 1 og 2 er rettet, og funn 3 kan vente (ansvarlig: Oda). Konklusjonen står nederst. Sebastian og Idun har godkjent den, og Carmen har ikke svart. Svarene i del B er det testeren limte inn fra NVDAs talevisning, ført inn uendret. Del A (bare tastatur) er **gjort 3.–4. desember** av Carmen i Chrome på macOS: alle 25 steg er OK, og ingen feil er funnet. Resultatene i del A er det testeren rapporterte, ført inn uendret. Der et delpunkt i et steg ikke er rapportert, står det «Ikke notert».
+**Status:** testen er **ferdig**, og begge testene er gjort manuelt. Del B (NVDA) er **gjort 3. desember**, og funn 1 og 2 er testet på nytt 4. desember etter #65. Del C og D er kontrollert manuelt 4. desember. Funn 1 og 2 er rettet, og funn 3 kan vente (ansvarlig: Oda). Konklusjonen står nederst. Sebastian, Idun og Carmen har godkjent den (Carmen 4. desember, #58). Svarene i del B er det testeren limte inn fra NVDAs talevisning, ført inn uendret. Del A (bare tastatur) er **gjort 3.–4. desember** av Carmen i Chrome på macOS: alle 25 steg er OK, og ingen feil er funnet. Resultatene i del A er det testeren rapporterte, ført inn uendret. Der et delpunkt i et steg ikke er rapportert, står det «Ikke notert».
 
 ## Oppsett
 
@@ -182,7 +182,7 @@ Hvert funn rettes i Story 3.4 eller føres i `issues.md` med ansvarlig (AK).
 
 ## Konklusjon
 
-Svarene om funn 3 og om «Klar for prøvetesten» er fra Sebastian og Idun (#58, 4. desember). Begge sier «kan vente» om funn 3 og «ja» til prøvetesten. Carmen har ikke svart.
+Svarene om funn 3 og om «Klar for prøvetesten» er fra Sebastian, Idun og Carmen (#58, 4. desember). Alle tre sier «kan vente» om funn 3 og «ja» til prøvetesten.
 
 - Tastaturtesten: gjennomført 3.–4. desember (Chrome på macOS, `main` `21126c4`). 25 av 25 steg OK. Antall funn: 0. Tilleggskontroll på Windows 4. desember (Edge, `37d2d7e`): A12 med kjent punkt 1 (rullefeltet), A19 og A20 er OK. A24 er gjort med «Reduser bevegelse» i macOS i stedet for Windows-innstillingen
 - Skjermlesertesten (NVDA): gjennomført 3. desember, antall funn: 2 (B11 og B20). Begge er rettet i #65 og godkjent ved ny NVDA-test 4. desember, både på forhåndsvisningen for #65 og på https://cosi-mrp-brukertest.vercel.app (`37d2d7e`)
