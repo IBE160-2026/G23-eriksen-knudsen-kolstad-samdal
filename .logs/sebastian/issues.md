@@ -194,4 +194,5 @@
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T5: gruppen bekrefter de utsatte valgene fra Epic 1 for v1, og godkjenner regelen for sløyfer og «like» (og `lag_testdata.py`)
 - [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — PR #97 (status i spec-ene og deferred-work.md) trenger gjennomgang og fletting
 - [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — flett #93 etter #95 og #96 (README lenker til retroene for Epic 1 og 4)
-- [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — FØR LEVERING: del 3–6 i Veiledning sier at forklaringer, sammenligning og eksport «kommer i en senere versjon» (`nb.ts:134`, `150`, `156`, `162`). Skriv om i egen PR
+- [x] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — FØR LEVERING: del 3–6 i Veiledning sier at forklaringer, sammenligning og eksport «kommer i en senere versjon» (`nb.ts:134`, `150`, `156`, `162`). Skriv om i egen PR (løst 2026-12-07: PR #98)
+- [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — PR #98 (Veiledning del 1–6) trenger gjennomgang og fletting. Sett så statusen for tekstene fra 1.11 i `deferred-work.md` til «Løst»
