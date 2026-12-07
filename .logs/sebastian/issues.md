@@ -189,7 +189,7 @@
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — PR #96 (retro for Epic 1) trenger gjennomgang og godkjenning, og eierne av T1–T7 må bekreftes
 - [x] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T6 FØR LEVERING: `npm test` er rød (`forklaringspanel.test.ts:195`, tidsavbrudd 5 s), og sensor kjører `npm test` (løst 2026-12-07: PR #100)
 - [x] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T1/T2 (Epic 1): README peker til tabellen i retroen for Epic 1, og punktene fra Epic 1 i `deferred-work.md` får status (løst 2026-12-07: README i #93, deferred-work i #97)
-- [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T3: flett #58 (tilgjengelighetstesten med B18), og lukk NVDA-punktet i Carmens `issues.md`
+- [x] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T3: flett #58 (tilgjengelighetstesten med B18), og lukk NVDA-punktet i Carmens `issues.md` (løst 2026-12-07: #58 flettet av Idun, `254695c`. Carmen lukker punktet i sin `issues.md`)
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T4: ordlyden «Den lagrede kjøringen er ikke endret.» når det ikke finnes noen lagret kjøring (etter brukertesten)
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T5: gruppen bekrefter de utsatte valgene fra Epic 1 for v1, og godkjenner regelen for sløyfer og «like» (og `lag_testdata.py`)
 - [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — PR #97 (status i spec-ene og deferred-work.md) trenger gjennomgang og fletting
