@@ -201,4 +201,5 @@
 - [ ] 2026-12-07 [readme-ren-kopi](933-2026-12-07-15-40-49-readme-ren-kopi.md) — noen utenfor gruppa kjører appen etter README («Ferdig når» i rad 16 i fremdriftsplanen)
 - [ ] 2026-12-07 [readme-ren-kopi](933-2026-12-07-15-40-49-readme-ren-kopi.md) — PR #99 (regresjonen fra #70, kjøringslinjen med panelet åpent) trenger gjennomgang og fletting før levering
 - [ ] 2026-12-07 [forklaringspanel-test-tidsgrense](932-2026-12-07-15-59-05-forklaringspanel-test-tidsgrense.md) — PR #100 (tidsgrense for den trege testen i forklaringspanelet) trenger gjennomgang og fletting før levering. Si fra til Idun at punktet er tatt
-- [ ] 2026-12-07 [gh-52-firefox-filvalg](931-2026-12-07-16-57-09-gh-52-firefox-filvalg.md) — valgfritt: `expect: { timeout: 10_000 }` i `playwright.config.ts`, fordi beregningen i Firefox under høy belastning kan bruke over 5 s (5 av 500 feilet i løpet av 85 s). Sebastian avgjør
+- [x] 2026-12-07 [gh-52-firefox-filvalg](931-2026-12-07-16-57-09-gh-52-firefox-filvalg.md) — valgfritt: `expect: { timeout: 10_000 }` i `playwright.config.ts`, fordi beregningen i Firefox under høy belastning kan bruke over 5 s (5 av 500 feilet i løpet av 85 s). Sebastian avgjør (løst 2026-12-07: PR #101)
+- [ ] 2026-12-07 [gh-52-firefox-filvalg](931-2026-12-07-16-57-09-gh-52-firefox-filvalg.md) — PR #101 (`expect` 10 s i e2e) trenger gjennomgang og fletting
