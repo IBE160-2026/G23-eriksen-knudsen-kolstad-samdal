@@ -78,7 +78,7 @@
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 1.12)
   summary: Den korte skjermlesertesten med NVDA av feiloppsummeringen er ikke gjort. Den skal kontrollere at overskriften leses når brettet får fokus, at gruppene kan nås med overskriftsnavigering, og at tabellene leses med kolonneoverskriftene Ark, Sted, Felt og Feil.
   evidence: Iduns gjennomgang av PR #37 (26.11), punkt 2, og EXPERIENCE.md › Accessibility (manuell test med NVDA i Chrome eller Firefox før prøvetesten). Beslutning av Carmen 26.11: testen gjøres før levering. De automatiske testene dekker rollene, navnene og fokus, men erstatter ikke den manuelle testen.
-  status: Gjort 3.12 (B18 i `.docs/brukertest/tilgjengelighetstest.md`, Story 3.4). NVDA leser overskriften på nivå 1 når brettet får fokus, gruppene er regioner med overskrift på nivå 2, og tabellene leses med kolonnenavn. Dokumentet kommer på `main` når PR #58 er flettet (T3 i retroen for Epic 1).
+  status: Gjort 3.12 (B18 i `.docs/brukertest/tilgjengelighetstest.md`, Story 3.4). NVDA leser overskriften på nivå 1 når brettet får fokus, gruppene er regioner med overskrift på nivå 2, og tabellene leses med kolonnenavn. Dokumentet er på `main` fra PR #58 (flettet 7.12, `254695c`).
 
 - source_spec: `.docs/implementation-artifacts/spec-4-5-eksport-til-excel.md`
   summary: «Eksporter til Excel» vises også når bare produksjonskapasitet er valgt, og da får fila bare arket «Om kjøringen». EXPERIENCE.md sier at knappen skal skjules i det tilfellet.
