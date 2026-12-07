@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1 er ført inn 7. desember)
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1 og T3 er ført inn 7. desember)
 created: 2026-12-01
 updated: 2026-12-07
 ---
@@ -227,7 +227,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 |---|---|---|---|---|
 | T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T2 | | | | |
-| T3 | | | | |
+| T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T4 | | | | |
 | T5 | | | | |
 | T6 | | | | |
@@ -256,6 +256,32 @@ Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er notert.
 - Brukte litt tid på å forstå innlastingen, siden første del sier at man skal laste ned.
 - Ble usikker på punkt 3, «Velg hva du vil beregne, og beregn», etter at filen var lastet opp. Det er ikke noe å velge, så testpersonen trykket bare Beregn.
 - Syntes det var litt misvisende med «Bestilling forsinket» i bestillingsforslaget, og at «Kritisk del» ikke virket godt nok fremhevet.
+
+### Notater fra T3
+
+T3 er samme person som P0 i prøvetesten (avsnitt 10). P0 har sett oppgavene før, så tidene kan ikke sammenlignes direkte med de andre. Resultatet kan leses med og uten T3. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), og P0 fikk den opprinnelige i prøvetesten.
+
+| | |
+|---|---|
+| Dato og tid | 7. desember 2026 kl. 13:30 |
+| Testleder og notatfører | Sebastian |
+| Bakgrunn | Som P0 (avsnitt 10): ingen erfaring med innkjøp, middels i Excel, litt praktisk logistikk fra helsefag |
+| Nettleser, PC og vindu | Ikke notert |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 er ikke notert |
+
+| Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 0:10 | Løst | «Jeg ser på "Kritiske deler", det er flere kritiske deler, men jeg velger å si hjul siden den er markert rødt og står øverst» | Så rett på Kritiske deler | |
+| 2 | 0:36 | Løst | «Lageret for hjul blir tomt i uke 1, Kari bør bestille hjul nå» | Trykket på Hjul i Kritiske deler, leste forklaringspanelet og formulerte svaret derfra | A og B godkjent (Sebastian) |
+| 3 | 0:39 | Løst | «Kari må bestille 25 rygger i uke 2» | Brukte bare Bestillingsforslag. Gikk gjennom ukene i ukefilteret til Rygg kom opp første gang, og leste av linja for Rygg | |
+
+Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
+
+**Hva som forvirret, og forslag** (notert av Sebastian). Branchen `brukertest` er frosset til 10. desember, så forslagene vurderes av gruppen etter testuka:
+1. «9 forslag for denne delen» i Kritiske deler bør bli «Totalt 9 bestillingsforslag».
+2. Ny kjøring, punkt 3 (Beregn): så lenge det ikke finnes flere beregninger å velge mellom, trengs ingen tekst i boksen. Forslag: fjern teksten, og gjør knappen Beregn større og plasser den midt i boksen (samme punkt som T1 ble usikker på).
+3. Navnet «Kritiske deler» forvirret noe. Seksjonen forklarer at delene der er kritiske, men det hadde sett mer riktig ut å kalle den «Avvik».
+4. «Bestilling forsinket» og «Mottak forsinket» er vanskelige å skille fra hverandre. Det som skiller dem, er forklaringen av hva som er galt, og den bør beholdes. Forslag: bruk samlebetegnelsen «Kritiske avvik» for de to, og la forklaringen vise forskjellen (T1 syntes også «Bestilling forsinket» var litt misvisende).
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 
