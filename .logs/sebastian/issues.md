@@ -182,13 +182,16 @@
 - [ ] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — PR #94 (fremdriftsplanen 7.12) trenger gjennomgang og fletting, og gruppen bekrefter Ansvarlig (hvem som laget og hvem som gikk gjennom PR-ene)
 - [ ] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — fremdriftsplanen: rad 11 (Brukertest) Ferdig etter testuka, og rad 15–17 ved levering
 - [ ] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — PR #95 (retro for Epic 4) trenger gjennomgang og godkjenning, og eierne av T1–T6 må bekreftes
-- [ ] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — T1/T2: sett spec-ene for 4.1–4.5 (og 3.1, 3.3) til `done`, merk punktet fra 1.10 i `deferred-work.md` som løst, og før inn W1 fra #70 (i #95 eller egen PR)
+- [x] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — T1/T2: sett spec-ene for 4.1–4.5 (og 3.1, 3.3) til `done`, merk punktet fra 1.10 i `deferred-work.md` som løst, og før inn W1 fra #70 (i #95 eller egen PR) (løst 2026-12-07: PR #97)
 - [ ] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — T3: gruppen avgjør om Endringer vises ved full lagring med en forrige kjøring, og Idun legger inn en test (etter brukertesten)
 - [ ] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — retrospektiv for Epic 1 (Sebastian) og Epic 3 (Oda, etter testuka)
 - [x] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — retrospektiv for Epic 1 (løst 2026-12-07: PR #96). Epic 3 (Oda) gjenstår
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — PR #96 (retro for Epic 1) trenger gjennomgang og godkjenning, og eierne av T1–T7 må bekreftes
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T6 FØR LEVERING: `npm test` er rød (`forklaringspanel.test.ts:195`, tidsavbrudd 5 s), og sensor kjører `npm test`
-- [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T1/T2 (Epic 1): README peker til tabellen i retroen for Epic 1, og punktene fra Epic 1 i `deferred-work.md` får status
+- [x] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T1/T2 (Epic 1): README peker til tabellen i retroen for Epic 1, og punktene fra Epic 1 i `deferred-work.md` får status (løst 2026-12-07: README i #93, deferred-work i #97)
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T3: flett #58 (tilgjengelighetstesten med B18), og lukk NVDA-punktet i Carmens `issues.md`
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T4: ordlyden «Den lagrede kjøringen er ikke endret.» når det ikke finnes noen lagret kjøring (etter brukertesten)
 - [ ] 2026-12-07 [retro-epic-1](935-2026-12-07-15-17-01-retro-epic-1.md) — T5: gruppen bekrefter de utsatte valgene fra Epic 1 for v1, og godkjenner regelen for sløyfer og «like» (og `lag_testdata.py`)
+- [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — PR #97 (status i spec-ene og deferred-work.md) trenger gjennomgang og fletting
+- [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — flett #93 etter #95 og #96 (README lenker til retroene for Epic 1 og 4)
+- [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — FØR LEVERING: del 3–6 i Veiledning sier at forklaringer, sammenligning og eksport «kommer i en senere versjon» (`nb.ts:134`, `150`, `156`, `162`). Skriv om i egen PR
