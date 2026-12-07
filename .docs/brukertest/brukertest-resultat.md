@@ -323,7 +323,7 @@ T5 hadde ikke gjort prøvetesten. Lapp 2 hadde den nye teksten (funn 2 i avsnitt
 | Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Vurdering |
 |---|---|---|---|---|---|
 | 1 | 0:11 | Løst | «Det er 4 kritiske deler. De er hjul, armlene, gassfjær og stolfot, hvor hjul er mest kritisk» | Fant delene i Kritiske deler | Godkjent (Oda) |
-| 2 | 1:13 | Løst | «Hva som er galt? Da ser jeg på forklaring. 50 hjul før uke 1 og leveransen er forsinket. Det skulle vært bestilt før uke 1, burde vært bestilt en stund tilbake virker det som.» Brukte så tid på å finne ut hva Kari burde gjøre: «Hun må bestille hjul nå, og be om raskere levering» | Åpnet forklaringen og leste derfra | A og B godkjent (Oda) |
+| 2 | 1:13 | Løst | «Hva som er galt? Da ser jeg på forklaring. 50 hjul før uke 1 og leveransen er forsinket. Det skulle vært bestilt før uke 1, burde vært bestilt en stund tilbake virker det som.» Brukte så tid på å finne ut hva Kari burde gjøre: «Hun må bestille hjul nå, og be om raskere levering» | Åpnet forklaringspanelet og leste derfra | A og B godkjent (Oda) |
 | 3 | 2:15 | Løst | «Oi, hvor er ryggene. Der er rygg.» «Første uke er 2, det gjelder 25 rygger.» Bladde så ned til resultattabellen: «Det må sendes i uke 2 for 25 stk» | Fant Rygg i Bestillingsforslag og leste av uke 2 og 25 der. Bladde deretter ned til resultattabellen og bekreftet svaret | Godkjent (Oda) |
 
 Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
