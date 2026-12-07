@@ -179,5 +179,5 @@
 - [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — gruppen vurderer de fire forslagene fra T3 etter testuka (11.12). Forslag 3 («Avvik») og 4 («Kritiske avvik») endrer faste begreper i ordbanken, PRD og EXPERIENCE.md
 - [ ] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — PR #93 (README for levering, `technology.md` slettet) trenger gjennomgang og fletting
 - [x] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — rad 3 i fremdriftsplanen viser fortsatt til `technology.md`: rett den når fremdriftsplanen oppdateres (status for rad 7, 8 og 10, og Ansvarlig) (løst 2026-12-07: PR #94)
-- [ ] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — PR #94 (fremdriftsplanen 7.12) trenger gjennomgang og fletting, og gruppen bekrefter Ansvarlig (laget ut fra hvem som laget PR-ene)
+- [ ] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — PR #94 (fremdriftsplanen 7.12) trenger gjennomgang og fletting, og gruppen bekrefter Ansvarlig (hvem som laget og hvem som gikk gjennom PR-ene)
 - [ ] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — fremdriftsplanen: rad 11 (Brukertest) Ferdig etter testuka, og rad 15–17 ved levering
