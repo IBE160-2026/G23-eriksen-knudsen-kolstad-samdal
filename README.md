@@ -41,9 +41,13 @@ Storyene til Epic 5 og 6 står i [epics.md](.docs/planning-artifacts/epics.md) s
 **Installasjon:**
 
 ```sh
+git clone https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal.git
+cd G23-eriksen-knudsen-kolstad-samdal
 npm ci                                    # installerer de låste versjonene fra package-lock.json
 npx playwright install chromium firefox   # én gang: nettleserne til testene i nettleser
 ```
+
+På Linux kan Playwright også trenge systempakker til nettleserne. Bruk da `npx playwright install --with-deps chromium firefox`.
 
 **Kommandoer:**
 
