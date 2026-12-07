@@ -181,3 +181,7 @@
 - [x] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — rad 3 i fremdriftsplanen viser fortsatt til `technology.md`: rett den når fremdriftsplanen oppdateres (status for rad 7, 8 og 10, og Ansvarlig) (løst 2026-12-07: PR #94)
 - [ ] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — PR #94 (fremdriftsplanen 7.12) trenger gjennomgang og fletting, og gruppen bekrefter Ansvarlig (hvem som laget og hvem som gikk gjennom PR-ene)
 - [ ] 2026-12-07 [readme-for-levering](937-2026-12-07-14-44-59-readme-for-levering.md) — fremdriftsplanen: rad 11 (Brukertest) Ferdig etter testuka, og rad 15–17 ved levering
+- [ ] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — PR #95 (retro for Epic 4) trenger gjennomgang og godkjenning, og eierne av T1–T6 må bekreftes
+- [ ] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — T1/T2: sett spec-ene for 4.1–4.5 (og 3.1, 3.3) til `done`, merk punktet fra 1.10 i `deferred-work.md` som løst, og før inn W1 fra #70 (i #95 eller egen PR)
+- [ ] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — T3: gruppen avgjør om Endringer vises ved full lagring med en forrige kjøring, og Idun legger inn en test (etter brukertesten)
+- [ ] 2026-12-07 [retro-epic-4](936-2026-12-07-15-07-48-retro-epic-4.md) — retrospektiv for Epic 1 (Sebastian) og Epic 3 (Oda, etter testuka)
