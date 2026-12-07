@@ -266,8 +266,8 @@ T3 er samme person som P0 i prøvetesten (avsnitt 10). P0 har sett oppgavene fø
 | Dato og tid | 7. desember 2026 kl. 13:30 |
 | Testleder og notatfører | Sebastian |
 | Bakgrunn | Som P0 (avsnitt 10): ingen erfaring med innkjøp, middels i Excel, litt praktisk logistikk fra helsefag |
-| Nettleser, PC og vindu | Ikke notert |
-| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 er ikke notert |
+| Nettleser, PC og vindu | Edge på samme PC som i prøvetesten (avsnitt 10): Lenovo med 1920 × 1200 og 125 % skalering i Windows, maksimert vindu og 100 % zoom |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
 
 | Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Vurdering |
 |---|---|---|---|---|---|
