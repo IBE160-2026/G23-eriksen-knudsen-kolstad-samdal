@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1 og T3 er ført inn 7. desember)
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3 og T4 er ført inn 7. desember)
 created: 2026-12-01
 updated: 2026-12-07
 ---
@@ -228,7 +228,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T2 | | | | |
 | T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
-| T4 | | | | |
+| T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T5 | | | | |
 | T6 | | | | |
 | T7 | | | | |
@@ -282,6 +282,31 @@ Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
 2. Ny kjøring, punkt 3 (Beregn): så lenge det ikke finnes flere beregninger å velge mellom, trengs ingen tekst i boksen. Forslag: fjern teksten, og gjør knappen Beregn større og plasser den midt i boksen (samme punkt som T1 ble usikker på).
 3. Navnet «Kritiske deler» forvirret noe. Seksjonen forklarer at delene der er kritiske, men det hadde sett mer riktig ut å kalle den «Avvik».
 4. «Bestilling forsinket» og «Mottak forsinket» er vanskelige å skille fra hverandre. Det som skiller dem, er forklaringen av hva som er galt, og den bør beholdes. Forslag: bruk samlebetegnelsen «Kritiske avvik» for de to, og la forklaringen vise forskjellen (T1 syntes også «Bestilling forsinket» var litt misvisende).
+
+### Notater fra T4
+
+T4 hadde ikke sett appen eller oppgavene før. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), som for T1 og T3.
+
+| | |
+|---|---|
+| Dato og tid | 7. desember 2026 kl. 18:00 |
+| Testleder og notatfører | Sebastian |
+| Bakgrunn | Lærer. Ingen kunnskap om fagstoffet, Excel, innkjøp eller planlegging |
+| Nettleser, PC og vindu | Edge på samme PC og med samme vindu som for T3 (avsnitt 10): Lenovo med 1920 × 1200 og 125 % skalering i Windows, maksimert vindu og 100 % zoom |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 0:13 | Løst | «Armlene» | Så på Kritiske deler, trykket på Armlene og svarte | |
+| 2 | 1:06 | Løst | Bestilling forsinket. Kari må sende bestillingen, bestille nå, så fort som mulig, og be om raskere levering | Trykket på Hjul i Kritiske deler og leste forklaringspanelet. Svarte først på hva som er galt, og rullet så opp og ned i panelet før svaret på hva Kari bør gjøre kom | A og B godkjent (Sebastian) |
+| 3 | 1:29 | Feilet (F1) | «20 rygger i uke 1» | Så litt på Kritiske deler og gikk så til Bestillingsforslag. Der så hun rett på uke 2 og 25 rygger, men gikk videre til resultattabellen. Valgte 20 rygger i uke 1 fordi det står «Bruttobehov» der. Hun var ikke sikker på hva bruttobehov betyr, utover at det er det totale behovet | |
+
+Feiltype på oppgave 3: F1 (satt av testlederen). Ingen hjelp er gitt på noen av oppgavene.
+
+**Hva som forvirret** (notert av Sebastian): på oppgave 3 så testpersonen 25 rygger i uke 2 i Bestillingsforslag, men gikk videre til resultattabellen og svarte ut fra raden «Bruttobehov». Hun var ikke sikker på hva bruttobehov betyr, utover at det er det totale behovet.
+
+**Forslag.** Branchen `brukertest` er frosset til 10. desember, så forslaget vurderes av gruppen etter testuka:
+1. «Uke» bør stå på samme linje som uketallene i resultattabellen.
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 
