@@ -4,23 +4,35 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 COSI - MRP er en nettbasert app for materialbehovsplanlegging (MRP) i små produksjonsbedrifter. I mange slike bedrifter ligger planleggingen i et regneark som bare én person forstår. Appen legger hele MRP-prosessen inn i verktøyet, så en ny planlegger kan forstå planen uten å kunne formlene.
 
-> **Under utvikling (status 30. november 2026).** Appen er publisert på Vercel. Den leser og kontrollerer Excel-filen og viser alle feilene samlet (Epic 1). Beregningen av bestillingsplanen og eksepsjonene er i gang (Epic 2). Forklaringene av tallene, lagring og eksport, og produksjonskapasiteten kommer i senere epics. Listen under beskriver hele appen slik den er planlagt. Fristen er 15. desember 2026 kl. 15:00.
+> **Status 7. desember 2026.** Epic 1–4 er ferdige og ligger på `main`. Brukertesten (SM-3) pågår 7.–10. desember på et eget, frosset bygg, og rettelser etter testen gjøres 11.–14. desember. Epic 5 og 6 er ikke med i denne versjonen (se [Ikke med i denne versjonen](#ikke-med-i-denne-versjonen)). Fristen er 15. desember 2026 kl. 15:00.
+
+![Resultat for testeksempel 02: sammendraget øverst og de kritiske delene med eksepsjonene](.docs/bilder/resultat-testeksempel-02.png)
 
 ## Hva appen gjør
 
-Brukeren fyller ut en fast Excel-mal med stykkliste, prognostiserte behov (MPS), lagerbeholdning, sikkerhetslager, ledetid og planlagte mottak, og laster den opp. Appen
+Brukeren er en planlegger i en liten produksjonsbedrift, som fyller ut en fast Excel-mal med stykkliste, prognostiserte behov (MPS), lagerbeholdning, sikkerhetslager, ledetid og planlagte mottak, og laster den opp. Appen
 
-- kontrollerer filen og viser alle feilene samlet før noe beregnes
-- beregner bruttobehov, nettobehov og bestillingsforslag per uke og del, for en stykkliste med inntil tre nivåer
-- viser fem typer eksepsjoner der planen ikke går opp, og markerer de kritiske delene
-- forklarer hvordan hvert tall er regnet ut
-- husker siste kjøring per ferdigprodukt i nettleseren og viser hva som er endret siden sist
-- eksporterer resultatet til Excel
-- viser hvor mange ferdigprodukter lageret og de planlagte mottakene rekker til, og hvilken del som begrenser
+- kontrollerer filen og viser alle feilene samlet før noe beregnes (Epic 1)
+- beregner bruttobehov, nettobehov og bestillingsforslag per uke og del, for en stykkliste med inntil tre nivåer (Epic 2)
+- viser fem typer eksepsjoner der planen ikke går opp, og markerer de kritiske delene (Epic 2)
+- forklarer hvordan hvert tall og hver eksepsjon er regnet ut (Epic 3)
+- husker siste kjøring per ferdigprodukt i nettleseren og viser hva som er endret siden sist (Epic 4)
+- eksporterer resultatet til Excel (Epic 4)
 
 Alt skjer i brukerens nettleser. Appen publiseres på Vercel, men ingen data sendes til en server. Hele kravspesifikasjonen står i [PRD-en](.docs/planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/prd.md).
 
 **Appen:** <https://g23-eriksen-knudsen-kolstad-samdal.vercel.app>. Den viser `main`, og hver branch som pushes, får en egen forhåndsvisning på Vercel.
+
+### Ikke med i denne versjonen
+
+PRD-en har fem trinn (PRD §7.1). Trinn 1–3 er bygd. På kuttmøtet 30. november var trinn 1–3 ikke testet ennå, og da sier PRD-en at trinn 4 og 5 ikke startes. Gruppen vedtok derfor å bruke tiden på testing og brukertest. Begrunnelsen og den nye planen står i [sprint change proposal 30.11](.docs/planning-artifacts/sprint-change-proposal-2026-11-30.md).
+
+| Ikke med | Krav | Epic |
+|---|---|---|
+| Produksjonskapasitet: hvor mange ferdigprodukter lageret og de planlagte mottakene rekker til, og hvilken del som begrenser | FR-30–FR-34 | Epic 5 |
+| Fast partistørrelse som valgbar bestillingsregel | FR-24–FR-26 | Epic 6 |
+
+Storyene til Epic 5 og 6 står i [epics.md](.docs/planning-artifacts/epics.md) som grunnlag for en senere versjon, og testeksempel 05 er laget for Epic 5.
 
 ## Kom i gang
 
@@ -50,7 +62,7 @@ npx playwright install chromium firefox   # én gang: nettleserne til testene i 
 
 ## Testdata
 
-[`testdata/`](testdata/README.md) har Excel-malen, fem testeksempler med fasit (01–04 er kontrollert for hånd, 05 venter på kontroll) og valideringsfiler for feil i opplastede filer. Prøv appen med `testdata/testeksempel-01.xlsx`, og sammenlign med `testdata/testeksempel-01-fasit.xlsx`.
+[`testdata/`](testdata/README.md) har Excel-malen, fem testeksempler med fasit (01–04 er kontrollert for hånd, mens 05 er laget for Epic 5 og ikke kontrollert) og valideringsfiler for feil i opplastede filer. Prøv appen med `testdata/testeksempel-01.xlsx`, og sammenlign med `testdata/testeksempel-01-fasit.xlsx`.
 
 | Testeksempel | Tester |
 |---|---|
@@ -58,7 +70,7 @@ npx playwright install chromium firefox   # én gang: nettleserne til testene i 
 | 02 | Tre nivåer, felles del, eksepsjoner på alle nivåer |
 | 03 | Før/etter-sammenligning (02 med endrede prognostiserte behov) |
 | 04 | Grensetilfeller, 12 uker |
-| 05 | Produksjonskapasitet fra lager |
+| 05 | Produksjonskapasitet fra lager (Epic 5, ikke med i denne versjonen) |
 
 Filene lages av `testdata/lag_testdata.py`. For å lage dem på nytt trengs [uv](https://docs.astral.sh/uv/):
 
@@ -78,10 +90,17 @@ Skriptet kontrollerer først at hvert testeksempel gir de eksepsjonene og den ka
 │   ├── ordbank.md              felles begreper for dokumenter, mal, kode og app
 │   ├── kurs/                   sensorveiledningen for del 1
 │   ├── prosjektstyring/        fremdriftsplanen
+│   ├── bilder/                 skjermbilder til README
+│   ├── brukertest/             prosedyre, oppgaver og resultat for brukertesten (SM-3)
+│   ├── implementation-artifacts/  spec per story, retrospektiv og utsatt arbeid
 │   └── planning-artifacts/
 │       ├── briefs/             product brief, addendum og faglærers tilbakemelding
 │       ├── prds/               PRD, addendum, beslutninger og kvalitetssikring
-│       └── research/           research om MRP-reglene, med kilder
+│       ├── research/           research om MRP-reglene, med kilder
+│       ├── ux-designs/         UX (DESIGN.md og EXPERIENCE.md) og prototypen gruppen valgte
+│       ├── architecture/       den vedtatte arkitekturen
+│       ├── epics.md            epics og stories med akseptkriterier
+│       └── …                   sprint change proposal og gruppens avklaringer
 ├── src/                        koden til appen (arkitektur kap. 2)
 │   ├── domene/                 kjernen: typer, validering, beregning, eksepsjoner, sammenligning
 │   ├── tekster/                all norsk tekst (nb.ts)
@@ -104,7 +123,7 @@ Hvilke mapper som kan importere fra hvilke, står i arkitekturen (`.docs/plannin
 
 ## Planlegging og prosess
 
-Vi planlegger med [BMAD](https://github.com/bmad-code-org/BMAD-METHOD): product brief → PRD → UX og arkitektur → epics og stories → kode. Dokumentene er oppdatert underveis, og beslutningene er begrunnet.
+Vi planlegger med [BMAD](https://github.com/bmad-code-org/BMAD-METHOD): product brief → PRD → UX og arkitektur → epics og stories → spec per story → kode → gjennomgang i pull request → brukertest. Dokumentene er oppdatert underveis, og beslutningene er begrunnet.
 
 | Dokument | Innhold |
 |---|---|
@@ -114,7 +133,17 @@ Vi planlegger med [BMAD](https://github.com/bmad-code-org/BMAD-METHOD): product 
 | [Addendum til PRD](.docs/planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/addendum.md) | Begrunnelser, innspill til arkitektur og UX, endringshistorikk |
 | [Beslutninger 05.11](.docs/planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/beslutninger-2026-11-05.md) og [09.11](.docs/planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/beslutninger-2026-11-09.md) | Åpne spørsmål og gruppemøtets beslutninger |
 | [Kvalitetssikring av PRD-en](.docs/planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/kvalitetssikring-2026-11-05/README.md) | Avstemming mot kildene og gjennomgang mot sjekklisten |
+| [Faglærers tilbakemelding på PRD-en](.docs/planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/tilbakemelding-prd.md) og [beslutningene 13.11](.docs/planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/beslutninger-2026-11-13.md) | Hva vi endret i PRD-en etter tilbakemeldingen, og hvorfor |
 | [Research om MRP-reglene](.docs/planning-artifacts/research/academic-lit-mrp-regler-forfalte-ordrer-eksepsjoner-h-2026-11-02/research.md) | Reglene sjekket mot lærebøker og ERP-systemer |
+| [UX: utseende (DESIGN.md)](.docs/planning-artifacts/ux-designs/ux-COSI%20-%20MRP-2026-11-22/DESIGN.md) og [oppførsel (EXPERIENCE.md)](.docs/planning-artifacts/ux-designs/ux-COSI%20-%20MRP-2026-11-22/EXPERIENCE.md) | Farger, typografi, komponenter, flyt, tilbakemeldinger og tilgjengelighet |
+| [UX-prototypen gruppen valgte](.docs/planning-artifacts/ux-designs/ux-prototype-2026-11-17-v3/index.html) | Prototypen (v3) som UX-en bygger på, og [avvikene mot PRD-en](.docs/planning-artifacts/ux-designs/ux-prototype-2026-11-17-v3/avvik-mot-prd.md) |
+| [Arkitektur](.docs/planning-artifacts/architecture/architecture-COSI%20-%20MRP-2026-11-22-vedtatt/arkitektur.md) | Teknologivalg og beslutningene AD-1–AD-18, vedtatt av gruppen 22.11 |
+| [Epics og stories](.docs/planning-artifacts/epics.md) | 6 epics og 41 stories med akseptkriterier, sporet til kravene i PRD-en |
+| [Spec per story](.docs/implementation-artifacts/) | Hva hver story skulle gjøre, og hvordan den ble testet. [Utsatt arbeid](.docs/implementation-artifacts/deferred-work.md) samler det vi valgte å vente med |
+| [Sprint change proposal 30.11](.docs/planning-artifacts/sprint-change-proposal-2026-11-30.md) | Kuttmøtet: hvorfor Epic 5 og 6 ikke er med, og den nye planen |
+| [Gruppens avklaringer 01.12](.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md) | Spørsmål fra Epic 3 som gruppen avgjorde |
+| [Retrospektiv for Epic 2](.docs/implementation-artifacts/epic-2-retro-2026-12-01.md) | Hva som gikk bra og dårlig, med tiltak |
+| [Brukertest](.docs/brukertest/brukertest-resultat.md) | Prosedyre, oppgaver, prøvetest og resultat for brukertesten (SM-3) |
 | [Ordbank](.docs/ordbank.md) | Begrepene vi bruker, og synonymene vi ikke bruker |
 | [Fremdriftsplan](.docs/prosjektstyring/fremdriftsplan.xlsx) | Plan for prosjektet |
 
@@ -125,6 +154,8 @@ Vi bruker Claude Code med BMAD-ferdighetene i `.claude/skills/`. Sporene etter a
 - **Sesjonslogger** i `.logs/<bruker>/`: hva vi ba om, planen, resultatet og åpne punkter for hver økt, med lenke til commits. `issues.md` samler det som gjenstår.
 - **Beslutningslogger** (`.memlog.md`) i hver BMAD-mappe: hver beslutning og endring i PRD-en og researchen, med begrunnelse.
 - **Kvalitetssikring:** fasitene kontrolleres for hånd, referanseberegningen i `lag_testdata.py` stopper hvis den avviker fra dem, og PRD-en er avstemt mot kildene.
+- **Gjennomgang av KI-generert kode:** fra Story 1.5 er hver story flettet via en pull request etter at en annen i gruppen har gått gjennom den. Funnene og rettelsene står i kommentarene på pull requestene og i sesjonsloggene.
+- **Testing:** enhetstestene sjekker beregningen mot fasitene, og testene i nettleser går gjennom hele flyten i Chromium og Firefox. Tastatur og skjermleser (NVDA) er testet for hånd (Story 3.4), og brukertesten med testpersoner står i [brukertest-resultat.md](.docs/brukertest/brukertest-resultat.md).
 
 ## Medlemmer
 
