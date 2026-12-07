@@ -139,10 +139,10 @@ Vi planlegger med [BMAD](https://github.com/bmad-code-org/BMAD-METHOD): product 
 | [UX-prototypen gruppen valgte](.docs/planning-artifacts/ux-designs/ux-prototype-2026-11-17-v3/index.html) | Prototypen (v3) som UX-en bygger på, og [avvikene mot PRD-en](.docs/planning-artifacts/ux-designs/ux-prototype-2026-11-17-v3/avvik-mot-prd.md) |
 | [Arkitektur](.docs/planning-artifacts/architecture/architecture-COSI%20-%20MRP-2026-11-22-vedtatt/arkitektur.md) | Teknologivalg og beslutningene AD-1–AD-18, vedtatt av gruppen 22.11 |
 | [Epics og stories](.docs/planning-artifacts/epics.md) | 6 epics og 41 stories med akseptkriterier, sporet til kravene i PRD-en |
-| [Spec per story](.docs/implementation-artifacts/) | Hva hver story skulle gjøre, og hvordan den ble testet. [Utsatt arbeid](.docs/implementation-artifacts/deferred-work.md) samler det vi valgte å vente med |
+| [Spec per story](.docs/implementation-artifacts/) | Hva hver story skulle gjøre, og hvordan den ble testet. I Epic 1 har ni av 13 stories ingen egen spec. Der står planen og akseptkriteriene i pull requesten, og [tabellen i retrospektiven for Epic 1](.docs/implementation-artifacts/epic-1-retro-2026-12-07.md#oppsummering-av-epicen) viser hvor for hver story. [Utsatt arbeid](.docs/implementation-artifacts/deferred-work.md) samler det vi valgte å vente med, med status for hvert punkt |
 | [Sprint change proposal 30.11](.docs/planning-artifacts/sprint-change-proposal-2026-11-30.md) | Kuttmøtet: hvorfor Epic 5 og 6 ikke er med, og den nye planen |
 | [Gruppens avklaringer 01.12](.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md) | Spørsmål fra Epic 3 som gruppen avgjorde |
-| [Retrospektiv for Epic 2](.docs/implementation-artifacts/epic-2-retro-2026-12-01.md) | Hva som gikk bra og dårlig, med tiltak |
+| Retrospektiver for [Epic 1](.docs/implementation-artifacts/epic-1-retro-2026-12-07.md), [Epic 2](.docs/implementation-artifacts/epic-2-retro-2026-12-01.md) og [Epic 4](.docs/implementation-artifacts/epic-4-retro-2026-12-07.md) | Hva hver epic leverte, funnene fra gjennomgangene med kilder, kontroll av oppførsel, tiltak og vurdering. Epic 3 kommer etter brukertesten |
 | [Brukertest](.docs/brukertest/brukertest-resultat.md) | Prosedyre, oppgaver, prøvetest og resultat for brukertesten (SM-3) |
 | [Ordbank](.docs/ordbank.md) | Begrepene vi bruker, og synonymene vi ikke bruker |
 | [Fremdriftsplan](.docs/prosjektstyring/fremdriftsplan.xlsx) | Plan for prosjektet |
