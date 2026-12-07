@@ -175,5 +175,5 @@
 - [ ] 2026-12-06 [provetest-resultat](940-2026-12-05-13-17-11-provetest-resultat.md) — gruppen bekrefter testpersonene (4–8, 1–2 per medlem) og tidene 7.–10.12 (navn skrives ikke i repoet)
 - [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — PR #92 (resultat for T3) trenger gjennomgang og fletting
 - [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — oppgave 2 for T3 trenger en vurderer nummer to (rubrikken krever to, hver for seg)
-- [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — nettleser, PC og kontrollen før oppgave 1 for T3 er ikke notert i `brukertest-resultat.md`
+- [x] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — nettleser, PC og kontrollen før oppgave 1 for T3 er ikke notert i `brukertest-resultat.md` (løst 2026-12-07)
 - [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — gruppen vurderer de fire forslagene fra T3 etter testuka (11.12). Forslag 3 («Avvik») og 4 («Kritiske avvik») endrer faste begreper i ordbanken, PRD og EXPERIENCE.md
