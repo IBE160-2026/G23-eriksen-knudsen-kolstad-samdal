@@ -203,3 +203,7 @@
 - [ ] 2026-12-07 [forklaringspanel-test-tidsgrense](932-2026-12-07-15-59-05-forklaringspanel-test-tidsgrense.md) — PR #100 (tidsgrense for den trege testen i forklaringspanelet) trenger gjennomgang og fletting før levering. Si fra til Idun at punktet er tatt
 - [x] 2026-12-07 [gh-52-firefox-filvalg](931-2026-12-07-16-57-09-gh-52-firefox-filvalg.md) — valgfritt: `expect: { timeout: 10_000 }` i `playwright.config.ts`, fordi beregningen i Firefox under høy belastning kan bruke over 5 s (5 av 500 feilet i løpet av 85 s). Sebastian avgjør (løst 2026-12-07: PR #101)
 - [ ] 2026-12-07 [gh-52-firefox-filvalg](931-2026-12-07-16-57-09-gh-52-firefox-filvalg.md) — PR #101 (`expect` 10 s i e2e) trenger gjennomgang og fletting
+- [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — PR #102 (resultat for T4) trenger gjennomgang og fletting etter #92
+- [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — oppgave 2 for T4 trenger en vurderer nummer to
+- [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — feiltypen på oppgave 3 for T4: F1 eller F2? Sebastian avgjør
+- [ ] 2026-12-07 [brukertest-t3](938-2026-12-07-14-31-27-brukertest-t3.md) — SM-3: T4 feilet oppgave 3 (svarte ut fra «Bruttobehov» i tabellen). Feiler én til på oppgave 3, skal teksten eller layouten endres. Forslaget fra T4 («Uke» på samme linje som uketallene) vurderes etter testuka
