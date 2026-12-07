@@ -1,15 +1,15 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten er ikke gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1 er ført inn 7. desember)
 created: 2026-12-01
-updated: 2026-12-06
+updated: 2026-12-07
 ---
 
 # Brukertest (SM-3, Story 3.5)
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten er gjort 5. desember (avsnitt 10). Brukertesten er **ikke gjort**, og resultatfeltene i avsnitt 11 er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten er gjort 5. desember (avsnitt 10). Brukertesten **pågår** fra 7. desember. Bare testene som er gjort, er ført inn i avsnitt 11. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
@@ -225,7 +225,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|
-| T1 | | | | |
+| T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T2 | | | | |
 | T3 | | | | |
 | T4 | | | | |
@@ -233,6 +233,29 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T6 | | | | |
 | T7 | | | | |
 | T8 | | | | |
+
+### Notater fra T1
+
+| | |
+|---|---|
+| Dato og tid | 7. desember 2026 kl. 11:45 |
+| Testleder og notatfører | Idun |
+| Bakgrunn | Kjemi- og prosessoperatør |
+| Nettleser, PC og vindu | Chrome på Windows, privat vindu |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 1 min | Løst | «Hjul, Armlene, Gassfjærer og Stolfot» | Leste på første del under «Kritiske deler» | |
+| 2 | 2,5 min | Løst | Bestilling forsinket i uke 1 for hjul. Nevner at det er bestilt for seint, at lageret ikke har mottatt i tide, og at Kari må be om raskere levering | Leste under «Alle uker» i tabellen | Godkjent (Idun) |
+| 3 | 1 min | Løst | «25 rygger, fra uke 2» | Leste under «Alle uker» i tabellen | |
+
+Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er notert.
+
+**Hva testpersonen sa og hva som forvirret:**
+- Brukte litt tid på å forstå innlastingen, siden første del sier at man skal laste ned.
+- Ble usikker på punkt 3, «Velg hva du vil beregne, og beregn», etter at filen var lastet opp. Det er ikke noe å velge, så testpersonen trykket bare Beregn.
+- Syntes det var litt misvisende med «Bestilling forsinket» i bestillingsforslaget, og at «Kritisk del» ikke virket godt nok fremhevet.
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 
