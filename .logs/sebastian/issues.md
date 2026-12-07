@@ -196,6 +196,7 @@
 - [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — flett #93 etter #95 og #96 (README lenker til retroene for Epic 1 og 4)
 - [x] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — FØR LEVERING: del 3–6 i Veiledning sier at forklaringer, sammenligning og eksport «kommer i en senere versjon» (`nb.ts:134`, `150`, `156`, `162`). Skriv om i egen PR (løst 2026-12-07: PR #98)
 - [ ] 2026-12-07 [sporbarhet-t1-t2](934-2026-12-07-15-24-15-sporbarhet-t1-t2.md) — PR #98 (Veiledning del 1–6) trenger gjennomgang og fletting. Sett så statusen for tekstene fra 1.11 i `deferred-work.md` til «Løst»
-- [ ] 2026-12-07 [readme-ren-kopi](933-2026-12-07-15-40-49-readme-ren-kopi.md) — FØR LEVERING: regresjon fra #70 gjør `e2e/forklaringspanel.spec.ts:110` rød i Chromium og Firefox (kortet for Hjul får ikke plass i 1366 × 630 når siden er rullet til toppen)
-- [ ] 2026-12-07 [readme-ren-kopi](933-2026-12-07-15-40-49-readme-ren-kopi.md) — README: legg `git clone` og `cd` inn i «Kom i gang» (i #93), og eventuelt `--with-deps` for Linux
+- [x] 2026-12-07 [readme-ren-kopi](933-2026-12-07-15-40-49-readme-ren-kopi.md) — FØR LEVERING: regresjon fra #70 gjør `e2e/forklaringspanel.spec.ts:110` rød i Chromium og Firefox (kortet for Hjul får ikke plass i 1366 × 630 når siden er rullet til toppen) (løst 2026-12-07: PR #99, venter på fletting)
+- [x] 2026-12-07 [readme-ren-kopi](933-2026-12-07-15-40-49-readme-ren-kopi.md) — README: legg `git clone` og `cd` inn i «Kom i gang» (i #93), og eventuelt `--with-deps` for Linux (løst 2026-12-07: c7316c4 i #93)
 - [ ] 2026-12-07 [readme-ren-kopi](933-2026-12-07-15-40-49-readme-ren-kopi.md) — noen utenfor gruppa kjører appen etter README («Ferdig når» i rad 16 i fremdriftsplanen)
+- [ ] 2026-12-07 [readme-ren-kopi](933-2026-12-07-15-40-49-readme-ren-kopi.md) — PR #99 (regresjonen fra #70, kjøringslinjen med panelet åpent) trenger gjennomgang og fletting før levering
