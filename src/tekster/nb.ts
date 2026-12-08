@@ -75,9 +75,9 @@ export const felles = {
         tekst: 'Du kan laste opp én Excel-fil (.xlsx). Filen blir i nettleseren din.',
       },
       beregn: {
-        // Tittelen er fra akseptkriteriene (Story 1.4). Teksten sier hva Beregn gjør nå (Story 2.5): valget av beregning
+        // Tittelen er endret etter brukertesten 7.–8.12: det er ikke noe å velge før Epic 5. Teksten sier hva Beregn gjør nå (Story 2.5): valget av beregning
         // (Bestillingsplan, Produksjonskapasitet eller Begge) kommer i Epic 5.
-        tittel: 'Velg hva du vil beregne, og beregn',
+        tittel: 'Beregn',
         tekst: 'Trykk Beregn når filen er valgt. Appen leser og kontrollerer filen og beregner bestillingsplanen.',
       },
     },
@@ -898,7 +898,7 @@ export const resultat = {
   // Bestillingsforslag (Story 2.11, FR-17, UX-DR18, UX-DR19).
   bestillingsforslag: {
     hjelp:
-      'Frigivelsesuke er uka du må sende bestillingen eller starte produksjonen. Varene kommer ledetiden senere. Forfalt betyr at noe av mengden skulle vært bestilt før uke 1.',
+      'Frigivelsesuke er uka du må sende bestillingen eller starte produksjonen. Varene kommer når ledetiden er gått. Forfalt betyr at noe av mengden skulle vært bestilt før uke 1.',
     ingen: 'Kjøringen gir ingen bestillingsforslag.',
     listeNavn: 'Liste over bestillingsforslag',
     filterNavn: 'Filter på frigivelsesuke',
