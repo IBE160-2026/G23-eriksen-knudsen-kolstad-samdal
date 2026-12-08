@@ -1,8 +1,8 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1 er ført inn 7. desember)
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1 er ført inn 7. desember og T2 8. desember)
 created: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-08
 ---
 
 # Brukertest (SM-3, Story 3.5)
@@ -226,7 +226,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|
 | T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av to (Idun og Oda) |
-| T2 | | | | |
+| T2 | Løst (1,5 min) | Feilet (3 min) | Feilet (3 min) | 8. desember. Oppgave 2 er vurdert av én, Sebastians vurdering gjenstår |
 | T3 | | | | |
 | T4 | | | | |
 | T5 | | | | |
@@ -256,6 +256,31 @@ Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er notert.
 - Brukte litt tid på å forstå innlastingen, siden første del sier at man skal laste ned.
 - Ble usikker på punkt 3, «Velg hva du vil beregne, og beregn», etter at filen var lastet opp. Det er ikke noe å velge, så testpersonen trykket bare Beregn.
 - Syntes det var litt misvisende med «Bestilling forsinket» i bestillingsforslaget, og at «Kritisk del» ikke virket godt nok fremhevet.
+
+### Notater fra T2
+
+| | |
+|---|---|
+| Dato og tid | 8. desember 2026 kl. 18:30 |
+| Testleder og notatfører | Idun |
+| Bakgrunn | Daglig leder |
+| Nettleser, PC og vindu | Edge på Mac, privat vindu |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Feiltype | Vurdering |
+|---|---|---|---|---|---|---|
+| 1 | 1,5 min | Løst | «Hjul, Armlene, Gassfjær eller Stolfot.» | Fant hvor man skulle se det | | |
+| 2 | 3 min | Feilet | Bestillingen kommer for sent, skulle vært sendt før. Mye tekst som skrives igjen. Si ifra at alle ikke får varene sine | | F1 | Ikke godkjent (Idun) |
+| 3 | 3 min | Feilet | Ikke noe svar | Leste i resultattabellen og gikk ikke tilbake til Kritiske deler på «første side», så fant ikke svaret | F1 | |
+
+Ingen hjelp er notert.
+
+**Hva testpersonen sa og hva som forvirret:**
+- Det kommer ikke godt nok fram at filen er lastet opp, siden det fortsatt er mulig å laste opp. Det var krevende.
+- Mye tekst på første side, så det er vanskelig å få oversikt. Spurte om «Bestillingen skulle vært sendt før uke 1» trenger å stå.
+- Setningen under bestillingsforslag, «Varene kommer ledetiden senere», er rar.
+- Forsto ikke utregningene for hjul (50, 30 og 80).
+- For mange forkortninger man ikke skjønner, og dårlig norsk.
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 
