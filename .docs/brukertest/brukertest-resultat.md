@@ -225,7 +225,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|
-| T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
+| T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av to (Idun og Oda) |
 | T2 | | | | |
 | T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av to (Sebastian og Oda) |
 | T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av to (Sebastian og Oda) |
@@ -247,7 +247,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Vurdering |
 |---|---|---|---|---|---|
 | 1 | 1 min | Løst | «Hjul, Armlene, Gassfjærer og Stolfot» | Leste på første del under «Kritiske deler» | |
-| 2 | 2,5 min | Løst | Bestilling forsinket i uke 1 for hjul. Nevner at det er bestilt for seint, at lageret ikke har mottatt i tide, og at Kari må be om raskere levering | Leste under «Alle uker» i tabellen | Godkjent (Idun) |
+| 2 | 2,5 min | Løst | Bestilling forsinket i uke 1 for hjul. Nevner at det er bestilt for seint, at lageret ikke har mottatt i tide, og at Kari må be om raskere levering | Leste under «Alle uker» i tabellen | Godkjent (Idun og Oda) |
 | 3 | 1 min | Løst | «25 rygger, fra uke 2» | Leste under «Alle uker» i tabellen | |
 
 Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er notert.

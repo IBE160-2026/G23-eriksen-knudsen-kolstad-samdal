@@ -2,7 +2,7 @@
 title: 'Story 4.4: Lagrede kjøringer'
 type: 'feature'
 created: '2026-12-03'
-status: 'ready-for-dev'
+status: 'done'
 baseline_commit: '21126c4'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -70,5 +70,6 @@ context:
 | 2026-12-04 | Sebastians gjennomgang av #69: L1–L7 godkjent av Sebastian og Idun (4. desember, D1 A) med endringer. L2: meldingen kunngjøres én gang, gjennom statusregionen, og fokus går til neste «Slett» eller h1. L5 står i EXPERIENCE.md. L3 godtas for v1. D2 A: en slettet kjøring som vises på Resultat, fjernes derfra (ny handling `SLETTET_LAGRET_KJORING`). Felles hjelper for kunngjøring (`app/kunngjoring.ts`), bekreftelsen er en gruppe med spørsmålet som navn, «Slett» i bekreftelsen er sekundærknapp med eget navn, og listen hentes på nytt bare ved vellykket sletting. Nye tester for nyeste øverst, sletting som feiler og sletting av kjøringen som vises | Claude (for Idun) |
 | 2026-12-04 | Punkt 3 i #80 (Carmens godkjenning av #66): Always sier at en lagret kjøring kan forsvinne når neste lagring feiler (D2 i 4.1). Den nyeste 4.3 er hentet inn (med 4.1, #78 og 4.2 fra `main`). Sebastian har kontrollert rettelsene i `859de7d` uten nye merknader | Claude (for Idun) |
 | 2026-12-04 | Carmens kontroll av #69: L4 endret (Idun, A). Blokkert lagring gir egen melding, og `lesAlleLagredeKjoringer` gir `null` når lagringen er blokkert, også når nøklene kan gås gjennom, men lesingen kaster. Tester i lagringen, UI-et og e2e. Status `ready-for-dev`. `main` med 4.3 er hentet inn (`sider.css`: stilene for 4.3 og 4.4 er begge med) | Claude (for Idun) |
+| 2026-12-07 | Status `done`: storyen er flettet til `main` (#69, 4.12). Tiltak T1 i retroen for Epic 4 (`epic-4-retro-2026-12-07.md`) | Claude (for Sebastian) |
 
 </frozen-after-approval>

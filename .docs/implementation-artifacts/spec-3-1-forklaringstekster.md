@@ -2,7 +2,7 @@
 title: 'Story 3.1: Forklaringstekster'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'done'
 baseline_commit: '6197040'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -114,3 +114,4 @@ export function forklarRad(rad: Forklaringsrad): { svar: string; regel: string }
 | 2026-11-30 | Sebastians andre kommentar. (1) Siste ledd i teksten for fremskyndet mottak avhenger av nettobehovet i uka («ingen ny bestilling» eller «en bestilling på N»), og «under 0» når SS er 0. Tre uker i testeksempel 04 er tatt med i testen. (2) Steget for nettobehov i mottaksuka deles opp. (3) Testen leter etter «står i uke» og «regnet med fra». (4) `tabellforklaring` brukes for alle tre tilfellene med forfalt, med «Se eksepsjonen.» etter. (5) Datoene i loggen er rettet til 30.11. | Claude (for Idun) |
 | 2026-11-30 | Bygget. To avvik fra den avtalte eksporten, begge til Carmen: (1) `forklarCelle` har en fjerde, valgfri parameter `deler` (alle delene i `Resultat`), som bare brukes til å skrive beskrivelsen av de overordnede delene i bruttobehovet («Kontorstol Basic: 20 × 5 = 100»). Uten den står varenummeret. (2) Funksjonene importeres fra `tekster/forklaring.ts`, og `nb.ts` re-eksporterer ikke (importsyklus). `tabellforklaring` er eksportert fra `nb.ts`. Sebastians valgfrie forslag er tatt inn: «under 0» når lageret er negativt, ellers «under sikkerhetslageret på SS», og uke i «Derfor er forventet lagerbeholdning X i uke w» er uka cellen gjelder (for planlagte mottak i mottaksuka: uka mottaket er regnet med fra). Testen for entall (`1 uke`) er ikke skrevet, siden teksten ikke bøyer noen ord. | Claude (for Idun) |
 | 2026-11-30 | Odas godkjenning av koden (småting): V1 og «Always» viser nå det som er bygget, den tomme `forklaringer` er fjernet fra `nb.ts`, forfalt i frigivelsen hentes fra kjernens `forfaltMengde` i stedet for å gjenta regelen, og lag 2 for nettobehov nevner alle ukene mottak er regnet med fra. «høyere enn −20» og stor forbokstav i delnavnet er ikke endret og tas med til prøvetesten 5.12. | Claude (for Idun) |
+| 2026-12-07 | Status `done`: storyen er flettet til `main` (#53, 30.11). Tiltak T1 i retroen for Epic 4 (`epic-4-retro-2026-12-07.md`) | Claude (for Sebastian) |
