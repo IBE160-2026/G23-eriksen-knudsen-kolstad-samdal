@@ -270,7 +270,7 @@ Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er notert.
 | Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Feiltype | Vurdering |
 |---|---|---|---|---|---|---|
 | 1 | 1,5 min | Løst | «Hjul, Armlene, Gassfjær eller Stolfot.» | Fant hvor man skulle se det | | |
-| 2 | 2:59 | Uavklart (gruppen avgjør) | Bestillingen kommer for sent, skulle vært sendt før. Mye tekst som skrives igjen. Si ifra at alle ikke får varene sine | Svarte ut fra ordlyden i oppgaven, ikke ved å finne det ut i appen | F1 | A og B godkjent (Sebastian og Carmen). Ikke godkjent (Idun): svaret er ikke funnet i appen. Rubrikken i avsnitt 6 vurderer bare innholdet i svaret, så uenigheten noteres og gruppen avgjør |
+| 2 | 2:59 | Uavklart (gruppen avgjør) | Bestillingen kommer for sent, skulle vært sendt før. Mye tekst som skrives igjen. Si ifra at alle ikke får varene sine | Svarte ut fra ordlyden i oppgaven, ikke ved å finne det ut i appen | F1 (satt av Idun: testpersonen løste ikke oppgaven i appen) | A og B godkjent (Sebastian og Carmen). Ikke godkjent (Idun): svaret er ikke funnet i appen. Rubrikken i avsnitt 6 vurderer bare innholdet i svaret, så uenigheten noteres og gruppen avgjør |
 | 3 | 3 min | Feilet | Ikke noe svar | Leste i resultattabellen og gikk ikke tilbake til Kritiske deler på «første side», så fant ikke svaret | F1 | |
 
 Ingen hjelp er notert.
