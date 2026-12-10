@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-12-03
+updated: 2026-12-07
 ---
 
 # Ordbank: COSI - MRP
@@ -213,6 +213,8 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Kuttmøte | Gruppemøtet 30. november 2026 der gruppen avgjør om trinn 4 og 5 i PRD §7.1 startes. Er trinn 1–3 ikke testet, startes de ikke (PRD §7.1). Lagt inn 30.11. | kuttbeslutningsmøte |
 | Reserverekkefølge | Rekkefølgen Epic 4 bygges i hvis det ligger etter på sjekkpunktet 9.12. Det som kommer sist, kuttes først, og et kutt bryter minstekravet for innlevering (`epics.md` › Ny plan etter kuttmøtet 30.11). Lagt inn 30.11. | nødplan, fallback |
 | Sprint change proposal | BMAD-dokumentet som beskriver en vesentlig endring i planen, konsekvensene for PRD, epics, arkitektur og UX, og forslag til endringer med før og etter (`bmad-correct-course`). Engelsk navn, som de andre BMAD-dokumentene. Lagt inn 30.11. | endringsforslag (om hele dokumentet) |
+| Retrospektiv | Gjennomgang av en ferdig epic ut fra det den etterlot seg i repoet (spec-er, commits, PR-er og gjennomganger), med funn, tiltak og en vurdering: godkjent, godkjent med åpne punkter eller ikke godkjent (`bmad-retrospective`). Ligger i `implementation-artifacts/` som `epic-N-retro-‹dato›.md`. Lagt inn 7.12. | retro (i dokumenter), etterkritikk |
+| Kontrolltest | Gjennomgang i den ekte appen før en epic lukkes, med testeksemplene som trengs for hvert punkt (tiltak T7 i retrospektiven for Epic 2). Ikke det samme som brukertesten. Lagt inn 7.12. | akseptansetest, røyktest |
 | Videreutvikling | Funksjonalitet som bevisst ikke er med i v1, men som verktøyet er designet for å kunne få senere. | – |
 | Hva-om-scenario (*what-if*) | Alternativ versjon av planen der en forutsetning endres for å se konsekvensene. Sammenligning av flere scenarier side om side er videreutvikling. | – |
 
