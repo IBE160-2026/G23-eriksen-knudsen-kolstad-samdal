@@ -114,24 +114,24 @@ export const felles = {
     ingress: 'Slik bruker du nettsiden. Hvordan Excel-malen fylles ut, står i arket Veiledning i malen.',
     deler: [
       {
-        // Del 1–3 beskriver det appen gjør nå (Story 1.11, del 2 oppdatert i Story 1.12). Del 3–6 beskriver også resultatet slik det blir,
-        // og sier at det kommer senere. Teksten oppdateres når Epic 2–5 bygges (deferred-work.md).
+        // Del 1–6 beskriver det appen gjør etter Epic 1–4 (skrevet om 7.12, deferred-work.md › Story 1.11). Valget av beregning og
+        // produksjonskapasitet kommer inn igjen når Epic 5 bygges.
         overskrift: '1. Start en ny kjøring',
         avsnitt: [
-          'Gå til Ny kjøring. Last ned Excel-malen første gang. Når den er fylt ut, drar du filen inn i feltet eller trykker Velg fil, og så trykker du Beregn. Appen leser filen og kontrollerer den. Filen blir i nettleseren din og sendes ikke til noen server.',
+          'Gå til Ny kjøring. Last ned Excel-malen første gang. Når den er fylt ut, drar du filen inn i feltet eller trykker Velg fil, og så trykker du Beregn. Appen leser filen, kontrollerer den og beregner bestillingsplanen. Filen blir i nettleseren din og sendes ikke til noen server.',
         ],
       },
       {
         overskrift: '2. Hvis filen har feil',
         avsnitt: [
-          'Finner appen feil i filen, beregnes ingenting. Øverst på Ny kjøring står alle feilene samlet, per ark, med rad eller uke, kolonnen og hva som er galt. Rader er radnumrene i Excel. Kan ikke filen leses i det hele tatt, for eksempel fordi den er tom eller skadet, står meldingen ved opplastingen. Rett filen i Excel, lagre den og last den opp på nytt.',
+          'Finner appen feil i filen, beregnes ingenting. Øverst på Ny kjøring står alle feilene samlet, per ark, med rad eller uke, kolonnen og hva som er galt. Rader er radnumrene i Excel. Kan ikke filen leses i det hele tatt, for eksempel fordi den er tom eller skadet, står meldingen ved opplastingen. Rett filen i Excel, lagre den og last den opp på nytt. En fil med feil endrer ikke den lagrede kjøringen.',
         ],
       },
       {
         overskrift: '3. Les resultatet',
         avsnitt: [
-          'Når filen ikke har feil, går appen til Resultat. Linjen øverst viser ferdigproduktet, horisonten, filen og når den ble lest. «Last opp ny fil» tar deg tilbake til Ny kjøring.',
-          'Øverst står fire tallbokser og en meny som tar deg til seksjonene. Innholdet i seksjonene kommer i en senere versjon av appen:',
+          'Når filen ikke har feil, går appen til Resultat. Linjen øverst viser ferdigproduktet, horisonten, filen, når den ble lest og om kjøringen er lagret. «Last opp ny fil» tar deg tilbake til Ny kjøring.',
+          'Under linjen står tallboksene og «Slik leser du resultatet». Menyen i linjen tar deg til seksjonene:',
         ],
         punkter: [
           { navn: 'Kritiske deler', tekst: 'delene der planen ikke går opp, og hva du kan gjøre.' },
@@ -139,27 +139,27 @@ export const felles = {
             navn: 'Bestillingsforslag',
             tekst: 'hva du må bestille eller sette i produksjon, hvor mye og i hvilken uke. Du kan velge en uke for å se bare den uka.',
           },
-          { navn: 'Endringer', tekst: 'hva som er nytt eller endret siden forrige kjøring for samme ferdigprodukt.' },
-          { navn: 'Resultattabell', tekst: 'hele utregningen per del og uke.' },
+          { navn: 'Endringer', tekst: 'hva som er nytt eller endret siden forrige kjøring for samme ferdigprodukt. Vises bare når det finnes en tidligere kjøring.' },
+          { navn: 'Resultattabell', tekst: 'hele utregningen per del og uke. Med «Vis bare kritiske deler» skjuler du de andre delene.' },
           // Produksjonskapasitet legges til igjen når valget av beregning finnes (Epic 5).
         ],
       },
       {
         overskrift: '4. Se hvordan et tall er regnet ut',
         avsnitt: [
-          'Kommer i en senere versjon av appen. Klikk på et tall, et radnavn eller en del i resultattabellen. Forklaringen åpnes ved siden av tabellen og står til du trykker Lukk. Med tastaturet flytter du med piltastene, åpner med Enter og lukker med Esc. Velger du en kritisk del, går appen rett til eksepsjonen i tabellen.',
+          'Klikk på et tall, et radnavn eller en del i resultattabellen. Forklaringen åpnes ved siden av tabellen og står til du trykker Lukk. Med tastaturet flytter du med piltastene, åpner med Enter og lukker med Esc. Velger du en kritisk del, går appen rett til eksepsjonen i tabellen.',
         ],
       },
       {
         overskrift: '5. Last opp på nytt og sammenlign',
         avsnitt: [
-          'Kommer i en senere versjon av appen. Appen husker siste kjøring for hvert ferdigprodukt i denne nettleseren. Laster du opp en ny fil for samme ferdigprodukt, viser seksjonen Endringer hva som er endret. Under Lagrede kjøringer kan du slette en kjøring for å starte på nytt uten sammenligning.',
+          'Appen husker siste kjøring for hvert ferdigprodukt i denne nettleseren. Laster du opp en ny fil for samme ferdigprodukt, viser seksjonen Endringer hva som er endret. Under Lagrede kjøringer kan du slette en kjøring for å starte på nytt uten sammenligning.',
         ],
       },
       {
         overskrift: '6. Ta vare på resultatet',
         avsnitt: [
-          'Kommer i en senere versjon av appen. Trykk Eksporter til Excel øverst i resultatet for å lagre planen som en Excel-fil.',
+          'Trykk Eksporter til Excel øverst i resultatet for å lagre planen som en Excel-fil. Filen har resultattabellen, bestillingsforslagene og eksepsjonene, og hva som er endret når det finnes en tidligere kjøring. Den har alltid alle delene og forslagene, også når et filter er på.',
         ],
       },
     ],
