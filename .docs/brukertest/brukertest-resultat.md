@@ -226,7 +226,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|
 | T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av to (Idun og Oda) |
-| T2 | Løst (1,5 min) | Feilet (3 min) | Feilet (3 min) | 8. desember. Oppgave 2 er vurdert av én, Sebastians vurdering gjenstår |
+| T2 | Løst (1,5 min) | Uavklart (2:59) | Feilet (3 min) | 8. desember. Oppgave 2 er vurdert av tre: Sebastian og Carmen mener at A og B er dekket, mens Idun (testleder) ikke godkjente, fordi svaret kom fra ordlyden i oppgaven og ikke fra appen. Svaret kom innen tidsgrensen. Gruppen avgjør utfallet |
 | T3 | | | | |
 | T4 | | | | |
 | T5 | | | | |
@@ -270,7 +270,7 @@ Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er notert.
 | Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Feiltype | Vurdering |
 |---|---|---|---|---|---|---|
 | 1 | 1,5 min | Løst | «Hjul, Armlene, Gassfjær eller Stolfot.» | Fant hvor man skulle se det | | |
-| 2 | 3 min | Feilet | Bestillingen kommer for sent, skulle vært sendt før. Mye tekst som skrives igjen. Si ifra at alle ikke får varene sine | | F1 | Ikke godkjent (Idun) |
+| 2 | 2:59 | Uavklart (gruppen avgjør) | Bestillingen kommer for sent, skulle vært sendt før. Mye tekst som skrives igjen. Si ifra at alle ikke får varene sine | Svarte ut fra ordlyden i oppgaven, ikke ved å finne det ut i appen | F1 | A og B godkjent (Sebastian og Carmen). Ikke godkjent (Idun): svaret er ikke funnet i appen. Rubrikken i avsnitt 6 vurderer bare innholdet i svaret, så uenigheten noteres og gruppen avgjør |
 | 3 | 3 min | Feilet | Ikke noe svar | Leste i resultattabellen og gikk ikke tilbake til Kritiske deler på «første side», så fant ikke svaret | F1 | |
 
 Ingen hjelp er notert.
