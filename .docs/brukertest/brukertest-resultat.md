@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3 og T4 er ført inn 7. desember)
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember)
 created: 2026-12-01
 updated: 2026-12-07
 ---
@@ -229,7 +229,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T2 | | | | |
 | T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av to (Sebastian og Oda) |
 | T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av to (Sebastian og Oda) |
-| T5 | | | | |
+| T5 | Løst (0:11) | Løst (1:13) | Løst (2:15) | 7. desember. Oppgave 2 er vurdert av to (Oda og Carmen) |
 | T6 | | | | |
 | T7 | | | | |
 | T8 | | | | |
@@ -307,6 +307,30 @@ Feiltype på oppgave 3: F1 (satt av testlederen). Ingen hjelp er gitt på noen a
 
 **Forslag.** Branchen `brukertest` er frosset til 10. desember, så forslaget vurderes av gruppen etter testuka:
 1. «Uke» bør stå på samme linje som uketallene i resultattabellen.
+
+### Notater fra T5
+
+T5 hadde ikke gjort prøvetesten. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), som for T1, T3 og T4.
+
+| | |
+|---|---|
+| Dato og tid | 7. desember 2026 kl. 20:30 |
+| Testleder og notatfører | Oda |
+| Bakgrunn | Logistikkplanlegger |
+| Nettleser, PC og vindu | Chrome på Windows 11, 1920 × 1080 med 125 % skalering (endret fra 150 %, fordi 150 % gir cirka 1280 × 720 CSS-piksler, under minsteskjermen på 1366 × 768), maksimert vindu og 100 % zoom |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 0:11 | Løst | «Det er 4 kritiske deler. De er hjul, armlene, gassfjær og stolfot, hvor hjul er mest kritisk» | Fant delene i Kritiske deler | Godkjent (Oda) |
+| 2 | 1:13 | Løst | «Hva som er galt? Da ser jeg på forklaring. 50 hjul før uke 1 og leveransen er forsinket. Det skulle vært bestilt før uke 1, burde vært bestilt en stund tilbake virker det som.» Brukte så tid på å finne ut hva Kari burde gjøre: «Hun må bestille hjul nå, og be om raskere levering» | Åpnet forklaringspanelet og leste derfra | A og B godkjent (Oda og Carmen) |
+| 3 | 2:15 | Løst | «Oi, hvor er ryggene. Der er rygg.» «Første uke er 2, det gjelder 25 rygger.» Bladde så ned til resultattabellen: «Det må sendes i uke 2 for 25 stk» | Fant Rygg i Bestillingsforslag og leste av uke 2 og 25 der. Bladde deretter ned til resultattabellen og bekreftet svaret | Godkjent (Oda) |
+
+Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
+
+**Hva som forvirret, og innspill til rapporten** (notert av Oda). Branchen `brukertest` er frosset til 10. desember, så innspillene vurderes av gruppen etter testuka:
+1. Ukenummeret i resultattabellen oppleves som utydelig (T4 hadde et lignende forslag).
+2. «Ordrefrigivelse» skapte noe usikkerhet for en som ikke jobber med innkjøp.
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 
