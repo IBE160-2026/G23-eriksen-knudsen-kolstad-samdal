@@ -227,7 +227,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 |---|---|---|---|---|
 | T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T2 | | | | |
-| T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
+| T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av to (Sebastian og Oda) |
 | T4 | | | | |
 | T5 | | | | |
 | T6 | | | | |
@@ -272,7 +272,7 @@ T3 er samme person som P0 i prøvetesten (avsnitt 10). P0 har sett oppgavene fø
 | Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Vurdering |
 |---|---|---|---|---|---|
 | 1 | 0:10 | Løst | «Jeg ser på "Kritiske deler", det er flere kritiske deler, men jeg velger å si hjul siden den er markert rødt og står øverst» | Så rett på Kritiske deler | |
-| 2 | 0:36 | Løst | «Lageret for hjul blir tomt i uke 1, Kari bør bestille hjul nå» | Trykket på Hjul i Kritiske deler, leste forklaringspanelet og formulerte svaret derfra | A og B godkjent (Sebastian) |
+| 2 | 0:36 | Løst | «Lageret for hjul blir tomt i uke 1, Kari bør bestille hjul nå» | Trykket på Hjul i Kritiske deler, leste forklaringspanelet og formulerte svaret derfra | A og B godkjent (Sebastian og Oda) |
 | 3 | 0:39 | Løst | «Kari må bestille 25 rygger i uke 2» | Brukte bare Bestillingsforslag. Gikk gjennom ukene i ukefilteret til Rygg kom opp første gang, og leste av linja for Rygg | |
 
 Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
