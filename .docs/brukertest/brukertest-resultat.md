@@ -230,7 +230,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T5 | Løst (0:11) | Løst (1:13) | Løst (2:15) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
-| T6 | Løst (0:05) | Løst (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3** til gruppen har avklart det. Oppgave 2 er vurdert av én (Oda), den andre vurderingen gjenstår |
+| T6 | Løst (0:05) | Løst (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3** til gruppen har avklart det. Oppgave 2 er vurdert av to (Oda og Sebastian) |
 | T7 | | | | |
 | T8 | | | | |
 
@@ -347,7 +347,7 @@ T6 er et medlem av prosjektgruppen, ikke en testperson rekruttert slik PRD §8.1
 | Oppgave | Tid | Løst / feilet | Svar ordrett (skrevet av T6) | Veien | Vurdering |
 |---|---|---|---|---|---|
 | 1 | 0:05 | Løst | «hjul» | Trykket på Kritiske deler i seksjonsmenyen, som førte rett ned til de fire kritiske delene | |
-| 2 | ca. 0:30 | Løst | «bestillingen er forsinket da den skulle vært sendt før uke 1. Den disponible beholdningen er i negativ beholdning som vil si at det finnes ett større behov enn de har varer til. Kari må da bestille hjul nå og prøve å avklare raskere levering» | Trykket på Hjul i Kritiske deler og leste forklaringspanelet | Godkjent (Oda). A er dekket: «bestillingen er forsinket da den skulle vært sendt før uke 1». B er dekket: «bestille hjul nå» og «avklare raskere levering». Ingenting i svaret er feil. Den andre vurderingen gjenstår (B5: to som verken var testperson eller testleder) |
+| 2 | ca. 0:30 | Løst | «bestillingen er forsinket da den skulle vært sendt før uke 1. Den disponible beholdningen er i negativ beholdning som vil si at det finnes ett større behov enn de har varer til. Kari må da bestille hjul nå og prøve å avklare raskere levering» | Trykket på Hjul i Kritiske deler og leste forklaringspanelet | Godkjent (Oda og Sebastian). A er dekket: «bestillingen er forsinket da den skulle vært sendt før uke 1». B er dekket: «bestille hjul nå» og «avklare raskere levering». Ingenting i svaret er feil. Sebastian var verken testperson eller testleder for T6 (B5). B6 sier at Sebastian ikke kan være en av de to som vurderer oppgave 2, og B6 er ikke formelt endret |
 | 3 | ca. 0:30 | Løst | «rygg som er i frigivelseuke 2 der det skal bestilles inn 25 stk» | Trykket på Bestillingsforslag i seksjonsmenyen, som førte rett ned til lista med alle ukene, og fant Rygg der | |
 
 Ingen hjelp er gitt. Ingen feiltype, siden alle oppgavene ble løst.
