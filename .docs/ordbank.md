@@ -97,7 +97,7 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Innkjøp og produksjonsordre | Arten til et bestillingsforslag. Innkjøp er en del som kjøpes inn (bestilles hos leverandøren), produksjonsordre er en del som produseres selv. Vises i kolonnen «Innkjøp eller produksjonsordre» i listen over bestillingsforslag (Story 2.11). | bestilling, produksjonsstart |
 | Forfalt mengde | Den delen av et bestillingsforslags mengde som skulle vært bestilt før uke 1 (forfalt frigivelse). Vises som «! 50 forfalt» i listen, og knappen hopper til delens eksepsjon i resultattabellen (Story 2.11). | forsinket mengde |
 | Bestillingsforslag | Det brukeren handler på: del, frigivelsesuke og mengde. | – |
-| Frigivelsesuke | Uken et bestillingsforslag må sendes til leverandøren eller settes i produksjon, altså uken med planlagt ordrefrigivelse (t − L). Varene kommer ledetiden senere. En forfalt frigivelse har frigivelsesuke 1 (PRD FR-17). Lagt inn 22.11. | bestillingsuke, ordreuke, startuke |
+| Frigivelsesuke | Uken et bestillingsforslag må sendes til leverandøren eller settes i produksjon, altså uken med planlagt ordrefrigivelse (t − L). Varene kommer når ledetiden er gått. En forfalt frigivelse har frigivelsesuke 1 (PRD FR-17). Lagt inn 22.11. | bestillingsuke, ordreuke, startuke |
 | Bestillingsregel (*lot sizing rule*) | Regelen som gjør nettobehov om til planlagt ordremottak. | – |
 | Lot-for-lot (L4L) | Planlagt ordremottak = nettobehov. | – |
 | Fast partistørrelse (*fixed order quantity*) | Planlagt ordremottak rundes opp til et helt antall partier. Planlagt utvidelse. Kolonnen i malen og verdien Q heter «Partistørrelse». | partistørrelse (alene, om regelen) |
