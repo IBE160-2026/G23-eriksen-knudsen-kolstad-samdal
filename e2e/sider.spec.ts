@@ -34,7 +34,7 @@ test.describe('Ny kjøring', () => {
     await expect(
       page.getByText('Hver fil gjelder ett ferdigprodukt. Lageret for deler som brukes i flere ferdigprodukter, må du fordele mellom filene selv.'),
     ).toBeVisible()
-    for (const tittel of ['Fyll ut Excel-malen', 'Last opp filen', 'Velg hva du vil beregne, og beregn']) {
+    for (const tittel of ['Fyll ut Excel-malen', 'Last opp filen', 'Beregn']) {
       await expect(page.getByRole('heading', { level: 2, name: tittel })).toBeVisible()
     }
   })

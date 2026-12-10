@@ -81,7 +81,7 @@ describe('Bestillingsforslag: listen (FR-17, UX-DR18)', () => {
 
   it('har h2 «Bestillingsforslag» og hjelpeteksten over listen', () => {
     expect(del).toContain('<h2 id="seksjon-bestillingsforslag" tabindex="-1">Bestillingsforslag</h2>')
-    const hjelp = 'Frigivelsesuke er uka du må sende bestillingen eller starte produksjonen. Varene kommer ledetiden senere. Forfalt betyr at noe av mengden skulle vært bestilt før uke 1.'
+    const hjelp = 'Frigivelsesuke er uka du må sende bestillingen eller starte produksjonen. Varene kommer når ledetiden er gått. Forfalt betyr at noe av mengden skulle vært bestilt før uke 1.'
     expect(tekst(del)).toContain(hjelp)
     expect(del.indexOf(hjelp)).toBeLessThan(del.indexOf('<table'))
   })

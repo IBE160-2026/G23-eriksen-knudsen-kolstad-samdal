@@ -56,7 +56,7 @@ describe('Ny kjøring', () => {
   it('har de tre nummererte kortene i rekkefølge, og det første forklarer arket Veiledning i malen', () => {
     expect(html).toMatch(/<ol class="startkort">/)
     const titler = [...html.matchAll(/<li class="kort[^"]*"><h2>([^<]+)<\/h2>/g)].map((m) => m[1])
-    expect(titler).toEqual(['Fyll ut Excel-malen', 'Last opp filen', 'Velg hva du vil beregne, og beregn'])
+    expect(titler).toEqual(['Fyll ut Excel-malen', 'Last opp filen', 'Beregn'])
     expect(felles.nyKjoring.kort.fyllUt.tekst).toContain('Arket Veiledning i malen forklarer')
   })
 
