@@ -1,8 +1,8 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember)
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember, og T6 10. desember. T6 holdes utenfor SM-3 til gruppen har avklart det)
 created: 2026-12-01
-updated: 2026-12-07
+updated: 2026-12-10
 ---
 
 # Brukertest (SM-3, Story 3.5)
@@ -230,7 +230,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T5 | Løst (0:11) | Løst (1:13) | Løst (2:15) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
-| T6 | | | | |
+| T6 | Løst (0:05) | Ikke vurdert (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3** til gruppen har avklart det. Oppgave 2 er ikke vurdert ennå |
 | T7 | | | | |
 | T8 | | | | |
 
@@ -331,6 +331,36 @@ Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
 **Hva som forvirret, og innspill til rapporten** (notert av Oda). Branchen `brukertest` er frosset til 10. desember, så innspillene vurderes av gruppen etter testuka:
 1. Ukenummeret i resultattabellen oppleves som utydelig (T4 hadde et lignende forslag).
 2. «Ordrefrigivelse» skapte noe usikkerhet for en som ikke jobber med innkjøp.
+
+### Notater fra T6
+
+T6 er et medlem av prosjektgruppen, ikke en testperson rekruttert slik PRD §8.1 sier. T6 kjente appen, oppgavelappene, fasiten og rubrikken på forhånd (lappene og rubrikken ble godkjent av hele gruppen 4. desember), så testen er ikke blind. Den ble gjort som en intern gjennomkjøring og **holdes utenfor SM-3** til gruppen har avklart om den skal telle. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), som for T1, T3, T4 og T5.
+
+| | |
+|---|---|
+| Dato og tid | 10. desember 2026, ca. kl. 13:20–13:35 |
+| Testleder og notatfører | Ingen fra gruppen. Claude Code leste introduksjonen (avsnitt 4) ordrett og ga lappene én om gangen i en chat, etter avsnitt 3. T6 skrev svarene selv og tok tiden selv |
+| Bakgrunn | Medlem av prosjektgruppen. Kjente appen, oppgavene, fasiten og rubrikken |
+| Nettleser, PC og vindu | Chrome på MacBook, privat vindu. Skjermoppløsning og zoom er ikke bekreftet (avsnitt 3 krever minst 1366 × 768 og 100 % zoom) |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ikke aktuelt (medlem av prosjektgruppen). Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar ordrett (skrevet av T6) | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 0:05 | Løst | «hjul» | Trykket på Kritiske deler i seksjonsmenyen, som førte rett ned til de fire kritiske delene | |
+| 2 | ca. 0:30 | Ikke vurdert | «bestillingen er forsinket da den skulle vært sendt før uke 1. Den disponible beholdningen er i negativ beholdning som vil si at det finnes ett større behov enn de har varer til. Kari må da bestille hjul nå og prøve å avklare raskere levering» | Trykket på Hjul i Kritiske deler og leste forklaringspanelet | Vurderes av to som hverken var testperson eller testleder (B5). Ikke gjort |
+| 3 | ca. 0:30 | Løst | «rygg som er i frigivelseuke 2 der det skal bestilles inn 25 stk» | Trykket på Bestillingsforslag i seksjonsmenyen, som førte rett ned til lista med alle ukene, og fant Rygg der | |
+
+Ingen hjelp er gitt. Feiltype på oppgave 2 settes etter vurderingen.
+
+**Avvik fra prosedyren:**
+1. Ingen testleder eller notatfører fra gruppen. «Løst» på oppgave 1 og 3 er satt ut fra fasiten i avsnitt 5, ikke av en testleder.
+2. Svarene ble skrevet i chatten, ikke sagt høyt, og T6 tenkte ikke høyt.
+3. Tiden ble tatt av T6 med stoppeklokke, men noen av tidene er avrundet («ca.»).
+4. Lappene ble gitt i chatten, ikke på papir.
+5. Nullstillingen før hver lapp ble gjort av T6 selv, uten at noen kontrollerte den.
+6. Skjermoppløsning og zoom er ikke bekreftet (se over).
+
+**Hva som forvirret:** ingen konkrete observasjoner er notert.
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 
