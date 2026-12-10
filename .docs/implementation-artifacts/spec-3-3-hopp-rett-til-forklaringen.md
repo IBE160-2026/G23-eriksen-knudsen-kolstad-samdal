@@ -2,7 +2,7 @@
 title: 'Story 3.3: Hopp rett til forklaringen'
 type: 'feature'
 created: '2026-12-01'
-status: 'draft'
+status: 'done'
 baseline_commit: 'd5ca8af'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -99,6 +99,7 @@ Dette er forslag fra meg. Ordlyden under er mitt forslag, bortsett fra eksemplen
 | Dato | Endring | Av |
 |---|---|---|
 | 2026-12-01 | Utkast. Åpne valg V1–V9 venter på gruppen. | Claude (for Idun) |
+| 2026-12-07 | Status `done`: storyen er flettet til `main` (#57, 1.12). Tiltak T1 i retroen for Epic 4 (`epic-4-retro-2026-12-07.md`) | Claude (for Sebastian) |
 
 </frozen-after-approval>
 | 2026-12-01 | Carmens gjennomgang: V3 er bare celler. V4 har unike navn med setningen fra 2.4 (to Mottak forsinket i samme uke ga ellers like navn). V6 er presisert: i DOM-en etter tabellen (EXPERIENCE.md), visuelt øverst til venstre over tabellen ved fokus (DESIGN.md), og rullet fri av kjøringslinjen og arket under 1200 px. V7 er Esc fra hele resultatsiden, med fokus beholdt utenfor tabell og panel. O1 (`valgt` ved hopp) og O3 (alle kritiske deler og forfalte bestillinger i 01–05) er tatt inn. V1, V2, V5, V8 og V9 er uendret. | Claude (for Idun) |
