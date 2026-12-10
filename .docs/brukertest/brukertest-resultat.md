@@ -227,8 +227,8 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 |---|---|---|---|---|
 | T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
 | T2 | | | | |
-| T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
-| T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av én, den andre vurderingen gjenstår |
+| T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av to (Sebastian og Oda) |
+| T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av to (Sebastian og Oda) |
 | T5 | | | | |
 | T6 | | | | |
 | T7 | | | | |
@@ -272,7 +272,7 @@ T3 er samme person som P0 i prøvetesten (avsnitt 10). P0 har sett oppgavene fø
 | Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Vurdering |
 |---|---|---|---|---|---|
 | 1 | 0:10 | Løst | «Jeg ser på "Kritiske deler", det er flere kritiske deler, men jeg velger å si hjul siden den er markert rødt og står øverst» | Så rett på Kritiske deler | |
-| 2 | 0:36 | Løst | «Lageret for hjul blir tomt i uke 1, Kari bør bestille hjul nå» | Trykket på Hjul i Kritiske deler, leste forklaringspanelet og formulerte svaret derfra | A og B godkjent (Sebastian) |
+| 2 | 0:36 | Løst | «Lageret for hjul blir tomt i uke 1, Kari bør bestille hjul nå» | Trykket på Hjul i Kritiske deler, leste forklaringspanelet og formulerte svaret derfra | A og B godkjent (Sebastian og Oda) |
 | 3 | 0:39 | Løst | «Kari må bestille 25 rygger i uke 2» | Brukte bare Bestillingsforslag. Gikk gjennom ukene i ukefilteret til Rygg kom opp første gang, og leste av linja for Rygg | |
 
 Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
@@ -298,7 +298,7 @@ T4 hadde ikke sett appen eller oppgavene før. Lapp 2 hadde den nye teksten (fun
 | Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Vurdering |
 |---|---|---|---|---|---|
 | 1 | 0:13 | Løst | «Armlene» | Så på Kritiske deler, trykket på Armlene og svarte | |
-| 2 | 1:06 | Løst | Bestilling forsinket. Kari må sende bestillingen, bestille nå, så fort som mulig, og be om raskere levering | Trykket på Hjul i Kritiske deler og leste forklaringspanelet. Svarte først på hva som er galt, og rullet så opp og ned i panelet før svaret på hva Kari bør gjøre kom | A og B godkjent (Sebastian) |
+| 2 | 1:06 | Løst | Bestilling forsinket. Kari må sende bestillingen, bestille nå, så fort som mulig, og be om raskere levering | Trykket på Hjul i Kritiske deler og leste forklaringspanelet. Svarte først på hva som er galt, og rullet så opp og ned i panelet før svaret på hva Kari bør gjøre kom | A og B godkjent (Sebastian og Oda) |
 | 3 | 1:29 | Feilet (F1) | «20 rygger i uke 1» | Så litt på Kritiske deler og gikk så til Bestillingsforslag. Der så hun rett på uke 2 og 25 rygger, men gikk videre til resultattabellen. Valgte 20 rygger i uke 1 fordi det står «Bruttobehov» der. Hun var ikke sikker på hva bruttobehov betyr, utover at det er det totale behovet | |
 
 Feiltype på oppgave 3: F1 (satt av testlederen). Ingen hjelp er gitt på noen av oppgavene.
