@@ -231,7 +231,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av to (Sebastian og Oda) |
 | T5 | Løst (0:11) | Løst (1:13) | Løst (2:15) | 7. desember. Oppgave 2 er vurdert av to (Oda og Carmen) |
 | T6 | Løst (0:05) | Løst (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3** til gruppen har avklart det. Oppgave 2 er vurdert av to (Oda og Sebastian) |
-| T7 | Løst (0:08) | Feilet (3:00) | Feilet (2:58) | 8. desember. Oppgave 2 er vurdert av én (Oda), den andre vurderingen gjenstår |
+| T7 | Løst (0:08) | Feilet (3:00) | Feilet (2:58) | 8. desember. Oppgave 2 er vurdert av to (Oda og Sebastian) |
 | T8 | | | | |
 
 ### Notater fra T1
@@ -375,7 +375,7 @@ Ingen hjelp er gitt. Ingen feiltype, siden alle oppgavene ble løst.
 | Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Feiltype | Vurdering |
 |---|---|---|---|---|---|---|
 | 1 | 0:08 | Løst | «Det er hjul» | Bladde ned og så på «Kritiske deler» | | |
-| 2 | 3:00 | Feilet | «Behovet er større enn det som er på lageret, hun må jo bare bestille 20 til da.» Avsluttet med «Jeg vet ikke om jeg skjønte forklaringen» | Klikket på «Se forklaring» etter ca. 40 sekunder og leste i forklaringspanelet | F2 | Ikke godkjent (Oda). A er ikke dekket: svaret sier ikke at bestillingen er for sen eller at det mangler hjul i uke 1, men forklarer en mengdeforskjell (nær «en forklaring av bruttobehovet alene»). B er bare delvis dekket: «bestille 20 til» handler om mengde, ikke om å bestille nå eller be om raskere levering |
+| 2 | 3:00 | Feilet | «Behovet er større enn det som er på lageret, hun må jo bare bestille 20 til da.» Avsluttet med «Jeg vet ikke om jeg skjønte forklaringen» | Klikket på «Se forklaring» etter ca. 40 sekunder og leste i forklaringspanelet | F2 | Ikke godkjent (Oda og Sebastian). A er ikke dekket: svaret sier ikke at bestillingen er for sen eller at det mangler hjul i uke 1, men forklarer en mengdeforskjell (nær «en forklaring av bruttobehovet alene»). B er bare delvis dekket: «bestille 20 til» handler om mengde, ikke om å bestille nå eller be om raskere levering |
 | 3 | 2:58 | Feilet | Sa først «Hun må bestille i uke 2, 25 stk», men endret svaret til «Sende bestilling i uke 1 da» rett før tiden var ute | Bladde mellom «Bestillingsforslag» og resultattabellen | F2 | Det endelige svaret (uke 1) er feil. Mengden (25) var riktig |
 
 Ingen hjelp er notert. Testpersonen hadde ikke gjort prøvetesten 5.12.
