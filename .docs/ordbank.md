@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-12-03
+updated: 2026-12-07
 ---
 
 # Ordbank: COSI - MRP
@@ -97,7 +97,7 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Innkjøp og produksjonsordre | Arten til et bestillingsforslag. Innkjøp er en del som kjøpes inn (bestilles hos leverandøren), produksjonsordre er en del som produseres selv. Vises i kolonnen «Innkjøp eller produksjonsordre» i listen over bestillingsforslag (Story 2.11). | bestilling, produksjonsstart |
 | Forfalt mengde | Den delen av et bestillingsforslags mengde som skulle vært bestilt før uke 1 (forfalt frigivelse). Vises som «! 50 forfalt» i listen, og knappen hopper til delens eksepsjon i resultattabellen (Story 2.11). | forsinket mengde |
 | Bestillingsforslag | Det brukeren handler på: del, frigivelsesuke og mengde. | – |
-| Frigivelsesuke | Uken et bestillingsforslag må sendes til leverandøren eller settes i produksjon, altså uken med planlagt ordrefrigivelse (t − L). Varene kommer ledetiden senere. En forfalt frigivelse har frigivelsesuke 1 (PRD FR-17). Lagt inn 22.11. | bestillingsuke, ordreuke, startuke |
+| Frigivelsesuke | Uken et bestillingsforslag må sendes til leverandøren eller settes i produksjon, altså uken med planlagt ordrefrigivelse (t − L). Varene kommer når ledetiden er gått. En forfalt frigivelse har frigivelsesuke 1 (PRD FR-17). Lagt inn 22.11. | bestillingsuke, ordreuke, startuke |
 | Bestillingsregel (*lot sizing rule*) | Regelen som gjør nettobehov om til planlagt ordremottak. | – |
 | Lot-for-lot (L4L) | Planlagt ordremottak = nettobehov. | – |
 | Fast partistørrelse (*fixed order quantity*) | Planlagt ordremottak rundes opp til et helt antall partier. Planlagt utvidelse. Kolonnen i malen og verdien Q heter «Partistørrelse». | partistørrelse (alene, om regelen) |
@@ -185,6 +185,9 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Ukefilter | Knappene over bestillingsforslagene der brukeren velger «Alle uker» eller én uke (PRD FR-17). Starter på «Alle uker». Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | ukevelger, ukeplan |
 | Statusmelding | En melding i kjøringslinjen som blir stående, for eksempel at kjøringen ikke er lagret (PRD NFR-10). Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | toast, varsel |
 | Statusregion | Det ene stedet på siden (`role="status"`) der skjermleseren får lest opp lasting, at kjøringen er ferdig, og statusmeldinger. Det finnes fra siden lastes og byttes aldri ut (arkitektur AD-13, UX-DR4). Lagt inn 24.11 (Story 1.3). | live-region, varslingsområde |
+| Lesemodus | NVDA-modusen der skjermleseren selv styrer piltastene og leser siden som et dokument, linje for linje. Tab virker som vanlig. Brukt i tilgjengelighetstesten (Story 3.4). Lagt inn 3.12. | browse mode, bla-modus |
+| Fokusmodus | NVDA-modusen der piltastene går til appen, slik at brukeren flytter mellom celler i resultattabellen. NVDA bytter selv til fokusmodus når fokus kommer inn i tabellen (Story 3.4). Lagt inn 3.12. | focus mode, skjemamodus |
+| Talevisning | NVDA-vinduet som viser alt NVDA sier, som tekst, én linje per melding. Brukes til å skrive ned ordrett hva NVDA leste i testen (Story 3.4). Lagt inn 3.12. | speech viewer, taleviser |
 | Feilgrense | Den delen av appen som fanger en uventet feil mens en side tegnes, og viser en norsk melding med lenke til Ny kjøring i stedet for en tom side. Appmenyen står, og brukeren kan fortsette uten å laste siden på nytt (arkitektur AD-5). Lagt inn 24.11 (Story 1.3). | error boundary, krasjside |
 | Lokal lagring | Nettleserens lagring på brukerens maskin, der appen husker siste kjøring per ferdigprodukt. Den opplastede Excel-filen lagres ikke (PRD FR-19, NFR-10). Hvilken lagring i nettleseren som brukes, velges i arkitekturen. | – |
 | Brukertest | Test der testpersoner løser de samme tre oppgavene i appen etter en kort introduksjon, hver for seg og uten veiledning. En oppgave er løst ved riktig svar innen 3 minutter. Holdes 7.–10. desember 2026 (PRD SM-3, §8.1). | brukstest, brukstesting, brukertesting |
@@ -210,6 +213,8 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Kuttmøte | Gruppemøtet 30. november 2026 der gruppen avgjør om trinn 4 og 5 i PRD §7.1 startes. Er trinn 1–3 ikke testet, startes de ikke (PRD §7.1). Lagt inn 30.11. | kuttbeslutningsmøte |
 | Reserverekkefølge | Rekkefølgen Epic 4 bygges i hvis det ligger etter på sjekkpunktet 9.12. Det som kommer sist, kuttes først, og et kutt bryter minstekravet for innlevering (`epics.md` › Ny plan etter kuttmøtet 30.11). Lagt inn 30.11. | nødplan, fallback |
 | Sprint change proposal | BMAD-dokumentet som beskriver en vesentlig endring i planen, konsekvensene for PRD, epics, arkitektur og UX, og forslag til endringer med før og etter (`bmad-correct-course`). Engelsk navn, som de andre BMAD-dokumentene. Lagt inn 30.11. | endringsforslag (om hele dokumentet) |
+| Retrospektiv | Gjennomgang av en ferdig epic ut fra det den etterlot seg i repoet (spec-er, commits, PR-er og gjennomganger), med funn, tiltak og en vurdering: godkjent, godkjent med åpne punkter eller ikke godkjent (`bmad-retrospective`). Ligger i `implementation-artifacts/` som `epic-N-retro-‹dato›.md`. Lagt inn 7.12. | retro (i dokumenter), etterkritikk |
+| Kontrolltest | Gjennomgang i den ekte appen før en epic lukkes, med testeksemplene som trengs for hvert punkt (tiltak T7 i retrospektiven for Epic 2). Ikke det samme som brukertesten. Lagt inn 7.12. | akseptansetest, røyktest |
 | Videreutvikling | Funksjonalitet som bevisst ikke er med i v1, men som verktøyet er designet for å kunne få senere. | – |
 | Hva-om-scenario (*what-if*) | Alternativ versjon av planen der en forutsetning endres for å se konsekvensene. Sammenligning av flere scenarier side om side er videreutvikling. | – |
 

@@ -1,15 +1,15 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten er ikke gjort
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember, T2 og T7 8. desember og T6 10. desember. T6 holdes utenfor SM-3 og statistikken (avgjort av gruppen 11. desember, #109))
 created: 2026-12-01
-updated: 2026-12-06
+updated: 2026-12-11
 ---
 
 # Brukertest (SM-3, Story 3.5)
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten er gjort 5. desember (avsnitt 10). Brukertesten er **ikke gjort**, og resultatfeltene i avsnitt 11 er tomme med vilje. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten er gjort 5. desember (avsnitt 10). Brukertesten **pågår** fra 7. desember. Bare testene som er gjort, er ført inn i avsnitt 11. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
@@ -225,14 +225,194 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|
-| T1 | | | | |
-| T2 | | | | |
-| T3 | | | | |
-| T4 | | | | |
-| T5 | | | | |
-| T6 | | | | |
-| T7 | | | | |
+| T1 | Løst (1 min) | Løst (2,5 min) | Løst (1 min) | 7. desember. Oppgave 2 er vurdert av to (Idun og Oda) |
+| T2 | Løst (1,5 min) | Løst (2:59) | Feilet (3 min) | 8. desember. Oppgave 2 er vurdert av tre: Sebastian og Carmen mener at A og B er dekket, mens Idun (testleder) ikke godkjente, fordi svaret kom fra ordlyden i oppgaven og ikke fra appen. Svaret kom innen tidsgrensen. **Avgjort 11. desember: løst** (tre mot en: Sebastian, Carmen og Oda mener at oppgaven er løst, Idun godtar avgjørelsen, men er uenig og mener at den er feilet, se beslutningen under notatene fra T2) |
+| T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av to (Sebastian og Oda) |
+| T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av to (Sebastian og Oda) |
+| T5 | Løst (0:11) | Løst (1:13) | Løst (2:15) | 7. desember. Oppgave 2 er vurdert av to (Oda og Carmen) |
+| T6 | Løst (0:05) | Løst (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3 og statistikken** (løsningsrate og tider), avgjort av hele gruppen 11. desember (#109). Oppgave 2 er vurdert av to (Oda og Sebastian) |
+| T7 | Løst (0:08) | Feilet (3:00) | Feilet (2:58) | 8. desember. Oppgave 2 er vurdert av to (Oda og Sebastian) |
 | T8 | | | | |
+
+### Notater fra T1
+
+| | |
+|---|---|
+| Dato og tid | 7. desember 2026 kl. 11:45 |
+| Testleder og notatfører | Idun |
+| Bakgrunn | Kjemi- og prosessoperatør |
+| Nettleser, PC og vindu | Chrome på Windows, privat vindu |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 1 min | Løst | «Hjul, Armlene, Gassfjærer og Stolfot» | Leste på første del under «Kritiske deler» | |
+| 2 | 2,5 min | Løst | Bestilling forsinket i uke 1 for hjul. Nevner at det er bestilt for seint, at lageret ikke har mottatt i tide, og at Kari må be om raskere levering | Leste under «Alle uker» i tabellen | Godkjent (Idun og Oda) |
+| 3 | 1 min | Løst | «25 rygger, fra uke 2» | Leste under «Alle uker» i tabellen | |
+
+Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er notert.
+
+**Hva testpersonen sa og hva som forvirret:**
+- Brukte litt tid på å forstå innlastingen, siden første del sier at man skal laste ned.
+- Ble usikker på punkt 3, «Velg hva du vil beregne, og beregn», etter at filen var lastet opp. Det er ikke noe å velge, så testpersonen trykket bare Beregn.
+- Syntes det var litt misvisende med «Bestilling forsinket» i bestillingsforslaget, og at «Kritisk del» ikke virket godt nok fremhevet.
+
+### Notater fra T2
+
+| | |
+|---|---|
+| Dato og tid | 8. desember 2026 kl. 18:30 |
+| Testleder og notatfører | Idun |
+| Bakgrunn | Daglig leder |
+| Nettleser, PC og vindu | Edge på Mac, privat vindu |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Feiltype | Vurdering |
+|---|---|---|---|---|---|---|
+| 1 | 1,5 min | Løst | «Hjul, Armlene, Gassfjær eller Stolfot.» | Fant hvor man skulle se det | | |
+| 2 | 2:59 | Løst (avgjort av gruppen 11.12) | Bestillingen kommer for sent, skulle vært sendt før. Mye tekst som skrives igjen. Si ifra at alle ikke får varene sine | Svarte ut fra ordlyden i oppgaven, ikke ved å finne det ut i appen |  | A og B godkjent (Sebastian og Carmen). Ikke godkjent (Idun): svaret er ikke funnet i appen. Rubrikken i avsnitt 6 vurderer bare innholdet i svaret. Uenigheten ble avgjort av gruppen 11.12: løst, tre mot en. Idun godtar avgjørelsen, men er uenig (se under) |
+| 3 | 3 min | Feilet | Ikke noe svar | Leste i resultattabellen og gikk ikke tilbake til Kritiske deler på «første side», så fant ikke svaret | F1 | |
+
+**Beslutning om oppgave 2 (11. desember):** Oppgave 2 for T2 regnes som **løst**. Sebastian, Carmen og Oda mener at oppgaven er løst. **Idun godtar avgjørelsen, men er uenig.** Hun mener fortsatt at oppgaven er feilet, fordi testpersonen ikke sa det som skal til for å få den godkjent, og ba om at uenigheten presiseres her. Det skrev hun til Oda på Teams 11. desember. Standpunktene er bekreftet skriftlig i kommentarene i #105 og #112 og på Teams 11. desember. Begrunnelsen er at begge delene i rubrikken (A og B, avsnitt 6) er dekket, noe Idun skrev i #105 10. desember, og at svaret kom innen tidsgrensen (2:59). Rubrikken ble godkjent av hele gruppen 4. desember og vurderer bare innholdet i svaret, ikke hvordan det ble funnet.
+
+**Metodisk svakhet (Iduns innvending):** Testpersonen svarte ut fra ordlyden i oppgaven og fant ikke svaret ved å bruke appen. Rubrikken fanger ikke opp det. Resultatet for oppgave 2 viser derfor at svaret var riktig, men ikke sikkert at appen gjorde det mulig å finne det. F1, som Idun satte, er tatt bort fordi oppgaven regnes som løst, slik Idun skrev i #105.
+
+Ingen hjelp er notert.
+
+**Hva testpersonen sa og hva som forvirret:**
+- Det kommer ikke godt nok fram at filen er lastet opp, siden det fortsatt er mulig å laste opp. Det var krevende.
+- Mye tekst på første side, så det er vanskelig å få oversikt. Spurte om «Bestillingen skulle vært sendt før uke 1» trenger å stå.
+- Setningen under bestillingsforslag, «Varene kommer ledetiden senere», er rar.
+- Forsto ikke utregningene for hjul (50, 30 og 80).
+- For mange forkortninger man ikke skjønner, og dårlig norsk.
+
+### Notater fra T3
+
+T3 er samme person som P0 i prøvetesten (avsnitt 10). P0 har sett oppgavene før, så tidene kan ikke sammenlignes direkte med de andre. Resultatet kan leses med og uten T3. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), og P0 fikk den opprinnelige i prøvetesten.
+
+| | |
+|---|---|
+| Dato og tid | 7. desember 2026 kl. 13:30 |
+| Testleder og notatfører | Sebastian |
+| Bakgrunn | Som P0 (avsnitt 10): ingen erfaring med innkjøp, middels i Excel, litt praktisk logistikk fra helsefag |
+| Nettleser, PC og vindu | Edge på samme PC som i prøvetesten (avsnitt 10): Lenovo med 1920 × 1200 og 125 % skalering i Windows, maksimert vindu og 100 % zoom |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 0:10 | Løst | «Jeg ser på "Kritiske deler", det er flere kritiske deler, men jeg velger å si hjul siden den er markert rødt og står øverst» | Så rett på Kritiske deler | |
+| 2 | 0:36 | Løst | «Lageret for hjul blir tomt i uke 1, Kari bør bestille hjul nå» | Trykket på Hjul i Kritiske deler, leste forklaringspanelet og formulerte svaret derfra | A og B godkjent (Sebastian og Oda) |
+| 3 | 0:39 | Løst | «Kari må bestille 25 rygger i uke 2» | Brukte bare Bestillingsforslag. Gikk gjennom ukene i ukefilteret til Rygg kom opp første gang, og leste av linja for Rygg | |
+
+Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
+
+**Hva som forvirret, og forslag** (notert av Sebastian). Branchen `brukertest` er frosset til 10. desember, så forslagene vurderes av gruppen etter testuka:
+1. «9 forslag for denne delen» i Kritiske deler bør bli «Totalt 9 bestillingsforslag».
+2. Ny kjøring, punkt 3 (Beregn): så lenge det ikke finnes flere beregninger å velge mellom, trengs ingen tekst i boksen. Forslag: fjern teksten, og gjør knappen Beregn større og plasser den midt i boksen (samme punkt som T1 ble usikker på).
+3. Navnet «Kritiske deler» forvirret noe. Seksjonen forklarer at delene der er kritiske, men det hadde sett mer riktig ut å kalle den «Avvik».
+4. «Bestilling forsinket» og «Mottak forsinket» er vanskelige å skille fra hverandre. Det som skiller dem, er forklaringen av hva som er galt, og den bør beholdes. Forslag: bruk samlebetegnelsen «Kritiske avvik» for de to, og la forklaringen vise forskjellen (T1 syntes også «Bestilling forsinket» var litt misvisende).
+
+### Notater fra T4
+
+T4 hadde ikke sett appen eller oppgavene før. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), som for T1 og T3.
+
+| | |
+|---|---|
+| Dato og tid | 7. desember 2026 kl. 18:00 |
+| Testleder og notatfører | Sebastian |
+| Bakgrunn | Lærer. Ingen kunnskap om fagstoffet, Excel, innkjøp eller planlegging |
+| Nettleser, PC og vindu | Edge på samme PC og med samme vindu som for T3 (avsnitt 10): Lenovo med 1920 × 1200 og 125 % skalering i Windows, maksimert vindu og 100 % zoom |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 0:13 | Løst | «Armlene» | Så på Kritiske deler, trykket på Armlene og svarte | |
+| 2 | 1:06 | Løst | Bestilling forsinket. Kari må sende bestillingen, bestille nå, så fort som mulig, og be om raskere levering | Trykket på Hjul i Kritiske deler og leste forklaringspanelet. Svarte først på hva som er galt, og rullet så opp og ned i panelet før svaret på hva Kari bør gjøre kom | A og B godkjent (Sebastian og Oda) |
+| 3 | 1:29 | Feilet (F1) | «20 rygger i uke 1» | Så litt på Kritiske deler og gikk så til Bestillingsforslag. Der så hun rett på uke 2 og 25 rygger, men gikk videre til resultattabellen. Valgte 20 rygger i uke 1 fordi det står «Bruttobehov» der. Hun var ikke sikker på hva bruttobehov betyr, utover at det er det totale behovet | |
+
+Feiltype på oppgave 3: F1 (satt av testlederen). Ingen hjelp er gitt på noen av oppgavene.
+
+**Hva som forvirret** (notert av Sebastian): på oppgave 3 så testpersonen 25 rygger i uke 2 i Bestillingsforslag, men gikk videre til resultattabellen og svarte ut fra raden «Bruttobehov». Hun var ikke sikker på hva bruttobehov betyr, utover at det er det totale behovet.
+
+**Forslag.** Branchen `brukertest` er frosset til 10. desember, så forslaget vurderes av gruppen etter testuka:
+1. «Uke» bør stå på samme linje som uketallene i resultattabellen.
+
+### Notater fra T5
+
+T5 hadde ikke gjort prøvetesten. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), som for T1, T3 og T4.
+
+| | |
+|---|---|
+| Dato og tid | 7. desember 2026 kl. 20:30 |
+| Testleder og notatfører | Oda |
+| Bakgrunn | Logistikkplanlegger |
+| Nettleser, PC og vindu | Chrome på Windows 11, 1920 × 1080 med 125 % skalering (endret fra 150 %, fordi 150 % gir cirka 1280 × 720 CSS-piksler, under minsteskjermen på 1366 × 768), maksimert vindu og 100 % zoom |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar ordrett | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 0:11 | Løst | «Det er 4 kritiske deler. De er hjul, armlene, gassfjær og stolfot, hvor hjul er mest kritisk» | Fant delene i Kritiske deler | Godkjent (Oda) |
+| 2 | 1:13 | Løst | «Hva som er galt? Da ser jeg på forklaring. 50 hjul før uke 1 og leveransen er forsinket. Det skulle vært bestilt før uke 1, burde vært bestilt en stund tilbake virker det som.» Brukte så tid på å finne ut hva Kari burde gjøre: «Hun må bestille hjul nå, og be om raskere levering» | Åpnet forklaringspanelet og leste derfra | A og B godkjent (Oda og Carmen) |
+| 3 | 2:15 | Løst | «Oi, hvor er ryggene. Der er rygg.» «Første uke er 2, det gjelder 25 rygger.» Bladde så ned til resultattabellen: «Det må sendes i uke 2 for 25 stk» | Fant Rygg i Bestillingsforslag og leste av uke 2 og 25 der. Bladde deretter ned til resultattabellen og bekreftet svaret | Godkjent (Oda) |
+
+Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
+
+**Hva som forvirret, og innspill til rapporten** (notert av Oda). Branchen `brukertest` er frosset til 10. desember, så innspillene vurderes av gruppen etter testuka:
+1. Ukenummeret i resultattabellen oppleves som utydelig (T4 hadde et lignende forslag).
+2. «Ordrefrigivelse» skapte noe usikkerhet for en som ikke jobber med innkjøp.
+
+### Notater fra T6
+
+T6 er et medlem av prosjektgruppen, ikke en testperson rekruttert slik PRD §8.1 sier. T6 kjente appen, oppgavelappene, fasiten og rubrikken på forhånd (lappene og rubrikken ble godkjent av hele gruppen 4. desember), så testen er ikke blind. Den ble gjort som en intern gjennomkjøring og **holdes utenfor SM-3 og statistikken** (løsningsrate og tider). Det avgjorde hele gruppen 11. desember (#109). T6 står her som en intern brukertest. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), som for T1, T3, T4 og T5.
+
+| | |
+|---|---|
+| Dato og tid | 10. desember 2026, ca. kl. 13:20–13:35 |
+| Testleder og notatfører | Ingen fra gruppen. Claude Code leste introduksjonen (avsnitt 4) ordrett og ga lappene én om gangen i en chat, etter avsnitt 3. T6 skrev svarene selv og tok tiden selv |
+| Bakgrunn | Medlem av prosjektgruppen. Kjente appen, oppgavene, fasiten og rubrikken |
+| Nettleser, PC og vindu | Chrome på MacBook, privat vindu. Skjermoppløsning og zoom er ikke bekreftet (avsnitt 3 krever minst 1366 × 768 og 100 % zoom) |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ikke aktuelt (medlem av prosjektgruppen). Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar ordrett (skrevet av T6) | Veien | Vurdering |
+|---|---|---|---|---|---|
+| 1 | 0:05 | Løst | «hjul» | Trykket på Kritiske deler i seksjonsmenyen, som førte rett ned til de fire kritiske delene | |
+| 2 | ca. 0:30 | Løst | «bestillingen er forsinket da den skulle vært sendt før uke 1. Den disponible beholdningen er i negativ beholdning som vil si at det finnes ett større behov enn de har varer til. Kari må da bestille hjul nå og prøve å avklare raskere levering» | Trykket på Hjul i Kritiske deler og leste forklaringspanelet | Godkjent (Oda og Sebastian). A er dekket: «bestillingen er forsinket da den skulle vært sendt før uke 1». B er dekket: «bestille hjul nå» og «avklare raskere levering». Ingenting i svaret er feil. Sebastian var verken testperson eller testleder for T6 (B5). B6 sier at Sebastian ikke kan være en av de to som vurderer oppgave 2, og B6 er ikke formelt endret |
+| 3 | ca. 0:30 | Løst | «rygg som er i frigivelseuke 2 der det skal bestilles inn 25 stk» | Trykket på Bestillingsforslag i seksjonsmenyen, som førte rett ned til lista med alle ukene, og fant Rygg der | |
+
+Ingen hjelp er gitt. Ingen feiltype, siden alle oppgavene ble løst.
+
+**Avvik fra prosedyren:**
+1. Ingen testleder eller notatfører fra gruppen. «Løst» på oppgave 1 og 3 er satt ut fra fasiten i avsnitt 5, ikke av en testleder.
+2. Svarene ble skrevet i chatten, ikke sagt høyt, og T6 tenkte ikke høyt.
+3. Tiden ble tatt av T6 med stoppeklokke, men noen av tidene er avrundet («ca.»).
+4. Lappene ble gitt i chatten, ikke på papir.
+5. Nullstillingen før hver lapp ble gjort av T6 selv, uten at noen kontrollerte den.
+6. Skjermoppløsning og zoom er ikke bekreftet (se over).
+
+**Hva som forvirret:** ingen konkrete observasjoner er notert.
+
+### Notater fra T7
+
+| | |
+|---|---|
+| Dato og tid | 8. desember 2026 ca. kl. 13:00 |
+| Testleder og notatfører | Oda |
+| Bakgrunn | Logistikk og innkjøp, tidligere erfaring med SAP |
+| Nettleser, PC og vindu | Chrome på ASUS (Windows), 1920 × 1200 med 125 % skalering |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja, gitt før oppgavene. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Feiltype | Vurdering |
+|---|---|---|---|---|---|---|
+| 1 | 0:08 | Løst | «Det er hjul» | Bladde ned og så på «Kritiske deler» | | |
+| 2 | 3:00 | Feilet | «Behovet er større enn det som er på lageret, hun må jo bare bestille 20 til da.» Avsluttet med «Jeg vet ikke om jeg skjønte forklaringen» | Klikket på «Se forklaring» etter ca. 40 sekunder og leste i forklaringspanelet | F2 | Ikke godkjent (Oda og Sebastian). A er ikke dekket: svaret sier ikke at bestillingen er for sen eller at det mangler hjul i uke 1, men forklarer en mengdeforskjell (nær «en forklaring av bruttobehovet alene»). B er bare delvis dekket: «bestille 20 til» handler om mengde, ikke om å bestille nå eller be om raskere levering |
+| 3 | 2:58 | Feilet | Sa først «Hun må bestille i uke 2, 25 stk», men endret svaret til «Sende bestilling i uke 1 da» rett før tiden var ute | Bladde mellom «Bestillingsforslag» og resultattabellen | F2 | Det endelige svaret (uke 1) er feil. Mengden (25) var riktig |
+
+Ingen hjelp er notert. Testpersonen hadde ikke gjort prøvetesten 5.12.
+
+**Hva testpersonen sa og hva som forvirret:**
+- Leste ikke «Før kjøring» og veiledningen før oppgavene. Sa selv etter testen at det hadde vært lettere å forstå hva man skulle se etter hvis hun hadde fått bla litt først.
+- Var usikker på om hun forsto forklaringen i oppgave 2.
+- Gikk fra riktig frigivelsesuke (uke 2) til uke 1 i oppgave 3 rett før tiden var ute.
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 

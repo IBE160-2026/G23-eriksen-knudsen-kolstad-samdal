@@ -193,7 +193,9 @@ describe('Panelet (Forklaringspanel.tsx) med testeksempel 01', () => {
     expect(t).toContain('Komponent')
   })
 
-  it('ingen tekst i panelet inneholder undefined, NaN eller null, for alle mål i testeksempel 01 og 04', () => {
+  // Testen tegner panelet for hvert mål i testeksempel 01 og 04 (hver del, rad og celle). Alene tar den under 1 s, men i hele
+  // suiten, med en worker per testfil, har den brukt 4–7 s og gått over standardgrensen på 5 s. Derfor egen tidsgrense.
+  it('ingen tekst i panelet inneholder undefined, NaN eller null, for alle mål i testeksempel 01 og 04', { timeout: 30_000 }, () => {
     for (const resultat of [R01, R04]) {
       for (const d of resultat.deler) {
         const v = d.del.varenummer

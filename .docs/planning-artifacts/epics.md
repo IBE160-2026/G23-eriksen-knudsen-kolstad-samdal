@@ -166,7 +166,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 **Introduksjon, startside og opplasting**
 
 - **UX-DR6 Introduksjonsside:** stor flate med overskrift (40 px), to korte avsnitt, primærknappen «Kom i gang» til startsiden, og de tre stegene i tre bokser. Vises første besøk (`cosi-mrp:intro-sett`), og ved hvert besøk hvis lagring er blokkert.
-- **UX-DR7 Startside med veiledning:** h1 «Ny kjøring» og setningen om ett ferdigprodukt per fil rett under. Tre nummererte kort: (1) «Fyll ut Excel-malen» med «Last ned Excel-malen» og «Last ned testeksempel 01» som `download`-lenker, (2) «Last opp filen», (3) «Velg hva du vil beregne, og beregn». Opplastingssonen, radiogruppen og Beregn er synlige uten rulling i 1366 × 630 px når det ikke vises feil. Med feiloppsummering (UX-DR11) ruller Kari ned til opplastingen (vedtatt av gruppen 26.11).
+- **UX-DR7 Startside med veiledning:** h1 «Ny kjøring» og setningen om ett ferdigprodukt per fil rett under. Tre nummererte kort: (1) «Fyll ut Excel-malen» med «Last ned Excel-malen» og «Last ned testeksempel 01» som `download`-lenker, (2) «Last opp filen», (3) «Beregn». Opplastingssonen, radiogruppen og Beregn er synlige uten rulling i 1366 × 630 px når det ikke vises feil. Med feiloppsummering (UX-DR11) ruller Kari ned til opplastingen (vedtatt av gruppen 26.11).
 - **UX-DR8 Opplastingssone:** dra og slipp pluss ekte `<button>` «Velg fil» som åpner skjult `<input type="file" accept=".xlsx">`, med fokus tilbake etter dialogen. Begge veier går gjennom samme kontroll. Valgt fil vises med navn. Flere filer sluppet: ingen brukes, med melding. Feil i hele filen vises i sonen, og filvalget nullstilles, så samme filnavn kan velges på nytt. Valgt-tone når en fil dras over.
 - **UX-DR9 Valg av beregning:** `fieldset` «Hva vil du beregne?» med Bestillingsplan (forhåndsvalgt), Produksjonskapasitet og Begge, hver med én linje hjelpetekst fra EXPERIENCE.md. Forrige valg står igjen ved «Last opp ny fil» og etter valideringsfeil. Skjult når `VITE_KAPASITET` er av, og da gir Beregn bestillingsplanen.
 - **UX-DR10 Beregn:** deaktiveres aldri. Uten fil: «Velg en fil først.» og fokus til «Velg fil». Under kjøring vises «Leser filen …» og så «Beregner …» i statusregionen, uten overlegg eller spinner, og nytt klikk starter ingen ny kjøring.
@@ -515,7 +515,7 @@ slik at jeg kommer i gang uten hjelp fra utviklerne.
 **Gitt** startsiden (`#/ny-kjoring`)
 **Når** den vises
 **Så** er h1 «Ny kjøring», og rett under står «Hver fil gjelder ett ferdigprodukt. Lageret for deler som brukes i flere ferdigprodukter, må du fordele mellom filene selv.» (FR-27, UX-DR7)
-**Og** under står de tre nummererte kortene «Fyll ut Excel-malen», «Last opp filen» og «Velg hva du vil beregne, og beregn»
+**Og** under står de tre nummererte kortene «Fyll ut Excel-malen», «Last opp filen» og «Beregn»
 **Og** det første kortet sier at arket Veiledning i malen forklarer utfyllingen
 
 **Gitt** det første kortet
@@ -1215,7 +1215,7 @@ slik at jeg vet hva jeg må bestille eller sette i produksjon denne uka.
 **Når** den vises
 **Så** står alle forslagene i én liste med fast høyde og egen rulling, sortert etter frigivelsesuke og så stykklisterekkefølge (FR-17, UX-DR18)
 **Og** kolonnene er Frigivelsesuke, Varenummer, Beskrivelse, Mengde, Innkjøp eller produksjonsordre og Forfalt
-**Og** over listen står «Frigivelsesuke er uka du må sende bestillingen eller starte produksjonen. Varene kommer ledetiden senere. Forfalt betyr at noe av mengden skulle vært bestilt før uke 1.»
+**Og** over listen står «Frigivelsesuke er uka du må sende bestillingen eller starte produksjonen. Varene kommer når ledetiden er gått. Forfalt betyr at noe av mengden skulle vært bestilt før uke 1.»
 **Og** radene i uke 1 har `accent-soft`, og en kritisk del har symbolet for eksepsjonen ved beskrivelsen
 
 **Gitt** et forslag med forfalt mengde
