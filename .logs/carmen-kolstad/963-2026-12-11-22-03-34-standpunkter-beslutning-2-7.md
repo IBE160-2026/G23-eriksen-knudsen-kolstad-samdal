@@ -44,3 +44,43 @@ Carmens standpunkter, publisert i [#114](https://github.com/IBE160-2026/G23-erik
 - Gruppen tar stilling til beslutning 2, 3, 4, 5 og 7 innen søndag 13.12.
 - Sebastian svarer om feiltypen for T4, og Oda om T7.
 - Når gruppen har avgjort: oppdatere avsnitt 11 (#119) og proposal-en etter vedtakene.
+
+## 2026-12-11 kl. 22:48 — Carmen Kolstad
+
+### Oppgave
+Sammenligne svarene fra Sebastian (#114, kl. 22:37) og Oda (#114, kl. 21:57) med Carmens standpunkter. Sjekke svar fra Idun og status på #120. Ingen endringer på GitHub eller i prosjektdokumentasjonen.
+
+### Plan
+- Hente alle kommentarer i #114, #119 og #120 fra Oda og Idun etter kl. 20:00, og sammenligne svarene beslutning for beslutning.
+
+### Resultat
+Odas svar kom kl. 21:57, seks minutter før Carmens kommentar kl. 22:03. Det ble ikke fanget opp før nå (se rettelsen i [962](962-2026-12-11-22-13-23-intern-gjennomgang-pr120.md)). **Idun har ikke svart på 2, 3, 4, 5 og 7.** Ingenting er vedtatt.
+
+| Beslutning | Sebastian | Oda | Carmen |
+|---|---|---|---|
+| 2 (B5 og B6) | De opprinnelige vurderingene står, og oppgave 2 vurderes ikke på nytt. B6 oppdateres til slik det faktisk ble gjort. Svakheten gjelder også ham (T3 og T4) | Samme. B5 forblir et forslag. Oppgave 2 skal beskrives som på grensen | Vurderingene står, og det dokumenteres som en begrensning. Åpen for en ekstra kontroll, holdt adskilt |
+| 3, T4 | F2 (testleder, «ikke noe å legge til utover notatet»). Ber Carmen føre det inn i #119 | F2 | F2, hvis testlederen er enig |
+| 3, T7 | F2, med mindre Oda så en ren lesefeil | Ikke svart (testleder for T7) | F2, med mindre Oda bekrefter F3 |
+| 3, T2 | F1 | Ikke nevnt | F1 |
+| 4 (ny test) | (a), og ny test som videre arbeid | (a). Åpen for (b) hvis det er testpersoner klare mandag | A, med C som videre arbeid. Åpen for B |
+| 5 (reserveplan) | Ja, med Carmens presiseringer | Godkjent som den står (svarte før presiseringene) | B, med presiseringer |
+| 7 (andre funn) | Enig med Carmen, «Kritiske deler» beholdes | Videre arbeid i `issues.md` og rapporten, ingen endringer | Hvert funn vurderes for seg, ingen endringer |
+
+- **Enige:** På 2, 3 (T4 og T2), 4 og 7 er Sebastian, Oda og Carmen enige i alt vesentlig.
+- **Ikke avklart:**
+  - Idun, på alle fem.
+  - Odas vurdering av T7.
+  - Om Oda godtar presiseringene til reserveplanen.
+  - Hvordan B6 oppdateres.
+  - Hvem som skriver vurderingen av funnene i rapporten.
+- **Ansvar:** Sebastian tar full testing på endelig `main` mandag. README-testen og rapporten har fortsatt ingen ansvarlig.
+- **Carmens fremgangsmåte når beslutningene er avklart:** Den er ikke gjennomført, og ingenting er endret ennå.
+  - T4 endres til F2 i resultattabellen og i oppsummeringen i #119, med en datert begrunnelse. Det opprinnelige testnotatet beholdes.
+  - B6 i `gruppens-avklaringer-2026-12-01.md` får en datert merknad, og det opprinnelige vedtaket fra 4.12 skrives ikke om.
+  - T7 forblir F2 inntil videre.
+- **Ikke gjort:** #119, proposal-en og annen prosjektdokumentasjon er ikke endret. Oda har fortsatt ansvaret for gjennomgangen av #120.
+
+### Åpne punkter
+- Vente på Iduns standpunkter til beslutning 2, 3, 4, 5 og 7.
+- Vente på Odas vurdering av T7 (F2 eller F3), og på om hun godtar presiseringene til reserveplanen.
+- Når beslutningene er avklart: endre T4 til F2 i #119, med en datert begrunnelse, og legge en datert merknad til B6.
