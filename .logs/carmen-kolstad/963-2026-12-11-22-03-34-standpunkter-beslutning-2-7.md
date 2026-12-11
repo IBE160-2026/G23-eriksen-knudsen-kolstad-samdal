@@ -119,3 +119,38 @@ Idun sa at ingenting venter på henne. Kontrollere det mot all kommentarhistorik
 ### Åpne punkter
 - Odas vurdering av T7 (valgfri, F2 står uten svar) og om hun godtar presiseringene til reserveplanen.
 - Innarbeide beslutningene i #119 (forberedes nå, og vises Carmen før commit).
+
+## 2026-12-11 kl. 23:58 — Carmen Kolstad
+
+### Oppgave
+Føre gruppebeslutningene 2–5 og 7 fra 11.12 inn i #119, uten å endre proposal-en før #120 er flettet. Carmen godkjente endringene, commit, push og ny PR-beskrivelse. Ikke flett, og ikke be Idun om ny gjennomgang ennå.
+
+### Plan
+- Kartlegge hvilke dokumenter som berøres, og hva som overlapper med #120.
+  - #120 rører ikke `brukertest-resultat.md` eller `gruppens-avklaringer-2026-12-01.md`.
+  - Proposal-en vente, fordi #120 endrer statusen og rad 1 og 6.
+- Vise endringene og diffen til Carmen, kontrollere og så committe.
+
+### Resultat
+- **Commit `da94320`** på `docs/brukertest-avsnitt-11`, pushet til #119. Den endrer to filer:
+  - `brukertest-resultat.md`:
+    - T4 på oppgave 3 viser «Feilet (F2, endret fra F1 11.12, se under)». Et nytt avsnitt, «Feiltypen endret til F2 (11. desember)», har begrunnelsen. Linjen «Feiltype på oppgave 3: F1 (satt av testlederen)» og notatet er uendret.
+    - Oppsummeringen sier «F1 (T2) og F2 (T4 og T7)».
+    - Nytt avsnitt om reserveplanen. Den vedtatte delen og presiseringene står for seg, og det står at Oda ikke har svart på presiseringene.
+    - Iduns uenighet om T2 står.
+    - B5 og B6 er avgjort, og det er en metodisk begrensning.
+    - T7 beholder F2 inntil videre.
+    - Ingen ny test.
+    - Andre funn blir videre arbeid. Teksten sier bare det alle fire er enige om, ikke at hvert funn vurderes for seg.
+  - `gruppens-avklaringer-2026-12-01.md`: «Merknad 11. desember» er lagt til B5 og B6. Vedtaket fra 4.12 er uendret.
+- **Siste kontroll:**
+  - Feiltypene i hele fila stemmer: oppgave 3 har F1 (T2), F2 (T4) og F2 (T7), og oppgave 2 har F2 (T7).
+  - Ingen tall er endret.
+  - Filene og #84, #109, #112, #114 og #119 finnes, og numrene på beslutningene stemmer med proposal-en.
+  - `git diff --check` er rent.
+- **PR-beskrivelsen i #119** er oppdatert med gruppebeslutningene, unntaket for feiltypen for T4, den nye fila, og at proposal-en oppdateres etter #120.
+- **#119:** Tre Vercel-sjekker er grønne. Den er ikke flettet.
+- **Ikke gjort:** Proposal-en er ikke endret. Idun er ikke bedt om ny gjennomgang.
+
+### Åpne punkter
+- Når #120 er flettet: oppdatere #119 fra `main`, løse konflikten i proposal-en, oppdatere tabellen over beslutninger og statusen, føre inn rad 3 og 4, og endre tiltakene til gjennomført. Be deretter Idun om én samlet ny gjennomgang.
