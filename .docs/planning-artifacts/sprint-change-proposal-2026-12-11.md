@@ -222,7 +222,7 @@ Planen, ansvaret og kontrollene står i del 5.
 | 11.12 | Godkjenne forslaget, sette ansvarlige og ta stilling til beslutningene øverst. Ansvarlige og planen ble godkjent 11.12 (beslutning 1 og 6) | Gruppen |
 | 12.12 | PR for forslag 1 og 2, med tester og forslag 4, i én PR til `main` (`bmad-build`). Kontroll: `tsc -b`, lint, `npm test` og **hele e2e-suiten** i Chromium og Firefox (flere av testene, blant annet for forklaringspanelet, hopp til forklaringen, ytelse og tastatur i resultattabellen, måler layouten, og hjelpeteksten skyver tabellen ned). I tillegg en visuell kontroll av resultattabellen i både 1366 × 630 og 1366 × 768. Starter 11.12 kveld, PR-en er klar senest lørdag 12.12 kveld | Sebastian |
 | 12.–13.12 | Gjennomgang så fort PR-en er klar, med den visuelle kontrollen i 1366 × 630 og 1366 × 768 på forhåndsvisningen. Fletting senest søndag 13.12 kveld (AD-18: en PR som har ventet mer enn ett døgn på ny gjennomgang etter at forfatteren har svart, kan godkjennes av hvem som helst andre i gruppen) | Oda, med Idun som reserve |
-| 12.–13.12 | NVDA-kontroll av hjelpeteksten på forhåndsvisningen (akseptansekriteriet i Story 2.7) | Carmen, hvis NVDA er tilgjengelig |
+| 12.–13.12 | NVDA-kontroll av hjelpeteksten på forhåndsvisningen (akseptansekriteriet i Story 2.7), sammen med gjennomgangen | Oda (foreslått av Carmen 11.12, som jobber på Mac. Ikke bekreftet av Oda ennå) |
 | 12.–13.12 | Avsnitt 11 etter forslag 3, som egen PR. Alt unntatt nr. 3 og 4 i endringstabellen kan skrives med en gang. Nr. 3 og 4 legges inn når PR-en for forslag 1 og 2 er flettet. 13.12 er anbefalt tidspunkt for beslutningen om en ny test (beslutning 4) | Carmen skriver, Idun gjennomgår |
 | 14.12 | Buffer: avsluttende kvalitetssikring og eventuelle rettelser. Rapporten tar med SM-3-resultatet og de metodiske forholdene. Forslag til reserveplan kl. 12, hvis gruppen godkjenner den (beslutning 5) | Gruppen |
 | 15.12 | Innlevering kl. 15:00 | – |
@@ -231,7 +231,7 @@ Planen, ansvaret og kontrollene står i del 5.
 
 **Avvik fra forslag 2 og 4 i PR-en for forslag 1 og 2** (funn 1 og 2 i #114, issuecomment-7632647690):
 
-- Andre setning i hjelpeteksten er «**Planlagte ordremottak** viser når varene fra forslagene kommer.» til Carmen har svart på funn 1, fordi «viser når varene kommer» også passer på raden Planlagte mottak. Sebastian ba om svar innen lørdag 12.12 formiddag (issuecomment-7633249072). Teksten står ett sted i `nb.ts` (`resultat.tabell.hjelp`). Endres den, endres også akseptansekriteriet i Story 2.7, EXPERIENCE.md og testene.
+- Andre setning i hjelpeteksten er «**Planlagte ordremottak** viser når varene fra forslagene kommer.», fordi «viser når varene kommer» også passer på raden Planlagte mottak. Carmen godkjente teksten 11.12 (issuecomment-7633402631). Den står ett sted i `nb.ts` (`resultat.tabell.hjelp`).
 - Akseptansekriteriet om skjermleseren sier at hjelpeteksten er knyttet til tabellen med `aria-describedby`, og at det er prøvd i NVDA. Det lover ikke at skjermleseren leser teksten når fokus kommer inn i rutenettet, siden det ikke er sikkert med `aria-describedby` på tabellen.
 
 **Den visuelle kontrollen er bestått** når hjelpeteksten står på en egen linje i full bredde uten å dekke eller klemme verktøylinja, og minst én hel del (alle seks radene) er synlig under ukeoverskriften når Resultattabell velges i seksjonsmenyen, i både 1366 × 630 og 1366 × 768.

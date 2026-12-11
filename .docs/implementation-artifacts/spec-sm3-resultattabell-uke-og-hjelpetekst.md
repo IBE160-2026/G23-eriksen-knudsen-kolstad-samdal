@@ -71,6 +71,7 @@ context:
 - E2e-testen for SM-3 i `e2e/resultattabell.spec.ts` dekker kriteriet for bestått visuell kontroll i begge vinduene, filter på, `aria-describedby` og navnet «Uke 3».
 - Første kjøring av hele e2e-suiten: 432 av 434 besto. `hopp-til-forklaringen.spec.ts:473` feilet i Firefox for 300-022 og 300-005: `del-markert` (1,6 s) var borte før kontrollen under full last. Filen besto alene i Firefox (36 av 36). Testen er ikke endret i denne PR-en.
 - `.tabellomrade` `max-height` er endret fra `- 120px` til `- 170px` etter gjennomgangen (se triage). Målt i Chromium etter hopp fra seksjonsmenyen: bunnen av området sto 12 px over vinduet før endringen, 39 px under med hjelpeteksten (43 px høy), og i vinduet med 170 px.
+- Etter PR-en: Carmen hadde allerede godkjent hjelpeteksten 11.12 kl. 21:17 (issuecomment-7633402631), og ba Oda ta NVDA-kontrollen fordi hun jobber på Mac. Kommentaren i `nb.ts` og del 5 er rettet. Teksten er uendret.
 - Etter rettelsene: `tsc -b`, lint, 1622 enhetstester og hele e2e-suiten (434 av 434 i Chromium og Firefox) er grønne.
 - Skjermbilder i Chromium og Firefox, 1366 × 630 og 1366 × 768: hjelpeteksten står på to linjer i full bredde, «Uke» står til høyre i hjørnet, og hele 100-002 med seks rader er synlig.
 

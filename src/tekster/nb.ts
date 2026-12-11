@@ -832,7 +832,7 @@ export const resultat = {
     ukeOrd: 'Uke',
     /**
      * Hjelpeteksten over tabellen (SM-3, `sprint-change-proposal-2026-12-11.md`, forslag 2). Hver setning starter med et radnavn,
-     * som hentes fra `rader` og står i fet. «… fra forslagene kommer» er midlertidig til Carmen har svart (funn 1 i #114).
+     * som hentes fra `rader` og står i fet. «… fra forslagene kommer» skiller raden fra Planlagte mottak (funn 1 i #114, godkjent av Carmen).
      */
     hjelp: [
       { rad: 'planlagteOrdrefrigivelser', tekst: 'viser hvor mye du må bestille eller sette i produksjon, og i hvilken uke, som i Bestillingsforslag.' },
