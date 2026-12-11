@@ -126,6 +126,7 @@
 - [ ] 2026-12-11 [arbeidsfordeling-sm3](965-2026-12-11-21-17-18-arbeidsfordeling-sm3.md) — Oda bekrefter gjennomgangen, den visuelle kontrollen og NVDA-kontrollen av Sebastians PR, eller noen andre med Windows tar NVDA
 - [ ] 2026-12-11 [arbeidsfordeling-sm3](965-2026-12-11-21-17-18-arbeidsfordeling-sm3.md) — Ansvarlige for full testing på endelig main, README-testen og rapporten er ikke satt
 - [ ] 2026-12-11 [arbeidsfordeling-sm3](965-2026-12-11-21-17-18-arbeidsfordeling-sm3.md) — Beslutning 2, 3, 4, 5 og 7 i #114 besvares innen søndag 13.12
-- [ ] 2026-12-11 [arbeidsfordeling-sm3](965-2026-12-11-21-17-18-arbeidsfordeling-sm3.md) — Carmen skriver avsnitt 11 i brukertest-resultat.md som egen PR (Idun gjennomgår), med presiseringen av beslutning 2
+- [x] 2026-12-11 [arbeidsfordeling-sm3](965-2026-12-11-21-17-18-arbeidsfordeling-sm3.md) — Carmen skriver avsnitt 11 i brukertest-resultat.md som egen PR (Idun gjennomgår), med presiseringen av beslutning 2 (løst 2026-12-11: skrevet i #119 og godkjent av Idun 21:31. Rad 3 og 4 står i et eget åpent punkt, se [964](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md))
 - [ ] 2026-12-11 [brukertest-avsnitt-11](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md) — Rad 3 og 4 i endringstabellen føres inn i #119 når Sebastians PR for forslag 1 og 2 er flettet, og forbedringstiltakene endres fra planlagt til gjennomført
 - [ ] 2026-12-11 [brukertest-avsnitt-11](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md) — Avsnitt 11 oppdateres hvis gruppen avgjør beslutning 2, 3, 4 eller 7
+- [ ] 2026-12-11 [brukertest-avsnitt-11](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md) — Feiltypen for T7 på oppgave 3 (F2 eller F3, Iduns merknad i #119) bør tas med i beslutning 3 sammen med T4
