@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember, og T6 10. desember. T6 holdes utenfor SM-3 til gruppen har avklart det)
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember, T7 8. desember og T6 10. desember. T6 holdes utenfor SM-3 til gruppen har avklart det)
 created: 2026-12-01
 updated: 2026-12-10
 ---
@@ -231,7 +231,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av to (Sebastian og Oda) |
 | T5 | Løst (0:11) | Løst (1:13) | Løst (2:15) | 7. desember. Oppgave 2 er vurdert av to (Oda og Carmen) |
 | T6 | Løst (0:05) | Løst (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3** til gruppen har avklart det. Oppgave 2 er vurdert av to (Oda og Sebastian) |
-| T7 | | | | |
+| T7 | Løst (0:08) | Feilet (3:00) | Feilet (2:58) | 8. desember. Oppgave 2 er vurdert av to (Oda og Sebastian) |
 | T8 | | | | |
 
 ### Notater fra T1
@@ -361,6 +361,29 @@ Ingen hjelp er gitt. Ingen feiltype, siden alle oppgavene ble løst.
 6. Skjermoppløsning og zoom er ikke bekreftet (se over).
 
 **Hva som forvirret:** ingen konkrete observasjoner er notert.
+
+### Notater fra T7
+
+| | |
+|---|---|
+| Dato og tid | 8. desember 2026 ca. kl. 13:00 |
+| Testleder og notatfører | Oda |
+| Bakgrunn | Logistikk og innkjøp, tidligere erfaring med SAP |
+| Nettleser, PC og vindu | Chrome på ASUS (Windows), 1920 × 1200 med 125 % skalering |
+| Samtykke og kontroll før oppgave 1 | Samtykke: ja, gitt før oppgavene. Kontrollen før oppgave 1 ble gjort |
+
+| Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Feiltype | Vurdering |
+|---|---|---|---|---|---|---|
+| 1 | 0:08 | Løst | «Det er hjul» | Bladde ned og så på «Kritiske deler» | | |
+| 2 | 3:00 | Feilet | «Behovet er større enn det som er på lageret, hun må jo bare bestille 20 til da.» Avsluttet med «Jeg vet ikke om jeg skjønte forklaringen» | Klikket på «Se forklaring» etter ca. 40 sekunder og leste i forklaringspanelet | F2 | Ikke godkjent (Oda og Sebastian). A er ikke dekket: svaret sier ikke at bestillingen er for sen eller at det mangler hjul i uke 1, men forklarer en mengdeforskjell (nær «en forklaring av bruttobehovet alene»). B er bare delvis dekket: «bestille 20 til» handler om mengde, ikke om å bestille nå eller be om raskere levering |
+| 3 | 2:58 | Feilet | Sa først «Hun må bestille i uke 2, 25 stk», men endret svaret til «Sende bestilling i uke 1 da» rett før tiden var ute | Bladde mellom «Bestillingsforslag» og resultattabellen | F2 | Det endelige svaret (uke 1) er feil. Mengden (25) var riktig |
+
+Ingen hjelp er notert. Testpersonen hadde ikke gjort prøvetesten 5.12.
+
+**Hva testpersonen sa og hva som forvirret:**
+- Leste ikke «Før kjøring» og veiledningen før oppgavene. Sa selv etter testen at det hadde vært lettere å forstå hva man skulle se etter hvis hun hadde fått bla litt først.
+- Var usikker på om hun forsto forklaringen i oppgave 2.
+- Gikk fra riktig frigivelsesuke (uke 2) til uke 1 i oppgave 3 rett før tiden var ute.
 
 **Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
 
