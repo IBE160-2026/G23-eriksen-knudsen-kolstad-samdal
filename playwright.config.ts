@@ -7,6 +7,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
+  // 10 s i stedet for standard 5 s for hver `expect`. Under høy belastning kan beregningen i Firefox bruke over 5 s før
+  // Resultat vises (5 av 500 kjøringer av opplasting.spec.ts 7.12, alle i løpet av 85 s), og sensor kan ha en tregere
+  // maskin. Ingen retry: en test som feiler, feiler fortsatt, den bruker bare lenger tid på det.
+  expect: { timeout: 10_000 },
   reporter: 'list',
   use: {
     baseURL: 'http://localhost:4173',

@@ -1292,6 +1292,45 @@ h2[tabindex='-1']:focus {
   padding-right: calc(var(--spacing-panel-width) + var(--spacing-4));
 }
 
+/* Med panelet til høyre er kjøringslinjen for smal til at horisont, fil, tidspunkt og lagring står på én linje ved siden av
+   de to knappene. Da står produktnavnet og knappene på første rad og opplysningene på en egen rad i full bredde, og
+   seksjonsmenyen står 8 px under. Ellers brytes opplysningene over to linjer, linjen blir 22 px høyere, og eksepsjonskortet
+   for Hjul får ikke plass i panelet i 1366 × 630 (#87). Det skjedde da «Eksporter til Excel» kom i linjen (#70).
+   Under 1200 px er panelet et ark, og linjen er som ellers. */
+@media (min-width: 1200px) {
+  .resultatside:has(.forklaringspanel) .kjoringslinje {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--spacing-4);
+    row-gap: 2px;
+  }
+
+  .resultatside:has(.forklaringspanel) .kjoringslinje-innhold {
+    display: contents;
+  }
+
+  .resultatside:has(.forklaringspanel) .kjoringslinje-produkt {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .resultatside:has(.forklaringspanel) .kjoringslinje-knapper {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .resultatside:has(.forklaringspanel) .kjoringslinje-meta,
+  .resultatside:has(.forklaringspanel) .kjoringslinje-statusmelding,
+  .resultatside:has(.forklaringspanel) .seksjonsmeny {
+    grid-column: 1 / -1;
+  }
+
+  .resultatside:has(.forklaringspanel) .seksjonsmeny {
+    margin-top: calc(var(--spacing-2) - 2px);
+  }
+}
+
 /* Fast til høyre under kjøringslinjen, med egen rulling. Høyrekanten følger høyrekanten av innholdet, som er høyst
    1500 px bredt (.visning) og står etter appmenyen (232 px). Toppen står 16 px under underkanten av kjøringslinjen, som
    Resultatside oppdaterer når siden rulles, så hele eksepsjonskortet for Hjul får plass i 1366 × 630 (#87). */

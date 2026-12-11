@@ -52,5 +52,5 @@ Laget 17.11.2026 for Odas prototype `ux-prototype-2026-11-17-v3` med standardval
 
 ## Annet funnet under gjennomgangen
 
-- **!** `.docs/planning-artifacts/architecture/technology.md` beskriver et annet prosjekt (Pytagoras-nettsiden med Stripe, Vipps og Supabase), ikke COSI - MRP. Fila bør fjernes eller erstattes før arkitektursteget.
+- **!** `.docs/planning-artifacts/architecture/technology.md` beskriver et annet prosjekt (Pytagoras-nettsiden med Stripe, Vipps og Supabase), ikke COSI - MRP. Fila bør fjernes eller erstattes før arkitektursteget. (Løst 7.12: fila er slettet i #93.)
 - Carmens `EXPERIENCE.md` og `DESIGN.md` finnes bare på `Carmen/Branch`, ikke på `main`. Det er ikke avgjort hvilken UX som er gjeldende.
