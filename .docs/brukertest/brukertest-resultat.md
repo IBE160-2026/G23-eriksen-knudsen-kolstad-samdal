@@ -1,8 +1,8 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember, T2 og T7 8. desember og T6 10. desember. T6 holdes utenfor SM-3 til gruppen har avklart det)
+status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember, T2 og T7 8. desember og T6 10. desember. T6 holdes utenfor SM-3 og statistikken (avgjort av gruppen 11. desember, #109))
 created: 2026-12-01
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Brukertest (SM-3, Story 3.5)
@@ -230,7 +230,7 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T3 | Løst (0:10) | Løst (0:36) | Løst (0:39) | 7. desember. Gjorde prøvetesten 5.12 (P0). Oppgave 2 er vurdert av to (Sebastian og Oda) |
 | T4 | Løst (0:13) | Løst (1:06) | Feilet (1:29) | 7. desember. Oppgave 2 er vurdert av to (Sebastian og Oda) |
 | T5 | Løst (0:11) | Løst (1:13) | Løst (2:15) | 7. desember. Oppgave 2 er vurdert av to (Oda og Carmen) |
-| T6 | Løst (0:05) | Løst (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3** til gruppen har avklart det. Oppgave 2 er vurdert av to (Oda og Sebastian) |
+| T6 | Løst (0:05) | Løst (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3 og statistikken** (løsningsrate og tider), avgjort av hele gruppen 11. desember (#109). Oppgave 2 er vurdert av to (Oda og Sebastian) |
 | T7 | Løst (0:08) | Feilet (3:00) | Feilet (2:58) | 8. desember. Oppgave 2 er vurdert av to (Oda og Sebastian) |
 | T8 | | | | |
 
@@ -359,7 +359,7 @@ Ingen feiltype (alle oppgavene ble løst), og ingen hjelp er gitt.
 
 ### Notater fra T6
 
-T6 er et medlem av prosjektgruppen, ikke en testperson rekruttert slik PRD §8.1 sier. T6 kjente appen, oppgavelappene, fasiten og rubrikken på forhånd (lappene og rubrikken ble godkjent av hele gruppen 4. desember), så testen er ikke blind. Den ble gjort som en intern gjennomkjøring og **holdes utenfor SM-3** til gruppen har avklart om den skal telle. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), som for T1, T3, T4 og T5.
+T6 er et medlem av prosjektgruppen, ikke en testperson rekruttert slik PRD §8.1 sier. T6 kjente appen, oppgavelappene, fasiten og rubrikken på forhånd (lappene og rubrikken ble godkjent av hele gruppen 4. desember), så testen er ikke blind. Den ble gjort som en intern gjennomkjøring og **holdes utenfor SM-3 og statistikken** (løsningsrate og tider). Det avgjorde hele gruppen 11. desember (#109). T6 står her som en intern brukertest. Lapp 2 hadde den nye teksten (funn 2 i avsnitt 10), som for T1, T3, T4 og T5.
 
 | | |
 |---|---|
