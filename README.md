@@ -49,6 +49,8 @@ npx playwright install chromium firefox   # én gang: nettleserne til testene i 
 
 På Linux kan Playwright også trenge systempakker til nettleserne. Bruk da `npx playwright install --with-deps chromium firefox`.
 
+**På Windows:** de lengste filstiene i repoet er 121 tegn, og Windows stopper ved 260 tegn i hele stien. Klon derfor til en kort mappe, for eksempel `C:\prosjekter`. Får du «Filename too long», klon på nytt med `git clone -c core.longpaths=true …` (eller kjør `git config --global core.longpaths true` først).
+
 **Kommandoer:**
 
 | Kommando | Hva den gjør |
