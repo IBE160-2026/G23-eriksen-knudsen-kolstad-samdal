@@ -130,3 +130,5 @@
 - [ ] 2026-12-11 [brukertest-avsnitt-11](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md) — Rad 3 og 4 i endringstabellen føres inn i #119 når Sebastians PR for forslag 1 og 2 er flettet, og forbedringstiltakene endres fra planlagt til gjennomført
 - [ ] 2026-12-11 [brukertest-avsnitt-11](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md) — Avsnitt 11 oppdateres hvis gruppen avgjør beslutning 2, 3, 4 eller 7
 - [ ] 2026-12-11 [brukertest-avsnitt-11](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md) — Feiltypen for T7 på oppgave 3 (F2 eller F3, Iduns merknad i #119) bør tas med i beslutning 3 sammen med T4
+- [ ] 2026-12-11 [standpunkter-beslutning-2-7](963-2026-12-11-22-03-34-standpunkter-beslutning-2-7.md) — Sebastian svarer om feiltypen for T4 (F1 eller F2), og Oda om T7 (F2 eller F3), i #114
+- [ ] 2026-12-11 [standpunkter-beslutning-2-7](963-2026-12-11-22-03-34-standpunkter-beslutning-2-7.md) — Når gruppen har avgjort beslutning 2, 3, 4, 5 og 7: oppdater avsnitt 11 (#119) og proposal-en etter vedtakene
