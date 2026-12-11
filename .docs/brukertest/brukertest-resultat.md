@@ -1,6 +1,6 @@
 ---
 title: COSI - MRP Brukertest (SM-3): prosedyre, oppgaver og resultat
-status: utkast. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember, og brukertesten pågår (T1, T3, T4 og T5 er ført inn 7. desember, T2 og T7 8. desember og T6 10. desember. T6 holdes utenfor SM-3 og statistikken (avgjort av gruppen 11. desember, #109))
+status: brukertesten er gjennomført 7.–10. desember (T1, T3, T4 og T5 7. desember, T2 og T7 8. desember og T6 10. desember), og testresultatet er oppsummert i avsnitt 11. Introduksjonen er godkjent 3.–4. desember. Lappene og rubrikken er godkjent av hele gruppen 4. desember. Prøvetesten er gjort 5. desember. T6 holdes utenfor SM-3 og statistikken (avgjort av gruppen 11. desember, #109). Forbedringstiltakene i resultattabellen (sprint-change-proposal-2026-12-11.md, forslag 1 og 2) er planlagt, ikke gjennomført
 created: 2026-12-01
 updated: 2026-12-11
 ---
@@ -9,7 +9,7 @@ updated: 2026-12-11
 
 Dette dokumentet er prosedyren, materialet og resultatet for brukertesten (PRD §8.1, SM-3, EXPERIENCE.md › Brukertest). Testen bruker bare trinn 1 og 2 i PRD §7.1: opplasting, beregning, eksepsjoner, resultattabell, bestillingsforslag og forklaringer.
 
-**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten er gjort 5. desember (avsnitt 10). Brukertesten **pågår** fra 7. desember. Bare testene som er gjort, er ført inn i avsnitt 11. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
+**Status.** Introduksjonen er godkjent av Sebastian, Idun og Oda (4. desember). Oppgavelappene og rubrikken under er **godkjent av hele gruppen** (PRD §9 nr. 4): Carmen 1. desember, og Oda, Idun og Sebastian 4. desember (#81). De kan skrives ut til prøvetesten. Prøvetesten er gjort 5. desember (avsnitt 10). Brukertesten ble gjennomført 7.–10. desember, og resultatet er oppsummert i avsnitt 11. Forbedringstiltakene etter testen står der som planlagt til de er flettet til `main`. Ingen resultater er fylt inn på vegne av en testperson eller en vurderer.
 
 **Tidsplan** (PRD §8.1, sprint change proposal 30. november): beslutningene tas **innen fredag 4. desember**. Prøvetest **lørdag 5. desember**. Brukertest **7.–10. desember**. Rettelser og dokumentasjon 11.–14. desember.
 
@@ -221,7 +221,7 @@ Kjente punkter å se etter i prøvetesten (fra tidligere stories):
 
 ## 11. Resultat fra brukertesten 7.–10. desember
 
-Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs. Gjør personen fra prøvetesten (P0) også brukertesten, skrives «gjorde prøvetesten 5.12» i merknaden, så resultatet kan leses med og uten P0.
+Resultatet fra brukertesten 7.–10. desember. Testpersonene står anonymisert. PRD §8.1 sier 4–8 testpersoner (hvert gruppemedlem rekrutterer 1–2), så bruk bare radene som trengs. Gjør personen fra prøvetesten (P0) også brukertesten, skrives «gjorde prøvetesten 5.12» i merknaden, så resultatet kan leses med og uten P0.
 
 | Testperson | Oppgave 1 | Oppgave 2 | Oppgave 3 | Merknad |
 |---|---|---|---|---|
@@ -232,7 +232,6 @@ Fylles ut etter at testene er gjort. Testpersonene står anonymisert. PRD §8.1 
 | T5 | Løst (0:11) | Løst (1:13) | Løst (2:15) | 7. desember. Oppgave 2 er vurdert av to (Oda og Carmen) |
 | T6 | Løst (0:05) | Løst (ca. 0:30) | Løst (ca. 0:30) | 10. desember. Et medlem av prosjektgruppen som kjente appen, oppgavene, fasiten og rubrikken på forhånd. **Holdes utenfor SM-3 og statistikken** (løsningsrate og tider), avgjort av hele gruppen 11. desember (#109). Oppgave 2 er vurdert av to (Oda og Sebastian) |
 | T7 | Løst (0:08) | Feilet (3:00) | Feilet (2:58) | 8. desember. Oppgave 2 er vurdert av to (Oda og Sebastian) |
-| T8 | | | | |
 
 ### Notater fra T1
 
@@ -414,20 +413,43 @@ Ingen hjelp er notert. Testpersonen hadde ikke gjort prøvetesten 5.12.
 - Var usikker på om hun forsto forklaringen i oppgave 2.
 - Gikk fra riktig frigivelsesuke (uke 2) til uke 1 i oppgave 3 rett før tiden var ute.
 
-**Per oppgave:** antall løst av antall testpersoner, tid (laveste, høyeste og typisk) og feiltyper.
+**Per oppgave:** antall løst av antall testpersoner, tid for dem som løste oppgaven (laveste, høyeste og median) og feiltyper. T6 er ikke med (#109). T3 gjorde også prøvetesten, så resultatet står både med og uten T3.
 
-| Oppgave | Løst | Tid | Vanligste feiltype |
+| Oppgave | Løst | Tid for løste (laveste–høyeste, median) | Vanligste feiltype |
 |---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | 6 av 6 (uten T3: 5 av 5) | 0:08–1:30, median 0:12 (uten T3: 0:08–1:30, median 0:13) | Ingen |
+| 2 | 5 av 6 (uten T3: 4 av 5) | 0:36–2:59, median 1:13 (uten T3: 1:06–2:59, median 1:52) | F2 (T7). T2 har ingen feiltype på oppgave 2 (#112) |
+| 3 | 3 av 6 (uten T3: 2 av 5) | 0:39–2:15, median 1:00 (uten T3: 1:00–2:15, median 1:38) | F1 (T2 og T4) og F2 (T7). T4 og T7 gikk fra Bestillingsforslag til resultattabellen og svarte med uke 1 |
 
-**SM-3:** _oppfylt / ikke oppfylt._ Feiler to eller flere på samme oppgave, endres teksten eller layouten, og endringen står under.
+T1 og T2 har avrundede tider i notatene («1 min», «1,5 min» og «2,5 min»). De er regnet som 1:00, 1:30 og 2:30. Uten T3 er medianen 1:51,5 for oppgave 2 og 1:37,5 for oppgave 3, rundet opp til 1:52 og 1:38. Medianen for oppgave 3 uten T3 bygger på bare to tider.
+
+**Brukertesten:** gjennomført 7.–10. desember med sju testpersoner. Seks telles i SM-3 (T1–T5 og T7). T6 er holdt utenfor (#109).
+
+**SM-3, testresultat:** Målet om at alle testpersonene løser alle oppgavene, er ikke nådd. Tre testpersoner (T2, T4 og T7) løste ikke oppgave 3, og én testperson (T7) løste ikke oppgave 2. Resultatet gjelder appen slik den var i testuka, og endres ikke av forbedringene etterpå.
+
+**SM-3, krav om endring:** Oppgave 3 når grensen i SM-3 (to eller flere feilet), så SM-3 krever at teksten eller layouten endres. Kravet er oppfylt når endringene i resultattabellen er flettet til `main`. Oppgave 2 er under grensen etter gruppens vurdering av T2, så SM-3 krever ingen endring der (se de metodiske forholdene under).
+
+**Forbedringstiltak:** To tekster er endret etter testen (nr. 1 og 2 i tabellen under). Endringene i resultattabellen for oppgave 3 er **planlagt, ikke gjennomført**: «Uke» i hjørnet på samme linje som uketallene, og en hjelpetekst over tabellen (`sprint-change-proposal-2026-12-11.md`, forslag 1 og 2). De føres inn i tabellen under når de er flettet til `main`. Ingen av endringene er testet på nye testpersoner.
 
 **Endringer testen førte til** (tekst, layout eller rutiner, med dato og hvem):
 
 | Nr | Hva ble endret | Begrunnelse (hvilken oppgave og hvilket funn) | Dato | Ansvarlig |
 |---|---|---|---|---|
-| | | | | |
+| 1 | Kort 3 på Ny kjøring: «Velg hva du vil beregne, og beregn» → «Beregn» (#107) | T1: det er ikke noe å velge | 10.12 | Idun |
+| 2 | Hjelpeteksten over Bestillingsforslag: «Varene kommer ledetiden senere.» → «Varene kommer når ledetiden er gått.» (#107) | T2: rar setning | 10.12 | Idun |
+
+Endringene før testuka står i avsnitt 9 og 10 og gjentas ikke her.
 
 **Det rapporten bør nevne:** brukertesten ble flyttet fra 2.–7. desember til 7.–10. desember (kuttmøtet 30. november), og det er fire dager igjen til rettelser etter siste test (11.–14. desember), ikke åtte (sprint change proposal 30. november).
+
+Metodiske forhold:
+
+- T3 gjorde også prøvetesten (P0), så resultatet er oppgitt med og uten T3.
+- T6 er holdt utenfor SM-3 og statistikken (avgjort av hele gruppen 11. desember, #109).
+- Idun vurderte at T2s svar på oppgave 2 kom fra ordlyden i oppgaven fremfor informasjonen i appen. Gruppen avgjorde oppgaven som løst, tre mot én (#112). Med Iduns vurdering ville to ha feilet oppgave 2, og den ville da også ha nådd grensen i SM-3.
+- **Åpne metodiske avklaringer (B5 og B6):** B5 foreslår at de to som vurderer oppgave 2, ikke skal ha vært testleder. Bare Carmen har svart på B5 (1. desember), og den er ikke merket som avgjort. B6 ble avgjort 4. desember for prøvetesten (#84: «Sebastian er testleder i prøvetesten») og sier at Sebastian er testleder og ikke kan vurdere oppgave 2. B6 ble ikke oppdatert da testlederrollen i den ordinære brukertesten ble fordelt mellom Idun, Sebastian og Oda. I alle seks testene var testlederen en av vurdererne: Idun for T1 og T2, Sebastian for T3 og T4, og Oda for T5 og T7. Hvordan B5 og B6 skal forstås og eventuelt oppdateres, er ikke avklart av gruppen (beslutning 2 i `sprint-change-proposal-2026-12-11.md`).
+- Feiltypen for T4 på oppgave 3 står som F1, slik testlederen førte den. Oda har spurt om den heller er F2 (fant stedet, men misforsto hvilken rad som gjaldt). Det er ikke avklart (beslutning 3 i `sprint-change-proposal-2026-12-11.md`). Feiltypen påvirker ikke SM-3.
+- Veiledningen i appen og «Slik leser du resultatet» var tilgjengelige under testen, men introduksjonen sa ikke at testpersonene kunne bruke dem, og det ble ikke notert systematisk om de gjorde det. T7 leste ikke veiledningen og sa etter testen at det hadde vært lettere å forstå hva hun skulle se etter hvis hun hadde fått bla litt først. Det er derfor usikkert i hvilken grad bruken av veiledningen påvirket testresultatene. Ved en eventuell ny test bør introduksjonen si om veiledningen kan brukes, og notatskjemaet bør registrere om den blir brukt.
+- Oppsettet var ikke likt for alle. Testpersonene brukte Chrome eller Edge, slik prosedyren tillot, på Windows (T1, T3, T4, T5 og T7) og Mac (T2). Testlederen var Idun (T1 og T2), Sebastian (T3 og T4) eller Oda (T5 og T7). Skjermoppløsningen er ikke notert for T1 og T2.
+- De andre funnene i notatene er ikke vurdert hver for seg av gruppen (beslutning 7 i `sprint-change-proposal-2026-12-11.md`).
+- Endringene etter brukertesten er foreløpig ikke testet på nye testpersoner. Om det skal gjøres en ny test, vurderer gruppen (beslutning 4 i `sprint-change-proposal-2026-12-11.md`). En eventuell ny test dokumenteres for seg, adskilt fra disse resultatene.
