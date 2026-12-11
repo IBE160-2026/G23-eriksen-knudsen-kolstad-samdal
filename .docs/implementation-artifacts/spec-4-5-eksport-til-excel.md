@@ -2,7 +2,7 @@
 title: 'Story 4.5: Eksport til Excel'
 type: 'feature'
 created: '2026-12-03'
-status: 'ready-for-dev'
+status: 'done'
 baseline_commit: '21126c4'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -68,5 +68,6 @@ context:
 | 2026-12-03 | Første utkast, med koden | Claude (for Idun) |
 | 2026-12-04 | Sebastians gjennomgang av #70: X1–X6 godkjent av Sebastian og Idun (4. desember, D1 B) med to endringer. X3: «(FR-20)» er fjernet fra tittelen på arket Sammenligning. X2: «med tallet fra tabellen der det finnes» er strøket, siden «Melding:» aldri bruker det. Rettet direkte: meldingene kunngjøres med den felles hjelperen `app/kunngjoring.ts`, og statusregionen tømmes når «lastet ned» fjernes. Adressen til fila frigis etter 40 s. «Eksporter til Excel» er primærknapp. Propen `eksporter` er fjernet. Nye tester for Del-radene, Melding og tittelen i Sammenligning, eksakt filnavn, tastetrykk og kunngjøring av feil | Claude (for Idun) |
 | 2026-12-04 | Status `ready-for-dev`, siden X1–X6 er godkjent (D1 B). `main` med 4.1–4.4 er hentet inn (`sider.css`: stilene for Lagrede kjøringer og eksporten er begge med) | Claude (for Idun) |
+| 2026-12-07 | Status `done`: storyen er flettet til `main` (#70, 6.12). Tiltak T1 i retroen for Epic 4 (`epic-4-retro-2026-12-07.md`) | Claude (for Sebastian) |
 
 </frozen-after-approval>
