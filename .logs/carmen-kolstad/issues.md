@@ -127,3 +127,5 @@
 - [ ] 2026-12-11 [arbeidsfordeling-sm3](965-2026-12-11-21-17-18-arbeidsfordeling-sm3.md) — Ansvarlige for full testing på endelig main, README-testen og rapporten er ikke satt
 - [ ] 2026-12-11 [arbeidsfordeling-sm3](965-2026-12-11-21-17-18-arbeidsfordeling-sm3.md) — Beslutning 2, 3, 4, 5 og 7 i #114 besvares innen søndag 13.12
 - [ ] 2026-12-11 [arbeidsfordeling-sm3](965-2026-12-11-21-17-18-arbeidsfordeling-sm3.md) — Carmen skriver avsnitt 11 i brukertest-resultat.md som egen PR (Idun gjennomgår), med presiseringen av beslutning 2
+- [ ] 2026-12-11 [brukertest-avsnitt-11](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md) — Rad 3 og 4 i endringstabellen føres inn i #119 når Sebastians PR for forslag 1 og 2 er flettet, og forbedringstiltakene endres fra planlagt til gjennomført
+- [ ] 2026-12-11 [brukertest-avsnitt-11](964-2026-12-11-21-25-27-brukertest-avsnitt-11.md) — Avsnitt 11 oppdateres hvis gruppen avgjør beslutning 2, 3, 4 eller 7
