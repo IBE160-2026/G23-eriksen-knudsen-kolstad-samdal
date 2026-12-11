@@ -84,3 +84,38 @@ Odas svar kom kl. 21:57, seks minutter før Carmens kommentar kl. 22:03. Det ble
 - Vente på Iduns standpunkter til beslutning 2, 3, 4, 5 og 7.
 - Vente på Odas vurdering av T7 (F2 eller F3), og på om hun godtar presiseringene til reserveplanen.
 - Når beslutningene er avklart: endre T4 til F2 i #119, med en datert begrunnelse, og legge en datert merknad til B6.
+
+## 2026-12-11 kl. 23:55 — Carmen Kolstad
+
+### Oppgave
+Idun sa at ingenting venter på henne. Kontrollere det mot all kommentarhistorikk i #114 og #119 og mot gruppens beslutningsregler, og føre inn svaret hennes og hvilke beslutninger som er avklart.
+
+### Plan
+- Lese alle kommentarer, godkjenninger og gjennomganger fra Idun i #114 og #119.
+- Søke etter regler for hvordan gruppen tar beslutninger, i dokumentene på `main`.
+
+### Resultat
+- **Idun svarte på 2, 3, 4, 5 og 7** i #114 kl. 23:49 (`issuecomment-7637617141`), etter kontrollen kl. 22:45. Det som sto kl. 22:48, stemte da, men er nå utdatert.
+  - **2:** Enig. Hun står fortsatt på at T2 feilet oppgave 2, og ber om at uenigheten står i avsnitt 11.
+  - **3:** T4 blir F2, T2 beholder F1, og T7 beholder F2 med mindre Oda bekrefter at det var en ren lesefeil. T4 føres inn i #119 med begrunnelse, dato og gruppebeslutning, uten at notatene skrives om.
+  - **4:** (a).
+  - **5:** Enig, med Carmens presiseringer.
+  - **7:** Enig i Carmens forslag.
+  - Hun bekreftet også at hun er reserve for gjennomgangen av #120.
+- **Beslutningsregler:** Gruppen har ingen vedtatt regel om enstemmighet eller flertall.
+  - Regelen fra 1.12 (`gruppens-avklaringer-2026-12-01.md`) sier: «En avgjørelse er tatt når de som skal godkjenne den, har sagt ja, og den står med dato».
+  - Praksis: Oppgave 2 for T2 ble avgjort tre mot én 11.12. Idun godtok det, og uenigheten hennes er dokumentert.
+- **Avklart av alle fire:**
+  - Beslutning 1 og 6.
+  - Beslutning 2: vurderingene står, ingen ny vurdering, B6 oppdateres, og det er en metodisk begrensning.
+  - Beslutning 3: T4 blir F2.
+  - Beslutning 4: (a).
+  - Selve reserveplanen i beslutning 5.
+  - Beslutning 7: ingen endringer, og funnene blir videre arbeid.
+- **Avklart i praksis:** T2 forblir F1 (Oda tok bare opp T4). T7 forblir F2, slik testlederen førte den, og endres bare hvis Oda sier at det var en ren lesefeil.
+- **Ikke bekreftet av alle:** Presiseringene til reserveplanen har tre av fire. Oda godkjente planen før presiseringene, og har ikke uttalt seg om dem.
+- **Carmen venter ikke lenger på noe fra Idun.**
+
+### Åpne punkter
+- Odas vurdering av T7 (valgfri, F2 står uten svar) og om hun godtar presiseringene til reserveplanen.
+- Innarbeide beslutningene i #119 (forberedes nå, og vises Carmen før commit).
