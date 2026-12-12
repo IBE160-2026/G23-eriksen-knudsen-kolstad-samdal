@@ -91,3 +91,62 @@ Ingen filer i repoet er endret, bortsett fra denne loggen og `issues.md`, som er
 ### Åpne punkter
 - F11 i #125: kontroll for hånd av 150 % (og 200 %) med ekte nettleserzoom, med fokus nede i en del, før Carmen svarer. Reviewen ber om at noen i gruppen som har Windows, tar den, helst i Edge slik del D ble gjort. Ingen ansvarlig er satt.
 - #125: Oda følger opp nødvendig rettelse 1–5 i reviewen. Carmen ser over på nytt før hun godkjenner. F11 venter fortsatt.
+
+## 2026-12-12 kl. 21:15 — Carmen Kolstad
+
+### Oppgave
+Oda har gjort kontrollen av F11 for hånd i Edge på Windows ved 150 % og 200 %. Hun kunne rulle ved begge nivåene, og fokusrammen var synlig, men akkurat synlig ved 200 %. Carmen ba om å:
+- sjekke om #125 er oppdatert, og hvilke av de fem nødvendige rettelsene som er gjort
+- sammenligne kontrollen hennes med målingen vår
+- forklare hvorfor hun hadde panelet til høyre ved 150 %
+- vurdere betydningen av at hun valgte Nettobehov ved 200 %
+- vurdere om grunnlaget er nok til å avgjøre F11
+- føre Oda som ansvarlig
+
+Ingenting skal publiseres eller godkjennes.
+
+Opplysninger fra Odas melding og skjermbilder, gitt av Carmen:
+- Windows-skaleringen var 100 %, og skjermen er 1920 × 1200.
+- Hun har tilpasset vindusstørrelsen. Nøyaktig størrelse på innholdsområdet i nettleseren er ikke dokumentert.
+- Skjermbildet ved 150 % viser Planlagte ordrefrigivelser med panelet til høyre.
+- Skjermbildet ved 200 % viser Nettobehov med arket nederst.
+- Varenummer og navn er synlige i begge skjermbildene.
+- Hun kan rulle ved begge zoomnivåene, og fokusrammen er akkurat synlig ved 200 %.
+
+### Plan
+- Les #125 på GitHub: commits, reviews og kommentarer etter reviewen.
+- Les bruddpunktet og radrekkefølgen i koden på `3cbe57f`.
+- Gjenta målingen med ekte nettleserzoom (`chrome.tabs.setZoom`, Chromium) i et vindu som ligner Odas (1920 × 1040). Mål begge radene, Nettobehov og Planlagte ordrefrigivelser, og ta i tillegg med 1366 × 855 ved 200 %.
+
+### Resultat
+- **#125 er ikke oppdatert.** Head er fortsatt `3cbe57f`, det er ingen nye kommentarer, og den eneste reviewen er Carmens Request changes. Ingen av de fem nødvendige rettelsene er gjort.
+- **Panelet til høyre ved 150 %:**
+  - Bruddpunktet gjelder CSS-bredden: arket brukes under 1200 px (`sider.css:1499`, `rull.ts` `ARK_MEDIA`).
+  - I et vindu som er 1920 px bredt, blir CSS-bredden 1280 px ved 150 % zoom, og da står panelet til høyre. Det er riktig etter D5.
+  - I målingen vår var vinduet 1366 px bredt, som gir 911 px ved 150 %, og da blir panelet et ark nederst.
+  - Ved 200 % blir det ark i begge vinduene (960 og 683 px).
+  - Kontrollen hennes ved 150 % prøvde derfor ikke det samme som målingen vår: arket ble ikke kontrollert ved 150 %.
+- **Rader:**
+  - Nettobehov er rad 4 av 6. Planlagte ordrefrigivelser er siste rad (`tabell-modell.ts:7`), og det er der delens felt rulles lengst opp.
+  - Målinger ved 200 % i vinduet på 1920 × 1040:
+    - Med fokus i Nettobehov er cellen synlig. Delens varenummer er dekket av ukeoverskriften.
+    - Med fokus i Planlagte ordrefrigivelser er varenummeret dekket av kjøringslinjen.
+  - I vinduet på 1366 × 855 er varenummeret synlig med fokus i Nettobehov og dekket med fokus i siste rad.
+  - Fokuscellen er synlig i alle tilfellene, med 9–10 px ned til arket. Det stemmer med at fokusrammen var «akkurat synlig».
+  - Når delens felt rulles fram, havner fokuscellen bak arket, så begge kan ikke ses samtidig.
+  - Ved 150 % i 1920 × 1040 (panelet til høyre) er både fokuscellen og delens felt synlige.
+- **Vurdering:**
+  - Odas kontroll for hånd er gjennomført, men oppsettet er ikke direkte sammenlignbart med vår automatiserte kontroll.
+  - Ved 150 % hadde hun panelet til høyre, så arket ble ikke prøvd ved 150 %. Med 100 % skalering og panelet til høyre var innholdsområdet minst 1800 px bredt.
+  - Ved 200 % prøvde hun Nettobehov og ikke siste rad, som er det tilfellet der målingen vår viser at delens felt dekkes.
+  - At varenummer og navn er synlige hos henne ved 200 % med Nettobehov, stemmer med vår måling i 1366 × 855. I 1920 × 1040 var varenummeret dekket av ukeoverskriften, så resultatet avhenger av vindushøyden, som ikke er dokumentert.
+  - Kontrollen bekrefter at fokus er synlig og at man kan rulle, i tråd med målingen vår.
+  - F11 står fortsatt som avventende, og dokumentasjonsrettelsene i #125 avventes også.
+- **`issues.md`:** Oda er satt som ansvarlig for kontrollen for hånd. Punktet er markert som delvis gjennomført, med opplysningene fra kontrollen hennes.
+- **Ikke gjort:** ingen kommentar er publisert, og F11 og #125 er ikke godkjent.
+- **Endrede filer:** bare denne loggen og `issues.md`, som er committet lokalt etter Carmens godkjenning og ikke pushet.
+- **Målingen:** skriptet ligger i `scratchpad/zoomkontroll/maling-oda.mjs`. Serveren ble startet og stoppet igjen.
+
+### Åpne punkter
+- F11 i #125 venter. Odas kontroll er gjennomført, men oppsettet er ikke direkte sammenlignbart med målingen vår. Carmen avgjør hvordan F11 skal behandles (ført i det eksisterende F11-punktet i `issues.md`).
+- #125: dokumentasjonsrettelsene, nødvendig rettelse 1–5, avventes (det eksisterende punktet).
