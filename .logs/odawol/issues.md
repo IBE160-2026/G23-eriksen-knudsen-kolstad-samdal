@@ -113,3 +113,4 @@
 - [x] 2026-12-12 [retro-epic-3](963-2026-12-12-18-17-23-retro-epic-3.md) — T2: regelen om faste kolonnebredder (T2 fra Epic 2) inn i DESIGN.md, eller merk den som ikke gjort (løst 2026-12-12: regelen står i DESIGN.md › Layout i #125)
 - [ ] 2026-12-12 [retro-epic-3](963-2026-12-12-18-17-23-retro-epic-3.md) — T3: funn 3 (200 % zoom) som kjent begrensning i README og refleksjonsrapporten med de fem forutsetningene, og «godtatt 12.12» i funnloggen i tilgjengelighetstest.md
 - [x] 2026-12-12 [retro-epic-3](963-2026-12-12-18-17-23-retro-epic-3.md) — T6: konklusjonen i tilgjengelighetstest.md skal si at synlig fokus ikke er notert for A2, A3, A10, A18, A22, A24 og A25 (løst 2026-12-12: konklusjonen sier det nå, i #125)
+- [ ] 2026-12-12 [retro-epic-3](963-2026-12-12-18-17-23-retro-epic-3.md) — #125: vent på «F11: ja» fra Sebastian, Idun og Carmen før T3 (a) og (b) gjøres (README og funnloggen)
