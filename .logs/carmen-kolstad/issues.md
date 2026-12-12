@@ -139,3 +139,4 @@
 - [ ] 2026-12-11 [standpunkter-beslutning-2-7](963-2026-12-11-22-03-34-standpunkter-beslutning-2-7.md) — Vente på om Oda godtar presiseringene til reserveplanen (beslutning 5). Bare selve reserveplanen er godkjent av alle fire
 - [x] 2026-12-11 [standpunkter-beslutning-2-7](963-2026-12-11-22-03-34-standpunkter-beslutning-2-7.md) — Når alt etter #120 er innarbeidet i #119: be Idun om én samlet ny gjennomgang (løst 2026-12-12: Idun er bedt om ny gjennomgang 12.12)
 - [x] 2026-12-12 [ferdigstilling-pr119](961-2026-12-12-16-00-00-ferdigstilling-pr119.md) — Idun går gjennom den oppdaterte #119 (1357da0 og 939334d). #119 flettes ikke før det er gjort (løst 2026-12-12: Idun godkjente 939334d. Merknadene hennes er rettet i 3dac0a7, og #119 er flettet som ddb2984)
+- [ ] 2026-12-12 [logg-pr-fletting-11-12](960-2026-12-12-18-09-24-logg-pr-fletting-11-12.md) — PR #124 (Carmens logger 11.–12.12) gjennomgås og flettes
