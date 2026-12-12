@@ -235,4 +235,4 @@
 - [x] 2026-12-12 [flett-main-inn-11-12](922-2026-12-11-20-39-37-flett-main-inn-11-12.md) — `spec-sm3-resultattabell-uke-og-hjelpetekst.md` linje 24 og 112: Oda tok NVDA-kontrollen, ikke Carmen (Odas merknad i #120) (løst 2026-12-12: c063a1e)
 - [ ] 2026-12-12 [sm3-resultattabell](920-2026-12-11-21-51-33-sm3-resultattabell.md) — flett `main` inn i `Sebastian/Branch` når #119 er på `main`
 - [ ] 2026-12-12 [oppgaveliste-levering](919-2026-12-12-13-01-13-oppgaveliste-levering.md) — sesjonsloggene på `Sebastian/Branch` (19) og `Oda/Branch` (34) må inn på `main` før levering, bare `.logs/`
-- [ ] 2026-12-12 [oppgaveliste-levering](919-2026-12-12-13-01-13-oppgaveliste-levering.md) — gruppen: hvem leverer inn 15.12
+- [ ] 2026-12-12 [oppgaveliste-levering](919-2026-12-12-13-01-13-oppgaveliste-levering.md) — gruppen: hvem gjør siste sjekk og leverer inn mandag 14.12 kveld (fristen er 15.12 kl. 15)
