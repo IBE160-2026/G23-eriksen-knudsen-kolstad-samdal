@@ -1,6 +1,6 @@
 ---
 title: 'COSI - MRP: sprint change proposal etter brukertesten (SM-3)'
-status: utkast, revidert 11.12 etter gjennomgangen til Oda og Sebastian i #114. Revisjonen er godkjent av Carmen punkt for punkt. Venter på gruppens godkjenning
+status: flettet 11.12 (#114), godkjent av Idun og Sebastian. Odas gjennomgang av revisjonen gjenstår. Beslutning 2 er presisert etter Sebastians merknad i #114. Beslutningene øverst er ikke vedtatt av hele gruppen
 created: '2026-12-11'
 updated: '2026-12-11'
 language: nb
@@ -20,7 +20,7 @@ Punktene under er forslag og anbefalinger. Ingen av dem er vedtatt. Gruppen kan 
 | # | Beslutning | Alternativer og anbefaling |
 |---|---|---|
 | 1 | Godkjenne forslaget og sette ansvarlige for utvikling, gjennomgang og avsnitt 11 | Ansvarlige står som «settes av gruppen» i del 5 |
-| 2 | B5 og B6 (fakta i forslag 3, punkt 4) | **Anbefaling:** Gruppen avklarer om B5 skal gjelde, og oppdaterer B6 til slik testlederrollen faktisk ble fordelt. Utfallet endrer ikke kravet om endring i SM-3, fordi det bygger på oppgave 3, som ikke vurderes etter rubrikken. Gruppen avgjør også om vurderingene av oppgave 2 skal gås gjennom på nytt |
+| 2 | B5 og B6 (fakta i forslag 3, punkt 4) | **Anbefaling:** Gruppen avklarer om B5 skal gjelde, og oppdaterer B6 til slik testlederrollen faktisk ble fordelt. Utfallet fjerner ikke kravet om endring for oppgave 3, som ikke vurderes etter rubrikken. En ny vurdering av oppgave 2 kan derimot gi et tilsvarende krav om endring for oppgave 2. Gruppen avgjør også om vurderingene av oppgave 2 skal gås gjennom på nytt |
 | 3 | Feiltypen for T4 på oppgave 3: F1 eller F2 | Oda spør om T4 heller er F2 (fant stedet, men misforsto hvilken rad som gjaldt). Det er en endring i testprotokollen, og Sebastian var testleder. Feiltypen påvirker ikke SM-3. **Anbefaling:** F1 står slik testlederen førte den, til testlederen eller gruppen har vurdert spørsmålet |
 | 4 | Ny test av endringene på nye testpersoner | **(a)** Ingen ny test. Det står i rapporten som en begrensning. **(b)** En minimal test: 1–2 personer utenfor gruppen gjør bare oppgave 3, med samme lapp og tidsgrense, på forhåndsvisningen etter at forslag 1 og 2 er flettet. **Anbefalt tidspunkt for beslutningen: 13.12.** Det er ikke en vedtatt frist, men (b) er neppe mulig å gjennomføre hvis beslutningen kommer senere. En eventuell ny test dokumenteres for seg, adskilt fra de opprinnelige SM-3-resultatene |
 | 5 | Reserveplan (**forslag som krever gruppens godkjenning**) | «Er PR-en for forslag 1 og 2 ikke flettet 14.12 kl. 12, leveres appen uten kodeendringen, og avsnitt 11 og rapporten oppgir tiltakene som planlagt, ikke gjennomført.» |
