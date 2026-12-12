@@ -10,14 +10,15 @@ Samle alt som gjenstår fram mot leveringen i én liste til gruppen, delt i må 
 - Gå gjennom sensorveiledningen, fremdriftsplanen, retroene, GitHub (#80, #86, #94, #107, #114, #119) og `issues.md` til alle fire.
 
 ### Resultat
-- Listen ble levert i chatten. Ingen prosjektfiler er endret. Tidspunktene er forslag, unntatt fristene gruppen har vedtatt.
+- Listen ble levert i chatten og som Word-dokument til gruppen (ligger utenfor repoet). Ingen prosjektfiler er endret. Tidspunktene er forslag, unntatt fristene gruppen har vedtatt.
 - Ingen obligatoriske BMad-steg hindrer leveringen. Retrospektivet for Epic 3 gjenstår.
 - Idun har svart på beslutning 2, 3, 4, 5 og 7 i #114 (11.12 kl. 23:49), så alle fire er enige.
 - **Nytt funn:** sesjonslogger mangler på `main`: 19 fra `Sebastian/Branch` og 34 fra `Oda/Branch`. Sensor leser repoet ved fristen, og sporbar KI-bruk er del av kriterium 1 (30 %).
 
 - Rapporten er tatt ut av listen etter beskjed fra Sebastian: gruppen har kontroll på den utenfor GitHub.
 - **Justert av Sebastian:** #119 ses over og flettes lørdag 12.12. Sebastian får loggene sine inn på `main` lørdag, og statusen i README oppdateres søndag. Listen har bare dager, ikke klokkeslett. Odas oppgaver (loggene, retrospektivet for Epic 3 og #86) er satt til lørdag 12.12, hvis Oda har tid. De åpne spørsmålene besvares innen søndag. Siste sjekk og innlevering gjøres **mandag 14.12 kveld**, før fristen tirsdag 15.12 kl. 15.
+- Sesjonsloggene til Sebastian er samlet på `docs/logg-sebastian-samling` og lagt i en PR til `main`.
 
 ### Åpne punkter
-- Sesjonsloggene til Sebastian og Oda må inn på `main` før levering. Bare `.logs/` skal med, for `Oda/Branch` har også gamle filer og låsefiler fra Excel (`~$…xlsx`).
+- PR-en med loggene til Sebastian må godkjennes og flettes. Loggene til Oda må også inn på `main` før levering. Bare `.logs/` skal med, for `Oda/Branch` har også gamle filer og låsefiler fra Excel (`~$…xlsx`).
 - Ansvarlige for README-testen og selve innleveringen er ikke bestemt.
