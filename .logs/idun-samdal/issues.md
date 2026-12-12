@@ -183,3 +183,6 @@
 - [ ] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — legge retroen for Epic 3 og «Kjente begrensninger» inn i `README.md` når #125 er flettet (Carmen, #129)
 - [ ] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — oppdatere statusen i `README.md` etter full testing 14.12, sammen med README-testen (Carmen, #129)
 - [ ] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — legge til kilder i «Videre arbeid» i `deferred-work.md`, og vise til funnene fra brukertesten (Carmen, #129)
+- [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — spørre Sebastian om de ni loggene fra 13.–23.11 skal inn i `main`
+- [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — README: lenke til `sprint-change-proposal-2026-12-11.md` og status for SM-6 (Carmens forslag i #124)
+- [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — ansvarlig for selve innleveringen 15.12 kl. 15:00 er ikke satt
