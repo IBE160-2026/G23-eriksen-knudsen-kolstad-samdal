@@ -1196,7 +1196,7 @@ slik at jeg ser først det som krever handling.
 **Gitt** en linje
 **Når** Kari klikker eller trykker Enter
 **Så** er hele linjen én knapp med tilgjengelig navn, for eksempel «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring»
-**Og** tabellen ruller til delen, fokus flyttes til cellen med den tidligste eksepsjonen, og delen markeres kort (uten bevegelse med `prefers-reduced-motion`)
+**Og** tabellen ruller til delen, fokus flyttes til cellen med delens første eksepsjon som har en celle (delens felt bare når alle eksepsjonene gjelder hele delen, som Ledetid overskrider horisont: K2/V1, avgjort 1.12), og delen markeres kort (uten bevegelse med `prefers-reduced-motion`)
 **Og** er filteret «Vis bare kritiske deler» av, sorteres tabellen ikke om
 
 **Gitt** en kjøring uten eksepsjoner
@@ -1340,7 +1340,7 @@ slik at jeg forstår hva som er galt med ett klikk.
 
 **Gitt** en linje i kritiske deler eller knappen «! forfalt» i bestillingsforslagene
 **Når** Kari aktiverer den
-**Så** ruller tabellen til delen, fokus flyttes til cellen med den tidligste eksepsjonen (som i Story 2.10), og panelet åpnes med eksepsjonen øverst (UX-DR17, UX-DR18)
+**Så** ruller tabellen til delen, fokus flyttes til cellen med delens første eksepsjon som har en celle (som i Story 2.10, K2/V1 og V2, avgjort 1.12), og panelet åpnes med eksepsjonen øverst (UX-DR17, UX-DR18)
 
 **Gitt** en celle uten eksepsjon i en kritisk del
 **Når** panelet viser cellen
