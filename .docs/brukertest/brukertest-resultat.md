@@ -398,7 +398,7 @@ Ingen hjelp er gitt. Ingen feiltype, siden alle oppgavene ble løst.
 | Dato og tid | 8. desember 2026 ca. kl. 13:00 |
 | Testleder og notatfører | Oda |
 | Bakgrunn | Logistikk og innkjøp, tidligere erfaring med SAP |
-| Nettleser, PC og vindu | Chrome på ASUS (Windows), 1920 × 1200 med 125 % skalering |
+| Nettleser, PC og vindu | Chrome på ASUS (Windows), 1920 × 1200 med 125 % skalering og 100 % zoom (zoom lagt inn 12.12 av Oda, testleder) |
 | Samtykke og kontroll før oppgave 1 | Samtykke: ja, gitt før oppgavene. Kontrollen før oppgave 1 ble gjort |
 
 | Oppgave | Tid | Løst / feilet | Svar (notert) | Veien | Feiltype | Vurdering |
