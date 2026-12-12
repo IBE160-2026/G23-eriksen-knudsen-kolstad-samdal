@@ -94,3 +94,50 @@ Flette #129 og legge loggene inn på `main`.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-12 kl. 20:52 — Idun-Samdal
+
+### Oppgave
+Sjekke #125 og #126, og flette #126.
+
+### Plan
+- Lese gjennomgangene og sjekke status før eventuell fletting.
+
+### Resultat
+- #125: ikke klar. Carmen har bedt om endringer på `3cbe57f`, og Oda har ikke pushet noe etterpå. Idun er bedt om «F11: ja/nei».
+- #126 var godkjent av Carmen og er flettet. #80 er lukket, og de to punktene om #80 og #126 er lukket i `issues.md`.
+- Carmens mindre forslag er ikke tatt: kommentaren over `gjenopprettForrige`, og D1 i spec-en for 4.1 og AD-10, nevner ikke at lagringen settes tilbake når skrivingen feiler.
+
+### Åpne punkter
+- Svare «F11: ja» eller «F11: nei» på #125, eventuelt etter en zoomkontroll i Edge.
+
+## 2026-12-12 kl. 20:54 — Idun-Samdal
+
+### Oppgave
+Sjekke #129, svare Carmen og føre forslagene inn i `issues.md`.
+
+### Plan
+- Lese etterkontrollen, svare på PR-en og legge inn punktene.
+
+### Resultat
+- Carmen fant ingen feil i #129, men mente at den burde vært gjennomgått før fletting. Svart på #129.
+- Tre forslag er ført inn i `issues.md`.
+
+### Åpne punkter
+- Retroen for Epic 3 og kjente begrensninger i README etter #125.
+- Siste statusoppdatering i README etter 14.12.
+- Kilder i «Videre arbeid» i `deferred-work.md`.
+
+## 2026-12-12 kl. 20:55 — Idun-Samdal
+
+### Oppgave
+Få loggen og `issues.md` inn på `main`.
+
+### Plan
+- Legge `.logs/idun-samdal/` inn på `main` i en egen PR.
+
+### Resultat
+- Loggmappen legges inn på `main` i en egen PR, som flettes med en gang.
+
+### Åpne punkter
+Ingen nye.
