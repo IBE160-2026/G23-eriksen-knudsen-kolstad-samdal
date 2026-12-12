@@ -92,7 +92,7 @@ Ingen filer i repoet er endret, bortsett fra denne loggen og `issues.md`, som er
 - F11 i #125: kontroll for hånd av 150 % (og 200 %) med ekte nettleserzoom, med fokus nede i en del, før Carmen svarer. Reviewen ber om at noen i gruppen som har Windows, tar den, helst i Edge slik del D ble gjort. Ingen ansvarlig er satt.
 - #125: Oda følger opp nødvendig rettelse 1–5 i reviewen. Carmen ser over på nytt før hun godkjenner. F11 venter fortsatt.
 
-## 2026-12-12 kl. 21:15 — Carmen Kolstad
+## 2026-12-12 kl. 21:29 — Carmen Kolstad
 
 ### Oppgave
 Oda har gjort kontrollen av F11 for hånd i Edge på Windows ved 150 % og 200 %. Hun kunne rulle ved begge nivåene, og fokusrammen var synlig, men akkurat synlig ved 200 %. Carmen ba om å:
@@ -150,6 +150,49 @@ Opplysninger fra Odas melding og skjermbilder, gitt av Carmen:
 ### Åpne punkter
 - F11 i #125 venter. Odas kontroll er gjennomført, men oppsettet er ikke direkte sammenlignbart med målingen vår. Carmen avgjør hvordan F11 skal behandles (ført i det eksisterende F11-punktet i `issues.md`).
 - #125: dokumentasjonsrettelsene, nødvendig rettelse 1–5, avventes (det eksisterende punktet).
+
+## 2026-12-12 kl. 22:20 — Carmen Kolstad
+
+### Oppgave
+Teknisk vurdering av mulige løsninger for F11, ut fra funnene ved 150 % og 200 %. Carmen ba om:
+- årsaken i kildekoden
+- hva kjøringslinjen, tabellhøyden, panelet, de faste lagene og det responsive oppsettet betyr
+- enkle CSS-endringer, en mer kompakt kjøringslinje, om delens felt kan holdes synlig, og andre alternativer
+
+For hvert forslag skulle effekt, kompleksitet, omfang, risiko, tilgjengelighet og påvirkning på tester og krav vurderes, og det skulle ende med en rangert anbefaling. Ingen endring av kode, dokumenter, tester eller PR-er, ingen commit eller push.
+
+### Plan
+- Les CSS-en og rullingen på `3cbe57f`. Koden er lik `main`, bortsett fra `kjoring.ts` fra #126.
+- Prøv forslagene med midlertidig CSS som legges inn i nettleseren, med ekte zoom (`chrome.tabs.setZoom`) i Chromium. Repoet endres ikke.
+- Vinduene var 1920 × 1040, 1366 × 855 og 1366 × 717 ved 200 %, med fokus i Nettobehov og i Planlagte ordrefrigivelser.
+
+### Resultat
+- **Årsaken:** `.delfelt` er en celle over alle seks radene i delen. Den ligger fast mot venstre (`position: sticky; left: 0`), men ikke mot toppen, og teksten står øverst (`vertical-align: top`, `sider.css:785–800`).
+- **Høyden ved 200 % (CSS-px):**
+
+  | Vindu | Høyde | Kjøringslinjen | Arket | Igjen til tabellen |
+  |---|---|---|---|---|
+  | 1920 × 1040 | 476 | 149 | 200 | ukeoverskrift + ca. 2 rader |
+  | 1366 × 855 | 384 | 169 | 95 | ukeoverskrift + ca. 2 rader |
+  | 1366 × 717 | 315 | 169 | 34 | ukeoverskrift + ca. 2 rader |
+
+  En del er 6 rader (192 px). `rull.ts` holder cellen med fokus fri av arket, med 4–9 px luft.
+- **I de målte tilstandene** var overskriften i panelet («300-003 Hjul – Planlagte ordrefrigivelser, uke 1»), radnavnet og cellen med fokus synlige.
+- **Målte forslag:**
+  - **A**, `.delfelt-innhold` med `position: sticky; top: <høyden på ukeoverskriften>`: varenummer og navn ble synlige med fokus i Nettobehov i alle tre vinduene, men ikke med fokus i siste rad. Teksten er ca. 70 px, og det synlige området er ca. 64 px.
+  - **B1**, kjøringslinjen ligger ikke fast ved lav høyde: CSS alene ga ingen gevinst og feil rulling. Det krever endringer i `rull.ts`, i `max-height` for tabellområdet og i plasseringen av panelet, og det går mot UX-DR13.
+  - **C**, lavere ark: én rad mer i 1920 × 1040, men en enkel overstyring ga feil i 1366-vinduene.
+- **Rangert anbefaling:**
+  1. Før innleveringen: ingen kode. F11 dokumenteres med riktige forutsetninger.
+  2. Videre arbeid: A (liten), B1 (middels, krever et designvedtak) og et annet oppsett av panelet ved lav høyde (stor).
+
+  B2 (skjule opplysninger i kjøringslinjen) og C er ikke anbefalt.
+- **Vurdering:** En rettelse før 15.12 er ikke faglig forsvarlig. A løser ikke siste rad, og den måtte gjennom review, full e2e og oppdatering av dokumentene samtidig med #125 og den fulle testen 14.12. Dessuten sier beslutning 7 at det ikke gjøres flere endringer.
+- **Ikke testet:** Bare Chromium er målt, ikke Firefox eller Edge.
+- **Skript:** `scratchpad/zoomkontroll/probe.mjs` og `probe2.mjs`. Serveren ble startet og stoppet igjen. Ingen filer i repoet er endret.
+
+### Åpne punkter
+- De mulige forbedringene skal stå som videre arbeid. Det er foreslått i #125 (T3) og ført i `issues.md`.
 
 ## 2026-12-12 kl. 22:44 — Carmen Kolstad
 
