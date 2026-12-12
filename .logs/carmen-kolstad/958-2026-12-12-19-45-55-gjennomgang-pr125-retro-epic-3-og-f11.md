@@ -150,3 +150,50 @@ Opplysninger fra Odas melding og skjermbilder, gitt av Carmen:
 ### Åpne punkter
 - F11 i #125 venter. Odas kontroll er gjennomført, men oppsettet er ikke direkte sammenlignbart med målingen vår. Carmen avgjør hvordan F11 skal behandles (ført i det eksisterende F11-punktet i `issues.md`).
 - #125: dokumentasjonsrettelsene, nødvendig rettelse 1–5, avventes (det eksisterende punktet).
+
+## 2026-12-12 kl. 22:44 — Carmen Kolstad
+
+### Oppgave
+Oda ba Carmen gå gjennom F11 på nytt etter oppfølgingen i #125. Carmen ba om å kontrollere:
+- de fem nødvendige rettelsene
+- forutsetningene i F11 og README-teksten i T3 a
+- om målingen vår og Odas kontroll er gjengitt riktig
+- om tekniske forbedringer står som videre arbeid
+- samsvar med PRD, UX-DR34, Story 3.4, sensorveiledningen og gruppevedtakene
+- at et godtatt avvik ikke fremstilles som et oppfylt akseptansekriterium
+
+Deretter skulle det publiseres en kommentar med presiseringene hennes. Forespørselen om endringer skulle stå, og verken F11 eller #125 skulle godkjennes.
+
+### Plan
+- Hent #125: ny commit `8f86d13` (kl. 22:25), Odas kommentar kl. 22:32 og `b7029b2` i #122. Idun og Sebastian har ikke skrevet noe på GitHub.
+- Sammenlign `3cbe57f..8f86d13` med rettelsene i reviewen (6314746066).
+- Lag utkast til kommentar, juster det etter presiseringene til Carmen, og publiser.
+
+### Resultat
+- **Rettelse 2–5 er gjort:**
+  - Det er ingen WCAG-konklusjon i forutsetning 1 og T3 a.
+  - Forutsetning 4 har med T7, med en datert merknad i `brukertest-resultat.md`.
+  - Funn 3 står åpent i T3 og #122.
+  - Ni steg er rettet i F2, T6, konklusjonen og `tilgjengelighetstest.md`.
+  - Mindre forslag 1–5 og 7 er gjort.
+- **Rettelse 1 er ikke gjort.** Forutsetning 3 og T3 a sier fortsatt at 150 % er OK. Oda venter på Idun.
+- **Ellers funnet:**
+  - Konklusjonen kaller 3.4 «oppfylt med to forbehold», og avviket «godtatt», før F11 er avgjort.
+  - Videre arbeid for mulige forbedringer mangler.
+  - T3 b nevner ikke WCAG-setningene i `tilgjengelighetstest.md` (rad 3 i funnloggen og kjent punkt 4).
+- **Vurdering:** Det er ikke grunnlag ennå for «F11: ja» eller for å godkjenne #125.
+- **Kommentaren** er publisert i #125 (issuecomment-7660503982) med presiseringene til Carmen:
+  - Den anerkjenner fremdriften.
+  - Den har ingen absolutte påstander, og er begrenset til de undersøkte tilstandene og kombinasjonene av vindu, zoom og rad.
+  - Den skiller mellom oppfylt AK og godtatt avvik.
+  - «Godtatt» skal først stå etter vedtaket.
+  - Forbedringene står som videre arbeid uten at en løsning velges.
+  - Bare forutsetning 3 og T3 a er vilkår for svaret på F11. T3 b og README er oppgaver som gjøres etter vedtaket.
+
+  Teksten ligger i `scratchpad/kommentar-125-f11.md`.
+- **Fortsatt gjeldende:** Forespørselen om endringer (6314746066) er beholdt. Verken F11 eller #125 er godkjent.
+- **Endrede filer:** denne loggen og `issues.md` (punktet om #125 er markert som delvis gjennomført). Begge er committet lokalt.
+
+### Åpne punkter
+- F11 i #125 venter på at forutsetning 3 og T3 a rettes (Oda og Idun). Deretter svarer Carmen på F11 (det eksisterende F11-punktet).
+- #125: Carmen ser på reviewen igjen etter rettelse 1. Konklusjonen om 3.4 og henvisningen til videre arbeid er foreslått i samme runde (det eksisterende punktet om #125).
