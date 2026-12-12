@@ -15,6 +15,8 @@ Samle alt som gjenstår fram mot leveringen i én liste til gruppen, delt i må 
 - Idun har svart på beslutning 2, 3, 4, 5 og 7 i #114 (11.12 kl. 23:49), så alle fire er enige.
 - **Nytt funn:** sesjonslogger mangler på `main`: 19 fra `Sebastian/Branch` og 34 fra `Oda/Branch`. Sensor leser repoet ved fristen, og sporbar KI-bruk er del av kriterium 1 (30 %).
 
+- Rapporten er tatt ut av listen etter beskjed fra Sebastian: gruppen har kontroll på den utenfor GitHub.
+
 ### Åpne punkter
 - Sesjonsloggene til Sebastian og Oda må inn på `main` før levering. Bare `.logs/` skal med, for `Oda/Branch` har også gamle filer og låsefiler fra Excel (`~$…xlsx`).
-- Ansvarlige for rapporten, README-testen og selve innleveringen er ikke bestemt.
+- Ansvarlige for README-testen og selve innleveringen er ikke bestemt.
