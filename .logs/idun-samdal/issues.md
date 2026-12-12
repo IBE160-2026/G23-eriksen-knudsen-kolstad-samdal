@@ -172,3 +172,7 @@
 - [ ] 2026-12-04 [3-4-82-og-vercel-grense](906-2026-12-04-22-30-00-3-4-82-og-vercel-grense.md) — Iduns svar i 3.4 (#58) og Carmen til kontroll, #82 oppdatert, Vercel har nådd byggegrensen (melding i #63). Ikke pushet
 - [ ] 2026-12-04 [4-3-og-4-4-flettet-84-85](905-2026-12-04-23-30-00-4-3-og-4-4-flettet-84-85.md) — #68 og #69 flettet (508bb78, 752d29f), #70 hos Carmen, #84 flettet, #85 venter på Carmen etter at funn 1 er registrert i #87
 - [ ] 2026-12-04 [85-flettet](904-2026-12-04-23-50-00-85-flettet.md) — #85 godkjent av Carmen og flettet (72a727d), B11 viser til #87. Sebastian bekrefter #87
+- [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — se på #119 på nytt når konflikten er løst og rad 3 og 4 er ført inn
+- [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — README-testen og rapporten mangler ansvarlig
+- [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — før refleksjonsutkastet inn i refleksjonsrapporten hvis gruppen vil bruke det
+- [x] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — få egne sesjonslogger etter #106 inn på `main` før 15.12 kl. 15 (løst 2026-12-12: logger for 6.–12.12 lagt inn)
