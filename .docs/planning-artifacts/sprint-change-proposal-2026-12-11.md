@@ -1,6 +1,6 @@
 ---
 title: 'COSI - MRP: sprint change proposal etter brukertesten (SM-3)'
-status: flettet 11.12 (#114), godkjent av Idun og Sebastian. Hovedbeslutningene 1–7 er vedtatt av hele gruppen 11.12 i #114. Noen underpunkter og presiseringer er ikke uttrykkelig besvart av Oda: T7, presiseringene til reserveplanen og at hvert funn vurderes for seg. Forslag 1, 2 og 4 er gjennomført i #120 (flettet 12.12). Forslag 3 er ferdigstilt i #119, men ikke flettet til main ennå. Odas gjennomgang av revisjonen er ikke registrert i #114, men hun har svart på alle beslutningene og godkjent #120
+status: flettet 11.12 (#114), godkjent av Idun og Sebastian. Hovedbeslutningene 1–7 er vedtatt av hele gruppen 11.12 i #114. Noen underpunkter og presiseringer er ikke uttrykkelig besvart av Oda: T7, presiseringene til reserveplanen og at hvert funn vurderes for seg. Forslag 1, 2 og 4 er gjennomført i #120 (flettet 12.12). Forslag 3 er gjennomført i #119. Odas gjennomgang av revisjonen er ikke registrert i #114, men hun har svart på alle beslutningene og godkjent #120
 created: '2026-12-11'
 updated: '2026-12-12'
 language: nb
@@ -11,7 +11,7 @@ author: Carmen (med bmad-correct-course)
 
 ## Sammendrag
 
-Oppgave 3 i brukertesten ble feilet av tre av seks testpersoner. Da krever SM-3 at teksten eller layouten endres. Forslaget er to små endringer i resultattabellen og en plan for å dokumentere resultatet før innleveringen 15.12. Gruppen vedtok hovedbeslutningene 1–7 11.12 (#114). Noen underpunkter og presiseringer er ikke uttrykkelig besvart av Oda (se tabellen). Forslag 1 og 2 er gjennomført med dokumentene i forslag 4 i #120, flettet 12.12. Forslag 3 (avsnitt 11) er ferdigstilt i #119, men ikke flettet til `main` ennå.
+Oppgave 3 i brukertesten ble feilet av tre av seks testpersoner. Da krever SM-3 at teksten eller layouten endres. Forslaget er to små endringer i resultattabellen og en plan for å dokumentere resultatet før innleveringen 15.12. Gruppen vedtok hovedbeslutningene 1–7 11.12 (#114). Noen underpunkter og presiseringer er ikke uttrykkelig besvart av Oda (se tabellen). Forslag 1 og 2 er gjennomført med dokumentene i forslag 4 i #120, flettet 12.12. Forslag 3 (avsnitt 11) er gjennomført i #119.
 
 ## Til gruppen: beslutninger
 

@@ -329,7 +329,7 @@ T4 hadde ikke sett appen eller oppgavene før. Lapp 2 hadde den nye teksten (fun
 | 2 | 1:06 | Løst | Bestilling forsinket. Kari må sende bestillingen, bestille nå, så fort som mulig, og be om raskere levering | Trykket på Hjul i Kritiske deler og leste forklaringspanelet. Svarte først på hva som er galt, og rullet så opp og ned i panelet før svaret på hva Kari bør gjøre kom | A og B godkjent (Sebastian og Oda) |
 | 3 | 1:29 | Feilet (F2, endret fra F1 11.12, se under) | «20 rygger i uke 1» | Så litt på Kritiske deler og gikk så til Bestillingsforslag. Der så hun rett på uke 2 og 25 rygger, men gikk videre til resultattabellen. Valgte 20 rygger i uke 1 fordi det står «Bruttobehov» der. Hun var ikke sikker på hva bruttobehov betyr, utover at det er det totale behovet | |
 
-Feiltype på oppgave 3: F1 (satt av testlederen). Ingen hjelp er gitt på noen av oppgavene.
+Feiltype på oppgave 3: F1 (satt av testlederen, endret til F2 av gruppen 11. desember, se under). Ingen hjelp er gitt på noen av oppgavene.
 
 **Feiltypen endret til F2 (11. desember):** Hele gruppen besluttet å endre feiltypen for T4 på oppgave 3 fra F1 til F2 (beslutning 3 i `sprint-change-proposal-2026-12-11.md`, #114). Begrunnelse: Testpersonen fant tallet i Bestillingsforslag og valgte en rad i resultattabellen, men misforsto hvilken rad som gjaldt. Det passer med F2 (fant stedet, men misforsto teksten eller tallet). Oda tok det opp, og Sebastian, som var testleder, er enig og har ikke noe å legge til utover notatet. Testnotatet over er ikke endret.
 
