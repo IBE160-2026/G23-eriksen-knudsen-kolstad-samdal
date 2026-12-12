@@ -112,3 +112,33 @@ Få Iduns logger inn i `main`.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-13 kl. 00:15 — Idun-Samdal
+
+### Oppgave
+Sjekke #125 etter Odas rettelser og svare på F11.
+
+### Plan
+- Gå gjennom de nye commitene og legge inn Iduns svar.
+
+### Resultat
+- Commitene `ed4d7b5`, `4af4d9d` og `b68db97` endrer bare retroen. Forutsetning 3 og T3 a har Carmens ordlyd, og småpunktene om overskriften, konklusjonen om 3.4 og videre arbeid er tatt med.
+- «F11: ja» lagt inn fra Iduns konto (https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/125#issuecomment-7661818906). Det åpne punktet er lukket.
+- Zoomkontrollen i Edge ble ikke gjort.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-13 kl. 00:16 — Idun-Samdal
+
+### Oppgave
+Få Iduns logger inn i `main`.
+
+### Plan
+- Egen gren fra `main` med bare `.logs/idun-samdal/`, PR og squash.
+
+### Resultat
+- Denne seksjonen, «F11: ja»-loggen og det lukkede punktet i `issues.md` går inn i samme PR.
+
+### Åpne punkter
+Ingen nye.
