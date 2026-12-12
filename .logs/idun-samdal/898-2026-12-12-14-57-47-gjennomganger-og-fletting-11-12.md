@@ -98,3 +98,17 @@ Sjekke PR #125 (Odas retro for Epic 3) og svare på F11-spørsmålet om 150 % zo
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-13 kl. 00:07 — Idun-Samdal
+
+### Oppgave
+Få Iduns logger inn i `main`.
+
+### Plan
+- Egen gren fra `main` med bare `.logs/idun-samdal/`, PR og squash.
+
+### Resultat
+- Flettet i #132 (`618d8df`). Denne seksjonen går inn i en egen, liten PR rett etter.
+
+### Åpne punkter
+Ingen nye.
