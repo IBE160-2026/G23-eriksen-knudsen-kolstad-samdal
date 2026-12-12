@@ -1,0 +1,93 @@
+# Gjennomgang av #125: retrospektiv for Epic 3 og F11
+
+## 2026-12-12 kl. 19:45 — Carmen Kolstad
+
+### Oppgave
+Oda opprettet #125, retrospektiven for Epic 3. Hun ba om én godkjenning av PR-en, og om at Sebastian, Idun og Carmen hver for seg svarer «F11: ja» eller «F11: nei» om funn 3 (200 % zoom med panelet åpent) (`issuecomment-7657341689`). Carmen ville gjøre en selvstendig, kritisk gjennomgang, særlig av F11 og av D1 og D5. Hun ville se et utkast til review før noe ble publisert. Etter at hun hadde godkjent utkastet med fire presiseringer, ble reviewen publisert som Request changes. Loggen og issues.md er committet lokalt. Ingenting er godkjent, flettet eller pushet.
+
+### Plan
+- Hente status på #125: beskrivelse, filer, commits, kommentarer, reviews og sjekker. Lese retroen (187 linjer) og diffen i de fem andre filene.
+- Kontrollere storyene i Epic 3, D1 og D5 og forutsetningene i F11 mot `epics.md`, DESIGN.md, EXPERIENCE.md, `tilgjengelighetstest.md`, `brukertest-resultat.md`, koden og GitHub.
+- Kjøre de automatiske testene for Epic 3 i en egen, frakoblet worktree på `3cbe57f` (`scratchpad/pr125`), så ingen brancher eller arbeidsfiler ble endret.
+- Måle F11 med ekte nettleserzoom, på PR-en og på brukertestbygget `37d2d7e`.
+- Skrive et utkast til review (`scratchpad/review-125-utkast.md`, gjengitt under).
+
+### Resultat
+
+**Status på #125 (12.12 kl. 19:22):** åpen, av Oda, `Oda/retro-epic-3` → `main`, `3cbe57f` (8 commits fra `05efa78`). Ingen reviews. Vercel er grønt, men det finnes ingen CI. PR-en kan flettes uten konflikt mot `main` `c802a64` (`git merge-tree`). Den endrer bare dokumenter: retroen (ny), `epics.md`, DESIGN.md, EXPERIENCE.md, ordbanken og `tilgjengelighetstest.md`.
+
+**Kontrollert av meg selv:**
+- **D1 og D5 er riktig dokumentert**, og dokumentene stemmer med koden:
+  - D1: AK i 3.2 i `epics.md:1321–1326`.
+  - D5: UX-DR34 (linje 208), DESIGN.md linje 351, EXPERIENCE.md linje 272 og «Ark» i ordbanken.
+  - Koden: arket kommer under 1200 px (`sider.css:1499`, `rull.ts:13`), og `prefers-reduced-motion` fjerner bare animasjonen (`sider.css:1553`).
+  - I Carmens issues.md er D1 og D5 avkrysset som avgjort 1.12 (linje 85–86). #125 gjør den siste delen: dokumentene rettes.
+- **De automatiske testene består** på `3cbe57f`: enhetstestene for Epic 3 (93 av 93) og e2e-testene for forklaringspanelet og hoppet (126 av 126) i Chromium og Firefox.
+- PR-tabellen i retroen stemmer med GitHub. #60 og #74 er flettet uten `APPROVED`, slik retroen sier.
+
+**Måling av F11 med ekte nettleserzoom.** Zoomen er satt med `chrome.tabs.setZoom` i Chromium, via en egen utvidelse i `scratchpad/zoomkontroll`. Testeksempel 01, panelet åpent, fokus på Hjul › Planlagte ordrefrigivelser:
+
+| Vindu ved 100 % | Zoom | Cellen med fokus | «300-003» i delens felt | Rulle fram |
+|---|---|---|---|---|
+| 1366 × 630 | 100 % | synlig | synlig | – |
+| 1366 × 630 | 150 % | synlig | dekket av kjøringslinjen | mulig (cirka 100 px), men da havner cellen med fokus bak arket |
+| 1366 × 630 | 200 % | synlig | dekket av kjøringslinjen | mulig (cirka 120 px), men da er cellen med fokus utenfor vinduet |
+| 1366 × 768 | 150 % og 200 % | synlig | dekket av kjøringslinjen | mulig, men da havner cellen med fokus bak arket |
+
+- Ukeoverskriften er synlig i alle målingene, og siden ruller ikke sideveis.
+- På `37d2d7e` (brukertestbygget, der del D ble gjort) er resultatet det samme. Kjøringslinjen er 118 px, og arket er 77 px ved 200 %, som i Carmens punkt fra 30.11 (`issues.md:88` på `main`).
+- På PR-en og `main` er kjøringslinjen 167–169 px etter #70 og #99, og arket er bare 34 px ved 200 %.
+- Forbehold: målingen er automatisk, i Chromium uten synlige rullefelt og uten Edge. Den er ikke en kontroll for hånd.
+
+**Funn om F11:**
+- **Forutsetning 3** («gjelder bare 200 %», «150 % er OK») holder ikke. Begrensningen er påvist ved både 150 % og 200 %, i begge vindusstørrelsene som ble undersøkt (1366 × 630 og 1366 × 768). Zoom mellom 100 % og 150 % er ikke undersøkt, så den nøyaktige grensen er ukjent.
+- **Forutsetning 1** («ikke et WCAG-brudd») er en vurdering, ikke en kontroll. Kontrollene som er gjort, er ikke nok til å fastslå om begrensningen er et WCAG-brudd. Målingen viser bare at cellen med fokus synes, og at delens felt kan rulles fram, i én tilstand. Det er ikke gjort noen vurdering mot de aktuelle WCAG-kravene.
+- **Forutsetning 4** («brukertesten brukte 100 %»): prosedyren krever 100 % (`brukertest-resultat.md:43`). Det er dokumentert for prøvetesten (198) og T3–T5 (298, 324, 349). Det er ikke notert for T1, T2 og T7 (244, 267, 401), og ikke bekreftet for T6 (373).
+- **B2:** Odas punkt om funn 3 (linje 127 på `docs/logg-oda-samling`) er lukket som «godtatt» før gruppen har avgjort F11.
+
+**Andre funn i retroen:**
+- F2 teller sju steg uten notat om synlig fokus, men det er ni. A19 og A20 mangler også (`tilgjengelighetstest.md:58–59`).
+- Epic 3 står i `epics.md` linje 1249–1413, ikke 1243–1398.
+- F4 og T1 sier ulike ting om 340/380 px.
+- Henvisningene til Iduns og Odas linjer i F12 og F11 er utdatert.
+- Tidssonene er blandet: #60, #88 og #70 er oppgitt i UTC.
+- Dobbelt «brytes» i `EXPERIENCE.md:272`.
+- «Ingenting skjules» i UX-DR34 og AK i 3.4 bør vise til F11.
+- Sporet for D1 og D5 i `gruppens-avklaringer-2026-12-01.md:32` bør få en merknad om at dokumentene er rettet.
+
+**Hvorfor Carmen venter med F11:** Carmen vil ikke godkjenne en forutsetning som en måling motsier. Hun er enig i at funnet ikke skal rettes i koden før innleveringen. Hun svarer på F11 når 150 % er kontrollert for hånd med ekte nettleserzoom, og når forutsetning 1, 3 og 4 er presisert.
+
+**Reviewen er publisert** som Request changes på `3cbe57f` 12.12 kl. 19:49 (review 6314746066): https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/125#pullrequestreview-6314746066
+
+Carmen godkjente utkastet med fire presiseringer:
+1. Begrensningen beskrives som påvist ved 150 % og 200 % i begge vindusstørrelsene. Reviewen sier ikke at den starter ved cirka 150 %, fordi grensen ikke er undersøkt.
+2. Reviewen sier at kontrollene ikke er nok til å fastslå om det er et WCAG-brudd, og gir ingen generell konklusjon om at WCAG er oppfylt.
+3. Kontrollen for hånd bes gjort av noen i gruppen som har Windows, helst i Edge. Den legges ikke på Oda personlig.
+4. Carmen støtter at funnet behandles som kjent begrensning uten nye kodeendringer før innleveringen, forutsatt at det dokumenteres riktig og gruppen godkjenner de reviderte forutsetningene.
+
+**Innholdet i reviewen:**
+- **Kontrollert:** D1 og D5 er riktig dokumentert, de automatiske testene består (93/93 og 126/126), og PR-tabellen stemmer.
+- **Nødvendige rettelser:**
+  1. Forutsetning 3, F11 og README-teksten i T3 (a): påvist ved 150 % og 200 %, og arket er 34 px på `main`. Gruppen bes om en kontroll for hånd i Edge.
+  2. Forutsetning 1 og README-teksten: det er ikke fastslått om det er et WCAG-brudd.
+  3. Forutsetning 4: dokumentert zoom mot det prosedyren krever.
+  4. Punktet om funn 3 står åpent til F11 er avgjort.
+  5. F2: ni steg, ikke sju.
+- **Mindre forslag (åtte):**
+  1. linjenumre for Epic 3
+  2. F4 og T1
+  3. utdaterte henvisninger
+  4. tidssoner
+  5. dobbelt «brytes»
+  6. «ingenting skjules»
+  7. sporet for D1 og D5
+  8. at kontrollen på `81d525b` fortsatt gjelder
+- **F11: venter.** Dette er ikke et nei.
+
+Teksten som ble publisert, ligger i `scratchpad/review-125-endelig.md`. Den kan også leses på GitHub.
+
+Ingen filer i repoet er endret, bortsett fra denne loggen og `issues.md`, som er committet lokalt på `logg/fletting-11-12` og ikke pushet. Worktreen `scratchpad/pr125` står fortsatt (frakoblet, ren). Den midlertidige worktreen for `37d2d7e` er fjernet, og serverne er stoppet.
+
+### Åpne punkter
+- F11 i #125: kontroll for hånd av 150 % (og 200 %) med ekte nettleserzoom, med fokus nede i en del, før Carmen svarer. Reviewen ber om at noen i gruppen som har Windows, tar den, helst i Edge slik del D ble gjort. Ingen ansvarlig er satt.
+- #125: Oda følger opp nødvendig rettelse 1–5 i reviewen. Carmen ser over på nytt før hun godkjenner. F11 venter fortsatt.
