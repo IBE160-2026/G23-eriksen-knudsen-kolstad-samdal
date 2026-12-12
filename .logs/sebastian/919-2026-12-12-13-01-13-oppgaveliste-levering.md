@@ -16,7 +16,7 @@ Samle alt som gjenstår fram mot leveringen i én liste til gruppen, delt i må 
 - **Nytt funn:** sesjonslogger mangler på `main`: 19 fra `Sebastian/Branch` og 34 fra `Oda/Branch`. Sensor leser repoet ved fristen, og sporbar KI-bruk er del av kriterium 1 (30 %).
 
 - Rapporten er tatt ut av listen etter beskjed fra Sebastian: gruppen har kontroll på den utenfor GitHub.
-- **Justert av Sebastian:** #119 ses over og flettes lørdag 12.12. Sebastian og Oda får loggene sine inn på `main` søndag. De åpne spørsmålene besvares innen søndag, og retrospektivet for Epic 3 tas søndag. Siste sjekk og innlevering gjøres **mandag 14.12 kveld**, før fristen tirsdag 15.12 kl. 15.
+- **Justert av Sebastian:** #119 ses over og flettes lørdag 12.12. Sebastian får loggene sine inn på `main` søndag. Odas oppgaver (loggene, retrospektivet for Epic 3 og #86) er satt til lørdag 12.12, hvis Oda har tid. De åpne spørsmålene besvares innen søndag. Siste sjekk og innlevering gjøres **mandag 14.12 kveld**, før fristen tirsdag 15.12 kl. 15.
 
 ### Åpne punkter
 - Sesjonsloggene til Sebastian og Oda må inn på `main` før levering. Bare `.logs/` skal med, for `Oda/Branch` har også gamle filer og låsefiler fra Excel (`~$…xlsx`).
