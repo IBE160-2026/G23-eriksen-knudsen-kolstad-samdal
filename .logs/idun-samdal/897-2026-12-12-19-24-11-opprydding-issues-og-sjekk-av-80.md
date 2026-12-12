@@ -33,3 +33,32 @@ Rette punkt 1 og 2 i #80, lage en PR, og legge loggene og `issues.md` inn på `m
 
 ### Åpne punkter
 - #126 venter på gjennomgang og fletting. #80 lukkes da.
+
+## 2026-12-12 kl. 19:37 — Idun-Samdal
+
+### Oppgave
+Be Oda se på #126.
+
+### Plan
+- Sette Oda som gjennomgåer og skrive en kommentar.
+
+### Resultat
+- Oda er satt som gjennomgåer på #126 og bedt om å se på den (issuecomment-7657570824), helst slik at den kan flettes søndag 13.12.
+- #127 (loggene) er flettet til `main`.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-12 kl. 19:40 — Idun-Samdal
+
+### Oppgave
+Få alle egne logger inn på `main`.
+
+### Plan
+- Legge `.logs/idun-samdal/` inn på `main` i en egen PR, med denne oppføringen.
+
+### Resultat
+- Loggmappen legges inn på `main` i en egen PR, som flettes med en gang.
+
+### Åpne punkter
+Ingen nye.
