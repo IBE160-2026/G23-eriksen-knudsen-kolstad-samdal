@@ -19,7 +19,7 @@ import type { Dispatch } from 'react'
 import type { Filfeil, Kjoring, LagretKjoring, Lagringsstatus, Sammenligning, Valg, Valideringsresultat } from '../domene/typer.ts'
 import { sammenlign } from '../domene/sammenlign.ts'
 import { lagUtdrag } from '../domene/utdrag.ts'
-import { gjenopprettForrige, lagreKjoring, lesLagretKjoring, type Lagringssvar } from '../lagring/lagrede-kjoringer.ts'
+import { gjenopprettForrige, lagreKjoring, lesLagretKjoring, type Kjoringslager, type Lagringssvar } from '../lagring/lagrede-kjoringer.ts'
 import { erWorkerSvar, type WorkerInn, type WorkerSvar } from '../worker/meldinger.ts'
 import type { Handling } from './tilstand-handlinger.ts'
 
@@ -55,7 +55,7 @@ export type KjoringAvhengigheter = {
   lagre: (utdrag: LagretKjoring) => Lagringssvar
   /**
    * Setter lagringen tilbake som den var før kjøringen: skriver forrige utdrag tilbake, eller sletter nøkkelen hvis det ikke
-   * fantes et. Brukes når noe feiler etter at det nye utdraget er lagret (D1 i gjennomgangen av #66, FR-19, NFR-9).
+   * fantes et. Brukes når noe feiler etter at `lagre` er kalt (D1 i gjennomgangen av #66, FR-19, NFR-9).
    */
   angreLagring: (varenummer: string, forrige: LagretKjoring | null) => void
 }
@@ -147,7 +147,7 @@ function utfallFor(svar: WorkerSvar, { valg, filnavn }: { valg: Valg; filnavn: s
     case 'GYLDIG': {
       const ferdigprodukt = svar.inndata.stykkliste[0]
       if (!ferdigprodukt) return UVENTET
-      // Settes når det nye utdraget er lagret, så en feil etterpå kan sette lagringen tilbake (D1).
+      // Settes når `lagre` er kalt, så en feil etterpå kan sette lagringen tilbake (D1).
       let angre: (() => void) | null = null
       try {
         const tidspunkt = av.naa()
@@ -166,7 +166,8 @@ function utfallFor(svar: WorkerSvar, { valg, filnavn }: { valg: Valg; filnavn: s
           sammenligning = forrige === null ? null : sammenlign(forrige, utdrag)
           // Steg 6: utdraget lagres som siste steg før kjøringen vises, når alt annet har gått bra.
           lagring = av.lagre(utdrag)
-          if (lagring === 'LAGRET') angre = () => av.angreLagring(navn.varenummer, forrige)
+          // Uansett svar: feiler skrivingen, er det forrige utdraget slettet (D2), og det skal også skrives tilbake.
+          angre = () => av.angreLagring(navn.varenummer, forrige)
         }
         const kjoring: Kjoring = {
           valg,
@@ -196,6 +197,19 @@ function utfallFor(svar: WorkerSvar, { valg, filnavn }: { valg: Valg; filnavn: s
 }
 
 /**
+ * Koblingen mellom styringen og lagringen (AD-10). Uten `lager` brukes `localStorage`. Testene gir en falsk lagring.
+ */
+export function lagringsavhengigheter(
+  lager?: Kjoringslager & Pick<Storage, 'getItem'>,
+): Pick<KjoringAvhengigheter, 'lesForrige' | 'lagre' | 'angreLagring'> {
+  return {
+    lesForrige: (varenummer) => lesLagretKjoring(varenummer, lager),
+    lagre: (utdrag) => lagreKjoring(utdrag, lager),
+    angreLagring: (varenummer, forrige) => gjenopprettForrige(varenummer, forrige, lager),
+  }
+}
+
+/**
  * Styringen med den ekte worker-en, klokken og tidtakerne i nettleseren. `send` er `send` fra
  * `useTilstand()`. `new Worker(new URL(…))` er formen Vite bundler som en egen fil, som CSP-en tillater (`worker-src 'self'`).
  */
@@ -210,8 +224,6 @@ export function lagStandardKjorer(send: Dispatch<Handling>): Kjorer {
     gaTil: (adresse) => {
       window.location.hash = adresse
     },
-    lesForrige: (varenummer) => lesLagretKjoring(varenummer),
-    lagre: (utdrag) => lagreKjoring(utdrag),
-    angreLagring: (varenummer, forrige) => gjenopprettForrige(varenummer, forrige),
+    ...lagringsavhengigheter(),
   })
 }
