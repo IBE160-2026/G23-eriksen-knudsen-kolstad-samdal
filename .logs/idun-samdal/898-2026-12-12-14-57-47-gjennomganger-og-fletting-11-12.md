@@ -45,3 +45,20 @@ Få alle egne logger inn på `main`.
 
 ### Åpne punkter
 Ingen.
+
+## 2026-12-12 kl. 17:09 — Idun-Samdal
+
+### Oppgave
+Se på #119 på nytt, siden den tidligere godkjenningen ikke dekket gruppebeslutningene og rad 3 og 4, og godkjenne den.
+
+### Plan
+- Sammenligne endringene siden forrige godkjenning med kommentarene i #114 og #120 og med koden.
+
+### Resultat
+- Endringene (tre dokumenter) stemmer med det gruppen har svart, med hjelpeteksten i `nb.ts`, CSS-en og Odas godkjenninger i #120. Konflikten er løst, og sjekkene var grønne. Ingen tester er kjørt.
+- #119 er godkjent på `939334d`, og Carmen er bedt om å flette (issuecomment-7655264796).
+- To småting er nevnt i kommentaren uten å hindre fletting: proposal-en sier at forslag 3 ikke er flettet til `main`, og ved T4 står «F1 (satt av testlederen)» rett over avsnittet om endringen til F2.
+- Punktet om å se på #119 på nytt er lukket.
+
+### Åpne punkter
+Ingen nye.
