@@ -159,3 +159,5 @@
 - [ ] 2026-12-11 [gjennomgang-pr-120-sm3](965-2026-12-11-23-07-18-gjennomgang-pr-120-sm3.md) — #120: godkjenn eller be om endringer etter kontrollene, så PR-en kan flettes senest søndag 13.12 kveld (Idun er reserve)
 - [ ] 2026-12-11 [gjennomgang-pr-120-sm3](965-2026-12-11-23-07-18-gjennomgang-pr-120-sm3.md) — #120: Sebastian retter de to utdaterte setningene om NVDA-ansvaret (del 5 i forslaget og spec-en)
 - [ ] 2026-12-11 [gjennomgang-pr-120-sm3](965-2026-12-11-23-07-18-gjennomgang-pr-120-sm3.md) — ingen er ansvarlig for full testing på endelig `main`, README-testen og rapporten
+- [ ] 2026-12-12 [logger-inn-i-main](964-2026-12-12-14-54-32-logger-inn-i-main.md) — #122 må godkjennes av en annen i gruppen og flettes før fristen
+- [ ] 2026-12-12 [logger-inn-i-main](964-2026-12-12-14-54-32-logger-inn-i-main.md) — logger og endringer i `sjekkliste-pr-120.md` etter 12.12 kl. 14:54 må inn på `main` i en siste runde før leveringen
