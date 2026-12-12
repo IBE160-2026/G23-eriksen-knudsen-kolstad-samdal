@@ -20,6 +20,6 @@ Samle alt som gjenstår fram mot leveringen i én liste til gruppen, delt i må 
 - Sesjonsloggene til Sebastian er samlet på `docs/logg-sebastian-samling` og lagt i en PR til `main`.
 
 ### Åpne punkter
-- PR-en med loggene til Sebastian må godkjennes og flettes. Loggene til Oda må også inn på `main` før levering. Bare `.logs/` skal med, for `Oda/Branch` har også gamle filer og låsefiler fra Excel (`~$…xlsx`).
+- Loggene til Sebastian er på `main` (#121, godkjent av Idun, `ca8b559`). Nye logger tas i en siste runde mandag. Loggene til Oda må også inn på `main` før levering. Bare `.logs/` skal med, for `Oda/Branch` har også gamle filer og låsefiler fra Excel (`~$…xlsx`).
 - Ansvarlige for README-testen og selve innleveringen er ikke bestemt.
 - README (nr. 8, søndag 13.12): sammen med ny status, legg inn to Windows-problemer under «Kom i gang»: «running scripts is disabled» når `npm` kjøres i PowerShell (bruk Ledetekst), og at Smart App Control i Windows 11 kan blokkere lint og Firefox-testene. Må være på `main` før noen utenfor gruppen prøver README mandag.
