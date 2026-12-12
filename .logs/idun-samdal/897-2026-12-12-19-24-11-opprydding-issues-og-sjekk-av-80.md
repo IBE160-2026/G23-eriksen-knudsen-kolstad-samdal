@@ -62,3 +62,35 @@ Få alle egne logger inn på `main`.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-12 kl. 19:48 — Idun-Samdal
+
+### Oppgave
+Rette statusen i `README.md`, lage en PR, og lukke de åpne punktene som kan lukkes.
+
+### Plan
+- Oppdatere README og samle småpunktene i `deferred-work.md` i en PR.
+- Lukke småpunktene i `issues.md` som videre arbeid.
+
+### Resultat
+- #129 er åpnet: status 12.12 i `README.md`, og listen «Videre arbeid» i `deferred-work.md`. Ikke flettet.
+- 18 punkter er lukket som videre arbeid (ikke gjort). 7 står åpne.
+- Den lokale branch-ryddingen er ikke gjort: `tmp/alt` og `base/2.5-lokal` har commits som ikke finnes på GitHub.
+
+### Åpne punkter
+- #129 venter på fletting.
+
+## 2026-12-12 kl. 19:50 — Idun-Samdal
+
+### Oppgave
+Flette #129 og legge loggene inn på `main`.
+
+### Plan
+- Flette #129 og oppdatere `issues.md`, og så legge loggmappen inn på `main` i en egen PR.
+
+### Resultat
+- #129 er flettet. Punktene om statusen i README og om #129 er lukket.
+- Loggmappen legges inn på `main` i en egen PR, som flettes med en gang.
+
+### Åpne punkter
+Ingen nye.
