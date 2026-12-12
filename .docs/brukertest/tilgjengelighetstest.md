@@ -184,7 +184,7 @@ Hvert funn rettes i Story 3.4 eller føres i `issues.md` med ansvarlig (AK).
 
 Svarene om funn 3 og om «Klar for prøvetesten» er fra Sebastian, Idun og Carmen (#58, 4. desember). Alle tre sier «kan vente» om funn 3 og «ja» til prøvetesten.
 
-- Tastaturtesten: gjennomført 3.–4. desember (Chrome på macOS, `main` `21126c4`). 25 av 25 steg OK. Antall funn: 0. Tilleggskontroll på Windows 4. desember (Edge, `37d2d7e`): A12 med kjent punkt 1 (rullefeltet), A19 og A20 er OK. A24 er gjort med «Reduser bevegelse» i macOS i stedet for Windows-innstillingen
+- Tastaturtesten: gjennomført 3.–4. desember (Chrome på macOS, `main` `21126c4`). 25 av 25 steg OK. Antall funn: 0. Kolonnen for synlig fokus er «Ikke notert» for A2, A3, A10, A18, A22, A24 og A25, så for de sju stegene sier testen at stegene virket, men ikke om fokusringen var synlig hele veien (tilføyd 12.12, T6 i retroen for Epic 3). Tilleggskontroll på Windows 4. desember (Edge, `37d2d7e`): A12 med kjent punkt 1 (rullefeltet), A19 og A20 er OK. A24 er gjort med «Reduser bevegelse» i macOS i stedet for Windows-innstillingen
 - Skjermlesertesten (NVDA): gjennomført 3. desember, antall funn: 2 (B11 og B20). Begge er rettet i #65 og godkjent ved ny NVDA-test 4. desember, både på forhåndsvisningen for #65 og på https://cosi-mrp-brukertest.vercel.app (`37d2d7e`)
 - Kontrast: bekreftet i begge visninger (Oda, 4. desember, Edge på Windows). Ingen funn
 - 1366 × 630 og 200 % zoom: bekreftet ved 100 %, 150 %, 800 og 1024 px. Ved 200 % synes lite av tabellen og panelet samtidig, og delens felt forsvinner nedover i delen (funn 3, kan vente: tas etter brukertesten 11.–14. desember, hvis vi rekker det. Ansvarlig: Oda)
