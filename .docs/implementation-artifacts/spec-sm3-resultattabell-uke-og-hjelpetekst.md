@@ -21,7 +21,7 @@ context:
 **Beslutninger (Sebastian, 11.12):**
 - Hjelpeteksten bruker «**Planlagte ordremottak** viser når varene fra forslagene kommer.» til Carmen har svart på funn 1 (#114, issuecomment-7632647690). Hele teksten: «**Planlagte ordrefrigivelser** viser hvor mye du må bestille eller sette i produksjon, og i hvilken uke, som i Bestillingsforslag. **Planlagte ordremottak** viser når varene fra forslagene kommer. **Bruttobehov** viser det som trengs i uka, før lager og planlagte mottak trekkes fra.»
 - AK om skjermleseren formuleres som i funn 2: hjelpeteksten er knyttet til tabellen med `aria-describedby`, og det er prøvd i NVDA. AK lover ikke når den leses.
-- Del 5: Sebastian utvikler (forslag 1, 2 og 4 i én PR, klar senest lørdag 12.12 kveld). Oda gjennomgår og gjør den visuelle kontrollen, med Idun som reserve (AD-18). Carmen skriver avsnitt 11 som egen PR, med Idun som gjennomgåer, og tar NVDA-kontrollen på forhåndsvisningen. Fletting senest søndag 13.12 kveld. Godkjent av gruppen 11.12 (issuecomment-7633249072).
+- Del 5: Sebastian utvikler (forslag 1, 2 og 4 i én PR, klar senest lørdag 12.12 kveld). Oda gjennomgår og gjør den visuelle kontrollen, med Idun som reserve (AD-18). Carmen skriver avsnitt 11 som egen PR, med Idun som gjennomgåer. Fletting senest søndag 13.12 kveld. Godkjent av gruppen 11.12 (issuecomment-7633249072). Oda tar NVDA-kontrollen på forhåndsvisningen i stedet for Carmen, som jobber på Mac (bekreftet av Oda 11.12, issuecomment-7634689585).
 
 ## Boundaries & Constraints
 
@@ -109,4 +109,4 @@ context:
 
 **Manual checks:**
 - Skjermbilder av resultattabellen i 1366 × 630 og 1366 × 768 (testeksempel 01) etter kriteriet for bestått visuell kontroll i del 5.
-- NVDA på forhåndsvisningen (Carmen, etter planen): tabellen har beskrivelsen. Gjøres ikke lokalt (NVDA er ikke installert).
+- NVDA på forhåndsvisningen (Oda): tabellen har beskrivelsen. Godkjent 12.12 (kommentar i PR #120).
