@@ -179,7 +179,7 @@
 - [x] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — statusavsnittet i `README.md` er datert 7.12 og sier at brukertesten pågår (løst 2026-12-12, #129)
 - [x] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — #126 (retting av #80) venter på gjennomgang og fletting (løst 2026-12-12: godkjent av Carmen og flettet)
 - [x] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — #129 (status i README og videre arbeid) venter på fletting (løst 2026-12-12)
-- [ ] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — svare «F11: ja/nei» på #125, eventuelt etter zoomkontroll i Edge (150 % og 200 %)
+- [x] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — svare «F11: ja/nei» på #125, eventuelt etter zoomkontroll i Edge (150 % og 200 %) (løst 2026-12-13: «F11: ja» på #125, uten egen zoomkontroll)
 - [ ] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — legge retroen for Epic 3 og «Kjente begrensninger» inn i `README.md` når #125 er flettet (Carmen, #129)
 - [ ] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — oppdatere statusen i `README.md` etter full testing 14.12, sammen med README-testen (Carmen, #129)
 - [ ] 2026-12-12 [opprydding-issues-og-sjekk-av-80](897-2026-12-12-19-24-11-opprydding-issues-og-sjekk-av-80.md) — legge til kilder i «Videre arbeid» i `deferred-work.md`, og vise til funnene fra brukertesten (Carmen, #129)
