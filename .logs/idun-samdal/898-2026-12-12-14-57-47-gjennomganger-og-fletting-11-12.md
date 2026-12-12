@@ -1,0 +1,47 @@
+# Gjennomganger og fletting 11.–12.12
+
+## 2026-12-12 kl. 14:57 — Idun-Samdal
+
+### Oppgave
+Gå gjennom PR-ene fram mot leveringen 15.12, godkjenne og flette der Idun ba om det, finne ut hva som gjenstår for appen og hva som venter på Iduns svar, og rydde i egne branches. Økten gikk over 11.–12.12.
+
+### Plan
+- Se over hver PR (beskrivelse, diff, sjekker), og kontrollere påstander mot `main` der det var mulig.
+- Godkjenne, kommentere og flette bare når Idun ba om det.
+- Sammenligne Iduns branches med `main` og PR-historikken.
+
+### Resultat
+- **Flettet av Idun:**
+  - #110 (README, lange stier på Windows). GitHub tillater ikke å godkjenne egen PR, så den ble flettet uten godkjenning.
+  - #114 (sprint change proposal etter brukertesten). Godkjent av Idun og flettet som squash (`b4cfa8d`) mens Odas «Changes requested» fortsatt sto. Regelen om ett døgn i AD-18 var ikke oppfylt. Sebastian godkjente revisjonen i etterkant.
+  - #118 (ny): spec-filen for Story 1.8 lå bare på `story/1.8-kontroll-stykkliste`. `status` satt til `done`. Flettet (`54d39e6`), godkjent av Carmen i etterkant. Hennes anbefaling om å krysse av oppgavene er ikke tatt, etter Iduns valg.
+- **Godkjent av Idun, forfatteren bedt om å flette:** #115, #116, #117, #119, #121 og #122.
+- **Kontroller:**
+  - #116: bare celle I15 i fremdriftsplanen var endret.
+  - #119: antall løste, tider og medianer regnet på nytt fra radene T1–T7, og feiltypene sammenlignet med notatene. Godkjenningen kom før Carmen la inn gruppebeslutningene.
+  - #121 og #122: ingen e-postadresser, passord eller nøkler i de nye linjene. Loggene er ikke lest i sin helhet.
+- **Beslutningene i #114:** Idun har svart på 2, 3, 4, 5 og 7 (issuecomment-7637617141): enig med de andre, T4 endres til F2, ingen ny test før innleveringen. Idun godtar at T2 oppgave 2 regnes som løst fordi tre mener det, men står på at den er feilet. Idun har også sagt ja til fordelingen i beslutning 1.
+- **Branches:** Alle Iduns PR-er var flettet. `main` er flettet inn i `Idun/Branch` flere ganger (lokalt, ikke pushet).
+- **Refleksjon:** et utkast om læring og utvikling ble gitt i chatten. Det er ikke lagret i repoet, og malen `.docs/refleksjon/refleksjonsrapport.docx` er uendret.
+- Ingen kode er endret av Idun i økten, og ingen tester er kjørt.
+
+### Åpne punkter
+- Se på #119 på nytt når Carmen har løst konflikten og ført inn rad 3 og 4, siden godkjenningen ikke dekker de siste endringene.
+- README-testen (noen utenfor gruppen) og rapporten hadde ingen ansvarlig da Idun sist sjekket #114.
+- Utkastet til refleksjon må føres inn i refleksjonsrapporten hvis gruppen vil bruke det.
+- Iduns sesjonslogger etter #106 må inn på `main` før fristen 15.12 kl. 15.
+
+## 2026-12-12 kl. 15:15 — Idun-Samdal
+
+### Oppgave
+Få alle egne logger inn på `main`.
+
+### Plan
+- Sammenligne loggmappen mot alle brancher og commit-datoene.
+- Skrive logger for dagene som manglet, og flette dem til `main` i en egen PR.
+
+### Resultat
+- Det manglet logger for 6., 7., 8., 9. og 10.12. De er skrevet i ettertid (903–899) og merket slik. Loggen for 11.–12.12 fikk nummer 898 for å beholde rekkefølgen.
+
+### Åpne punkter
+Ingen.

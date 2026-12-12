@@ -830,6 +830,15 @@ export const resultat = {
     bildetekst: (beskrivelse: string, varenummer: string, horisont: number) =>
       `Resultattabell for ${beskrivelse} (${varenummer}), horisont ${horisont} ${horisont === 1 ? 'uke' : 'uker'}`,
     ukeOrd: 'Uke',
+    /**
+     * Hjelpeteksten over tabellen (SM-3, `sprint-change-proposal-2026-12-11.md`, forslag 2). Hver setning starter med et radnavn,
+     * som hentes fra `rader` og står i fet. «… fra forslagene kommer» skiller raden fra Planlagte mottak (funn 1 i #114, godkjent av Carmen).
+     */
+    hjelp: [
+      { rad: 'planlagteOrdrefrigivelser', tekst: 'viser hvor mye du må bestille eller sette i produksjon, og i hvilken uke, som i Bestillingsforslag.' },
+      { rad: 'planlagteOrdremottak', tekst: 'viser når varene fra forslagene kommer.' },
+      { rad: 'bruttobehov', tekst: 'viser det som trengs i uka, før lager og planlagte mottak trekkes fra.' },
+    ],
     /** Radnavnene i rekkefølgen fra FR-14. */
     rader: {
       bruttobehov: 'Bruttobehov',

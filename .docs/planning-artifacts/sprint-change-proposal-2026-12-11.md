@@ -11,20 +11,20 @@ author: Carmen (med bmad-correct-course)
 
 ## Sammendrag
 
-Oppgave 3 i brukertesten ble feilet av tre av seks testpersoner. Da krever SM-3 at teksten eller layouten endres. Forslaget er to små endringer i resultattabellen og en plan for å dokumentere resultatet før innleveringen 15.12. **Gruppen skal godkjenne forslaget, sette ansvarlige og ta stilling til beslutningene under.** Ingenting er bygd ennå.
+Oppgave 3 i brukertesten ble feilet av tre av seks testpersoner. Da krever SM-3 at teksten eller layouten endres. Forslaget er to små endringer i resultattabellen og en plan for å dokumentere resultatet før innleveringen 15.12. Gruppen godkjente ansvarlige og planen 11.12 (beslutning 1 og 6, del 5). **Beslutning 2–5 og 7 står åpne.** Forslag 1 og 2 bygges med dokumentene i forslag 4 i én PR.
 
 ## Til gruppen: beslutninger
 
-Punktene under er forslag og anbefalinger. Ingen av dem er vedtatt. Gruppen kan gjerne svare punkt for punkt i #114.
+Beslutning 1 og 6 ble vedtatt av gruppen 11.12. De andre punktene er forslag og anbefalinger som ikke er vedtatt. Gruppen kan gjerne svare punkt for punkt i #114.
 
 | # | Beslutning | Alternativer og anbefaling |
 |---|---|---|
-| 1 | Godkjenne forslaget og sette ansvarlige for utvikling, gjennomgang og avsnitt 11 | Ansvarlige står som «settes av gruppen» i del 5 |
+| 1 | Godkjenne forslaget og sette ansvarlige for utvikling, gjennomgang og avsnitt 11 | **Ansvarlige besluttet 11.12** (#114, issuecomment-7633249072, godkjent av gruppen): de står i del 5 |
 | 2 | B5 og B6 (fakta i forslag 3, punkt 4) | **Anbefaling:** Gruppen avklarer om B5 skal gjelde, og oppdaterer B6 til slik testlederrollen faktisk ble fordelt. Utfallet fjerner ikke kravet om endring for oppgave 3, som ikke vurderes etter rubrikken. En ny vurdering av oppgave 2 kan derimot gi et tilsvarende krav om endring for oppgave 2. Gruppen avgjør også om vurderingene av oppgave 2 skal gås gjennom på nytt |
 | 3 | Feiltypen for T4 på oppgave 3: F1 eller F2 | Oda spør om T4 heller er F2 (fant stedet, men misforsto hvilken rad som gjaldt). Det er en endring i testprotokollen, og Sebastian var testleder. Feiltypen påvirker ikke SM-3. **Anbefaling:** F1 står slik testlederen førte den, til testlederen eller gruppen har vurdert spørsmålet |
 | 4 | Ny test av endringene på nye testpersoner | **(a)** Ingen ny test. Det står i rapporten som en begrensning. **(b)** En minimal test: 1–2 personer utenfor gruppen gjør bare oppgave 3, med samme lapp og tidsgrense, på forhåndsvisningen etter at forslag 1 og 2 er flettet. **Anbefalt tidspunkt for beslutningen: 13.12.** Det er ikke en vedtatt frist, men (b) er neppe mulig å gjennomføre hvis beslutningen kommer senere. En eventuell ny test dokumenteres for seg, adskilt fra de opprinnelige SM-3-resultatene |
 | 5 | Reserveplan (**forslag som krever gruppens godkjenning**) | «Er PR-en for forslag 1 og 2 ikke flettet 14.12 kl. 12, leveres appen uten kodeendringen, og avsnitt 11 og rapporten oppgir tiltakene som planlagt, ikke gjennomført.» |
-| 6 | Arbeid lørdag 12.12 | Planen i del 5 legger implementeringen til 12.12, som er en lørdag |
+| 6 | Arbeid lørdag 12.12 | **Besluttet 11.12** (godkjent av gruppen): Sebastian starter 11.12 kveld, PR-en er klar senest lørdag 12.12 kveld, gjennomgås så fort den er klar og flettes senest søndag 13.12 kveld (del 5) |
 | 7 | Hva som skjer med de andre funnene fra testpersonene (tabellen sist i del 2) | **Anbefaling:** Funn som ikke er vurdert, føres i `issues.md` eller i rapporten som videre arbeid, så de ikke forsvinner. Gruppen avgjør hva som skjer med hvert funn |
 
 ## Grunnlag
@@ -219,14 +219,20 @@ Planen, ansvaret og kontrollene står i del 5.
 
 | Når | Hva | Hvem |
 |---|---|---|
-| 11.12 | Godkjenne forslaget, sette ansvarlige og ta stilling til beslutningene øverst | Gruppen |
-| 12.12 | PR for forslag 1 og 2, med tester og forslag 4, i én PR til `main` (`bmad-build`). Kontroll: `tsc -b`, lint, `npm test` og **hele e2e-suiten** i Chromium og Firefox (flere av testene, blant annet for forklaringspanelet, hopp til forklaringen, ytelse og tastatur i resultattabellen, måler layouten, og hjelpeteksten skyver tabellen ned). I tillegg en visuell kontroll av resultattabellen i både 1366 × 630 og 1366 × 768 | Utvikler, settes av gruppen |
-| 12.–13.12 | Gjennomgang (AD-18: en PR som har ventet mer enn ett døgn på ny gjennomgang etter at forfatteren har svart, kan godkjennes av hvem som helst andre i gruppen) | Gjennomgåer, settes av gruppen |
-| 13.12 | Avsnitt 11 etter forslag 3. Nr. 3 og 4 i endringstabellen legges inn når PR-en er flettet. Anbefalt tidspunkt for beslutningen om en ny test (beslutning 4) | Settes av gruppen |
+| 11.12 | Godkjenne forslaget, sette ansvarlige og ta stilling til beslutningene øverst. Ansvarlige og planen ble godkjent 11.12 (beslutning 1 og 6) | Gruppen |
+| 12.12 | PR for forslag 1 og 2, med tester og forslag 4, i én PR til `main` (`bmad-build`). Kontroll: `tsc -b`, lint, `npm test` og **hele e2e-suiten** i Chromium og Firefox (flere av testene, blant annet for forklaringspanelet, hopp til forklaringen, ytelse og tastatur i resultattabellen, måler layouten, og hjelpeteksten skyver tabellen ned). I tillegg en visuell kontroll av resultattabellen i både 1366 × 630 og 1366 × 768. Starter 11.12 kveld, PR-en er klar senest lørdag 12.12 kveld | Sebastian |
+| 12.–13.12 | Gjennomgang så fort PR-en er klar, med den visuelle kontrollen i 1366 × 630 og 1366 × 768 på forhåndsvisningen. Fletting senest søndag 13.12 kveld (AD-18: en PR som har ventet mer enn ett døgn på ny gjennomgang etter at forfatteren har svart, kan godkjennes av hvem som helst andre i gruppen) | Oda, med Idun som reserve |
+| 12.–13.12 | NVDA-kontroll av hjelpeteksten på forhåndsvisningen (akseptansekriteriet i Story 2.7), sammen med gjennomgangen | Oda (foreslått av Carmen, som jobber på Mac, og bekreftet av Oda 11.12, issuecomment-7634689585). Resultatet skrives som kommentar i PR-en |
+| 12.–13.12 | Avsnitt 11 etter forslag 3, som egen PR. Alt unntatt nr. 3 og 4 i endringstabellen kan skrives med en gang. Nr. 3 og 4 legges inn når PR-en for forslag 1 og 2 er flettet. 13.12 er anbefalt tidspunkt for beslutningen om en ny test (beslutning 4) | Carmen skriver, Idun gjennomgår |
 | 14.12 | Buffer: avsluttende kvalitetssikring og eventuelle rettelser. Rapporten tar med SM-3-resultatet og de metodiske forholdene. Forslag til reserveplan kl. 12, hvis gruppen godkjenner den (beslutning 5) | Gruppen |
 | 15.12 | Innlevering kl. 15:00 | – |
 
-12.12 er en lørdag (beslutning 6).
+12.12 er en lørdag. Gruppen godkjente planen og ansvarlige 11.12 (beslutning 1 og 6, #114, issuecomment-7633249072). Forslag 1 og 2 deles ikke i to PR-er, siden de endrer de samme filene og det samme akseptansekriteriet.
+
+**Avvik fra forslag 2 og 4 i PR-en for forslag 1 og 2** (funn 1 og 2 i #114, issuecomment-7632647690):
+
+- Andre setning i hjelpeteksten er «**Planlagte ordremottak** viser når varene fra forslagene kommer.», fordi «viser når varene kommer» også passer på raden Planlagte mottak. Carmen godkjente teksten 11.12 (issuecomment-7633402631). Den står ett sted i `nb.ts` (`resultat.tabell.hjelp`).
+- Akseptansekriteriet om skjermleseren sier at hjelpeteksten er knyttet til tabellen med `aria-describedby`, og at det er prøvd i NVDA. Det lover ikke at skjermleseren leser teksten når fokus kommer inn i rutenettet, siden det ikke er sikkert med `aria-describedby` på tabellen.
 
 **Den visuelle kontrollen er bestått** når hjelpeteksten står på en egen linje i full bredde uten å dekke eller klemme verktøylinja, og minst én hel del (alle seks radene) er synlig under ukeoverskriften når Resultattabell velges i seksjonsmenyen, i både 1366 × 630 og 1366 × 768.
 

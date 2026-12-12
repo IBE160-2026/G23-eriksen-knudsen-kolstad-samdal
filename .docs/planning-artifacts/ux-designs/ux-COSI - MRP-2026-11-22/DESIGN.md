@@ -7,7 +7,7 @@ authors:
   - Sebastian (regler for tall, skrift, minste skjerm og tilgjengelighet, 13.11)
   - Oda (prototypene v1–v4 og avklaringene 22.11)
 created: 2026-11-12
-updated: 2026-12-05
+updated: 2026-12-11
 sources:
   - ../../prds/prd-COSI - MRP-2026-10-19/prd.md
   - ../../../ordbank.md
@@ -386,7 +386,7 @@ Små, presise hjørner: `{rounded.sm}` (3 px) for merkelapper, `{rounded.md}` (5
 | Endringsmerke | `change-tag-new` (Nytt, Ny), `change-tag-changed` (Endret mengde), `change-tag-removed` (Fjernet, Borte – gjennomstreket). Mengde som «130 → 205 (+75)» med pil i `ink-secondary`. Gruppeoverskriftene har antall i `ink-secondary` |
 | Tegnforklaring | Én linje over resultattabellen i 12,5 px `ink-secondary`: de fem eksepsjonsmerkene med navn, kritisk-flagget og et eksempel på valgt celle |
 | Delens felt | `{components.part-header}`: nivåmerkelapp (`0`, `.1`, `..2`) med tynn ramme, varenummer, beskrivelse i fet, så type, lager, SS, L og antall per overordnet del i `ink-secondary`. Innrykk 12 px per nivå. Kritisk-flagget står under beskrivelsen |
-| Resultattabellcelle | `{components.result-table-cell}`. Nuller i `ink-secondary`. Valgt celle får 2 px innvendig ramme i `accent` og `accent-soft` bakgrunn. Radnavn og ukeoverskrift for valgt celle blir fete. Har den valgte cellen også fokus, vises fokusringen i tillegg |
+| Resultattabellcelle | `{components.result-table-cell}`. Nuller i `ink-secondary`. Valgt celle får 2 px innvendig ramme i `accent` og `accent-soft` bakgrunn. Radnavn og ukeoverskrift for valgt celle blir fete. Har den valgte cellen også fokus, vises fokusringen i tillegg. Hjørnet over radnavnene viser «Uke» i samme stil som ukeoverskriften. Over tabellen står en hjelpetekst på en egen linje i full bredde, i `ink-secondary`, med de tre radnavnene i fet, som ledetekstene i forklaringspanelet (SM-3, `sprint-change-proposal-2026-12-11.md`) |
 | Eksepsjonsmarkør | Symbolet (20 × 20 px, `exception-badge-*`) står til venstre for tallet i cellen eksepsjonen gjelder, og cellen får eksepsjonens lyse bakgrunn. Raden følger tabellen i EXPERIENCE.md (Eksepsjonsmarkør: hvilken celle). Ingen egen rad for eksepsjoner |
 | Filter for kritiske deler | Avkrysningsboks med etiketten «Vis bare kritiske deler» i 13,5 px, til høyre over tabellen |
 | Forklaringspanel | `{components.explanation-panel}`. Overskrift: del og uke i `label` med verdien i `section` under, og «Lukk» som sekundærknapp til høyre for dem. Eksepsjonskortene har linjehøyde 1,4 og 10 px polstring, så hele meldingen for 300-003 Hjul synes uten rulling i 1366 × 630 (#87). Eksepsjonsmeldingene øverst i bokser med eksepsjonens lyse bakgrunn: merket med typenavn og uke, så setningen i vanlig språk, så «Melding:» og «Hvorfor:» med fet ledetekst. Så de fire lagene: svaret i `body`, utregningen som en tabell med to kolonner der siste linje (resultatet) står på `accent-soft` og fet, tallene som lenker, og regelen i en grå boks |
