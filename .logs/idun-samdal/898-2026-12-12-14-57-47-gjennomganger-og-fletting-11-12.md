@@ -62,3 +62,39 @@ Se på #119 på nytt, siden den tidligere godkjenningen ikke dekket gruppebeslut
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-12 kl. 23:46 — Idun-Samdal
+
+### Oppgave
+Sjekke om Sebastians logger ligger i `main`, sjekke PR #124 (Carmens logger 11.–12.12) og godkjenne den.
+
+### Plan
+- Sammenligne `.logs/sebastian/` i `main` med grenene.
+- Kontrollere omfang, lenker og opptellingen av åpne punkter i #124.
+
+### Resultat
+- Sebastian: det meste ligger i `main`, men ni logger fra 13.–23.11 gjør ikke det (967, 968 og 970–975 på `Sebastian/logger-og-impeccable`, 976 på `Idun/Branch`). Sebastian lukket selv #23 den 4.12. Ingenting er flyttet.
+- #124 endrer bare `.logs/carmen-kolstad/`, har ingen konflikter, 178 relative lenker virker, og ingen gamle punkter er slettet. Begrunnelsen for hvert lukket punkt er ikke kontrollert.
+- #124 er godkjent på `7e543be` fra Iduns konto. Den er ikke flettet.
+- Oda og Carmen venter på Iduns syn før forutsetning 3 og T3 a i #125 rettes (Carmens forslag: issuecomment-7660503982). Det hører til det åpne punktet om «F11: ja/nei».
+
+### Åpne punkter
+- Spørre Sebastian om de ni loggene skal inn i `main`.
+- README: lenke til `sprint-change-proposal-2026-12-11.md` og status for SM-6 (Carmens forslag i #124).
+- Ansvarlig for selve innleveringen 15.12 kl. 15:00 er ikke satt.
+
+## 2026-12-13 kl. 00:06 — Idun-Samdal
+
+### Oppgave
+Sjekke PR #125 (Odas retro for Epic 3) og svare på F11-spørsmålet om 150 % zoom.
+
+### Plan
+- Se hva som er endret etter Carmens forslag, og legge inn Iduns syn som kommentar.
+
+### Resultat
+- #125 var uendret (`8f86d13`), med Carmens «Request changes».
+- Lagt inn fra Iduns konto: støtte til Carmens ordlyd for forutsetning 2, 3 og T3 a (issuecomment-7661679677). Carmens målinger er ikke gjentatt.
+- «F11: ja/nei» er ikke svart på ennå. Det åpne punktet står.
+
+### Åpne punkter
+Ingen nye.
