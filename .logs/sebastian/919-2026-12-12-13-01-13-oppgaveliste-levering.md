@@ -1,0 +1,20 @@
+# Oppgaveliste fram mot levering 15.12
+
+## 2026-12-12 kl. 13:01 — Sebastian
+
+### Oppgave
+Samle alt som gjenstår fram mot leveringen i én liste til gruppen, delt i må og bør, med ansvarlig, rekkefølge og tidspunkt.
+
+### Plan
+- Orientering med `bmad-help`.
+- Gå gjennom sensorveiledningen, fremdriftsplanen, retroene, GitHub (#80, #86, #94, #107, #114, #119) og `issues.md` til alle fire.
+
+### Resultat
+- Listen ble levert i chatten. Ingen prosjektfiler er endret. Tidspunktene er forslag, unntatt fristene gruppen har vedtatt.
+- Ingen obligatoriske BMad-steg hindrer leveringen. Retrospektivet for Epic 3 gjenstår.
+- Idun har svart på beslutning 2, 3, 4, 5 og 7 i #114 (11.12 kl. 23:49), så alle fire er enige.
+- **Nytt funn:** sesjonslogger mangler på `main`: 19 fra `Sebastian/Branch` og 34 fra `Oda/Branch`. Sensor leser repoet ved fristen, og sporbar KI-bruk er del av kriterium 1 (30 %).
+
+### Åpne punkter
+- Sesjonsloggene til Sebastian og Oda må inn på `main` før levering. Bare `.logs/` skal med, for `Oda/Branch` har også gamle filer og låsefiler fra Excel (`~$…xlsx`).
+- Ansvarlige for rapporten, README-testen og selve innleveringen er ikke bestemt.
