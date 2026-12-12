@@ -236,3 +236,4 @@
 - [ ] 2026-12-12 [sm3-resultattabell](920-2026-12-11-21-51-33-sm3-resultattabell.md) — flett `main` inn i `Sebastian/Branch` når #119 er på `main`
 - [ ] 2026-12-12 [oppgaveliste-levering](919-2026-12-12-13-01-13-oppgaveliste-levering.md) — sesjonsloggene på `Sebastian/Branch` (19) og `Oda/Branch` (34) må inn på `main` før levering, bare `.logs/` (12.12: Sebastians ligger i PR fra `docs/logg-sebastian-samling`)
 - [ ] 2026-12-12 [oppgaveliste-levering](919-2026-12-12-13-01-13-oppgaveliste-levering.md) — gruppen: hvem gjør siste sjekk og leverer inn mandag 14.12 kveld (fristen er 15.12 kl. 15)
+- [ ] 2026-12-12 [oppgaveliste-levering](919-2026-12-12-13-01-13-oppgaveliste-levering.md) — README (nr. 8, søndag 13.12): sammen med ny status, legg inn to Windows-problemer under «Kom i gang»: «running scripts is disabled» når `npm` kjøres i PowerShell (bruk Ledetekst), og at Smart App Control i Windows 11 kan blokkere lint og Firefox-testene
