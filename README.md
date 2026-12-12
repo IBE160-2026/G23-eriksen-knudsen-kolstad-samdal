@@ -4,7 +4,7 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 COSI - MRP er en nettbasert app for materialbehovsplanlegging (MRP) i små produksjonsbedrifter. I mange slike bedrifter ligger planleggingen i et regneark som bare én person forstår. Appen legger hele MRP-prosessen inn i verktøyet, så en ny planlegger kan forstå planen uten å kunne formlene.
 
-> **Status 7. desember 2026.** Epic 1–4 er ferdige og ligger på `main`. Brukertesten (SM-3) pågår 7.–10. desember på et eget, frosset bygg, og rettelser etter testen gjøres 11.–14. desember. Epic 5 og 6 er ikke med i denne versjonen (se [Ikke med i denne versjonen](#ikke-med-i-denne-versjonen)). Fristen er 15. desember 2026 kl. 15:00.
+> **Status 12. desember 2026.** Epic 1–4 er ferdige og ligger på `main`. Brukertesten (SM-3) ble gjennomført 7.–10. desember på et eget, frosset bygg. Målet om at alle testpersonene løser alle oppgavene, ble ikke nådd, og appen er endret etter testen, blant annet resultattabellen ([resultatet, avsnitt 11](.docs/brukertest/brukertest-resultat.md)). Endringene er ikke testet på nye testpersoner. Epic 5 og 6 er ikke med i denne versjonen (se [Ikke med i denne versjonen](#ikke-med-i-denne-versjonen)). Fristen er 15. desember 2026 kl. 15:00.
 
 ![Resultat for testeksempel 02: sammendraget øverst og de kritiske delene med eksepsjonene](.docs/bilder/resultat-testeksempel-02.png)
 
