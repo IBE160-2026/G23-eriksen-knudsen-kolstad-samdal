@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-12-07
+updated: 2026-12-12
 ---
 
 # Ordbank: COSI - MRP
@@ -179,7 +179,7 @@ Forslaget bygger på Excel-malen for flernivå stykkliste (Sebastian, 2026-10-23
 | Forklaringspanel | Panelet ved siden av resultattabellen som forklarer hvordan et tall er regnet ut, og hvorfor en eksepsjon slo til (PRD FR-18). Åpnes ved klikk eller Enter og står til brukeren lukker det. Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | popup, verktøytips, sidepanel |
 | Forklaringslag | De fire delene av en forklaring av et tall: (1) svaret i én setning, (2) utregningen som steg med tallene satt inn, (3) tallene som ga resultatet, hver med en henvisning til cellen sin, og (4) regelen i én setning (UX-DR26, Story 3.1). | trinn (om lagene) |
 | Forklaringsmål | Det forklaringspanelet forklarer: en celle (tallet), et radnavn (hvordan raden beregnes) eller delens felt (delens eksepsjoner). Settes ved klikk, Enter eller mellomrom og følger fokus mens panelet er åpent. Valgt celle er det samme som målet når målet er en celle (Story 3.2). | – |
-| Ark | Forklaringspanelet når vinduet er smalere enn 1200 px: et panel nederst på skjermen på inntil 60 % av høyden, med skygge, som ikke skjuler cellen med fokus (UX-DR34, DESIGN.md › Layout, Story 3.2). Grensen 1200 px avviker fra 900 px i DESIGN.md og tas opp med gruppen. | bottom sheet, skuff |
+| Ark | Forklaringspanelet når vinduet er smalere enn 1200 px: et panel nederst på skjermen på inntil 60 % av høyden, med skygge, som ikke skjuler cellen med fokus (UX-DR34, DESIGN.md › Layout, Story 3.2). Grensen 1200 px er avgjort av gruppen 1.12 (D5) og står i DESIGN.md. | bottom sheet, skuff |
 | Kunngjøring | Det skjermleseren leser uten at fokus flyttes, fra statusregionen eller fra det lille elementet i forklaringspanelet (`aria-live="polite"`), som leser overskriften og første kort cirka 300 ms etter at målet har stoppet (EXPERIENCE.md › Accessibility Floor, Story 3.2). | varsel, toast |
 | Henvisning | Pekeren fra et tall i en forklaring til cellen tallet kommer fra (del, rad og uke). Er tallet ikke fra en celle, for eksempel lagerbeholdningen fra malen, er henvisningen tom, og tallet vises uten lenke (Story 3.1). | lenke (om selve pekeren) |
 | Ukefilter | Knappene over bestillingsforslagene der brukeren velger «Alle uker» eller én uke (PRD FR-17). Starter på «Alle uker». Fra de sammenslåtte UX-dokumentene. Godkjent av gruppen 22.11. | ukevelger, ukeplan |

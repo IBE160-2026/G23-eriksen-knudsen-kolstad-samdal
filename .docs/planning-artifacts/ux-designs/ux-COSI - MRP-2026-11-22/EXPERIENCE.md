@@ -269,7 +269,7 @@ Oppførsel. Kontrasten står i DESIGN.md › Colors.
 
 ## Responsive & Platform
 
-PC er eneste mål (NFR-6). Under 900 px blir forklaringspanelet et ark nederst på skjermen, knappene i seksjonsmenyen brytes over flere linjer, og tallboksene legger seg under hverandre. Siden skal ikke rulle sideveis utenom tabellene. Ingen egen mobilvisning.
+PC er eneste mål (NFR-6). Under 1200 px blir forklaringspanelet et ark nederst på skjermen (D5, 1.12). Under 900 px brytes knappene i seksjonsmenyen brytes over flere linjer, og tallboksene legger seg under hverandre. Siden skal ikke rulle sideveis utenom tabellene. Ingen egen mobilvisning.
 
 ## Inspiration & Anti-patterns
 
