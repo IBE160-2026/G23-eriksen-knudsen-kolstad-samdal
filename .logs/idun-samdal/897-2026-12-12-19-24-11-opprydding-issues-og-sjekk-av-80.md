@@ -1,0 +1,35 @@
+# Opprydding i åpne punkter og sjekk av #80
+
+## 2026-12-12 kl. 19:24 — Idun-Samdal
+
+### Oppgave
+Sjekke om #80 kan lukkes, og rydde utdaterte punkter i egen `issues.md`.
+
+### Plan
+- Sammenligne punktene i #80 og i `issues.md` med kode, spec-er, tester og PR-status på `main`.
+- Lukke bare punkter med et grunnlag, uten å slette linjer.
+
+### Resultat
+- **#80 kan ikke lukkes ennå.** Punkt 3 (D2 i spec-en for 4.4) og tidsgrensen i `forklaringspanel.test.ts` er gjort. Punkt 1 (test av koblingen til `gjenopprettForrige` i `lagStandardKjorer`) og punkt 2 (`angre` settes fortsatt bare når lagringen gir `LAGRET`, `src/app/kjoring.ts`) gjenstår. Issuen er ikke endret.
+- **`issues.md`:** 132 punkter er merket løst og 4 utdatert, og 23 står igjen. Ingen linjer er slettet. Mange av de løste gjaldt PR-er som ventet på gjennomgang eller fletting.
+- Ingen kode er endret, og ingen tester er kjørt.
+
+### Åpne punkter
+- Statusavsnittet i `README.md` er datert 7.12 og sier at brukertesten pågår.
+
+## 2026-12-12 kl. 19:31 — Idun-Samdal
+
+### Oppgave
+Rette punkt 1 og 2 i #80, lage en PR, og legge loggene og `issues.md` inn på `main`.
+
+### Plan
+- Rette på en egen branch fra `main`, med tester, og kjøre hele testsuiten.
+- Legge loggmappen inn på `main` i en egen PR.
+
+### Resultat
+- #126 er åpnet (`fix/80-angre-lagring`): `angre` settes uansett svar fra `lagre`, og koblingen til lagringen er skilt ut i `lagringsavhengigheter` og testet. `Closes #80`.
+- `tsc -b` og lint uten feil, `npm test` 1626 av 1626, e2e 434 av 434. De tre nye testene for feilet lagring feiler uten rettelsen.
+- Loggmappen legges inn på `main` i en egen PR.
+
+### Åpne punkter
+- #126 venter på gjennomgang og fletting. #80 lukkes da.
