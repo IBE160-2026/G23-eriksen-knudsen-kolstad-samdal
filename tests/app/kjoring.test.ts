@@ -555,6 +555,20 @@ describe('koblingen til lagringen (lagringsavhengigheter, #80)', () => {
     expect(lager.data.has(NOKKEL)).toBe(false)
   })
 
+  it('full lagring med en forrige kjøring: sammenligningen vises, og det forrige utdraget er slettet (E6 i 4.3, D2 i 4.1)', async () => {
+    const lager = minneLager(true)
+    lager.data.set(NOKKEL, JSON.stringify(LAGRET_KJORING_01))
+    const { kjorer, workere, handlinger } = oppsett({ lager })
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    const ferdig = await utfall
+    if (ferdig.type !== 'FERDIG') throw new Error('forventet en kjøring')
+    expect(ferdig.kjoring.lagring).toBe('IKKE_LAGRET_FULL')
+    expect(ferdig.kjoring.sammenligning?.forrigeTidspunkt).toBe(LAGRET_KJORING_01.tidspunkt)
+    expect(handlinger).toHaveLength(1)
+    expect(lager.data.has(NOKKEL)).toBe(false)
+  })
+
   it('full lagring etterfulgt av en feil beholder forrige utdrag', async () => {
     const lager = minneLager(true)
     lager.data.set(NOKKEL, JSON.stringify(LAGRET_KJORING_01))
