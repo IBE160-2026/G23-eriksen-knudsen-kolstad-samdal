@@ -23,3 +23,23 @@ Samle alt som gjenstår fram mot leveringen i én liste til gruppen, delt i må 
 - Loggene til Sebastian er på `main` (#121, godkjent av Idun, `ca8b559`). Nye logger tas i en siste runde mandag. Loggene til Oda må også inn på `main` før levering. Bare `.logs/` skal med, for `Oda/Branch` har også gamle filer og låsefiler fra Excel (`~$…xlsx`).
 - Ansvarlige for README-testen og selve innleveringen er ikke bestemt.
 - README (nr. 8, søndag 13.12): sammen med ny status, legg inn to Windows-problemer under «Kom i gang»: «running scripts is disabled» når `npm` kjøres i PowerShell (bruk Ledetekst), og at Smart App Control i Windows 11 kan blokkere lint og Firefox-testene. Må være på `main` før noen utenfor gruppen prøver README mandag.
+
+## 2026-12-13 kl. 11:34 — Sebastian
+
+### Oppgave
+Oppdatere Word-listen «Oppgaver fram mot levering 14.12» med status per søndag 13.12.
+
+### Plan
+- Sammenligne utgaven på skrivebordet med den i Teams-mappen (sist lagret av Idun 12.12 kl. 22:21).
+- Kontrollere hvert punkt mot GitHub, retroene og `issues.md` til alle fire.
+
+### Resultat
+- Utgaven på skrivebordet er oppdatert (utenfor repoet). Teams-utgaven er ikke endret. Nummereringen er beholdt.
+- Ferdig: nr. 1–5. Påbegynt: nr. 6, 7, 8 og 11. Ikke startet: nr. 9, 10, 12, 13 og 14.
+- Ansvarlig for nr. 10 (README-testen) er Oda, hentet fra Teams-utgaven og T4 i retroen for Epic 3. Oda har også nr. 13. Ingen trenger å sende inn, fordi faglærer henter repoet fra GitHub.
+- Idun og Carmen har svart «F11: ja» i #125, og Carmen har godkjent PR-en. Sebastians svar mangler.
+
+### Åpne punkter
+- Sebastian svarer på F11 i #125 før den flettes.
+- T3 i retroen for Epic 4 (Endringer ved full lagring) er ikke avgjort på GitHub.
+- «Kjente begrensninger» i README står både hos Oda (T3 i retroen for Epic 3) og Idun (`issues.md`). De må avtale hvem som skriver det.
