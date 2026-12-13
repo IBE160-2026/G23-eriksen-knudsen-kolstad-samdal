@@ -49,7 +49,11 @@ npx playwright install chromium firefox   # én gang: nettleserne til testene i 
 
 På Linux kan Playwright også trenge systempakker til nettleserne. Bruk da `npx playwright install --with-deps chromium firefox`.
 
-**På Windows:** de lengste filstiene i repoet er 121 tegn, og Windows stopper ved 260 tegn i hele stien. Klon derfor til en kort mappe, for eksempel `C:\prosjekter`. Får du «Filename too long», klon på nytt med `git clone -c core.longpaths=true …` (eller kjør `git config --global core.longpaths true` først).
+**På Windows:**
+
+- **Lange filstier:** De lengste filstiene i repoet er 121 tegn, og Windows stopper ved 260 tegn i hele stien. Klon derfor til en kort mappe, for eksempel `C:\prosjekter`. Får du «Filename too long», klon på nytt med `git clone -c core.longpaths=true …` (eller kjør `git config --global core.longpaths true` først).
+- **«running scripts is disabled on this system»:** PowerShell stopper `npm` og `npx`. Kjør kommandoene i Ledetekst (cmd) i stedet, eller skriv `npm.cmd` og `npx.cmd`.
+- **Smart App Control i Windows 11** kan blokkere `npm run lint` («Cannot find native binding») og Firefox i `npm run test:e2e` («spawn UNKNOWN»). Det skyldes innstillingen i Windows, ikke koden. Du trenger ikke slå den av for å prøve appen: `npm run dev`, `npm test` og `npm run build` virker likevel, og testene i Chromium kjøres med `npm run test:e2e -- --project=chromium`.
 
 **Kommandoer:**
 
