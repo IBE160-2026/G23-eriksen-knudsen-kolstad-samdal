@@ -205,7 +205,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 **Tilgjengelighet, ytelse og plattform**
 
 - **UX-DR33 Tilgjengelighetsgulv:** WCAG 2.1 AA og 2.4.11. Ikke farge alene noe sted. Synlig fokus på alt interaktivt. Fokus tilbake dit det kom fra. Tab-rekkefølge appmeny → kjøringslinje → seksjonsmeny → tallbokser → kritiske deler → bestillingsforslag → endringer → resultattabell → forklaringspanel → kapasitet. Ingen forklaring ved peking, ingen toast, ingen overlegg ved lasting, ingen nettleserdialoger og ingen modaler. `cursor: pointer` på alt klikkbart. Manuell tastaturtest og cirka 15 minutters NVDA-test før prøvetesten.
-- **UX-DR34 Responsiv:** minste vindu 1366 × 630 px ved 100 % zoom. Opp til 200 % zoom ruller siden loddrett, og ingenting skjules. Under 1200 px: panelet som ark nederst (inntil 60 % høyde, D5 1.12). Under 900 px: appmenyen øverst, seksjonsmenyen bryter linjer, tallboksene stables. Ingen sideveis rulling utenom tabellene.
+- **UX-DR34 Responsiv:** minste vindu 1366 × 630 px ved 100 % zoom. Opp til 200 % zoom ruller siden loddrett, og ingenting skjules. Under 1200 px: panelet som ark nederst (inntil 60 % høyde, D5 1.12). Under 900 px: appmenyen øverst, seksjonsmenyen bryter linjer, tallboksene stables. Ingen sideveis rulling utenom tabellene. Kjent begrensning, godtatt 13.12: ved høy zoom med panelet som ark kan delens felt være skjult (F11 i retroen for Epic 3).
 - **UX-DR35 Ytelsestiltak:** mål med 1000 rader før tabellstrukturen låses. Nås ikke 3 sekunder, prøv i rekkefølge: `content-visibility: auto` per `<tbody>`, virtualisering per del med `aria-rowcount` og `aria-rowindex`, og sist sammenslått visning (én linje per del, «Fold ut alle» og «Fold sammen alle», hopp fra kritiske deler folder ut delen).
 
 **Brukertest**
@@ -1379,7 +1379,7 @@ slik at jeg kan løse oppgavene uten mus og uten å miste oversikten.
 
 **Gitt** et vindu på 1366 × 630 px og zoom opp til 200 %
 **Når** sidene vises
-**Så** ruller siden loddrett, tabellen ruller i sitt eget område, og ingenting skjules (UX-DR34)
+**Så** ruller siden loddrett, tabellen ruller i sitt eget område, og ingenting skjules (UX-DR34). Ikke oppfylt når panelet er et ark: godtatt som kjent begrensning 13.12 (F11 i retroen for Epic 3)
 
 **Gitt** funnene
 **Når** testen er ferdig
