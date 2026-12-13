@@ -34,6 +34,13 @@ PRD-en har fem trinn (PRD §7.1). Trinn 1–3 er bygd. På kuttmøtet 30. novemb
 
 Storyene til Epic 5 og 6 står i [epics.md](.docs/planning-artifacts/epics.md) som grunnlag for en senere versjon, og testeksempel 05 er laget for Epic 5.
 
+### Kjente begrensninger
+
+- **Høy zoom med forklaringspanelet åpent:** Ved enkelte kombinasjoner av vindusstørrelse og zoom, for eksempel 1366 × 630 ved 150 % eller 200 %, blir forklaringspanelet et ark nederst. Da er det lite plass til resultattabellen, og delens felt følger ikke med nedover i delen, så delens felt og cellen med fokus kan ikke alltid ses samtidig. Cellen med fokus synes, delens felt kan rulles fram, og Esc lukker panelet. Det er ikke vurdert om dette er et WCAG-brudd. Ved 100 % zoom er det ikke observert noe problem. Gruppen har godtatt det (funn 3 i [tilgjengelighetstesten](.docs/brukertest/tilgjengelighetstest.md#funnlogg), F11 i [retrospektiven for Epic 3](.docs/implementation-artifacts/epic-3-retro-2026-12-12.md)).
+- **Oppstart uten hjelp (SM-6):** Det er ikke bekreftet ennå at en person utenfor gruppen kan starte appen etter denne README-en og kjøre testeksempel 01 uten hjelp. Det prøves 14. desember.
+
+Mindre ting vi valgte å vente med, står i [utsatt arbeid](.docs/implementation-artifacts/deferred-work.md).
+
 ## Kom i gang
 
 **Forutsetninger:** [Node.js](https://nodejs.org/) 24 eller 26 (LTS), eller 22.12 eller nyere i 22-serien, og Git. Prosjektet bygges og testes på Node 24 og 26, og Vercel bruker 26. Node 23 og 25 støttes ikke av Vitest, og `npm ci` stopper på dem. Appen trenger ingen API-nøkler, betalte kontoer eller tjenester som gruppen driver (PRD NFR-3).
@@ -147,8 +154,9 @@ Vi planlegger med [BMAD](https://github.com/bmad-code-org/BMAD-METHOD): product 
 | [Epics og stories](.docs/planning-artifacts/epics.md) | 6 epics og 41 stories med akseptkriterier, sporet til kravene i PRD-en |
 | [Spec per story](.docs/implementation-artifacts/) | Hva hver story skulle gjøre, og hvordan den ble testet. I Epic 1 har ni av 13 stories ingen egen spec. Der står planen og akseptkriteriene i pull requesten, og [tabellen i retrospektiven for Epic 1](.docs/implementation-artifacts/epic-1-retro-2026-12-07.md#oppsummering-av-epicen) viser hvor for hver story. [Utsatt arbeid](.docs/implementation-artifacts/deferred-work.md) samler det vi valgte å vente med, med status for hvert punkt |
 | [Sprint change proposal 30.11](.docs/planning-artifacts/sprint-change-proposal-2026-11-30.md) | Kuttmøtet: hvorfor Epic 5 og 6 ikke er med, og den nye planen |
+| [Sprint change proposal 11.12](.docs/planning-artifacts/sprint-change-proposal-2026-12-11.md) | Tiltakene etter brukertesten, fordi målet for SM-3 ikke ble nådd |
 | [Gruppens avklaringer 01.12](.docs/planning-artifacts/gruppens-avklaringer-2026-12-01.md) | Spørsmål fra Epic 3 som gruppen avgjorde |
-| Retrospektiver for [Epic 1](.docs/implementation-artifacts/epic-1-retro-2026-12-07.md), [Epic 2](.docs/implementation-artifacts/epic-2-retro-2026-12-01.md) og [Epic 4](.docs/implementation-artifacts/epic-4-retro-2026-12-07.md) | Hva hver epic leverte, funnene fra gjennomgangene med kilder, kontroll av oppførsel, tiltak og vurdering. Epic 3 kommer etter brukertesten |
+| Retrospektiver for [Epic 1](.docs/implementation-artifacts/epic-1-retro-2026-12-07.md), [Epic 2](.docs/implementation-artifacts/epic-2-retro-2026-12-01.md), [Epic 3](.docs/implementation-artifacts/epic-3-retro-2026-12-12.md) og [Epic 4](.docs/implementation-artifacts/epic-4-retro-2026-12-07.md) | Hva hver epic leverte, funnene fra gjennomgangene med kilder, kontroll av oppførsel, tiltak og vurdering |
 | [Brukertest](.docs/brukertest/brukertest-resultat.md) | Prosedyre, oppgaver, prøvetest og resultat for brukertesten (SM-3) |
 | [Ordbank](.docs/ordbank.md) | Begrepene vi bruker, og synonymene vi ikke bruker |
 | [Fremdriftsplan](.docs/prosjektstyring/fremdriftsplan.xlsx) | Plan for prosjektet |

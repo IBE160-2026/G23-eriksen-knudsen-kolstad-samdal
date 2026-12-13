@@ -100,6 +100,7 @@ Småpunkter som ikke tas før innleveringen. De er flyttet hit fra `.logs/idun-s
 
 - Piltaster mellom ukeknappene i ukefilteret er ikke bygget.
 - `aria-selected` og `aria-readonly` er ikke satt i resultattabellen.
+- Høy zoom med forklaringspanelet som ark: delens felt følger ikke med nedover i delen (funn 3 i tilgjengelighetstesten, F11 og T3 i retroen for Epic 3). Godtatt for v1. Mulige forbedringer, uten at noen er valgt: delens tekst følger med nedover i feltet, en mer kompakt kjøringslinje ved lav høyde, eller et annet oppsett av panelet ved lav høyde.
 - Bestillingsforslag: ikke avgjort om listen skal beholde fast høyde med en tom boks når en uke ikke har forslag.
 
 **Kode og tester**
