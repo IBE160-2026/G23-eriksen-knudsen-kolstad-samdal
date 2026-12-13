@@ -45,3 +45,23 @@ Oppdatere Word-listen «Oppgaver fram mot levering 14.12» med status per sønda
 - Odas T3 i retroen for Epic 3: `tilgjengelighetstest.md` på `main` har fortsatt de gamle tekstene om 150 % og WCAG.
 - T3 i retroen for Epic 4 (Endringer ved full lagring) er ikke avgjort på GitHub.
 - «Kjente begrensninger» i README står både hos Oda (T3 i retroen for Epic 3) og Idun (`issues.md`). De må avtale hvem som skriver det.
+
+## 2026-12-13 kl. 22:07 — Sebastian
+
+### Oppgave
+Oppdatere Word-listen «Oppgaver fram mot levering 14.12» på skrivebordet med status per søndag kveld.
+
+### Plan
+- Kontrollere hvert punkt mot GitHub (#94, #107, #135–#138, #142) og `issues.md` til alle fire.
+- Endre bare teksten og fargene, og beholde nummereringen.
+
+### Resultat
+- Utgaven på skrivebordet er oppdatert (utenfor repoet). Teams-utgaven er ikke endret.
+- Nr. 7 er ferdig: Carmen og Oda har svart ok i #107 og #94, og #137 er flettet med ja fra alle fire.
+- Nr. 8 er ferdig: #135, #136 og #138 er flettet. Ansvarlig er satt til Idun og Sebastian, som skrev endringene.
+- Nr. 10 har fått en merknad: Odas test 14.12 gjøres i gruppen, så SM-6 bekreftes bare hvis noen utenfor gruppen tester.
+- Nr. 12 er påbegynt. Gjenstår: fremdriftsplanen, siste status i README og Sebastians logger. Odas logg 963 er på `main`.
+- Nr. 9, 13 og 14 er ikke startet.
+
+### Åpne punkter
+Ingen nye. Det som gjenstår, står i listen og i `issues.md` fra før.
