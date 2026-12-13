@@ -19,3 +19,22 @@ Sebastian vil ta README («Kjente begrensninger» og retroen for Epic 3) og rett
 ### Åpne punkter
 - Oda og Idun svarer på om de har begynt, og Oda eller Carmen ser over #138. Så flettes den, før den fulle testen 14.12.
 - Teksten om SM-6 i README må oppdateres etter README-testen 14.12, sammen med siste status (Idun).
+
+## 2026-12-13 kl. 13:59 — Sebastian
+
+### Oppgave
+Kontrollere #138 etter Iduns kommentar, og rette det kommentaren gjaldt.
+
+### Plan
+- Sjekke innvendingen mot SM-6 i PRD-en, T4 i retroen for Epic 3 og Carmens logg 955.
+- Rette README på PR-branchen, oppdatere beskrivelsen, svare Idun og sette PR-en som klar.
+
+### Resultat
+- Idun har ikke begynt på oppgaven, så #138 brukes. Innvendingen stemte: SM-6 krever en person utenfor gruppen, men README-testen 14.12 gjøres i gruppen (Oda).
+- README (`7200043`, pushet): «ennå» og «Det prøves 14. desember» er tatt ut av punktet om SM-6. Ellers er ingenting endret.
+- PR-beskrivelsen er rettet, PR-en er satt fra utkast til klar, og Idun har fått svar (issuecomment-7672643328).
+- Ingen tester er kjørt lokalt, fordi bare README er endret.
+
+### Åpne punkter
+- #138 trenger godkjenning (Idun), og Oda eller Carmen bør se over merknadene i `tilgjengelighetstest.md`. Så flettes den, før den fulle testen 14.12.
+- Valgfritt: få en person utenfor gruppen til å prøve README-en (prosedyren står i [Carmens logg 955](../carmen-kolstad/955-2026-12-12-22-15-00-leveransekontroll-for-innlevering.md) på `main`). Går det bra, oppdateres SM-6 i README.
