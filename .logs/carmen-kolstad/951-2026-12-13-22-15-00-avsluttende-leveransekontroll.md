@@ -71,3 +71,31 @@ Kontrollen skulle skille mellom det som allerede er på main, det som skal inn f
 ### Åpne punkter
 - Logg-PR-en må godkjennes av Idun eller et annet gruppemedlem, og Carmen må gi uttrykkelig godkjenning, før den flettes. Den må flettes før 15.12 kl. 15:00.
 - Ryddingen av gamle worktrees, brancher, stasher og sikkerhetskopier gjøres tidligst etter levering, én og én, etter kontroll mot main.
+
+## 2026-12-13 kl. 22:36 — Carmen Kolstad
+
+### Oppgave
+Idun har godkjent #143. Før fletting skulle følgende kontrolleres: at reviewen gjelder `1afa498`, at kommentarene er ivaretatt, at kontrollene er grønne, at det ikke er konflikter, og at PR-en bare har de seks filene. Deretter skulle PR-en squash-flettes, og main skulle verifiseres. Ingenting skulle slettes.
+
+### Plan
+- Sjekke review, filer, kommentarer og kontroller med `gh`.
+- Squash-flette med `--match-head-commit`, uten å slette branchen.
+- Sammenligne `.logs/carmen-kolstad/` på main med `1afa498`, og kontrollere nummerering og lenker.
+
+### Resultat
+- **Før fletting:**
+  - Iduns review: APPROVED på `1afa498` kl. 22:30. Merknaden hennes: «Jeg har ikke kontrollert begrunnelsen for hvert lukket punkt». Den stopper ikke flettingen, og ingen endringer ble bedt om.
+  - Ingen kommentarer på enkeltlinjer.
+  - Tre Vercel-kontroller er grønne, og PR-en er MERGEABLE/CLEAN.
+  - PR-en har seks filer, alle i `.logs/carmen-kolstad/`.
+- **Flettingen:** Squash-flettet som `74cdd6d` kl. 22:33 av Carmen. Branchen `logg/etter-fletting-124` er beholdt.
+- **Etter fletting:**
+  - `.logs/carmen-kolstad/` på main er identisk med `1afa498`.
+  - Mappen har 49 logger (951–999) uten doble nummer.
+  - Ingen av de 228 relative lenkene er brutt.
+  - `issues.md` på main har 26 åpne og 133 lukkede punkter.
+- **Lokalt innhold:** Utenom denne seksjonen og `issues.md`, der logg-PR-punktet nå er lukket, er det ikke noe innhold som bare ligger lokalt og er relevant for leveringen. Alt annet lokalt er kontrollert i seksjonen over.
+- Ingen brancher, worktrees, stasher eller sikkerhetskopier er slettet.
+
+### Åpne punkter
+- Ingen nye. Ryddingen etter levering og punktene som ligger hos andre (SM-6, README-statusen, fremdriftsplanen og kravene til rapporten) står fortsatt åpne i `issues.md`.
