@@ -49,3 +49,24 @@ Finne ut hvilke gamle brancher på GitHub som er Sebastians, og så slette de fl
 ### Åpne punkter
 - De ni loggene fra november må med når loggene flettes til `main` i siste runde 14.12.
 - Slett `docs/readme-windows`, `docs/mal-veien-videre`, `docs/retro-avgjorelser` og `docs/kjente-begrensninger` når #135–#138 er flettet.
+
+## 2026-12-13 kl. 22:01 — Sebastian
+
+### Oppgave
+Slette grenene for #135–#138 hvis alt er i `main` og det ikke ødelegger noe.
+
+### Plan
+- Kontrollerte at alle fire PR-ene er flettet, at endringene i grenen er like flettecommiten i `main`, og at ingen åpne PR-er eller dokumenter bruker grenene.
+
+### Resultat
+Slettet på `origin` og lokalt. Commitene kan hentes fra PR-ene («Restore branch»):
+
+| Branch | PR | Siste commit |
+|---|---|---|
+| `docs/readme-windows` | #135 | `6975a77` |
+| `docs/mal-veien-videre` | #136 | `5d89e81` |
+| `docs/retro-avgjorelser` | #137 | `6621e40` |
+| `docs/kjente-begrensninger` | #138 | `7200043` |
+
+### Åpne punkter
+- De ni loggene fra november (over) gjenstår fortsatt.
