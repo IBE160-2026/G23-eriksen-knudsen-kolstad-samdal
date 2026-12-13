@@ -251,4 +251,4 @@
 - [x] 2026-12-13 [review-readme-135-138](913-2026-12-13-12-42-16-review-readme-135-138.md) — README: legg inn stegene for å prøve testeksempel 01 i «Kom i gang» før README-testen 14.12 (løst 2026-12-13, i #135)
 - [x] 2026-12-13 [review-readme-135-138](913-2026-12-13-12-42-16-review-readme-135-138.md) — #138: teksten om høy zoom bør si at også forklaringen får lite plass (cirka 34 px ved 200 %, F11) (løst 2026-12-13, i #138)
 - [x] 2026-12-13 [slette-flettede-brancher](912-2026-12-13-13-09-42-slette-flettede-brancher.md) — slett `docs/readme-windows`, `docs/mal-veien-videre`, `docs/retro-avgjorelser` og `docs/kjente-begrensninger` når #135–#138 er flettet (løst 2026-12-13)
-- [ ] 2026-12-13 [review-logger-oda-142](910-2026-12-13-21-54-33-review-logger-oda-142.md) — PR #142 (Odas logg 963 og `issues.md`) må godkjennes og flettes før 15.12 (13.12: godkjent av Sebastian, Oda fletter den selv)
+- [x] 2026-12-13 [review-logger-oda-142](910-2026-12-13-21-54-33-review-logger-oda-142.md) — PR #142 (Odas logg 963 og `issues.md`) må godkjennes og flettes før 15.12 (13.12: godkjent av Sebastian, Oda fletter den selv) (løst 2026-12-13: flettet av Oda, `4da1cde`)
