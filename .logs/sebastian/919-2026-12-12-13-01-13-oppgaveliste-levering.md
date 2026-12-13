@@ -38,8 +38,9 @@ Oppdatere Word-listen «Oppgaver fram mot levering 14.12» med status per sønda
 - Ferdig: nr. 1–5. Påbegynt: nr. 6, 7, 8 og 11. Ikke startet: nr. 9, 10, 12, 13 og 14.
 - Ansvarlig for nr. 10 (README-testen) er Oda, hentet fra Teams-utgaven og T4 i retroen for Epic 3. Oda har også nr. 13. Ingen trenger å sende inn, fordi faglærer henter repoet fra GitHub.
 - Idun og Carmen har svart «F11: ja» i #125, og Carmen har godkjent PR-en. Sebastians svar mangler.
+- **Oppdatert på nytt kl. 11:50:** #125 er flettet (`c66d10c`) og F11 er avgjort, så nr. 6 er ferdig. Nr. 11 sier at punktene fra Epic 3 er ryddet. Nr. 12 har fått med zoomfunnet i `tilgjengelighetstest.md` (T3 b i retroen for Epic 3, Oda). #135, #107 og #94 er uendret.
 
 ### Åpne punkter
-- Sebastian svarer på F11 i #125 før den flettes.
+- Odas T3 i retroen for Epic 3: `tilgjengelighetstest.md` på `main` har fortsatt de gamle tekstene om 150 % og WCAG.
 - T3 i retroen for Epic 4 (Endringer ved full lagring) er ikke avgjort på GitHub.
 - «Kjente begrensninger» i README står både hos Oda (T3 i retroen for Epic 3) og Idun (`issues.md`). De må avtale hvem som skriver det.
