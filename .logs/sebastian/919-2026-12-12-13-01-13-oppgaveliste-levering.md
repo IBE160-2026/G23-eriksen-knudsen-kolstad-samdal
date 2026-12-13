@@ -65,3 +65,25 @@ Oppdatere Word-listen «Oppgaver fram mot levering 14.12» på skrivebordet med 
 
 ### Åpne punkter
 Ingen nye. Det som gjenstår, står i listen og i `issues.md` fra før.
+
+## 2026-12-13 kl. 22:19 — Sebastian
+
+### Oppgave
+Orientere med `bmad-help`, og lage en Teams-liste over de siste oppgavene i GitHub mandag 14.12 i riktig rekkefølge. Sebastian og Oda gjør dem mandag morgen.
+
+### Plan
+- Kontrollere BMad-katalogen, `main`, åpne PR-er og issues, README, fremdriftsplanen og `issues.md` til alle fire.
+
+### Resultat
+- Ingen obligatoriske BMad-steg gjenstår, og alle fire retroene er på `main`. Ingen PR-er eller issues er åpne på GitHub. `Sebastian/Branch` skiller seg fra `main` (`4da1cde`) bare på Sebastians logger.
+- Rekkefølgen i Teams-listen:
+  1. Full test på `main` (Sebastian).
+  2. PR med README-status, fremdriftsplanen (rad 11 og 15, Ansvarlig, merknad om Odas UX-arbeid) og Sebastians logger. Oda godkjenner, og PR-en flettes.
+  3. README-test på en ny klone av `main` (Oda).
+  4. Siste PR med rad 16 og 17, eventuelle rettelser fra README-testen og de siste loggene. Oda godkjenner, og PR-en flettes.
+  5. Siste sjekk av `main` (Oda). Deretter endrer ingen noe på `main`.
+- Fordelingen på den siste PR-en er et forslag fra Claude.
+- Den fulle testen er ikke kjørt. Anslaget er rundt 10 minutter hvis alt er grønt (e2e tok 4,5 minutter 10.12).
+
+### Åpne punkter
+- Carmen sjekker om noe som ikke er pushet på egen PC, skal inn på `main` før den siste PR-en.
