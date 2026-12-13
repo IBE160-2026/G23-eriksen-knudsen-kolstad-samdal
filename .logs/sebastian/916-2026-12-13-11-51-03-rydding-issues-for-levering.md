@@ -41,7 +41,7 @@ Sebastian svarte ja til å rette arket «Veien videre» i Excel-malen før lever
 - Kontrollere at bare arket «Veien videre» er endret, og kjøre alle testene.
 
 ### Resultat
-- Commit `5d89e81` på `docs/mal-veien-videre` (fra `c66d10c`, ikke pushet).
+- Commit `5d89e81` på `docs/mal-veien-videre` (fra `c66d10c`), PR #136.
 - Arket sier ikke lenger «Utkast» og «Kommer: …». Det bruker «eksepsjon» og «del», har alle fem eksepsjonstypene med hva man gjør, og følger siden Veiledning i appen.
 - Malen, testeksempel 01–05, `ytelse-1000.xlsx` og valideringsfilene er laget på nytt, siden de har det samme arket. De andre arkene er sammenlignet celle for celle og er uendret. Fasitene er byte for byte like.
 - Filene som er lagret fra Excel (`-excel-windows`, `-excel-macos`, V-F10 og V-G05), har fortsatt den gamle teksten. Appen leser ikke arket. Det står i `testdata/README.md`.
