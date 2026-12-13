@@ -186,3 +186,5 @@
 - [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — spørre Sebastian om de ni loggene fra 13.–23.11 skal inn i `main`
 - [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — README: lenke til `sprint-change-proposal-2026-12-11.md` og status for SM-6 (Carmens forslag i #124)
 - [ ] 2026-12-12 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — ansvarlig for selve innleveringen 15.12 kl. 15:00 er ikke satt
+- [x] 2026-12-13 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — svare Sebastian på #138 om README-oppgavene, og se over den (løst 2026-12-13: svart på #138)
+- [x] 2026-12-13 [gjennomganger-og-fletting-11-12](898-2026-12-12-14-57-47-gjennomganger-og-fletting-11-12.md) — se over #138 igjen når setningen om SM-6 er rettet (løst 2026-12-13: #138 godkjent)
