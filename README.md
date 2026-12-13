@@ -37,7 +37,7 @@ Storyene til Epic 5 og 6 står i [epics.md](.docs/planning-artifacts/epics.md) s
 ### Kjente begrensninger
 
 - **Høy zoom med forklaringspanelet åpent:** I smale vinduer, også når zoomen gjør vinduet smalt (for eksempel 1366 × 630 ved 150 % eller 200 %), vises forklaringspanelet som et ark nederst. Da er det lite plass både til tabellen og til forklaringen. Cellen med fokus synes, men feltet med delens navn kan komme ute av syne, så du må rulle opp for å se hvilken del du er på. Esc lukker panelet. Vi har ikke observert problemet ved 100 % zoom i 1366 × 630, og har ikke vurdert om det er et WCAG-brudd. Gruppen har godtatt det (funn 3 i [tilgjengelighetstesten](.docs/brukertest/tilgjengelighetstest.md#funnlogg), F11 i [retrospektiven for Epic 3](.docs/implementation-artifacts/epic-3-retro-2026-12-12.md)).
-- **Oppstart uten hjelp (SM-6):** Det er ikke bekreftet ennå at en person utenfor gruppen kan starte appen etter denne README-en og kjøre testeksempel 01 uten hjelp. Det prøves 14. desember.
+- **Oppstart uten hjelp (SM-6):** Det er ikke bekreftet at en person utenfor gruppen kan starte appen etter denne README-en og kjøre testeksempel 01 uten hjelp.
 
 Mindre ting vi valgte å vente med, står i [utsatt arbeid](.docs/implementation-artifacts/deferred-work.md).
 
