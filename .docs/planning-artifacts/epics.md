@@ -205,7 +205,7 @@ Dette dokumentet deler kravene i PRD-en, UX-dokumentene og arkitekturen inn i ep
 **Tilgjengelighet, ytelse og plattform**
 
 - **UX-DR33 Tilgjengelighetsgulv:** WCAG 2.1 AA og 2.4.11. Ikke farge alene noe sted. Synlig fokus på alt interaktivt. Fokus tilbake dit det kom fra. Tab-rekkefølge appmeny → kjøringslinje → seksjonsmeny → tallbokser → kritiske deler → bestillingsforslag → endringer → resultattabell → forklaringspanel → kapasitet. Ingen forklaring ved peking, ingen toast, ingen overlegg ved lasting, ingen nettleserdialoger og ingen modaler. `cursor: pointer` på alt klikkbart. Manuell tastaturtest og cirka 15 minutters NVDA-test før prøvetesten.
-- **UX-DR34 Responsiv:** minste vindu 1366 × 630 px ved 100 % zoom. Opp til 200 % zoom ruller siden loddrett, og ingenting skjules. Under 900 px: appmenyen øverst, panelet som ark nederst (inntil 60 % høyde), seksjonsmenyen bryter linjer, tallboksene stables. Ingen sideveis rulling utenom tabellene.
+- **UX-DR34 Responsiv:** minste vindu 1366 × 630 px ved 100 % zoom. Opp til 200 % zoom ruller siden loddrett, og ingenting skjules. Under 1200 px: panelet som ark nederst (inntil 60 % høyde, D5 1.12). Under 900 px: appmenyen øverst, seksjonsmenyen bryter linjer, tallboksene stables. Ingen sideveis rulling utenom tabellene.
 - **UX-DR35 Ytelsestiltak:** mål med 1000 rader før tabellstrukturen låses. Nås ikke 3 sekunder, prøv i rekkefølge: `content-visibility: auto` per `<tbody>`, virtualisering per del med `aria-rowcount` og `aria-rowindex`, og sist sammenslått visning (én linje per del, «Fold ut alle» og «Fold sammen alle», hopp fra kritiske deler folder ut delen).
 
 **Brukertest**
@@ -1196,7 +1196,7 @@ slik at jeg ser først det som krever handling.
 **Gitt** en linje
 **Når** Kari klikker eller trykker Enter
 **Så** er hele linjen én knapp med tilgjengelig navn, for eksempel «300-003 Hjul, Bestilling forsinket, uke 1. Bestillingen skulle vært sendt før uke 1. Se forklaring»
-**Og** tabellen ruller til delen, fokus flyttes til cellen med den tidligste eksepsjonen, og delen markeres kort (uten bevegelse med `prefers-reduced-motion`)
+**Og** tabellen ruller til delen, fokus flyttes til cellen med delens første eksepsjon som har en celle (delens felt bare når alle eksepsjonene gjelder hele delen, som Ledetid overskrider horisont: K2/V1, avgjort 1.12), og delen markeres kort (uten bevegelse med `prefers-reduced-motion`)
 **Og** er filteret «Vis bare kritiske deler» av, sorteres tabellen ikke om
 
 **Gitt** en kjøring uten eksepsjoner
@@ -1302,7 +1302,7 @@ slik at jeg kan lese forklaringen og tallene samtidig.
 **Gitt** en celle med én eller flere eksepsjoner
 **Når** panelet åpnes
 **Så** står alle eksepsjonsmeldingene øverst, med de fire delene fra Story 2.4, før de fire lagene (FR-15, FR-18)
-**Og** på 1366 × 768 ved 100 % zoom er hele meldingen for 300-003 Hjul, Nettobehov uke 1, synlig uten å rulle i panelet
+**Og** på 1366 × 630 ved 100 % zoom er hele meldingen for 300-003 Hjul, Nettobehov uke 1, synlig uten å rulle i panelet, både når panelet åpnes fra cellen og fra kritiske deler (DESIGN.md › Layout & Spacing: alle krav om «uten rulling» gjelder 1366 × 630. Til 5.12 sto det 1366 × 768 her, rettet etter #87)
 
 **Gitt** panelet er åpent
 **Når** Kari bruker piltastene i tabellen
@@ -1318,9 +1318,12 @@ slik at jeg kan lese forklaringen og tallene samtidig.
 **Når** filteret slås på
 **Så** nullstilles valgt celle, og panelet lukkes (UX-DR24)
 
-**Gitt** et vindu smalere enn 900 px eller `prefers-reduced-motion`
+**Gitt** et vindu smalere enn 1200 px
 **Når** panelet åpnes
-**Så** blir det et ark nederst på skjermen på inntil 60 % av høyden med skygge, og med `prefers-reduced-motion` vises det uten å gli inn (UX-DR26, UX-DR34)
+**Så** blir det et ark nederst på skjermen på inntil 60 % av høyden med skygge (UX-DR26, UX-DR34)
+**Og** med `prefers-reduced-motion` vises panelet og arket uten å gli inn, men blir ikke et ark av den grunn
+
+*Endret 12.12 etter gruppens beslutninger 1.12 (`gruppens-avklaringer-2026-12-01.md`): D5 flyttet grensen for arket fra 900 til 1200 px, fordi panelet og tabellens faste venstrekolonner ikke får plass sammen med ukekolonnene under cirka 1300 px. D1: `prefers-reduced-motion` fjerner bare animasjonen.*
 
 **Gitt** Playwright
 **Når** Kari holder musepekeren over en celle uten å klikke
@@ -1337,7 +1340,7 @@ slik at jeg forstår hva som er galt med ett klikk.
 
 **Gitt** en linje i kritiske deler eller knappen «! forfalt» i bestillingsforslagene
 **Når** Kari aktiverer den
-**Så** ruller tabellen til delen, fokus flyttes til cellen med den tidligste eksepsjonen (som i Story 2.10), og panelet åpnes med eksepsjonen øverst (UX-DR17, UX-DR18)
+**Så** ruller tabellen til delen, fokus flyttes til cellen med delens første eksepsjon som har en celle (som i Story 2.10, K2/V1 og V2, avgjort 1.12), og panelet åpnes med eksepsjonen øverst (UX-DR17, UX-DR18)
 
 **Gitt** en celle uten eksepsjon i en kritisk del
 **Når** panelet viser cellen
