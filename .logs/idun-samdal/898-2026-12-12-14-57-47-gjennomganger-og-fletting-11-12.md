@@ -232,3 +232,34 @@ Få Iduns logger inn i `main`.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-13 kl. 14:46 — Idun-Samdal
+
+### Oppgave
+Sjekke PR #136 (arket «Veien videre» i Excel-malen), kjøre e2e og godkjenne den.
+
+### Plan
+- Sammenligne regnearkene del for del og kjøre tester, lint, bygg og e2e i et midlertidig worktree.
+
+### Resultat
+- I 56 regneark er bare «Veien videre» og `styles.xml` endret. V-F07 er skadet med vilje.
+- På `5d89e81`: `npm test` 1626/1626, lint og bygg grønne, `test:e2e` 434/434.
+- #136 er godkjent fra Iduns konto. Den er ikke flettet. Arket er ikke sett over i Excel.
+- Et mislykket testforsøk lastet ned pakken `tsc@2.0.4` til npm-mellomlageret. Prosjektet er ikke endret.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-13 kl. 14:47 — Idun-Samdal
+
+### Oppgave
+Få Iduns logger inn i `main`.
+
+### Plan
+- Egen gren fra `main` med bare `.logs/idun-samdal/`, PR og squash.
+
+### Resultat
+- Denne seksjonen og loggen om #136 går inn i samme PR.
+
+### Åpne punkter
+Ingen nye.
