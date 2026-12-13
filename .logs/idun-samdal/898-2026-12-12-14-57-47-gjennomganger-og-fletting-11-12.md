@@ -142,3 +142,64 @@ Få Iduns logger inn i `main`.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-13 kl. 13:52 — Idun-Samdal
+
+### Oppgave
+Sjekke PR #137 (Sebastians forslag til T3 i retroen for Epic 4, og T4 og T5 i retroen for Epic 1) og godkjenne den.
+
+### Plan
+- Lese diffen og kjøre tester, lint og typesjekk på grenen i et midlertidig worktree.
+
+### Resultat
+- Bare dokumenter og én ny test i `tests/app/kjoring.test.ts`. 1627 av 1627 tester, lint og `tsc -b` var grønne på `6621e40`. E2e er ikke kjørt.
+- #137 er godkjent fra Iduns konto med teksten «Ja til alle tre». Den er ikke flettet, og skal ikke flettes før Carmen og Oda også har svart ja.
+- Sebastian har åpnet #138, som tar README-punktene etter #125.
+
+### Åpne punkter
+- Svare Sebastian på #138 (om Idun har begynt på README-oppgavene) og se over den.
+
+## 2026-12-13 kl. 13:55 — Idun-Samdal
+
+### Oppgave
+Sjekke PR #138 (Sebastians README-punkter etter #125) og svare Sebastian.
+
+### Plan
+- Lese diffen og kontrollere påstandene mot #125, PRD-en og issues-listene.
+
+### Resultat
+- Påstandene om F11 og lenkene stemmer, og det er ingen konflikter mot `main` eller #137.
+- README sier at SM-6 «prøves 14. desember», uten at noen er satt til å teste med en person utenfor gruppen.
+- Kommentert fra Iduns konto (https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/138#issuecomment-7672574674): Idun har ikke begynt, og setningen bør ut. #138 er ikke godkjent.
+
+### Åpne punkter
+- Se over #138 igjen når setningen om SM-6 er rettet.
+
+## 2026-12-13 kl. 14:25 — Idun-Samdal
+
+### Oppgave
+Sjekke #138 på nytt og godkjenne den.
+
+### Plan
+- Kontrollere hva Sebastian har endret siden forrige gjennomgang.
+
+### Resultat
+- `7200043` fjerner setningen om at SM-6 prøves 14.12. Ingenting annet er endret.
+- #138 er godkjent fra Iduns konto. Den er ikke flettet.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-13 kl. 14:30 — Idun-Samdal
+
+### Oppgave
+Få Iduns logger inn i `main`.
+
+### Plan
+- Egen gren fra `main` med bare `.logs/idun-samdal/`, PR og squash.
+
+### Resultat
+- Denne seksjonen, loggene om #137 og #138 og endringene i `issues.md` går inn i samme PR.
+
+### Åpne punkter
+Ingen nye.
