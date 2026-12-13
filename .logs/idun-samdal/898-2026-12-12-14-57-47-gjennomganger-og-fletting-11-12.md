@@ -203,3 +203,32 @@ Få Iduns logger inn i `main`.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-13 kl. 14:33 — Idun-Samdal
+
+### Oppgave
+Sjekke PR #135 (to Windows-problemer under «Kom i gang») og godkjenne den.
+
+### Plan
+- Lese diffen og kontrollere påstandene mot repoet.
+
+### Resultat
+- Bare `README.md` er endret. Testfiler, knappenavn og lengste filsti stemmer, og det er ingen konflikter mot `main`. Stegene er ikke fulgt, og Windows-feilene er ikke gjenskapt.
+- #135 er godkjent fra Iduns konto. Den er ikke flettet, og bør inn i `main` før README-testen 14.12.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-13 kl. 14:34 — Idun-Samdal
+
+### Oppgave
+Få Iduns logger inn i `main`.
+
+### Plan
+- Egen gren fra `main` med bare `.logs/idun-samdal/`, PR og squash.
+
+### Resultat
+- Denne seksjonen og loggen om #135 går inn i samme PR.
+
+### Åpne punkter
+Ingen nye.
