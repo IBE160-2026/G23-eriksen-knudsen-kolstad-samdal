@@ -67,6 +67,8 @@ import {
 
 /** `id` på bildeteksten, som gir tabellområdet navn. */
 const BILDETEKST_ID = 'resultattabell-bildetekst'
+/** `id` på hjelpeteksten over tabellen, som tabellen viser til med `aria-describedby` (SM-3, forslag 2). */
+const HJELP_ID = 'resultattabell-hjelp'
 
 function Tegnforklaring() {
   const t = tekster.tabell
@@ -502,6 +504,15 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
   const { beskrivelse, varenummer } = kjoring.ferdigprodukt
   return (
     <div className="resultattabell">
+      {/* Hjelpeteksten (SM-3): hvilken rad som er bestillingen, og hva de to radene som ble forvekslet i brukertesten, viser. */}
+      <p id={HJELP_ID} className="tabell-hjelp">
+        {t.hjelp.map(({ rad, tekst }, i) => (
+          <Fragment key={rad}>
+            {i > 0 && ' '}
+            <strong>{t.rader[rad]}</strong> {tekst}
+          </Fragment>
+        ))}
+      </p>
       <div className="tabellverktoy">
         <Tegnforklaring />
         {harKritiske && (
@@ -529,6 +540,7 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
         <table
           className="resultattabell-tabell"
           role="grid"
+          aria-describedby={HJELP_ID}
           aria-rowcount={virtuell ? 1 + RADER.length * synlige.length : undefined}
           onKeyDown={tast}
           onClick={klikk}
@@ -536,7 +548,10 @@ export function Resultattabell({ kjoring, resultat, ref }: Props) {
           <caption id={BILDETEKST_ID}>{t.bildetekst(beskrivelse, varenummer, kjoring.horisont)}</caption>
           <thead>
             <tr aria-rowindex={virtuell ? 1 : undefined}>
-              <td className="tabellhjorne" colSpan={2} />
+              {/* «Uke» for øyet (SM-3, forslag 1). Skjermleseren får «Uke 1» … fra hver ukeoverskrift, så ordet er skjult her. */}
+              <td className="tabellhjorne" colSpan={2}>
+                <span aria-hidden="true">{t.ukeOrd}</span>
+              </td>
               {uker.map((uke) => (
                 <th
                   key={uke}

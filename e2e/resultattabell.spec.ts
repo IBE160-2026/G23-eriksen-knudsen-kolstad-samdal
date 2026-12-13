@@ -73,6 +73,9 @@ test.describe('Resultattabellen med testeksempel 01', () => {
 
     await filter.check()
     await expect(page.getByText('Viser 4 av 9 deler')).toBeVisible()
+    // Hjelpeteksten og «Uke» i hjørnet står uansett filter (SM-3).
+    await expect(page.locator('.tabell-hjelp')).toBeVisible()
+    await expect(page.locator('.tabellhjorne')).toHaveText('Uke')
     await expect(page.locator('tbody.del')).toHaveCount(4)
     await expect(page.locator('.celle-valgt')).toHaveCount(0)
     await expect(page.locator('.tallboks', { hasText: 'Kritiske deler' })).toContainText('4')
@@ -115,4 +118,42 @@ test.describe('Resultattabellen med testeksempel 01', () => {
       expect(bakgrunn).not.toMatch(/rgba\(.*, 0\)|transparent/)
     }
   })
+
+  // SM-3 (sprint-change-proposal-2026-12-11.md, forslag 1 og 2, og kriteriet for bestått visuell kontroll i del 5).
+  for (const hoyde of [630, 768]) {
+    test(`1366 × ${hoyde}: hjelpeteksten står over verktøylinja, og en hel del er synlig etter hopp fra seksjonsmenyen`, async ({ page }) => {
+      await page.setViewportSize({ width: 1366, height: hoyde })
+      await beregnTesteksempel01(page)
+      await page.getByRole('navigation', { name: 'Seksjoner i resultatet' }).getByRole('button', { name: /^Resultattabell/ }).click()
+      await expect(async () => {
+        const mal = await page.evaluate(() => {
+          const r = (velger: string) => document.querySelector(velger)!.getBoundingClientRect()
+          const forste = document.querySelector('tbody.del')!.getBoundingClientRect()
+          return {
+            hjelp: r('.tabell-hjelp'),
+            verktoy: r('.tabellverktoy'),
+            beholder: r('.resultattabell'),
+            hode: r('.tabellomrade thead'),
+            linje: r('.kjoringslinje'),
+            omraade: r('.tabellomrade'),
+            forste,
+            vindu: window.innerHeight,
+          }
+        })
+        // Egen linje i full bredde, over verktøylinja og uten å dekke den.
+        expect(Math.abs(mal.hjelp.width - mal.beholder.width)).toBeLessThan(1)
+        expect(mal.hjelp.bottom).toBeLessThanOrEqual(mal.verktoy.top)
+        // Ukeoverskriften står under kjøringslinjen, og bunnen av tabellområdet er i vinduet.
+        expect(mal.hode.top).toBeGreaterThanOrEqual(mal.linje.bottom - 1)
+        expect(mal.omraade.bottom).toBeLessThanOrEqual(mal.vindu + 1)
+        // Alle seks radene i første del står under ukeoverskriften og innenfor området og vinduet.
+        expect(mal.forste.top).toBeGreaterThanOrEqual(mal.hode.bottom - 1)
+        expect(mal.forste.bottom).toBeLessThanOrEqual(Math.min(mal.omraade.bottom, mal.vindu) + 1)
+      }).toPass()
+      // Skjermleseren får «Uke 3» fra ukeoverskriften. «Uke» i hjørnet er skjult og kommer ikke med.
+      await expect(page.getByRole('columnheader', { name: 'Uke 3', exact: true })).toHaveCount(1)
+      await expect(page.locator('.tabellhjorne span')).toHaveAttribute('aria-hidden', 'true')
+      await expect(page.getByRole('grid')).toHaveAttribute('aria-describedby', 'resultattabell-hjelp')
+    })
+  }
 })

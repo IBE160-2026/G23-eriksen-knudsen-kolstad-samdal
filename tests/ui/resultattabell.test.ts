@@ -120,9 +120,34 @@ describe('Resultattabell: oppbyggingen (AD-14, UX-DR21)', () => {
 
   it('har <th scope="col"> for nøyaktig H uker, og uke 1 har accent-soft', () => {
     const hode = /<thead>[\s\S]*?<\/thead>/.exec(html)?.[0] ?? ''
-    expect(hode.match(/<th [^>]*scope="col"/g)).toHaveLength(10)
-    expect(tekst(hode)).toBe('Uke 1 Uke 2 Uke 3 Uke 4 Uke 5 Uke 6 Uke 7 Uke 8 Uke 9 Uke 10')
+    const overskrifter = [...hode.matchAll(/<th [^>]*scope="col"[^>]*>[\s\S]*?<\/th>/g)].map((m) => tekst(m[0]))
+    expect(overskrifter).toEqual(UKER.map((uke) => `Uke ${uke}`))
     expect(hode).toContain('<th scope="col" class="uke-1">')
+  })
+
+  // SM-3, forslag 1: «Uke» står synlig i hjørnet, men er skjult for skjermleseren, som får «Uke 1» … fra hver ukeoverskrift.
+  it('hjørnet viser «Uke», skjult for skjermleseren, og er ikke et tabulatorstopp', () => {
+    const hjorne = /<td class="tabellhjorne"[^>]*>[\s\S]*?<\/td>/.exec(html)?.[0] ?? ''
+    expect(hjorne).toBe('<td class="tabellhjorne" colSpan="2"><span aria-hidden="true">Uke</span></td>')
+    expect(hjorne).not.toMatch(/tabindex/i)
+  })
+
+  // SM-3, forslag 2: hjelpeteksten over verktøylinja, med radnavnene i fet, knyttet til tabellen med aria-describedby.
+  it('hjelpeteksten står ordrett over verktøylinja, med tre radnavn i fet, og tabellen viser til den', () => {
+    const hjelp = /<p id="resultattabell-hjelp" class="tabell-hjelp">[\s\S]*?<\/p>/.exec(html)?.[0] ?? ''
+    // Taggene fjernes uten å settes inn som mellomrom, så et manglende mellomrom rundt <strong> blir oppdaget.
+    expect(hjelp.replace(/<[^>]+>/g, '')).toBe(
+      'Planlagte ordrefrigivelser viser hvor mye du må bestille eller sette i produksjon, og i hvilken uke, som i Bestillingsforslag. ' +
+        'Planlagte ordremottak viser når varene fra forslagene kommer. ' +
+        'Bruttobehov viser det som trengs i uka, før lager og planlagte mottak trekkes fra.',
+    )
+    expect([...hjelp.matchAll(/<strong>([^<]*)<\/strong>/g)].map((m) => m[1])).toEqual([
+      'Planlagte ordrefrigivelser',
+      'Planlagte ordremottak',
+      'Bruttobehov',
+    ])
+    expect(html.indexOf(hjelp)).toBeLessThan(html.indexOf('class="tabellverktoy"'))
+    expect(html).toMatch(/<table [^>]*role="grid"[^>]*aria-describedby="resultattabell-hjelp"/)
   })
 
   it('har én <tbody> per del, i stykklisterekkefølge, med delens felt som <th scope="rowgroup">', () => {

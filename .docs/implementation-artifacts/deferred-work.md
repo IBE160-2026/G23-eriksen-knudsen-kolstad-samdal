@@ -84,3 +84,28 @@
   summary: «Eksporter til Excel» vises også når bare produksjonskapasitet er valgt, og da får fila bare arket «Om kjøringen». EXPERIENCE.md sier at knappen skal skjules i det tilfellet.
   evidence: Sebastians gjennomgang av #70 (4.12), utsatt punkt (W1). Det kan ikke skje i v1, fordi valget av beregning kommer med Epic 5, som ikke er med i v1 (kuttmøtet 30.11).
   status: Utsatt med Epic 5. Ført inn 7.12 (T2 i retroen for Epic 4, F9).
+
+## Videre arbeid fra Iduns åpne punkter (12.12)
+
+Småpunkter som ikke tas før innleveringen. De er flyttet hit fra `.logs/idun-samdal/issues.md`, så de kan omtales i rapporten. Ingen av dem er gjort. Tom stykkliste, `erTom` og kontrollene som slås av ved feil i Nivå eller Varenummer, står allerede i punktet fra Story 1.8 over.
+
+**Regler og tekster**
+
+- FR-3 sier ikke hva «like» underdeler er når samme underdel står to ganger rett under samme del (`[X:1, X:1]` mot `[X:2]`). Appen legger dem sammen, og `testdata/lag_testdata.py` gjør ikke det.
+- Kanseller mottak: når to mottak bare trengs samlet, får begge eksepsjonen, selv om bare ett av dem kan kanselleres.
+- Ordlyden i tallboksene, «Slik leser du resultatet» og «Antall: 5 per 100-002», bredden på de faste kolonnene og høyden på tabellområdet er ikke uttrykkelig bekreftet av gruppen.
+- Akseptkriteriet i Story 2.2 om fremskyndede mottak bør presiseres: 300-028 har 30 i uke 4 fordi det er et nytt behov.
+
+**Tastatur og skjermleser**
+
+- Piltaster mellom ukeknappene i ukefilteret er ikke bygget.
+- `aria-selected` og `aria-readonly` er ikke satt i resultattabellen.
+- Bestillingsforslag: ikke avgjort om listen skal beholde fast høyde med en tom boks når en uke ikke har forslag.
+
+**Kode og tester**
+
+- «Kritisk del» er skrevet direkte i `feltNavn` (`nb.ts`), og eksepsjonsnavnene står to steder (`eksepsjonsnavn` og `TYPENAVN`).
+- Knappestilene i `sider.css` kan samles i en felles stilfil.
+- Tegnemålingen av tabellen kan ikke gjentas fra repoet.
+- Mutasjonskontrollen av `eksepsjoner.ts` er ikke kjørt på nytt.
+- Ikke kontrollert: om alle som kaller `melding` for en eksepsjon, gir tabellens tall, og om eksepsjonstekstene i testeksempel 01–05 er testet gjennom hele kjeden.

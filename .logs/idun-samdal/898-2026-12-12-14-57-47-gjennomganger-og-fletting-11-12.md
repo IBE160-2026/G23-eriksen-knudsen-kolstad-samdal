@@ -1,0 +1,144 @@
+# Gjennomganger og fletting 11.–12.12
+
+## 2026-12-12 kl. 14:57 — Idun-Samdal
+
+### Oppgave
+Gå gjennom PR-ene fram mot leveringen 15.12, godkjenne og flette der Idun ba om det, finne ut hva som gjenstår for appen og hva som venter på Iduns svar, og rydde i egne branches. Økten gikk over 11.–12.12.
+
+### Plan
+- Se over hver PR (beskrivelse, diff, sjekker), og kontrollere påstander mot `main` der det var mulig.
+- Godkjenne, kommentere og flette bare når Idun ba om det.
+- Sammenligne Iduns branches med `main` og PR-historikken.
+
+### Resultat
+- **Flettet av Idun:**
+  - #110 (README, lange stier på Windows). GitHub tillater ikke å godkjenne egen PR, så den ble flettet uten godkjenning.
+  - #114 (sprint change proposal etter brukertesten). Godkjent av Idun og flettet som squash (`b4cfa8d`) mens Odas «Changes requested» fortsatt sto. Regelen om ett døgn i AD-18 var ikke oppfylt. Sebastian godkjente revisjonen i etterkant.
+  - #118 (ny): spec-filen for Story 1.8 lå bare på `story/1.8-kontroll-stykkliste`. `status` satt til `done`. Flettet (`54d39e6`), godkjent av Carmen i etterkant. Hennes anbefaling om å krysse av oppgavene er ikke tatt, etter Iduns valg.
+- **Godkjent av Idun, forfatteren bedt om å flette:** #115, #116, #117, #119, #121 og #122.
+- **Kontroller:**
+  - #116: bare celle I15 i fremdriftsplanen var endret.
+  - #119: antall løste, tider og medianer regnet på nytt fra radene T1–T7, og feiltypene sammenlignet med notatene. Godkjenningen kom før Carmen la inn gruppebeslutningene.
+  - #121 og #122: ingen e-postadresser, passord eller nøkler i de nye linjene. Loggene er ikke lest i sin helhet.
+- **Beslutningene i #114:** Idun har svart på 2, 3, 4, 5 og 7 (issuecomment-7637617141): enig med de andre, T4 endres til F2, ingen ny test før innleveringen. Idun godtar at T2 oppgave 2 regnes som løst fordi tre mener det, men står på at den er feilet. Idun har også sagt ja til fordelingen i beslutning 1.
+- **Branches:** Alle Iduns PR-er var flettet. `main` er flettet inn i `Idun/Branch` flere ganger (lokalt, ikke pushet).
+- **Refleksjon:** et utkast om læring og utvikling ble gitt i chatten. Det er ikke lagret i repoet, og malen `.docs/refleksjon/refleksjonsrapport.docx` er uendret.
+- Ingen kode er endret av Idun i økten, og ingen tester er kjørt.
+
+### Åpne punkter
+- Se på #119 på nytt når Carmen har løst konflikten og ført inn rad 3 og 4, siden godkjenningen ikke dekker de siste endringene.
+- README-testen (noen utenfor gruppen) og rapporten hadde ingen ansvarlig da Idun sist sjekket #114.
+- Utkastet til refleksjon må føres inn i refleksjonsrapporten hvis gruppen vil bruke det.
+- Iduns sesjonslogger etter #106 må inn på `main` før fristen 15.12 kl. 15.
+
+## 2026-12-12 kl. 15:15 — Idun-Samdal
+
+### Oppgave
+Få alle egne logger inn på `main`.
+
+### Plan
+- Sammenligne loggmappen mot alle brancher og commit-datoene.
+- Skrive logger for dagene som manglet, og flette dem til `main` i en egen PR.
+
+### Resultat
+- Det manglet logger for 6., 7., 8., 9. og 10.12. De er skrevet i ettertid (903–899) og merket slik. Loggen for 11.–12.12 fikk nummer 898 for å beholde rekkefølgen.
+
+### Åpne punkter
+Ingen.
+
+## 2026-12-12 kl. 17:09 — Idun-Samdal
+
+### Oppgave
+Se på #119 på nytt, siden den tidligere godkjenningen ikke dekket gruppebeslutningene og rad 3 og 4, og godkjenne den.
+
+### Plan
+- Sammenligne endringene siden forrige godkjenning med kommentarene i #114 og #120 og med koden.
+
+### Resultat
+- Endringene (tre dokumenter) stemmer med det gruppen har svart, med hjelpeteksten i `nb.ts`, CSS-en og Odas godkjenninger i #120. Konflikten er løst, og sjekkene var grønne. Ingen tester er kjørt.
+- #119 er godkjent på `939334d`, og Carmen er bedt om å flette (issuecomment-7655264796).
+- To småting er nevnt i kommentaren uten å hindre fletting: proposal-en sier at forslag 3 ikke er flettet til `main`, og ved T4 står «F1 (satt av testlederen)» rett over avsnittet om endringen til F2.
+- Punktet om å se på #119 på nytt er lukket.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-12 kl. 23:46 — Idun-Samdal
+
+### Oppgave
+Sjekke om Sebastians logger ligger i `main`, sjekke PR #124 (Carmens logger 11.–12.12) og godkjenne den.
+
+### Plan
+- Sammenligne `.logs/sebastian/` i `main` med grenene.
+- Kontrollere omfang, lenker og opptellingen av åpne punkter i #124.
+
+### Resultat
+- Sebastian: det meste ligger i `main`, men ni logger fra 13.–23.11 gjør ikke det (967, 968 og 970–975 på `Sebastian/logger-og-impeccable`, 976 på `Idun/Branch`). Sebastian lukket selv #23 den 4.12. Ingenting er flyttet.
+- #124 endrer bare `.logs/carmen-kolstad/`, har ingen konflikter, 178 relative lenker virker, og ingen gamle punkter er slettet. Begrunnelsen for hvert lukket punkt er ikke kontrollert.
+- #124 er godkjent på `7e543be` fra Iduns konto. Den er ikke flettet.
+- Oda og Carmen venter på Iduns syn før forutsetning 3 og T3 a i #125 rettes (Carmens forslag: issuecomment-7660503982). Det hører til det åpne punktet om «F11: ja/nei».
+
+### Åpne punkter
+- Spørre Sebastian om de ni loggene skal inn i `main`.
+- README: lenke til `sprint-change-proposal-2026-12-11.md` og status for SM-6 (Carmens forslag i #124).
+- Ansvarlig for selve innleveringen 15.12 kl. 15:00 er ikke satt.
+
+## 2026-12-13 kl. 00:06 — Idun-Samdal
+
+### Oppgave
+Sjekke PR #125 (Odas retro for Epic 3) og svare på F11-spørsmålet om 150 % zoom.
+
+### Plan
+- Se hva som er endret etter Carmens forslag, og legge inn Iduns syn som kommentar.
+
+### Resultat
+- #125 var uendret (`8f86d13`), med Carmens «Request changes».
+- Lagt inn fra Iduns konto: støtte til Carmens ordlyd for forutsetning 2, 3 og T3 a (issuecomment-7661679677). Carmens målinger er ikke gjentatt.
+- «F11: ja/nei» er ikke svart på ennå. Det åpne punktet står.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-13 kl. 00:07 — Idun-Samdal
+
+### Oppgave
+Få Iduns logger inn i `main`.
+
+### Plan
+- Egen gren fra `main` med bare `.logs/idun-samdal/`, PR og squash.
+
+### Resultat
+- Flettet i #132 (`618d8df`). Denne seksjonen går inn i en egen, liten PR rett etter.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-13 kl. 00:15 — Idun-Samdal
+
+### Oppgave
+Sjekke #125 etter Odas rettelser og svare på F11.
+
+### Plan
+- Gå gjennom de nye commitene og legge inn Iduns svar.
+
+### Resultat
+- Commitene `ed4d7b5`, `4af4d9d` og `b68db97` endrer bare retroen. Forutsetning 3 og T3 a har Carmens ordlyd, og småpunktene om overskriften, konklusjonen om 3.4 og videre arbeid er tatt med.
+- «F11: ja» lagt inn fra Iduns konto (https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/125#issuecomment-7661818906). Det åpne punktet er lukket.
+- Zoomkontrollen i Edge ble ikke gjort.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-13 kl. 00:16 — Idun-Samdal
+
+### Oppgave
+Få Iduns logger inn i `main`.
+
+### Plan
+- Egen gren fra `main` med bare `.logs/idun-samdal/`, PR og squash.
+
+### Resultat
+- Denne seksjonen, «F11: ja»-loggen og det lukkede punktet i `issues.md` går inn i samme PR.
+
+### Åpne punkter
+Ingen nye.

@@ -576,6 +576,13 @@ h2[tabindex='-1']:focus {
   gap: var(--spacing-2);
 }
 
+/* Hjelpeteksten over resultattabellen (SM-3, forslag 2): samme stil som over Bestillingsforslag, men i full bredde. */
+.tabell-hjelp {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
 .tabellverktoy {
   display: flex;
   flex-wrap: wrap;
@@ -692,7 +699,8 @@ h2[tabindex='-1']:focus {
   /* Rulling til en celle (fokus, klikk, hopp) skal ikke legge den bak de faste lagene (WCAG 2.4.11). */
   scroll-padding: 40px 0 0 calc(var(--del-bredde) + var(--rad-bredde));
   min-height: 240px;
-  max-height: calc(100vh - var(--kjoringslinje-hoyde, 0px) - 120px);
+  /* 170 px: overskriften, hjelpeteksten (to linjer, SM-3) og verktøylinja, så bunnen av området er i vinduet etter hopp fra seksjonsmenyen. */
+  max-height: calc(100vh - var(--kjoringslinje-hoyde, 0px) - 170px);
   overflow: auto;
   background: var(--surface-raised);
   border: 1px solid var(--line);

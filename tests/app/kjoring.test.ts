@@ -2,10 +2,10 @@
 // Den ekte worker-en testes i e2e/worker.spec.ts, og det worker-en gjør, i tests/worker/kjor.test.ts.
 
 import { describe, expect, it } from 'vitest'
-import { lagKjorer, RESULTAT_ADRESSE, TIDSGRENSE_MS, type WorkerGrensesnitt } from '../../src/app/kjoring.ts'
+import { lagKjorer, lagringsavhengigheter, RESULTAT_ADRESSE, TIDSGRENSE_MS, type WorkerGrensesnitt } from '../../src/app/kjoring.ts'
 import type { Handling } from '../../src/app/tilstand-handlinger.ts'
 import type { Inndata, LagretKjoring, Valg, Valideringsresultat } from '../../src/domene/typer.ts'
-import type { Lagringssvar } from '../../src/lagring/lagrede-kjoringer.ts'
+import { nokkelForKjoring, type Lagringssvar } from '../../src/lagring/lagrede-kjoringer.ts'
 import { LAGRET_KJORING_01, RESULTAT_01 } from '../domene/typer-eksempler.ts'
 import type { WorkerInn } from '../../src/worker/meldinger.ts'
 
@@ -35,7 +35,7 @@ class FalskWorker implements WorkerGrensesnitt {
 const NAA = '2026-11-24T12:00:00.000Z'
 
 function oppsett(
-  alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean; lagreSvar?: Lagringssvar; forrige?: LagretKjoring } = {},
+  alternativer: { lagWorkerKaster?: boolean; sendKaster?: boolean; lagreSvar?: Lagringssvar; forrige?: LagretKjoring; lager?: Parameters<typeof lagringsavhengigheter>[0] } = {},
 ) {
   const workere: FalskWorker[] = []
   const tidtakere: { kall: () => void; millisekunder: number; fjernet: boolean }[] = []
@@ -78,6 +78,8 @@ function oppsett(
     angreLagring: (varenummer, forrige) => {
       logg.push(`angre ${varenummer} ${forrige === null ? 'slett' : forrige.tidspunkt}`)
     },
+    // Med en falsk lagring brukes den ekte koblingen til lagringen i stedet for loggføringen over.
+    ...(alternativer.lager ? lagringsavhengigheter(alternativer.lager) : {}),
   })
   return { kjorer, workere, tidtakere, handlinger, adresser, logg, lagret }
 }
@@ -495,12 +497,12 @@ describe('en uventet feil etter lagringen setter lagringen tilbake (D1 i gjennom
     expect(logg).toEqual(['les 100-002', 'lagre', `angre 100-002 ${LAGRET_KJORING_01.tidspunkt}`])
   })
 
-  it('ble ingenting lagret (blokkert lagring), er det ingenting å angre', async () => {
-    const { kjorer, workere, logg } = oppsett({ sendKaster: true, lagreSvar: 'IKKE_LAGRET_BLOKKERT' })
+  it.each(['IKKE_LAGRET_BLOKKERT', 'IKKE_LAGRET_FULL'] as const)('feilet lagringen (%s), settes den likevel tilbake, for det forrige utdraget er slettet (D2)', async (svar) => {
+    const { kjorer, workere, logg } = oppsett({ sendKaster: true, lagreSvar: svar, forrige: LAGRET_KJORING_01 })
     const utfall = kjorer.kjor(FIL())
     workere[0]!.svar(GYLDIG)
     await utfall
-    expect(logg).toEqual(['les 100-002', 'lagre'])
+    expect(logg).toEqual(['les 100-002', 'lagre', `angre 100-002 ${LAGRET_KJORING_01.tidspunkt}`])
   })
 
   it('går alt bra, angres ingenting', async () => {
@@ -509,5 +511,54 @@ describe('en uventet feil etter lagringen setter lagringen tilbake (D1 i gjennom
     workere[0]!.svar(GYLDIG)
     await utfall
     expect(logg.some((l) => l.startsWith('angre'))).toBe(false)
+  })
+})
+
+describe('koblingen til lagringen (lagringsavhengigheter, #80)', () => {
+  const NOKKEL = nokkelForKjoring('100-002')
+
+  /** Lagring i minnet. `fullForste` gjør at den første skrivingen feiler som full lagring. */
+  function minneLager(fullForste = false) {
+    const data = new Map<string, string>()
+    let full = fullForste
+    return {
+      data,
+      getItem: (nokkel: string) => data.get(nokkel) ?? null,
+      setItem: (nokkel: string, verdi: string) => {
+        if (full) {
+          full = false
+          throw new DOMException('Lagringen er full', 'QuotaExceededError')
+        }
+        data.set(nokkel, verdi)
+      },
+      removeItem: (nokkel: string) => void data.delete(nokkel),
+    }
+  }
+
+  async function kjorMedFeilEtterLagring(lager: ReturnType<typeof minneLager>) {
+    const { kjorer, workere } = oppsett({ sendKaster: true, lager })
+    const utfall = kjorer.kjor(FIL())
+    workere[0]!.svar(GYLDIG)
+    return utfall
+  }
+
+  it('en feil etter lagringen skriver forrige utdrag tilbake', async () => {
+    const lager = minneLager()
+    lager.data.set(NOKKEL, JSON.stringify(LAGRET_KJORING_01))
+    expect(await kjorMedFeilEtterLagring(lager)).toEqual({ type: 'UVENTET_FEIL' })
+    expect(JSON.parse(lager.data.get(NOKKEL)!)).toEqual(LAGRET_KJORING_01)
+  })
+
+  it('en feil etter lagringen sletter nøkkelen når det ikke fantes et forrige utdrag', async () => {
+    const lager = minneLager()
+    await kjorMedFeilEtterLagring(lager)
+    expect(lager.data.has(NOKKEL)).toBe(false)
+  })
+
+  it('full lagring etterfulgt av en feil beholder forrige utdrag', async () => {
+    const lager = minneLager(true)
+    lager.data.set(NOKKEL, JSON.stringify(LAGRET_KJORING_01))
+    expect(await kjorMedFeilEtterLagring(lager)).toEqual({ type: 'UVENTET_FEIL' })
+    expect(JSON.parse(lager.data.get(NOKKEL)!)).toEqual(LAGRET_KJORING_01)
   })
 })

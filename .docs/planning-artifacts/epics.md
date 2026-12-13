@@ -2,7 +2,7 @@
 title: 'COSI - MRP: epics og stories'
 status: ferdig
 created: '2026-11-23'
-updated: '2026-12-06'
+updated: '2026-12-11'
 language: nb
 stepsCompleted: ['step-01-validate-prerequisites', 'step-02-design-epics', 'step-03-create-stories', 'step-04-final-validation']
 inputDocuments:
@@ -355,7 +355,7 @@ Trinn 1–3 var ikke testet 30.11: 2.5 og 2.7–2.11 lå til ny gjennomgang, og 
 | Lø 5.12 | 3.5: brukertestbygget og prøvetesten |
 | 7.–10.12 | Brukertest, med `brukertest`-branchen frosset |
 | On 9.12 | Sjekkpunkt for Epic 4 (se reserverekkefølge) |
-| 11.–14.12 | Rettelser etter brukertesten, `brukertest-resultat.md` og rapport |
+| 11.–14.12 | Rettelser etter brukertesten, `brukertest-resultat.md` og rapport (SM-3: `sprint-change-proposal-2026-12-11.md`) |
 | Ti 15.12 | Innlevering kl. 15:00 |
 
 **Gjennomgang (AD-18):** En PR som har ventet mer enn ett døgn på ny gjennomgang etter at forfatteren har svart, kan gjennomgås og godkjennes av hvem som helst andre i gruppen. Den første gjennomgåeren får beskjed.
@@ -1081,6 +1081,12 @@ slik at jeg kan følge hvordan planen henger sammen, og se nøyaktig hvor den ik
 **Så** er tabellen én `<table>` med `<caption>` (ferdigprodukt og horisont), `<th scope="col">` for ukene, `<th scope="row">` for radnavnene, `<th scope="rowgroup">` for delens felt og én memoisert `<tbody>` per del (AD-14, UX-DR21)
 **Og** hver del har de seks radene fra FR-14 i den rekkefølgen og nøyaktig H ukekolonner
 **Og** delene står i stykklisterekkefølge, og en felles del står én gang, der den står første gang (FR-14, FR-16)
+**Og** hjørnet over delens felt og radnavnene viser «Uke» på samme linje som uketallene, skjult for skjermleseren, som fortsatt leser «Uke 1» … fra hver ukeoverskrift, og hjørnet er ikke et tabulatorstopp eller et stopp for piltastene. Enhetstesten for ukeoverskriften er oppdatert, og den kontrollerer at hver ukeoverskrift fortsatt er `<th scope="col">` med det tilgjengelige navnet «Uke 1» … «Uke H», og at «Uke» i hjørnet er `aria-hidden` (lagt til etter brukertesten, SM-3, `sprint-change-proposal-2026-12-11.md`)
+
+**Gitt** seksjonen Resultattabell
+**Når** den vises
+**Så** står hjelpeteksten «**Planlagte ordrefrigivelser** viser hvor mye du må bestille eller sette i produksjon, og i hvilken uke, som i Bestillingsforslag. **Planlagte ordremottak** viser når varene fra forslagene kommer. **Bruttobehov** viser det som trengs i uka, før lager og planlagte mottak trekkes fra.» ordrett på en egen linje i full bredde over verktøylinja, med radnavnene Planlagte ordrefrigivelser, Planlagte ordremottak og Bruttobehov i fet
+**Og** hjelpeteksten er knyttet til tabellen med `aria-describedby`, og det er prøvd i NVDA (lagt til etter brukertesten, SM-3, `sprint-change-proposal-2026-12-11.md`)
 
 **Gitt** delens felt
 **Når** det vises

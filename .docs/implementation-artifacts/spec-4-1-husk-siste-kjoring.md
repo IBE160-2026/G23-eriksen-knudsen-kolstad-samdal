@@ -88,5 +88,6 @@ Sammenligningen (4.2), seksjonen Endringer (4.3), siden Lagrede kjøringer (4.4)
 | 2026-12-04 | Sebastians gjennomgang av #66: D1 og D2 (alternativ A) er inn under Always, V1–V7 godkjent av Sebastian og Idun (D3). Statusmeldingen er tekst med «ⓘ» (DESIGN.md). Den samlede kunngjøringen står i `nb.ts` (`ferdigIkkeLagret`), og vilkåret «blokkert eller full» i `ui/felles/lagringsstatus.ts`. Formsjekken kontrollerer eksepsjonskoden | Claude (for Idun) |
 | 2026-12-04 | Carmens kontroll av #66: tilbakerullingen er funksjonen `gjenopprettForrige` i `lagring/`, med tester for å skrive tilbake forrige utdrag og slette nøkkelen. En feil når Resultat tegnes, ruller ikke tilbake (punkt 2, avgjort av Idun). Status `ready-for-dev`. AD-10 og AD-12 er oppdatert med D1, D2 og rekkefølgen (punkt 3, godkjent av Idun som koordinator) | Claude (for Idun) |
 | 2026-12-07 | Status `done`: storyen er flettet til `main` (#66, 4.12). Tiltak T1 i retroen for Epic 4 (`epic-4-retro-2026-12-07.md`) | Claude (for Sebastian) |
+| 2026-12-12 | Oppfølging (#80): `angre` settes når `lagre` er kalt, uansett svar. Feiler lagringen (D2 sletter forrige utdrag) og det deretter kommer en uventet feil (D1), skrives forrige utdrag tilbake. Koblingen til lagringen ligger i `lagringsavhengigheter` i `app/kjoring.ts` og er testet | Claude (for Idun) |
 
 </frozen-after-approval>
