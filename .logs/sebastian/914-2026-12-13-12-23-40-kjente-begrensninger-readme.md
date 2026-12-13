@@ -34,7 +34,8 @@ Kontrollere #138 etter Iduns kommentar, og rette det kommentaren gjaldt.
 - README (`7200043`, pushet): «ennå» og «Det prøves 14. desember» er tatt ut av punktet om SM-6. Ellers er ingenting endret.
 - PR-beskrivelsen er rettet, PR-en er satt fra utkast til klar, og Idun har fått svar (issuecomment-7672643328).
 - Ingen tester er kjørt lokalt, fordi bare README er endret.
+- Idun godkjente `7200043` kl. 14:25, og #138 ble flettet til `main` kl. 14:28 (`2fa6b56`, squash). Oda og Carmen har ikke svart på om de ser over merknadene i `tilgjengelighetstest.md`.
 
 ### Åpne punkter
-- #138 trenger godkjenning (Idun), og Oda eller Carmen bør se over merknadene i `tilgjengelighetstest.md`. Så flettes den, før den fulle testen 14.12.
+- Oda eller Carmen ser gjerne over merknadene i `tilgjengelighetstest.md` (nå på `main`) før levering.
 - Valgfritt: få en person utenfor gruppen til å prøve README-en (prosedyren står i [Carmens logg 955](../carmen-kolstad/955-2026-12-12-22-15-00-leveransekontroll-for-innlevering.md) på `main`). Går det bra, oppdateres SM-6 i README.
