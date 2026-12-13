@@ -29,7 +29,7 @@ Samlet liste over det som venter på en avgjørelse fra gruppen, med et forslag 
 
 ## Del 1. Story 3.2, forklaringspanelet (PR #56). Blokkerer flettingen
 
-Godkjennes av Carmen, Idun og Oda. Etter fletting rettes `epics.md` (D1), DESIGN.md (D5) og ordbanken i en egen PR, så en implementering som er gjennomgått og godkjent, ikke endres.
+Godkjennes av Carmen, Idun og Oda. Etter fletting rettes `epics.md` (D1), DESIGN.md (D5) og ordbanken i en egen PR, så en implementering som er gjennomgått og godkjent, ikke endres. *Merknad 12.12: gjort i #125 (T1 i retroen for Epic 3), også i EXPERIENCE.md.*
 
 | # | Spørsmål | Forslag | Svar (dato, hvem) |
 |---|---|---|---|

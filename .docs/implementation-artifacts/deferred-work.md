@@ -3,12 +3,12 @@
 - source_spec: `.docs/implementation-artifacts/spec-1-5-les-excel-filen.md`
   summary: En stykklisterad der Nivå og Varenummer er tomme, men en annen av malens kolonner er fylt ut (for eksempel Beskrivelse eller Antall), avslutter stykklisten. Innholdet i raden forsvinner uten valideringsfeil hvis ingenting står under den.
   evidence: PRD FR-3 og AD-15 sier at det bare er innhold «under» den tomme raden som gir feil, og `les.ts` følger det. Gjennomgang 1 av Story 1.5 (Blind Hunter) viste at en siste rad med bare Beskrivelse og Antall gir en gyldig kjøring uten den delen (medium). Gruppen avgjør om innhold i selve stopperaden også skal gi feil. Det kan løses i Story 1.8 eller med et nytt felt i `RaaArk`, som krever en egen PR for `typer.ts`. Story 1.8 løste det ikke (Sebastians gjennomgang av PR #33, 26.11): det krever fortsatt et valg i gruppen og et nytt felt i `RaaArk`.
-  status: Åpent (7.12). Foreslått godtatt for v1 i retroen for Epic 1 (`epic-1-retro-2026-12-07.md`, F9 og T5). Gruppen bekrefter.
+  status: Godtatt for v1 av gruppen (#137, T5 i `epic-1-retro-2026-12-07.md`). Ikke gjort, videre arbeid.
 
 - source_spec: `.docs/implementation-artifacts/spec-1-9-kontroll-av-mps-og-planlagte-mottak.md`
   summary: Meldingen for `MOTTAK_UKE_UTENFOR_HORISONT` etter horisonten sier ikke hva horisonten H er, så Kari må telle ukene i Prognostiserte behov selv.
   evidence: Gjennomgang 1 av Story 1.9 (Blind Hunter), low. `Valideringsfeil` har ikke et felt for H, og `typer.ts` endres bare i egen PR (AD-3). Kan løses med et valgfritt felt `horisont`, eller ved at feiloppsummeringen i 1.12 viser H. Story 1.12 løste det ikke: `Valideringsresultat` har ikke H, så feiloppsummeringen kan ikke vise den uten en endring i `typer.ts` (egen PR, AD-3).
-  status: Åpent (7.12). Foreslått godtatt for v1 i retroen for Epic 1 (`epic-1-retro-2026-12-07.md`, F9 og T5). Gruppen bekrefter.
+  status: Godtatt for v1 av gruppen (#137, T5 i `epic-1-retro-2026-12-07.md`). Ikke gjort, videre arbeid.
 
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 1.10)
   summary: `Kjoring.resultat` og `Kjoring.kapasitet` er `null` for alle kjøringer, og worker-en kjører bare lesing og validering. Typen sier at `resultat` bare er `null` når bare produksjonskapasitet er valgt, så dette er en midlertidig avvikelse.
@@ -58,7 +58,7 @@
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 1.8)
   summary: Story 1.8 er rettet etter Sebastians gjennomgang av PR #33, men fire ting er bevisst ikke gjort. (1) En tom stykkliste får meldingen om at nivå .1 mangler (`RADER_INGEN_NIVAA_1`), ikke at stykklisten er tom. (2) `erTom` finnes både i `nb.ts` og `les.ts`: `tekster/` kan bare importere typer fra `domene/` (arkitekturtesten), så `nb.ts` kan ikke bruke `domene/celler.ts`. `les.ts` kan flyttes til `celler.ts` senere. (3) En feil i Nivå eller Varenummer, hvor som helst i filen, slår av sløyfekontrollen og underdelsreglene for hele filen, fordi hierarkiet da ikke er til å stole på. (4) Antall og Type sperrer bare delen de gjelder.
   evidence: Story 1.8, PR #33, Sebastians gjennomgang 26.11 (punkt 12 og 14, og beslutningen i punkt 3 om sperring). Punkt 1 kan løses med en egen kode i `typer.ts` (egen PR). Punkt 3 kan løses ved å bygge strukturen av radene som er gyldige, men da må underdelene til en rad med ugyldig nivå utelates riktig.
-  status: Åpent (7.12). Foreslått godtatt for v1 i retroen for Epic 1 (`epic-1-retro-2026-12-07.md`, F9 og T5). Gruppen bekrefter.
+  status: Godtatt for v1 av gruppen (#137, T5 i `epic-1-retro-2026-12-07.md`). Ikke gjort, videre arbeid.
 
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 1.12)
   summary: **Avklaring, vedtatt av gruppen 26.11.** Kravet om at opplastingssonen, radiogruppen og Beregn er synlige uten rulling i et vindu på 1366 × 630 px (DESIGN.md › Layout & Spacing, UX-DR7) gjelder startsiden uten feiloppsummering. Med valideringsfeil står feiloppsummeringen øverst, overskriften (sidens h1) er synlig og har fokus, og Kari ruller til opplastingen og Beregn. DESIGN.md sier både at alt skal være synlig uten rulling og at feiloppsummeringen står over kortene. Begge deler går ikke samtidig.
@@ -68,7 +68,7 @@
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 1.12)
   summary: Feiloppsummeringen nevner ikke to kontroller som valideringen hopper over uten å si det i `hoppetOver`: sløyfekontrollen og underdelsreglene når Nivå eller Varenummer har feil (Story 1.8, punkt 3 over), og ukene i Planlagte mottak mot H når horisonten selv er ugyldig (Story 1.9). Gruppen «Filen følger ikke malen» viser bare det som er hoppet over fordi et ark eller en overskrift mangler (FR-2).
   evidence: Funnet i analysen til Story 1.12 (26.11). Kravet i FR-2 og UX-DR11 gjelder kontroller som hoppes over fordi noe mangler, og det er oppfylt. De to andre kan vises hvis `HoppetOverKontroll` får flere grunner, som krever en egen PR for `typer.ts` (AD-3).
-  status: Åpent (7.12). Foreslått godtatt for v1 i retroen for Epic 1 (`epic-1-retro-2026-12-07.md`, F9 og T5). Gruppen bekrefter.
+  status: Godtatt for v1 av gruppen (#137, T5 i `epic-1-retro-2026-12-07.md`). Ikke gjort, videre arbeid.
 
 - source_spec: `.docs/planning-artifacts/epics.md` (Story 1.12)
   summary: En sammenslått feillinje viser ikke verdiene som er feil, for eksempel «fem» eller «ca. 40». Den viser en felles årsak med intervall og antall: «Planlagte mottak, rad 4–53, Uke: må være et heltall (50 rader).» En enkelt feil viser fortsatt verdien.
@@ -91,7 +91,9 @@ Småpunkter som ikke tas før innleveringen. De er flyttet hit fra `.logs/idun-s
 
 **Regler og tekster**
 
-- FR-3 sier ikke hva «like» underdeler er når samme underdel står to ganger rett under samme del (`[X:1, X:1]` mot `[X:2]`). Appen legger dem sammen, og `testdata/lag_testdata.py` gjør ikke det.
+- FR-3 sier ikke hva «like» underdeler er når samme underdel står to ganger rett under samme del (`[X:1, X:1]` mot `[X:2]`). Appen legger dem sammen, og `testdata/lag_testdata.py` gjør ikke det. Gruppen har godkjent regelen i appen (#137). Å få skriptet til å bruke samme regel, og å skrive reglene for «like» underdeler og sløyfer inn i FR-3, er videre arbeid.
+- Feiloppsummeringen sier «Den lagrede kjøringen er ikke endret.» også når det ikke finnes noen lagret kjøring (F4 i retroen for Epic 1). Teksten står i v1 (#137). Den kan vises bare når det finnes en lagret kjøring, eller få en ordlyd som passer begge tilfellene.
+- Meldingen ved et hull i Prognostiserte behov sier ikke hvilken uke som mangler (Story 1.9, F9 i retroen for Epic 1). Godtatt for v1 (#137). Krever et nytt felt i `typer.ts`.
 - Kanseller mottak: når to mottak bare trengs samlet, får begge eksepsjonen, selv om bare ett av dem kan kanselleres.
 - Ordlyden i tallboksene, «Slik leser du resultatet» og «Antall: 5 per 100-002», bredden på de faste kolonnene og høyden på tabellområdet er ikke uttrykkelig bekreftet av gruppen.
 - Akseptkriteriet i Story 2.2 om fremskyndede mottak bør presiseres: 300-028 har 30 i uke 4 fordi det er et nytt behov.
@@ -100,6 +102,7 @@ Småpunkter som ikke tas før innleveringen. De er flyttet hit fra `.logs/idun-s
 
 - Piltaster mellom ukeknappene i ukefilteret er ikke bygget.
 - `aria-selected` og `aria-readonly` er ikke satt i resultattabellen.
+- Høy zoom med forklaringspanelet som ark: delens felt følger ikke med nedover i delen (funn 3 i tilgjengelighetstesten, F11 og T3 i retroen for Epic 3). Godtatt for v1. Mulige forbedringer, uten at noen er valgt: delens tekst følger med nedover i feltet, en mer kompakt kjøringslinje ved lav høyde, eller et annet oppsett av panelet ved lav høyde.
 - Bestillingsforslag: ikke avgjort om listen skal beholde fast høyde med en tom boks når en uke ikke har forslag.
 
 **Kode og tester**
