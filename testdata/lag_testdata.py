@@ -638,7 +638,6 @@ MOTTAK_RADER = 200
 STYKK_RADER = 1000    # én rad per del; samme del kan stå flere steder i stykklisten
 FONT_LENKE = Font(name="Arial", size=10, color="0563C1", underline="single")
 FONT_SKJULT = Font(name="Arial", size=10, color="FFFFFF")
-FONT_KOMMER = Font(name="Arial", size=10, italic=True, color="808080")
 FONT_ROD = Font(name="Arial", size=10, color="C00000")
 # Fyll i betinget formatering må ha både start- og sluttfarge for å vises riktig i Excel
 AKTIV_RAD = dict(fill=PatternFill("solid", start_color="FFF2CC", end_color="FFF2CC"),
@@ -699,7 +698,7 @@ def tekstrader(ws, start, rader, sluttkol=7):
             c.font = FONT_FET
             c.alignment = Alignment(vertical="top")
         c = ws.cell(r, 2, tekst)
-        c.font = FONT_KOMMER if str(tekst).startswith("Kommer:") else FONT
+        c.font = FONT
         c.alignment = Alignment(wrap_text=True, vertical="top")
         ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=sluttkol)
         ws.row_dimensions[r].height = 15 * (len(str(tekst or "")) // 85 + 1)
@@ -975,39 +974,44 @@ def lag_mal(mps=None, stykkliste=None, mottak=None):
     ws.freeze_panes = "A2"
     tilbake_lenke(ws, "E1")
 
-    # Veien videre: skjelett som fylles ut etter hvert som appen utvikles
+    # Veien videre: det samme som siden Veiledning i appen sier, i kortform
     ws = wb.create_sheet("Veien videre")
     ws.sheet_view.showGridLines = False
     ws["A1"] = "Veien videre: når malen er ferdig utfylt"
     ws["A1"].font = FONT_TITTEL
     tilbake_lenke(ws, "A2")
-    c = ws.cell(3, 1, "Utkast. Denne veiledningen bygges ut etter hvert som appen utvikles. "
-                      "Grå tekst merket «Kommer:» er ikke bestemt ennå.")
-    c.font = FONT_KOMMER
-    r = overskrift(ws, 5, "Steg for steg:")
+    r = overskrift(ws, 4, "Steg for steg:")
     r = tekstrader(ws, r, [
         ("1. Kontroller", "Se over at alle gule celler er fylt ut, at kolonnen Kontroll i Stykkliste er tom, og at "
                           "ukene i MPS er sammenhengende fra uke 1."),
         ("2. Lagre", "Lagre filen som .xlsx. Filnavnet kan du velge selv, men arknavnene må ikke endres."),
-        ("3. Last opp", "Last opp filen i COSI - MRP."),
-        (None, "Kommer: lenke til appen og hvordan opplastingen gjøres."),
-        ("4. Rett feil", "Appen kontrollerer at nødvendige felt og verdier er fylt ut før beregningen starter. "
-                         "Rett eventuelle feil i malen og last opp på nytt."),
-        (None, "Kommer: oversikt over feilmeldinger og hvordan de rettes."),
-        ("5. Les resultatet", "Resultatet vises i en tabell per uke og komponent: bruttobehov, planlagte mottak, "
-                              "forventet lagerbeholdning, nettobehov, planlagte ordremottak og planlagte "
-                              "ordrefrigivelser. Komponenter med minst ett varsel er markert som kritiske."),
-        (None, "Kommer: skisse av resultattabellen og forklaring av fremhevingene."),
-        ("6. Håndter varsler", "Hvert varsel gjelder en uke og en komponent (eller hele komponenten):"),
-        (None, "• Bruk av sikkerhetslager: lageret går under sikkerhetslageret før ny leveranse kan komme inn."),
-        (None, "• Bestilling forsinket: behovet kan ikke dekkes i tide, og leveransen blir forsinket (til kunden "
-                "for ferdigproduktet, eller til produksjonen av delen over i stykklisten)."),
-        (None, "• Mottak forsinket: et planlagt mottak kommer senere enn behovet og bør fremskyndes."),
-        (None, "• Ledetid overskrider horisont: ledetiden er like lang som eller lengre enn horisonten."),
-        (None, "Kommer: anbefalte tiltak for hvert varsel."),
-        ("7. Ved endringer", "Endres noe i planen, oppdaterer du malen og laster den opp på nytt. Appen viser da "
-                             "hva som er nytt, endret eller fjernet sammenlignet med forrige kjøring."),
-        (None, "Kommer: hvordan før/etter-sammenligningen leses."),
+        ("3. Last opp", "Gå til Ny kjøring i COSI - MRP. Dra filen inn i feltet eller trykk Velg fil, og trykk så "
+                        "Beregn. Filen blir i nettleseren din og sendes ikke til noen server."),
+        ("4. Rett feil", "Finner appen feil i filen, beregnes ingenting. Øverst på Ny kjøring står alle feilene "
+                         "samlet, med ark, rad eller uke, kolonnen og hva som er galt. Rader er radnumrene i Excel. "
+                         "Rett filen, lagre den og last den opp på nytt."),
+        ("5. Les resultatet", "Resultatet har tre seksjoner. Begynn øverst:"),
+        (None, "• Kritiske deler: delene der planen ikke går opp, og hva du kan gjøre."),
+        (None, "• Bestillingsforslag: hva du må bestille eller sette i produksjon, hvor mye og i hvilken uke."),
+        (None, "• Resultattabell: hele utregningen per del og uke. Klikk på et tall for å se hvordan det er regnet ut."),
+        ("6. Følg opp", "En eksepsjon viser hvor planen ikke går opp. En del med minst én eksepsjon er kritisk. "
+                        "Det finnes fem typer:"),
+        (None, "• Bestilling forsinket: delen skulle vært bestilt eller satt i produksjon før uke 1, og lageret går "
+               "under 0. Leveransen til kunden eller produksjonen av delen over blir forsinket. Bestill eller start "
+               "produksjonen straks, og prøv å få delen raskere."),
+        (None, "• Bruk av sikkerhetslager: delen skulle vært bestilt eller satt i produksjon før uke 1, og lageret "
+               "går under sikkerhetslageret, men ikke under 0. Bestill eller start produksjonen straks."),
+        (None, "• Mottak forsinket: et planlagt mottak kommer senere enn behovet. Be leverandøren levere tidligere, "
+               "eller flytt produksjonen frem."),
+        (None, "• Kanseller mottak: et planlagt mottak trengs ikke i ukene planen viser. Vurder å kansellere eller "
+               "utsette det."),
+        (None, "• Ledetid overskrider horisont: ledetiden fra ferdigproduktet ned til og med delen er minst like "
+               "lang som planen. Behov etter siste uke som må bestilles nå, vises derfor ikke. Legg inn flere uker "
+               f"i MPS (inntil {MAKS_UKER})."),
+        ("7. Ved endringer", "Endres noe i planen, oppdaterer du filen og laster den opp på nytt. Appen husker siste "
+                             "kjøring for hvert ferdigprodukt i nettleseren, og Endringer viser hva som er nytt, "
+                             "endret eller borte siden forrige kjøring."),
+        ("8. Ta vare på planen", "Trykk Eksporter til Excel øverst i resultatet for å lagre planen som en Excel-fil."),
     ])
     bredder(ws, {"A": 22, "B": 14, "C": 16, "D": 16, "E": 16, "F": 16, "G": 10})
     return wb

@@ -42,7 +42,7 @@ Sensor kan bruke filene her for å prøve appen direkte etter README i roten av 
   - Varenummer: forslaget er varegruppe-løpenummer, f.eks. 100-001 (ferdigvare), 200-001 (komponent som produseres selv), 300-001 (komponent som kjøpes inn).
 - **MPS** (en periode kalt «Prognostiserte behov»): uke 1–12 og antall ferdigprodukter. Åtte uker (minste horisont) vises fra start, og neste uke kommer frem når ukene over er fylt ut. Horisonten er antall sammenhengende utfylte uker fra uke 1 (8–12).
 - **Planlagte mottak:** Varenummer, Uke, Antall. Varenummer velges fra en nedtrekksliste med varenumrene i Stykkliste, som oppdateres av seg selv. Én rad per mottak (innkjøp eller produksjonsordre som allerede er startet), og neste rad kommer frem når raden over er fylt ut (inntil 200). Arket kan stå tomt.
-- **Veien videre:** hva brukeren gjør etter utfylling. Utkast, bygges ut etter hvert som appen utvikles.
+- **Veien videre:** hva brukeren gjør etter utfylling: last opp, rett feil, les resultatet, følg opp de fem eksepsjonstypene og sammenlign. Teksten følger siden Veiledning i appen (skrevet ferdig 2026-12-13). Filene som er lagret fra Excel (`-excel-windows`, `-excel-macos`, V-F10 og V-G05), har fortsatt den gamle teksten. Appen leser ikke arket.
 
 Det skal ikke limes inn data i celler med nedtrekksliste (Nivå og Type i Stykkliste, Varenummer i Planlagte mottak). Innliming fjerner listen og valideringen i cellen. Regelen står i Veiledning, og Kontroll-kolonnen fanger opp ugyldige nivåer og typer.
 

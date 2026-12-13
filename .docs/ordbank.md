@@ -2,7 +2,7 @@
 title: COSI - MRP Ordbank
 status: forslag
 created: 2026-10-21
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 # Ordbank: COSI - MRP
@@ -230,10 +230,9 @@ Besluttet av Sebastian 2026-11-05 (se `prds/prd-COSI - MRP-2026-10-19/beslutning
 
 ## Avvik mellom malen og PRD-en
 
-Avvikene fra 2026-10-19 (enkeltnivå, Komponent-ID, innkjøpstid, antall per ferdigprodukt, 1–500 deler) ble rettet i PRD-en 2026-10-26. Disse gjelder per 2026-11-05 og rettes neste gang malen endres:
+Avvikene fra 2026-10-19 (enkeltnivå, Komponent-ID, innkjøpstid, antall per ferdigprodukt, 1–500 deler) ble rettet i PRD-en 2026-10-26. Arket Veien videre ble rettet 2026-12-13 («eksepsjon», «del», fem eksepsjonstyper og ledetid fra ferdigproduktet). Disse gjelder fortsatt per 2026-12-13:
 
 | Tema | PRD og ordbank | Malen |
 |---|---|---|
 | Arknavn | «Prognostiserte behov (MPS)» i teksten | Arket heter MPS. Besluttet å beholde (2026-11-05) |
-| Arket Veien videre | «Eksepsjon», «del», fem eksepsjonstyper, ledetid fra ferdigproduktet (FR-9) | Bruker «varsel» og «komponent», lister fire eksepsjonstyper og den gamle regelen for Ledetid overskrider horisont |
 | Eksempel i Veiledning | Testeksempel 01 er 100-002 Kontorstol Basic | Eksempelet er 100-001 Kontorstol Basic |
