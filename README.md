@@ -4,7 +4,7 @@ Gruppeprosjekt i **IBE160 Programmering med KI** ved Høgskolen i Molde, høsten
 
 COSI - MRP er en nettbasert app for materialbehovsplanlegging (MRP) i små produksjonsbedrifter. I mange slike bedrifter ligger planleggingen i et regneark som bare én person forstår. Appen legger hele MRP-prosessen inn i verktøyet, så en ny planlegger kan forstå planen uten å kunne formlene.
 
-> **Status 14. desember 2026.** Epic 1–4 er ferdige og ligger på `main`. Full test av `main` (`74cdd6d`) 14. desember er grønn: lint, bygg, 1627 enhetstester og 217 tester i nettleser, kjørt i både Chromium og Firefox. Én test i Firefox feilet i den første kjøringen, men alle 434 kjøringene besto da hele settet ble kjørt på nytt. Brukertesten (SM-3) ble gjennomført 7.–10. desember på et eget, frosset bygg. Målet om at alle testpersonene løser alle oppgavene, ble ikke nådd, og appen er endret etter testen, blant annet resultattabellen ([resultatet, avsnitt 11](.docs/brukertest/brukertest-resultat.md)). Endringene er ikke testet på nye testpersoner. Epic 5 og 6 er ikke med i denne versjonen (se [Ikke med i denne versjonen](#ikke-med-i-denne-versjonen)). Fristen er 15. desember 2026 kl. 15:00.
+> **Status 14. desember 2026.** Epic 1–4 er ferdige og ligger på `main`. Full test av `main` (`74cdd6d`) 14. desember er grønn: lint, bygg, 1627 enhetstester og 217 tester i nettleser, kjørt i både Chromium og Firefox. Én test i Firefox feilet i den første kjøringen, men alle 434 kjøringene besto da hele settet ble kjørt på nytt. En person utenfor gruppen prøvde README-en samme dag, og SM-6 er oppfylt med merknad (se [Kjente begrensninger](#kjente-begrensninger)). Brukertesten (SM-3) ble gjennomført 7.–10. desember på et eget, frosset bygg. Målet om at alle testpersonene løser alle oppgavene, ble ikke nådd, og appen er endret etter testen, blant annet resultattabellen ([resultatet, avsnitt 11](.docs/brukertest/brukertest-resultat.md)). Endringene er ikke testet på nye testpersoner. Epic 5 og 6 er ikke med i denne versjonen (se [Ikke med i denne versjonen](#ikke-med-i-denne-versjonen)). Fristen er 15. desember 2026 kl. 15:00.
 
 ![Resultat for testeksempel 02: sammendraget øverst og de kritiske delene med eksepsjonene](.docs/bilder/resultat-testeksempel-02.png)
 
@@ -37,7 +37,7 @@ Storyene til Epic 5 og 6 står i [epics.md](.docs/planning-artifacts/epics.md) s
 ### Kjente begrensninger
 
 - **Høy zoom med forklaringspanelet åpent:** I smale vinduer, også når zoomen gjør vinduet smalt (for eksempel 1366 × 630 ved 150 % eller 200 %), vises forklaringspanelet som et ark nederst. Da er det lite plass både til tabellen og til forklaringen. Cellen med fokus synes, men feltet med delens navn kan komme ute av syne, så du må rulle opp for å se hvilken del du er på. Esc lukker panelet. Vi har ikke observert problemet ved 100 % zoom i 1366 × 630, og har ikke vurdert om det er et WCAG-brudd. Gruppen har godtatt det (funn 3 i [tilgjengelighetstesten](.docs/brukertest/tilgjengelighetstest.md#funnlogg), F11 i [retrospektiven for Epic 3](.docs/implementation-artifacts/epic-3-retro-2026-12-12.md)).
-- **Oppstart uten hjelp (SM-6):** Oppfylt med merknad. En person utenfor gruppen startet appen etter README-en og kjørte testeksempel 01 uten hjelp 14. desember (Windows, Node 26, `main` på `9b3df97`), men trengte hjelp til å finne mappa `testdata`, der fasiten ligger. README-en er presisert etter testen. Presiseringene er ikke prøvd av en ny person.
+- **Oppstart uten hjelp (SM-6):** Oppfylt med merknad. En person utenfor gruppen startet appen etter README-en 14. desember og kjørte testeksempel 01, som testpersonen lastet ned med knappen i appen (Windows, Node 26, `main` på `9b3df97`). Resultatet stemte med fasiten. Den eneste hjelpen testpersonen trengte, var å finne mappa `testdata`, der fasiten ligger. README-en er presisert etter testen. Presiseringene er ikke prøvd av en ny person. Se [totalvurderingen av README-testen](.docs/brukertest/totalvurdering-readme-testen.docx).
 - **`npm run test:e2e` kan bli rød av og til:** Enkelte tester i Firefox har feilet når hele settet kjøres, og bestått da de ble kjørt på nytt. Årsaken er ikke funnet for alle. En test som feiler, kjøres ikke automatisk på nytt, så én slik feil gjør hele kjøringen rød. Kjør da testfilen som feilet, alene, for eksempel `npm run test:e2e -- e2e/resultat-toppen.spec.ts`. ✘ på testen «vakten feiler en test når siden bryter CSP-en» er forventet i begge nettlesere.
 
 Mindre ting vi valgte å vente med, står i [utsatt arbeid](.docs/implementation-artifacts/deferred-work.md).
@@ -68,9 +68,9 @@ På Linux kan Playwright også trenge systempakker til nettleserne. Bruk da `npx
 **Prøv appen:**
 
 1. Kjør `npm run dev`, og åpne adressen som vises i terminalen (vanligvis http://localhost:5173). Hold Ctrl og klikk på adressen, eller kopier den inn i nettleseren.
-2. Velg «Ny kjøring», og last opp `testeksempel-01.xlsx` fra mappa `testdata` i repoet du klonet, for eksempel `C:\prosjekter\G23-eriksen-knudsen-kolstad-samdal\testdata`. Fasiten ligger i samme mappe. Knappen «Last ned testeksempel 01» i appen gir den samme filen, men ikke fasiten.
+2. Velg «Ny kjøring», og last opp `testeksempel-01.xlsx` fra mappa `testdata` i repoet du klonet, på Windows for eksempel `C:\prosjekter\G23-eriksen-knudsen-kolstad-samdal\testdata`. Fasiten ligger i samme mappe. Knappen «Last ned testeksempel 01» i appen gir den samme filen, men ikke fasiten.
 3. Trykk «Beregn», og sammenlign resultatet med `testeksempel-01-fasit.xlsx` i samme mappe.
-4. Stopp appen med Ctrl+C når du er ferdig. Da kommer du tilbake til mappa og kan kjøre kommandoene under. Spør terminalen om du vil avslutte den satsvise jobben, svarer du ja (Y eller J).
+4. Stopp appen med Ctrl+C når du er ferdig. Da kommer du tilbake til mappa og kan kjøre kommandoene under. På Windows kan terminalen spørre «Terminate batch job (Y/N)?» eller det samme på norsk. Skriv da Y (eller J), og trykk Enter.
 
 **Kommandoer:**
 
