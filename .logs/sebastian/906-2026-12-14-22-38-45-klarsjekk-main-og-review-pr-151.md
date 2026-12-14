@@ -47,3 +47,20 @@ Lage den siste PR-en før levering, med logg 906 og 907 og de to valgfrie rettel
 
 ### Åpne punkter
 - #154 må godkjennes av et annet gruppemedlem og flettes før siste sjekk av `main`.
+
+## 2026-12-14 kl. 22:46 — Sebastian
+
+### Oppgave
+Gå gjennom PR #155 (Odas sesjonslogger fra 14.12) og legge inn godkjenningen fra Sebastians konto.
+
+### Plan
+- Kontrollere diffen, lenkene og påstandene om #142, #144, #146 og #152 mot GitHub, og prøveflette mot `main` og #154.
+
+### Resultat
+- Ingen feil funnet på `2f4a076`. Bare `.logs/odawol/` er endret, og det er ingen konflikter med `main` eller #154. Det er ikke kontrollert at promptene er ordrette.
+- Ett valgfritt punkt: `issues.md` sier at totalvurderingen av README-testen ligger på `Oda/readme-test`, men den ligger nå også på `main`.
+- [Godkjent fra Sebastians konto](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/155#pullrequestreview-6340188863). PR-en er ikke flettet.
+- README-testen er dekket i Odas logg 961, så ingen logg fra Oda mangler når #155 er flettet.
+
+### Åpne punkter
+- #155 må flettes før siste sjekk av `main` (dekker punktet om Odas logger i `issues.md`).
