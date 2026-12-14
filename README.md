@@ -180,6 +180,7 @@ Vi planlegger med [BMAD](https://github.com/bmad-code-org/BMAD-METHOD): product 
 Vi bruker Claude Code med BMAD-ferdighetene i `.claude/skills/`. Sporene etter arbeidet ligger i repoet:
 
 - **Sesjonslogger** i `.logs/<bruker>/`: hva vi ba om, planen, resultatet og åpne punkter for hver økt, med lenke til commits. `issues.md` samler det som gjenstår.
+- **Prompter** i [prompter.md](.docs/prompter.md): et utvalg av prompter fra utviklingen, ordrett, med hva KI svarte, hvordan vi styrte forslagene og hva det førte til.
 - **Beslutningslogger** (`.memlog.md`) i hver BMAD-mappe: hver beslutning og endring i PRD-en og researchen, med begrunnelse.
 - **Kvalitetssikring:** fasitene kontrolleres for hånd, referanseberegningen i `lag_testdata.py` stopper hvis den avviker fra dem, og PRD-en er avstemt mot kildene.
 - **Gjennomgang av KI-generert kode:** fra Story 1.5 er hver story flettet via en pull request etter at en annen i gruppen har gått gjennom den. Funnene og rettelsene står i kommentarene på pull requestene og i sesjonsloggene.
