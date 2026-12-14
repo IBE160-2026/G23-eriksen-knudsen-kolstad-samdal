@@ -104,7 +104,104 @@ Skrevet til Claude Code.
 
 ## Carmen
 
-_Fylles ut av Carmen._
+Skrevet til Claude Code. Flere av promptene ble utarbeidet med støtte fra ChatGPT og limt inn i Claude Code. Samlet 14.12 fra prompthistorikken i Claude Code på egen PC. Svarene fra KI er lagret bare fra 25.11, så for prompt 1–3 bygger «KI svarte» på commits, sesjonslogger og selve prompten. Lange prompter er forkortet: det som står, er ordrett, og […] markerer utelatt tekst. [Sesjonsloggene](../.logs/carmen-kolstad/) har sammendrag av øktene, ikke fullstendige samtaler.
+
+### Planlegging og krav
+
+**1. Nøktern product brief med målbart suksesskriterium** (13.9)
+
+> […]
+> 1. Ikke skriv at det finnes et dokumentert markedsgap. Sammenlign heller løsningen nøkternt med egenutviklede Excel-ark og mer omfattende ERP-systemer.
+> 2. Under brukertesting skal suksess bety at 3 av 3 testpersoner klarer å finne kritisk komponent, foreslått bestillingsmengde og bestillingsuke uten kjennskap til programkoden.
+> […]
+
+- **KI svarte:** svaret er ikke lagret. Briefen ble redigert etter de to presiseringene ([`75420a5`](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/commit/75420a5)).
+- **Vår styring:** jeg avviste en påstand om markedet som ikke var dokumentert, og satte suksesskriteriet selv. Etterpå talte jeg ordene (1223) og krevde at briefen ble kortet ned til høyst 900.
+- **Resultat:** [product brief](planning-artifacts/briefs/brief-COSI%20-%20MRP-2026-09-13/brief.md) ([`a022614`](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/commit/a022614)). Kriteriet ble senere grunnlaget for SM-3.
+
+**2. Fasiten kontrolleres for hånd, ikke av skriptet** (24.10)
+
+> Regler-arket skal stå som det er. Jeg har lagt inn varslene i rad 13 i kontrollarket. Kopier filen på nytt til testdata/kontroll/, sjekk varslene mot testeksempel-02-eksepsjoner.csv, og commit hvis alt stemmer.
+
+- **KI svarte:** svaret er ikke lagret. Commiten [`abff349`](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/commit/abff349), «Testdata: fasit for testeksempel 02 kontrollert for hånd (tall og eksepsjoner)», viser at sammenligningen stemte.
+- **Vår styring:** jeg regnet fasiten for testeksempel 02 selv. KI fikk bare sammenligne, og bare commite hvis alt stemte.
+- **Resultat:** på main står det i [testdata/README.md](../testdata/README.md), testeksempel 02: «Fasiten er beregnet med skriptet og kontrollert for hånd (Carmen 2026-10-24, endringene for 200-002, 300-002, 300-003, 300-005 og 200-001 Sebastian 2026-11-05)». Fasiten ligger i [testeksempel-02-fasit.xlsx](../testdata/testeksempel-02-fasit.xlsx). Kontrollarket og commiten `abff349` ligger bare på Carmen/Branch.
+
+**3. KI skal ikke tilskrive gruppen beslutninger** (28.10)
+
+> 1. I NFR-01: Fjern formuleringen om at ytelsesmålet på 5 sekunder er «satt av gruppen». Behold det som et foreløpig mål som må avklares.
+> […]
+> Ikke endre §2.2 eller prioriteringen av FR-23. Dette skal avgjøres av gruppen.
+
+- **KI svarte:** svaret er ikke lagret. Prompten viser at utkastet påsto at gruppen hadde satt målet.
+- **Vår styring:** påstander om vedtak og om hvem som har kontrollert noe, skal ha dokumentasjon. Åpne valg ble stående som spørsmål til gruppen.
+- **Resultat:** mitt PRD-utkast ([logg 998](../.logs/carmen-kolstad/998-2026-10-28-00-44-07-prd-carmen-utkast.md)), som ble sammenlignet med den felles PRD-en ([addendum](planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/addendum.md)).
+
+### Design og implementering
+
+**4. Motstrid i designkravene avgjøres av gruppen** (26.11)
+
+> DESIGN.md sier at opplastingssonen og Beregn skal være synlige uten rulling på 1366 × 630, men feiloppsummeringen skal samtidig stå øverst.
+>
+> Med flere feil får ikke begge deler plass. Jeg foreslår derfor at høydekravet gjelder når det ikke vises feil, mens brukeren kan rulle ned til opplastingen når feiloppsummeringen vises. vi har blitt enige i denne tolkningen
+
+- **KI svarte:** førte vedtaket inn i DESIGN.md, UX-DR7 og deferred-work.md, og endret bare kommentarer i koden.
+- **Vår styring:** jeg fant motstriden selv, og gruppen avgjorde den før KI fikk endre noe.
+- **Resultat:** [deferred-work.md](implementation-artifacts/deferred-work.md) («vedtatt av gruppen 26.11»), [#37](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/37).
+
+**5. Ikke stol på hvordan KI sorterte reviewfunnene** (30.11)
+
+> Gå gjennom alle 20 funnene fra de tre uavhengige gjennomgangene. Kontroller spesielt de 11 avviste funnene mot faktisk kode, akseptkriterier, EXPERIENCE.md, DESIGN.md og arkitekturen. Ikke anta at avvisningene er riktige.
+> […]
+> 4. At løsningen fungerer ved 1366 × 768, 1024 px, 800 px og 150–200 % zoom.
+
+- **KI svarte:** de elleve avvisningene holdt. Testen av skjermstørrelser fant derimot en ny feil: ukeoverskriften havnet bak kjøringslinjen når panelet var et ark. Anbefalingen ble «MÅ RETTES».
+- **Vår styring:** jeg krevde kontroll mot kode og krav før PR, og godkjente bare den minste robuste rettelsen.
+- **Resultat:** rettet før [#56](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/56) ble opprettet, se [logg 976](../.logs/carmen-kolstad/976-2026-11-30-23-17-47-story-3-2-forklaringspanelet.md).
+
+### Testing og brukertest
+
+**6. Manuell test er ikke det samme som grønne automatiske tester** (3.12)
+
+> […] jeg skal selv gjennomføre og bekrefte hver manuelle tastaturtest før du registrerer resultatet.
+> […]
+> 8. Registrer PASS, FAIL eller IKKE TESTET for hvert steg, basert på faktisk gjennomført testing. Ikke marker manuelle tester som bestått kun fordi Playwright-testene er grønne.
+
+- **KI svarte:** ventet på det jeg observerte, før hvert steg ble registrert. Ved A16 ba KI om en ny kontroll i stedet for å sette PASS.
+- **Vår styring:** jeg testet A16 på nytt med én kritisk og én ikke-kritisk del, og fikk notert hvilke fokuskontroller som faktisk ble gjort.
+- **Resultat:** del A (A1–A25) i [tilgjengelighetstest.md](brukertest/tilgjengelighetstest.md), [#58](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/58).
+
+**7. Uavhengig vurdering av brukertesten** (10.12)
+
+> Ikke vis den første vurdererens vurdering, konklusjon eller poengsum. Ikke gi meg din egen vurdering eller anbefaling.
+>
+> Jeg skal selv avgjøre om kriterium A og B er dekket, og begrunne vurderingen ut fra den godkjente rubrikken.
+
+- **KI svarte:** viste bare oppgaveteksten, svaret, tiden og notatene, og noterte vurderingen min uten å kommentere den.
+- **Vår styring:** uavhengigheten besto i at jeg vurderte kriterium A og B før jeg så konklusjonen til den første vurdereren, og uten forslag fra KI. Jeg tok én testperson om gangen og sammenlignet med de andre vurderingene først til slutt. Grunnlaget var de samme notatene og den samme rubrikken. At jeg brukte KI, står i kommentaren.
+- **Resultat:** [vurderingen av T5 i #103](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/103#issuecomment-7593066598), [resultatet fra brukertesten](brukertest/brukertest-resultat.md).
+
+### Correct Course og leveranse
+
+**8. Ikke omtale tiltak som gjennomført før de er det** (11.12)
+
+> 2. Endring 3 og 4 skal ikke omtales som gjennomført før de faktisk er implementert og flettet.
+> 3. Formuler Iduns innvending mer objektivt: […] Dette er en metodisk innvending, ikke et entydig bekreftet faktum.
+> 4. Ikke konkluder med at det ikke var tid til ny brukertest før gruppen har avklart dette.
+
+- **KI svarte:** førte endringene inn først når de var flettet, lot spørsmålet om en ny brukertest stå åpent for gruppen, og lot gruppen sette ansvarlige.
+- **Vår styring:** det skulle skilles mellom forslag, vedtak og det som faktisk var gjennomført.
+- **Resultat:** [sprint change proposal 11.12](planning-artifacts/sprint-change-proposal-2026-12-11.md) ([#114](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/114)).
+
+**9. Ikke godkjenne en forutsetning som målingen motsier** (12.12)
+
+> Jeg ønsker ikke å godkjenne en forutsetning som den nye målingen utfordrer.
+> […]
+> Ikke konkluder med at WCAG er oppfylt dersom det ikke er tilstrekkelig kontrollert.
+
+- **KI svarte:** anbefalte «F11: ja, med endret forutsetning».
+- **Vår styring:** jeg gikk imot anbefalingen og ventet til Oda hadde kontrollert 150 % og 200 % zoom for hånd i Edge på Windows. Først da svarte jeg «F11: ja», med presiseringen om at 100 % zoom ikke var dokumentert for alle testpersonene. F11 ble godtatt som en kjent begrensning, ikke rettet i koden og ikke regnet som et oppfylt akseptkriterium.
+- **Resultat:** [#125](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/125), [retroen for Epic 3](implementation-artifacts/epic-3-retro-2026-12-12.md) (F11), «Kjente begrensninger» i [README](../README.md), og funn 3 i [tilgjengelighetstest.md](brukertest/tilgjengelighetstest.md), der WCAG står som «ikke vurdert».
 
 ## Sebastian
 
