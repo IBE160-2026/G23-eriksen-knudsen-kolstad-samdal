@@ -44,7 +44,7 @@ Mindre ting vi valgte å vente med, står i [utsatt arbeid](.docs/implementation
 
 ## Kom i gang
 
-**Forutsetninger:** [Node.js](https://nodejs.org/) 24 eller 26 (LTS), eller 22.12 eller nyere i 22-serien, og Git. Prosjektet bygges og testes på Node 24 og 26, og Vercel bruker 26. Node 23 og 25 støttes ikke av Vitest, og `npm ci` stopper på dem. Appen trenger ingen API-nøkler, betalte kontoer eller tjenester som gruppen driver (PRD NFR-3).
+**Forutsetninger:** [Node.js](https://nodejs.org/) 24 eller 26 (LTS), eller 22.12 eller nyere i 22-serien, og [Git](https://git-scm.com/downloads). Prosjektet bygges og testes på Node 24 og 26, og Vercel bruker 26. Node 23 og 25 støttes ikke av Vitest, og `npm ci` stopper på dem. Sjekk at begge er installert med `node -v` og `git --version`. Har du nettopp installert dem, må du lukke terminalen og åpne den på nytt først. Appen trenger ingen API-nøkler, betalte kontoer eller tjenester som gruppen driver (PRD NFR-3).
 
 **På Windows**, les dette før du begynner:
 
@@ -67,9 +67,10 @@ På Linux kan Playwright også trenge systempakker til nettleserne. Bruk da `npx
 
 **Prøv appen:**
 
-1. Kjør `npm run dev`, og åpne adressen som vises i terminalen (vanligvis http://localhost:5173).
-2. Velg «Ny kjøring», og last opp `testdata/testeksempel-01.xlsx`.
-3. Trykk «Beregn», og sammenlign resultatet med `testdata/testeksempel-01-fasit.xlsx`.
+1. Kjør `npm run dev`, og åpne adressen som vises i terminalen (vanligvis http://localhost:5173). Hold Ctrl og klikk på adressen, eller kopier den inn i nettleseren.
+2. Velg «Ny kjøring», og last opp `testeksempel-01.xlsx` fra mappa `testdata` i repoet du klonet, for eksempel `C:\prosjekter\G23-eriksen-knudsen-kolstad-samdal\testdata`. Fasiten ligger i samme mappe. Knappen «Last ned testeksempel 01» i appen gir den samme filen, men ikke fasiten.
+3. Trykk «Beregn», og sammenlign resultatet med `testeksempel-01-fasit.xlsx` i samme mappe.
+4. Stopp appen med Ctrl+C når du er ferdig. Da kommer du tilbake til mappa og kan kjøre kommandoene under. Spør terminalen om du vil avslutte den satsvise jobben, svarer du ja (Y eller J).
 
 **Kommandoer:**
 
@@ -98,7 +99,7 @@ På Linux kan Playwright også trenge systempakker til nettleserne. Bruk da `npx
 | 04 | Grensetilfeller, 12 uker |
 | 05 | Produksjonskapasitet fra lager (Epic 5, ikke med i denne versjonen) |
 
-Filene lages av `testdata/lag_testdata.py`. For å lage dem på nytt trengs [uv](https://docs.astral.sh/uv/):
+Filene ligger ferdig i repoet, så du trenger ikke lage dem for å prøve eller teste appen. De lages av `testdata/lag_testdata.py`, og du trenger bare å lage dem på nytt hvis du endrer skriptet. Da trengs [uv](https://docs.astral.sh/uv/):
 
 ```sh
 uv run --with openpyxl python testdata/lag_testdata.py testdata --alle
