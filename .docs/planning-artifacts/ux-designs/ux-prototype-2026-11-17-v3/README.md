@@ -1,6 +1,6 @@
 # UX-prototype 17.11.2026, versjon 3
 
-**Forslag, ikke godkjent av gruppen.** Versjon 3 er [versjon 2](../ux-prototype-2026-11-16-v2/README.md) med to tips fra Sebastian, hentet fra Carmens samlede prototype 16.11 (`ux/samlet-prototype-2026-11-16/cosi-mrp-samlet.html` på `Carmen/Branch`). Resten er som i versjon 2. Versjon 1 og 2 er ikke endret. PRD-en (`prds/prd-COSI - MRP-2026-10-19/prd.md`) og ordbanken (`.docs/ordbank.md`) er autoritative.
+**Valgt av gruppen 19.11.2026** ([logg 974](../../../../.logs/sebastian/974-2026-11-19-21-47-06-ux-valg-oda-v3.md)). Versjon 3 er versjon 2 (`ux-prototype-2026-11-16-v2/` på `Oda/Branch`) med to tips fra Sebastian, hentet fra Carmens samlede prototype 16.11 (`ux/samlet-prototype-2026-11-16/cosi-mrp-samlet.html` på `Carmen/Branch`). Resten er som i versjon 2. Versjon 1 og 2 er ikke endret. PRD-en (`prds/prd-COSI - MRP-2026-10-19/prd.md`) og ordbanken (`.docs/ordbank.md`) er autoritative.
 
 ## Slik åpner du den
 

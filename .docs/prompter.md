@@ -4,26 +4,6 @@ Et utvalg av prompter fra utviklingen av COSI - MRP, med hva de førte til. Sens
 
 Promptene er gjengitt ordrett, med skrivefeil. «KI svarte» er et kort sammendrag.
 
-## Slik legger du inn dine prompter
-
-1. Hent siste versjon og lag en egen branch: `git fetch`, så `git switch -c docs/prompter-<navn> origin/main`.
-2. Skriv bare under din egen overskrift, så unngår vi konflikter.
-3. Bruk malen under. Kopier prompten ordrett, og lenk til en PR, commit eller fil som viser resultatet.
-4. Sjekk at prompten ikke inneholder passord, nøkler eller private opplysninger.
-5. Lag en pull request mot `main`. Fristen er 15.12 kl. 15:00.
-
-```markdown
-**1. Kort tittel** (dato)
-
-> Prompten, ordrett
-
-- **KI svarte:** kort sammendrag.
-- **Vår styring:** hva du presiserte, avviste, rettet eller godtok.
-- **Resultat:** lenke til PR, commit eller fil.
-
-Skrevet til: verktøyet du brukte.
-```
-
 ## Idun
 
 Skrevet til Claude Code.
