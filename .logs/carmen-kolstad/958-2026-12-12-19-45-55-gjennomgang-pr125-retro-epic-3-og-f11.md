@@ -240,3 +240,50 @@ Deretter skulle det publiseres en kommentar med presiseringene hennes. Forespør
 ### Åpne punkter
 - F11 i #125 venter på at forutsetning 3 og T3 a rettes (Oda og Idun). Deretter svarer Carmen på F11 (det eksisterende F11-punktet).
 - #125: Carmen ser på reviewen igjen etter rettelse 1. Konklusjonen om 3.4 og henvisningen til videre arbeid er foreslått i samme runde (det eksisterende punktet om #125).
+
+## 2026-12-13 kl. 00:26 — Carmen Kolstad
+
+### Oppgave
+Kontrollere siste versjon av #125: er de nødvendige rettelsene fulgt opp, og stemmer dokumentasjonen med PRD, testresultatene og gruppevedtakene? Er det grunnlag for «F11: ja» og en APPROVED-review? Etter godkjenning fra Carmen: publiser «F11: ja» og en APPROVED-review, med en presisering om 100 % zoom. #125 skal ikke flettes. Oda har ansvaret for flettingen etter at Sebastian har svart på F11.
+
+### Plan
+- Les Odas tre nye commits (`ed4d7b5`, `4af4d9d` og `b68db97`) og kommentarene etter 23:00.
+- Sammenlign ordlyden med forslaget i issuecomment-7660503982, målingene i denne loggen og `tilgjengelighetstest.md` på branchen.
+- Kontroller sjekkene og om PR-en kan flettes, og se at hodet er uendret før publisering.
+
+### Resultat
+**Kontroll av `b68db97`:**
+- De tre commitene endrer bare retroen, 6 linjer.
+- Rettelse 1 er gjort:
+  - Forutsetning 3 er Carmens ordlyd ordrett.
+  - Tillegget til forutsetning 2 er tatt med.
+  - T3 a sier «ved enkelte kombinasjoner av vindusstørrelse og zoom, for eksempel 1366 × 630 ved 150 % eller 200 %» og «Ved 100 % zoom er det ikke observert noe problem».
+  - Retroen nevner også at Iduns zoomkontroll i Edge er droppet.
+- De mindre punktene er også tatt med:
+  - Overskriften er «høy zoom med panelet som ark».
+  - Konklusjonen om 3.4 er «delvis oppfylt (se F2 og F11)», at AK-et «er ikke oppfylt når panelet er et ark», og at avviket er «foreslått godtatt».
+  - Videre arbeid står i T3, uten at det er valgt en løsning.
+- Det nye om målingen (34 px for arket på main og 77 px på brukertestbygget) stemmer med målingene i denne loggen.
+- Alle tre Vercel-sjekkene er grønne, og PR-en kan flettes uten konflikt mot main.
+
+**Avvik og nyanser:**
+- `tilgjengelighetstest.md` sier fortsatt «1366 × 768, 150 % OK» (linje 142), «OK ved 100 % og 150 % zoom» (linje 192) og «oppfyller WCAG 2.4.11 AA» (kjent punkt 4). T3 b nevner ikke disse stedene. Dette er tatt med i reviewen som oppfølging, og punktet står åpent i `issues.md`.
+- Om brukertesten: 100 % zoom var angitt i prosedyren, men er ikke dokumentert for alle testpersonene. Det gjelder T1 og T2, og også T6, som holdes utenfor SM-3.
+- Kosmetisk, uten vilkår: «endelig `main`», «dekker kjøringslinjen delens felt» uten «med fokus nede i delen», og «fokusrammen var synlig» (Oda observerte at den var akkurat synlig).
+
+**Publisert etter Carmens godkjenning:**
+- «F11: ja», issuecomment-7661972313.
+- APPROVED-review 6316179383 på `b68db97`, med presiseringen om 100 % zoom og oppfølgingen av T3 b. Hodet var uendret da det ble publisert.
+- `reviewDecision` er nå APPROVED. #125 er ikke flettet.
+
+**Status for F11:** Oda, Idun (issuecomment-7661818906) og Carmen har sagt ja. Sebastian har ikke svart.
+
+**I `issues.md`:**
+- To punkter er lukket: Odas kontroll for hånd og rettelse 1–5.
+- To punkter er oppdatert: T3 b og videre arbeid.
+- Ett nytt punkt: Sebastians svar og Odas fletting.
+
+### Åpne punkter
+- F11 er avgjort når Sebastian har svart. Oda fletter #125 etter det.
+- T3 b: `tilgjengelighetstest.md` rettes etter vedtaket, også linje 142, linje 192 og kjent punkt 4, og konsistensen kontrolleres.
+- Videre arbeid for F11 føres i `deferred-work.md`.
