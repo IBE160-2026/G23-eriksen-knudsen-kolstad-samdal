@@ -263,3 +263,62 @@ Få Iduns logger inn i `main`.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-12-13 kl. 18:46 — Idun-Samdal
+
+### Oppgave
+Finne Iduns prompter i prosjektet og legge de tre største, med svarene, i et Word-dokument.
+
+### Plan
+- Lese samtaleloggene lokalt og rangere promptene etter hvor mye arbeid de satte i gang.
+
+### Resultat
+- Laget `.docs/refleksjon/tre-storste-prompter.docx` (story 1.8, 2.7 og 2.9, med prompt og sluttsvar ordrett). Mappen er utracket, og dokumentet er ikke committet.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-12-13 kl. 20:47 — Idun-Samdal
+
+### Oppgave
+Få dokumentet med de tre største promptene i en form Idun kan åpne, og et utkast til 7.1 «Viktigste lærdommer» i refleksjonsrapporten.
+
+### Plan
+- Lage PDF-kopi av Word-dokumentet og åpne det i Word.
+- Skrive 7.1 ut fra retrospektivene for Epic 1–4.
+
+### Resultat
+`.docs/refleksjon/tre-storste-prompter.pdf` er laget (ikke committet). Utkastet til 7.1 er gitt i samtalen og er ikke lagt inn i rapporten.
+
+### Åpne punkter
+Ingen nye (refleksjonsutkast inn i rapporten står allerede i issues.md).
+
+## 2026-12-13 kl. 22:30 — Idun-Samdal
+
+### Oppgave
+Gjennomgå og godkjenne PR #143 (Carmens sesjonslogger 951–954 og 958).
+
+### Plan
+- Kontrollere omfang, konflikter, lenker, loggnummer, `issues.md` og påstandene om #135–#137.
+- Godkjenne etter Iduns ja.
+
+### Resultat
+#143 er godkjent på `1afa498`. Bare `.logs/carmen-kolstad/` er endret, 228 relative lenker virker og ingen punkter er slettet. Begrunnelsen for hvert lukket punkt er ikke kontrollert. PR-en var ikke flettet ved godkjenningen. Ga også svar på 2.3 «Teknologi og verktøy» i rapporten, sjekket mot `package.json` (SheetJS, Web Worker, Node.js og oxlint manglet).
+
+### Åpne punkter
+Ingen nye. Ansvaret for rapporten og kravene til innleveringen av den står allerede i issues.md.
+
+## 2026-12-14 kl. 16:50 — Idun-Samdal
+
+### Oppgave
+Se over de åpne punktene før innleveringen, lukke de som er løst og få loggene inn på `main`.
+
+### Plan
+- Kontrollere hvert åpne punkt mot `main` etter #143 og #144.
+- Lukke de fem løste punktene og flette loggene med en egen PR.
+
+### Resultat
+Fem punkter er lukket i `issues.md`: retro og kjente begrensninger i README, README-status etter full test, lenken til endringsforslaget, Sebastians ni logger og ansvaret for innleveringen av repoet. #143 er flettet.
+
+### Åpne punkter
+Ingen nye. Fortsatt åpne: ansvarlig for rapporten og README-testen, refleksjonsutkastet inn i rapporten, NFR-5-målingen, kilder i «Videre arbeid» og rydding av lokale brancher.
