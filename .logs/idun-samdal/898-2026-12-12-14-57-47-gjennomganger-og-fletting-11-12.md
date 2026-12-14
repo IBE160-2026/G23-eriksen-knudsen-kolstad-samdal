@@ -322,3 +322,48 @@ Fem punkter er lukket i `issues.md`: retro og kjente begrensninger i README, REA
 
 ### Åpne punkter
 Ingen nye. Fortsatt åpne: ansvarlig for rapporten og README-testen, refleksjonsutkastet inn i rapporten, NFR-5-målingen, kilder i «Videre arbeid» og rydding av lokale brancher.
+
+## 2026-12-14 kl. 18:46 — Idun-Samdal
+
+### Oppgave
+Finne ut hvor promptene skal ligge ifølge sensorveiledningen, og lage et utkast til en promptfil.
+
+### Plan
+- Lese sensorveiledningen for del 1.
+- Velge prompter fra Claude Code-historikken og kontrollere resultatene mot PR-er og filer på `main`.
+
+### Resultat
+Veiledningen for del 1 krever lagrede prompter i repoet, uten å si hvor. Laget `.docs/prompter.md` med ni av Iduns prompter og tomme avsnitt for Carmen, Sebastian og Oda. Fila er ikke committet. README er ikke endret.
+
+### Åpne punkter
+- `.docs/prompter.md` må leses gjennom, fylles ut av de andre, lenkes fra README og flettes til `main` før 15.12 kl. 15:00.
+
+## 2026-12-14 kl. 18:49 — Idun-Samdal
+
+### Oppgave
+Få `.docs/prompter.md` inn på `main`, lagt opp slik at flere kan fylle ut sine deler.
+
+### Plan
+- Legge inn oppskrift og mal øverst, egen overskrift per person.
+- Kontrollere lenkene og flette med en egen PR.
+
+### Resultat
+Fila er flettet til `main` uten review fra en annen i gruppen (AD-18). Alle relative lenker virker. README lenker ikke til fila ennå.
+
+### Åpne punkter
+- De andre må fylle ut sine deler, og README må lenke til fila (står allerede i issues.md).
+
+## 2026-12-14 kl. 18:52 — Idun-Samdal
+
+### Oppgave
+Lenke til `.docs/prompter.md` fra README, og få den og loggene inn på `main`.
+
+### Plan
+- Legge et punkt under «Bruk av KI» i README.
+- Flette README og loggene med én PR.
+
+### Resultat
+README lenker til `.docs/prompter.md`. Flettet sammen med loggene uten review fra en annen i gruppen.
+
+### Åpne punkter
+- Carmen, Sebastian og Oda må fylle ut sine deler i `.docs/prompter.md` før 15.12 kl. 15:00.
