@@ -84,3 +84,28 @@ Flette #154 etter at Carmen hadde godkjent den.
 
 ### Åpne punkter
 Ingen nye. Siste sjekk av `main` står i `issues.md` fra før.
+
+## 2026-12-14 kl. 22:59 — Sebastian
+
+### Oppgave
+Siste sjekk av `main` før levering 15.12 kl. 15:00.
+
+### Plan
+- Følge installasjonen i README på en helt ny klone fra GitHub, og kjøre lint, bygg, enhetstester og nettlesertester.
+- Prøve den publiserte appen med testeksempel 01, og kontrollere PR-er, issues, deploy og eksterne lenker.
+
+### Resultat
+Alt er grønt på `3ed007a` (Windows, Node 26.7.0):
+- `npm ci` (0 sårbarheter), `npm run lint` og `npm run build` uten feil.
+- `npm test`: 1627 av 1627.
+- `npm run test:e2e`: 434 av 434 i første kjøring. ✘ står bare på CSP-vakten, og det er forventet.
+- Den publiserte appen: 26 av 26 utvalgte nettlesertester (toppen av Resultat, beregning, eksport og lagring) i Chromium og Firefox. Testeksempel 01 gir fire kritiske deler og 59 bestillingsforslag, uten feil i konsollen.
+- Ingen åpne PR-er eller issues, og deployen er grønn. Appen, Node.js, Git, uv og BMAD svarer med HTTP 200. Ingen brutte interne lenker i README, `.docs/` og `testdata/`.
+- Søk etter vanlige nøkkelformater ga ingen treff.
+
+README viser fortsatt til den fulle testen på `74cdd6d`. Det stemmer, fordi koden ikke er endret siden. Ingenting på `main` er endret i denne økten.
+
+**Lukket i issues.md:** siste sjekk av `main` og den fulle testkjøringen etter siste fletting.
+
+### Åpne punkter
+Ingen nye.
