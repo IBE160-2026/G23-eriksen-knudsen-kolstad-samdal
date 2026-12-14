@@ -26,3 +26,24 @@ Finne ut om `main` er klar for siste sjekk før levering 15.12 kl. 15:00, og gå
 - Odas logg 962 (gjennomgangen av #144) ligger bare på `Oda/Branch`, og det er ikke funnet noen logg fra Oda om README-testen. Oda legger dem inn på `main` før levering.
 - README-en til UX-prototypen v3 har en brutt lenke til versjon 2 og sier «Forslag, ikke godkjent av gruppen», mens hoved-README-en sier at gruppen valgte den (valgfritt).
 - «Slik legger du inn dine prompter» i `.docs/prompter.md` er en intern instruks. Avgjør om den skal fjernes (valgfritt).
+
+## 2026-12-14 kl. 22:40 — Sebastian
+
+### Oppgave
+Lage den siste PR-en før levering, med logg 906 og 907 og de to valgfrie rettelsene.
+
+### Plan
+- Egen branch fra `main` (`f63be32`), bare med rettelsene og Sebastians logger.
+- Kontrollere de interne lenkene på nytt før PR-en lages.
+
+### Resultat
+- [PR #154](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/154) fra `docs/siste-rettelser-15-12` (`344d5aa` og en commit med loggene).
+- README-en til UX-prototypen v3 sier nå at gruppen valgte den 19.11 ([logg 974](974-2026-11-19-21-47-06-ux-valg-oda-v3.md)). Den brutte lenken er byttet ut med hvor versjon 2 ligger (`Oda/Branch`).
+- «Slik legger du inn dine prompter» er fjernet fra `.docs/prompter.md`. Promptene er ikke endret.
+- Alle 103 interne lenker i README, `.docs/` og `testdata/` virker. Ingen kode er endret, og testene er ikke kjørt på nytt.
+- Carmen flettet #151 14.12 (`f63be32`).
+
+**Lukket i issues.md:** #151, README-en til UX-prototypen og instruksen i `prompter.md`.
+
+### Åpne punkter
+- #154 må godkjennes av et annet gruppemedlem og flettes før siste sjekk av `main`.
