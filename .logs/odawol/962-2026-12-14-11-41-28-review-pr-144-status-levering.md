@@ -15,8 +15,8 @@ Gjennomgå Sebastians PR #144 før levering: ny README-status etter den fulle te
 - **Kommentar på PR-en** med seks funn (issuecomment-7694408300). Det viktigste var at README ikke forklarte at `npm run test:e2e` kan bli rød av og til (`retries: 0`, ustabile Firefox-tester), og at ✘ på CSP-vakten er forventet.
 - **Sebastian rettet** funn 1–4 i `552e842` og `0cc3a47`: nytt punkt under «Kjente begrensninger», tydeligere testtall og commit i statusen, og logg 908. Funn 5 (filsti i logg 968) ble stående med begrunnelse. Funn 6 (Idun og README-statusen) er ført i `issues.md` hans.
 - **Forslag på README linje 41:** «Kjør da testfilen som feilet, alene» (pullrequestreview-6328751402). Sebastian la det inn ordrett i `c7f63c4`, og det er kontrollert tegn for tegn.
-- PR #144 står på `f10fef4`, kan flettes uten konflikt, og Vercel-sjekkene er grønne. Den er ikke godkjent ennå.
+- Oda godkjente PR #144 kl. 11:39 på `f10fef4`, og Sebastian flettet den til `main` kl. 11:40 (`9b3df97`).
 - Ingen filer i repoet er endret i denne økten. Den midlertidige kopien av `main` er fjernet, og `node_modules` er ikke rørt. De lokale grenene `pr-144`, `pr-144b` og `pr-144c` ligger fortsatt.
 
 ### Åpne punkter
-- Godkjenn PR #144 med «Approve», så den kan flettes før README-testen.
+Ingen nye. README-testen på en ny klone av `main` står i `issues.md` fra før.
