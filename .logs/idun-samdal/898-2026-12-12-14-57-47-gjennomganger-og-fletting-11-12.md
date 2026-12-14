@@ -367,3 +367,62 @@ README lenker til `.docs/prompter.md`. Flettet sammen med loggene uten review fr
 
 ### Åpne punkter
 - Carmen, Sebastian og Oda må fylle ut sine deler i `.docs/prompter.md` før 15.12 kl. 15:00.
+
+## 2026-12-14 kl. 19:08 — Idun-Samdal
+
+### Oppgave
+Gjennomgå og godkjenne PR #149 (Sebastians del av `.docs/prompter.md` og hans logger).
+
+### Plan
+- Kontrollere omfang, konflikter, lenker, commit- og PR-henvisninger og det som står om README-testen.
+- Godkjenne etter Iduns ja.
+
+### Resultat
+#149 er godkjent på `a26a05a`. Det er ikke kontrollert at promptene er ordrett. PR-en var ikke flettet ved godkjenningen.
+
+### Åpne punkter
+Ingen nye. Carmens og Odas prompter mangler fortsatt (står i issues.md).
+
+## 2026-12-14 kl. 19:21 — Idun-Samdal
+
+### Oppgave
+Gjennomgå og godkjenne PR #150 (Carmens del av `.docs/prompter.md` og logger).
+
+### Plan
+- Kontrollere omfang, konflikter, lenker, commit-henvisninger og `issues.md`.
+- Kontrollere Iduns ni prompter mot historikken, siden Carmen ba om bekreftelse.
+
+### Resultat
+#150 er godkjent på `ac8f8f6`. Iduns ni prompter er ordrette mot prompthistorikken. Carmens prompter er ikke kontrollert mot historikken. #149 er flettet (`5897b26`).
+
+### Åpne punkter
+Ingen nye. Odas prompter mangler fortsatt (står i issues.md).
+
+## 2026-12-14 kl. 19:39 — Idun-Samdal
+
+### Oppgave
+Gjennomgå og godkjenne PR #152 (Odas del av `.docs/prompter.md`).
+
+### Plan
+- Kontrollere omfang, fletting mot `main`, lenker, PR-er og commits det vises til.
+- Godkjenne etter Iduns ja, med bekreftelse på det som står om Idun.
+
+### Resultat
+#152 er godkjent på `757b589`. Idun har bekreftet prompt 17 og 18. Odas prompter er ikke kontrollert mot historikken. #150 er flettet (`1ad3da6`). #151 (Carmens logg) er ikke sett på.
+
+### Åpne punkter
+Ingen nye. Alle fire delene i `.docs/prompter.md` er skrevet; Odas venter på fletting.
+
+## 2026-12-14 kl. 22:14 — Idun-Samdal
+
+### Oppgave
+Få Iduns logger inn på `main`.
+
+### Plan
+- PR med bare `.logs/idun-samdal/`, squash-flettet.
+
+### Resultat
+Loggene fra godkjenningene av #149, #150 og #152 flettes til `main`.
+
+### Åpne punkter
+Ingen nye.
