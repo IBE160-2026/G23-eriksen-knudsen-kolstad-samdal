@@ -64,3 +64,23 @@ Gå gjennom PR #155 (Odas sesjonslogger fra 14.12) og legge inn godkjenningen fr
 
 ### Åpne punkter
 - #155 må flettes før siste sjekk av `main` (dekker punktet om Odas logger i `issues.md`).
+
+## 2026-12-14 kl. 22:52 — Sebastian
+
+### Oppgave
+Flette #154 etter at Carmen hadde godkjent den.
+
+### Plan
+- Kontrollere at godkjenningen gjaldt siste commit (`280159d`), og at det ikke var konflikter med `main` etter at #155 ble flettet.
+- Squash-flette bare den godkjente versjonen, og beholde branchen.
+
+### Resultat
+- #154 er squash-flettet til `main` som `3ed007a` (14.12 kl. 22:51). #155 var allerede flettet (`70fb575`). Det er ingen åpne PR-er.
+- Deployen på Vercel er grønn, og appen svarer. Alle interne lenker i README, `.docs/` og `testdata/` virker.
+- Utenom README, `.docs/` og `.logs/` er ingenting endret siden den fulle testen på `74cdd6d`. Testene er ikke kjørt på nytt.
+- Carmen hadde to merknader som ikke blokkerer og ikke er tatt inn: Gruppens UX-avklaringer 22.11 (#16) kunne vært nevnt i README-en til prototypen, og `prompter.md` kaller sesjonsloggene «fullstendigere spor», men de er sammendrag.
+
+**Lukket i issues.md:** #154 og Odas logger.
+
+### Åpne punkter
+Ingen nye. Siste sjekk av `main` står i `issues.md` fra før.
