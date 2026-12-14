@@ -108,7 +108,90 @@ _Fylles ut av Carmen._
 
 ## Sebastian
 
-_Fylles ut av Sebastian._
+Skrevet til Claude Code. Samlet 14.12 fra prompthistorikken på egen PC. Svarene fra før 13.11 er ikke lagret, så for prompt 1, 2, 3 og 6 bygger «KI svarte» på commits og sesjonslogger.
+
+### Planlegging og beslutninger
+
+**1. Problemet appen skal løse** (13.9)
+
+> 1) (b) 2) De som sliter er bedriftene som belager seg på kunnskapen til en person i EXCEL. Når denne personen slutter så må bedriften starte på nytt hvor det går mye tid på å lære opp den nye i excel arket som er brukt eller å måtte få bedriften tilpasset til det nye systemet som en ny-ansatt kommer med. Målet må være å ha en så enkel brukervennlig webapp som systematisk hjelper brukeren gjennom planleggingsverktøyet. 3) Hold det helt utenfor, det er eventuelt noe man kan legge til ved en senere anledning om vi ser det er mulighet for det.
+
+- **KI svarte:** skrev problemet inn i product briefen: planlegging i et Excel-ark som bare én person forstår.
+- **Vår styring:** jeg svarte på spørsmål fra KI med egne ord, og bestemte hva som skulle holdes utenfor.
+- **Resultat:** det første utkastet til [product brief](planning-artifacts/briefs/brief-COSI%20-%20MRP-2026-09-13/brief.md) ([`8a014e8`](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/commit/8a014e8)). Problemet står fortsatt først i README.
+
+**2. Egen definisjon av en eksepsjon** (6.10)
+
+> 1. Under sikkerhetslager: Endre eksepsjonstypen til "Bruk av sikkerhetslager" og definer det slik: Sikkerhetslager er en ekstra lagerbeholdning som fungerer som en buffer for å beskytte mot uventet høy etterspørsel eller forsinkelser i leveranser. Eksepsjonen er: Hvis planlagte bestillinger begynner å benytte seg av sikkerhetslageret før neste leveranse inn til lageret er planlagt inn så må det markeres. Vi kan starte med å endre denne eksepsjonstypen nå.
+
+- **KI svarte:** ga eksepsjonen nytt navn og ny definisjon, og knyttet den til bruttobehovet.
+- **Vår styring:** jeg ba først om en liste over eksepsjonstypene med definisjoner, og rettet deretter én om gangen.
+- **Resultat:** ført inn i briefen ([`287e3d8`](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/commit/287e3d8)). «Bruk av sikkerhetslager» er navnet i appen i dag.
+
+**3. Brukerreisen med mine ord** (5.11)
+
+> Kari får inn oppdateringer på bestillinger og behov fra kunder  alle dager i uken med helg og må derfor selv planlegge og endre planene sine alle dager i uken utenom helger. Når Kari har endringer i etterspørsel og behov  så liker hun å kopiere forrige ukes fil i stedet for å lage planen helt på nytt, dette funker fint siden hun har en begrenset mengde forskjellige produkter som hun selger. Når resultatet kommer så er hun først interresert i hva det er hun må bestille inn, deretter de kritiske delene. Jeg tror ikke dette er en problemstilling vi trenger å ta høyde for, etterspørselen vil være flytende og det må derfor være mulig for kari å oppdatere sine MRP planer fortløpende.
+
+- **KI svarte:** skrev om brukerreisene i PRD-en etter beskrivelsen.
+- **Vår styring:** KI hadde skrevet brukerreisene selv, og ingen hadde gått gjennom dem for seg. Jeg beskrev arbeidsdagen til brukeren og tok dem én om gangen.
+- **Resultat:** ny rekkefølge på brukerreisene, bestillingsforslag først i resultatet og lagring per ferdigprodukt ([`5860337`](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/commit/5860337), [logg 989](../.logs/sebastian/989-2026-11-05-14-34-31-brukerreiser-gjennomgatt.md)).
+
+**4. Alternativer i stedet for en ferdig konklusjon** (13.11)
+
+> Ta meg gjennom beslutningene vi må og bør gjøre. Gi meg alternativ valg til hver enkelt og ha med et alternativ som sier bestemmes senere. Ta for deg hele tilbakemeldingen.
+
+- **KI svarte:** la fram 14 beslutninger etter faglærers tilbakemelding på PRD-en, med alternativer for hver.
+- **Vår styring:** jeg valgte for hvert punkt, og gruppen godkjente etterpå.
+- **Resultat:** [beslutningene 13.11](planning-artifacts/prds/prd-COSI%20-%20MRP-2026-10-19/beslutninger-2026-11-13.md), ført inn i PRD-en i [#13](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/13).
+
+**5. Endre kravet når virkeligheten er en annen** (30.11)
+
+> Hvis alt er lagd på Node 26 nå og det ikke har noenting å si for appen så er det vell enklest å beholde dette og endre Story 1.3?
+
+Oppfølging:
+
+> Er det bedre å helgardere oss og heller nevne noe med at begge versjoene kan benyttes?
+
+- **KI svarte:** begge versjonene kan stå, men bare hvis begge faktisk blir testet. Forslaget hadde ny tekst til fem steder i dokumentene.
+- **Vår styring:** jeg fant i innstillingene at Vercel bruker Node 26, mens arkitekturen sa 24.
+- **Resultat:** «Node 24 eller 26» i arkitekturen, epics og README ([#50](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/50)).
+
+### Kontroll og retting
+
+**6. Kontrollere fasiten for hånd** (2.11)
+
+> 1. 300-005 har planlagt mottak på 100 i uke 4, fasittabellen sier i uke 3, det er feil i fasiten. Dette vil da endre på tabellen fra uke 3 og utover. Kan du forklare hva problemet med 300-006 er? Det er mer enn nok av den på lager så hvorfor slår denne ut?
+
+- **KI svarte:** la fram tre måter å vise mottaket av 300-005 på og tre løsninger for 300-006. Eksepsjonen for 300-006 betyr at planen er for kort, ikke at delen mangler.
+- **Vår styring:** jeg valgte at mottaket står i uken det er lagt inn, og at meldingen for 300-006 skrives om så den kan forstås.
+- **Resultat:** ny fasit, nye meldinger og presisert PRD ([`b842795`](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/commit/b842795), [logg 994](../.logs/sebastian/994-2026-11-02-21-27-05-beregn-flerniva-og-fasit-01.md)).
+
+**7. Kontroll først, og ingen fletting uten ja** (23.11)
+
+> #22 - Denne er ok.  
+> #20 - Denne er ok.  
+> #21 - Denne er ok.  
+> Hvis jeg sier at alt er ok og klart for main. Har du mulighet til å fikse at ting havner i main på riktig måte og i riktig rekkefølge? Ta først en titt på de forskjellige og se om det er noen åpenbare feil eller mangler. Be om tillatelse før du iverksetter fletting til main.
+
+- **KI svarte:** gikk gjennom de tre PR-ene, fant blant annet en konflikt og feil målbranch i #21, og la fram en plan i seks punkter. Den ventet på ja før noe ble flettet.
+- **Vår styring:** KI fikk gjøre arbeidet, men ikke bestemme når det skulle inn på `main`.
+- **Resultat:** flettet i riktig rekkefølge: [#22](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/22), [#20](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/20) og [#21](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/21).
+
+**8. Avvise et forslag som ble for stort** (30.11)
+
+> Det er ikke behov for et så formelt skriv på dette. Alle testpersonene som vi skal bruke er personer vi kjenner godt, det skal IKKE gjennomføres noen form for opptak hverken film eller lyd. Det er behov for en step-liste for hva vi som "Arrangører" skal fikse i forkant av testen, hva testpersonen skal lese før oppgavene og hva oppgavene skal være. Start med dette.
+
+- **KI svarte:** hadde laget en brukertestpakke med samtykkeskjema og opptak. Den ble skrevet om til en liste for arrangørene, ett ark til testpersonen og oppgavene.
+- **Vår styring:** jeg forklarte hvorfor opplegget var for formelt, og hva vi trengte i stedet.
+- **Resultat:** en enklere pakke på min egen branch ([`c6d39fd`](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/commit/c6d39fd)). Den ble ikke flettet. Gruppen brukte dokumentet fra [#59](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/59), og avgjorde senere at det ikke skulle gjøres opptak ([#73](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/73)).
+
+**9. Vente på gruppen** (14.12)
+
+> Testen er ferdig, det skal være dokumentert som heter "Totalvurdering av README-testen" Kan du se om du finner dette? Ikke gjør noe annet enda, jeg venter fortsatt på godkjenning fra hele gruppen.
+
+- **KI svarte:** lette etter dokumentet, og endret ikke noe.
+- **Vår styring:** hele gruppen avgjorde resultatet av README-testen før det ble ført inn.
+- **Resultat:** SM-6 «Oppfylt med merknad» i README ([#146](https://github.com/IBE160-2026/G23-eriksen-knudsen-kolstad-samdal/pull/146)) og [totalvurderingen](brukertest/totalvurdering-readme-testen.docx).
 
 ## Oda
 
